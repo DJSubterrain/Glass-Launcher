@@ -3,17 +3,16 @@
 A personal Android home screen in the spirit of Nova Launcher, with a glass look, and no ads or AI.
 No third-party libraries and no network access.
 
-## Version 0.1.0 – what works
-- Swipeable home pages with a configurable grid (rows and columns) and a dock.
-- App drawer (swipe up) with search and a blurred, tinted glass background.
-- Drag icons and widgets to move them; drag to the top bar to remove, open App info, or uninstall.
-- Long-press an empty spot: add widgets, change wallpaper, add or remove pages, open settings.
-- Icon size, icon shapes (circle, squircle, rounded square, square), name size and colour.
-- Glass tint and opacity for the dock and drawer.
+## Version 0.2.0
+- Home pages with a configurable grid, dock (hide it, no background, glass bar, or a glass sheet from the bottom).
+- App drawer in swipeable pages (alphabetical, left to right), configurable columns and rows, most-used apps pinned in the first row.
+- Category tabs in the drawer (hold an app and let go to choose its category; keep it in the main list or only in the category).
+- Search and Play Store buttons at the top of the drawer.
+- Icon packs (ADW/Nova/Apex format), chosen separately for the desktop/dock and the drawer.
+- Names under icons: on/off, size and bold, separately for the desktop and drawer.
+- Gestures: swipe up = drawer, swipe down = notifications, double tap = lock screen, two-finger swipe up = settings,
+  hold = page previews (+ / −), pinch outward = recent apps. Lock, notifications and recents need the accessibility switch.
+- Settings in pages, like Nova.
 
 ## Coming next
-Folders, icon packs, gestures, backup and restore, widget resizing, landscape.
-
-## Building
-Upload the whole project to a GitHub repo; Actions builds `GlassLauncher-debug-apk`.
-The first install needs "Make Glass Launcher my home app" (in its own settings, or Android's Settings -> Apps -> Default apps -> Home app).
+Folders, gesture options, backup and restore, widget resizing, landscape.

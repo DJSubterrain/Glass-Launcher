@@ -51,6 +51,10 @@ public class HomeActivity extends Activity {
         boolean isNew;
         ImageView ghost;
         boolean cancelSent;
+        boolean fromDrawer;
+        boolean drawerClosed;
+        float startX;
+        float startY;
         int hoverDir;
         long hoverSince;
     }
@@ -65,6 +69,12 @@ public class HomeActivity extends Activity {
     private FrameLayout dockPanel;
     private CellLayout dockCells;
     private Drawer drawer;
+    private LinearLayout editBar;
+    private TextView editLabel;
+    private boolean editMode;
+    private boolean twoFingerDone;
+    private float pinchStart;
+    private float twoStartY;
     private LinearLayout dropBar;
     private TextView dropRemove;
     private TextView dropInfo;
@@ -126,13 +136,31 @@ public class HomeActivity extends Activity {
             }
 
             @Override
+            public void onSwipeDown() {
+                Gestures.notifications(HomeActivity.this);
+            }
+
+            @Override
+            public void onDoubleTap() {
+                Gestures.lockScreen(HomeActivity.this);
+            }
+
+            @Override
             public void onLongPressEmpty() {
-                showHomeMenu();
+                enterEditMode();
+            }
+
+            @Override
+            public void onEditTap() {
+                exitEditMode();
             }
 
             @Override
             public void onScrolled() {
                 updateDots();
+                if (editMode) {
+                    updateEditLabel();
+                }
             }
         });
         root.addView(ws, new FrameLayout.LayoutParams(-1, -1));
@@ -151,6 +179,38 @@ public class HomeActivity extends Activity {
         dropUninstall = dropTarget("Uninstall");
         root.addView(dropBar, new FrameLayout.LayoutParams(-1, Math.round(64 * density), Gravity.TOP));
 
+        editBar = new LinearLayout(this);
+        editBar.setOrientation(LinearLayout.VERTICAL);
+        editBar.setGravity(Gravity.CENTER_HORIZONTAL);
+        editBar.setVisibility(View.GONE);
+        editLabel = new TextView(this);
+        editLabel.setTextColor(0xFFFFFFFF);
+        editLabel.setTextSize(15);
+        editLabel.setGravity(Gravity.CENTER);
+        editLabel.setShadowLayer(3 * density, 0, density, 0xAA000000);
+        editBar.addView(editLabel, new LinearLayout.LayoutParams(-2, -2));
+        LinearLayout pm = new LinearLayout(this);
+        pm.setGravity(Gravity.CENTER);
+        pm.addView(editButton("\u2212", v -> confirmRemovePage()), new LinearLayout.LayoutParams(Math.round(72 * density), Math.round(56 * density)));
+        pm.addView(editButton("+", v -> addPage()), new LinearLayout.LayoutParams(Math.round(72 * density), Math.round(56 * density)));
+        editBar.addView(pm, new LinearLayout.LayoutParams(-2, -2));
+        LinearLayout tools = new LinearLayout(this);
+        tools.setGravity(Gravity.CENTER);
+        tools.addView(editButton("Widgets", v -> {
+            exitEditMode();
+            WidgetPicker.show(this, this::addWidget);
+        }), new LinearLayout.LayoutParams(Math.round(104 * density), Math.round(44 * density)));
+        tools.addView(editButton("Wallpaper", v -> {
+            exitEditMode();
+            startActivity(Intent.createChooser(new Intent(Intent.ACTION_SET_WALLPAPER), "Wallpaper"));
+        }), new LinearLayout.LayoutParams(Math.round(104 * density), Math.round(44 * density)));
+        tools.addView(editButton("Settings", v -> {
+            exitEditMode();
+            startActivity(new Intent(this, SettingsActivity.class));
+        }), new LinearLayout.LayoutParams(Math.round(104 * density), Math.round(44 * density)));
+        editBar.addView(tools, new LinearLayout.LayoutParams(-2, -2));
+        root.addView(editBar, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+
         drawer = new Drawer(this, new Drawer.Listener() {
             @Override
             public void onLaunch(AppInfo app, View v) {
@@ -158,12 +218,21 @@ public class HomeActivity extends Activity {
             }
 
             @Override
-            public void onPickUp(AppInfo app, Drawer.Icon icon) {
+            public void onPickUp(AppInfo app, Bitmap icon) {
                 Item it = new Item();
                 it.pkg = app.cn.getPackageName();
                 it.cls = app.cn.getClassName();
-                closeDrawer(true);
-                startDrag(it, true, icon.bitmap);
+                startDrag(it, true, icon, true);
+            }
+
+            @Override
+            public void onPlay() {
+                Intent i = getPackageManager().getLaunchIntentForPackage("com.android.vending");
+                if (i == null) {
+                    Toast.makeText(HomeActivity.this, "Play Store is not installed.", Toast.LENGTH_SHORT).show();
+                } else {
+                    startActivity(i);
+                }
             }
 
             @Override
@@ -195,6 +264,19 @@ public class HomeActivity extends Activity {
         }
         purgeMissing();
         rebuild();
+    }
+
+    private TextView editButton(String text, View.OnClickListener l) {
+        TextView t = new TextView(this);
+        t.setText(text);
+        t.setTextColor(0xFFFFFFFF);
+        t.setGravity(Gravity.CENTER);
+        t.setTextSize(text.length() == 1 ? 26 : 14);
+        t.setBackground(new GlassDrawable(0xFF202020, 55, 18 * density, false, density));
+        t.setOnClickListener(l);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, 0);
+        t.setLayoutParams(lp);
+        return t;
     }
 
     private TextView dropTarget(String text) {
@@ -259,7 +341,9 @@ public class HomeActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (drawerOpen) {
+        if (editMode) {
+            exitEditMode();
+        } else if (drawerOpen) {
             closeDrawer(true);
         } else if (ws != null) {
             ws.snapTo(0);
@@ -270,6 +354,8 @@ public class HomeActivity extends Activity {
     public void onBackPressed() {
         if (drag != null) {
             cancelDrag();
+        } else if (editMode) {
+            exitEditMode();
         } else if (drawerOpen) {
             closeDrawer(false);
         }
@@ -279,25 +365,46 @@ public class HomeActivity extends Activity {
     // ---------------------------------------------------------------- layout
 
     private void applyInsets() {
-        FrameLayout.LayoutParams wl = (FrameLayout.LayoutParams) ws.getLayoutParams();
-        wl.topMargin = topInset + Math.round(8 * density);
-        wl.bottomMargin = bottomInset + Math.round((100 + 20) * density);
-        ws.setLayoutParams(wl);
-
-        FrameLayout.LayoutParams dl = (FrameLayout.LayoutParams) dots.getLayoutParams();
-        dl.bottomMargin = bottomInset + Math.round(100 * density + 4 * density);
-        dots.setLayoutParams(dl);
+        if (look == null) {
+            return;
+        }
+        int dockH = Math.round(100 * density);
+        boolean showDock = look.dockShow;
+        boolean sheet = look.dockStyle == 2;
+        int dotsH = Math.round(16 * density);
 
         FrameLayout.LayoutParams pl = (FrameLayout.LayoutParams) dockPanel.getLayoutParams();
-        pl.bottomMargin = bottomInset + Math.round(6 * density);
-        pl.leftMargin = Math.round(12 * density);
-        pl.rightMargin = Math.round(12 * density);
-        pl.width = FrameLayout.LayoutParams.MATCH_PARENT;
+        pl.height = sheet ? dockH + bottomInset : dockH;
+        if (sheet) {
+            pl.bottomMargin = 0;
+            pl.leftMargin = 0;
+            pl.rightMargin = 0;
+        } else {
+            pl.bottomMargin = bottomInset + Math.round(6 * density);
+            pl.leftMargin = Math.round(12 * density);
+            pl.rightMargin = Math.round(12 * density);
+        }
+        dockPanel.setPadding(0, 0, 0, sheet ? bottomInset : 0);
         dockPanel.setLayoutParams(pl);
+        dockPanel.setVisibility(showDock ? View.VISIBLE : View.GONE);
+
+        int stackTop = showDock ? (sheet ? dockH + bottomInset : bottomInset + Math.round(6 * density) + dockH)
+                : bottomInset + Math.round(8 * density);
+
+        FrameLayout.LayoutParams dl = (FrameLayout.LayoutParams) dots.getLayoutParams();
+        dl.bottomMargin = stackTop + Math.round(4 * density);
+        dots.setLayoutParams(dl);
+
+        FrameLayout.LayoutParams wl = (FrameLayout.LayoutParams) ws.getLayoutParams();
+        wl.topMargin = topInset + Math.round(8 * density);
+        wl.bottomMargin = stackTop + dotsH + Math.round(8 * density);
+        ws.setLayoutParams(wl);
 
         FrameLayout.LayoutParams bl = (FrameLayout.LayoutParams) dropBar.getLayoutParams();
         bl.topMargin = topInset;
         dropBar.setLayoutParams(bl);
+
+        editBar.setPadding(0, 0, 0, bottomInset + Math.round(12 * density));
 
         drawer.setInsets(topInset, bottomInset);
     }
@@ -333,9 +440,16 @@ public class HomeActivity extends Activity {
         int keepPage = ws.getChildCount() > 0 ? ws.getCurrentPage() : restorePage;
         normalise();
 
-        dockPanel.setBackground(new GlassDrawable(look.tint, look.dockAlpha, 30 * density, false, density));
-        drawer.setBackground(new GlassDrawable(look.tint, look.drawerAlpha, 30 * density, true, density));
-        drawer.setApps(apps, look, iconPx());
+        if (look.dockStyle == 0) {
+            dockPanel.setBackground(null);
+        } else if (look.dockStyle == 1) {
+            dockPanel.setBackground(new GlassDrawable(look.tint, look.dockAlpha, 30 * density, false, density));
+        } else {
+            dockPanel.setBackground(new GlassDrawable(look.tint, look.dockAlpha, 30 * density, true, density));
+        }
+        drawer.setBackground(new GlassDrawable(look.tint, look.drawerAlpha, 0, false, density));
+        drawer.setApps(apps, look);
+        applyInsets();
 
         ws.removeAllViews();
         int pages = Math.max(Store.pages(this), maxPage() + 1);
@@ -446,12 +560,12 @@ public class HomeActivity extends Activity {
         }
         ComponentName cn = new ComponentName(it.pkg, it.cls);
         int px = iconPx();
-        final IconView v = new IconView(this, look, Catalog.labelOf(this, it.pkg, it.cls),
-                Icons.get(this, cn, px, look.shape), px);
+        final IconView v = new IconView(this, look.labels, look.labelSp, look.bold, look.labelCol,
+                Catalog.labelOf(this, it.pkg, it.cls), Icons.get(this, cn, px, look.shape, look.packHome), px);
         v.setTag(it);
         v.setOnClickListener(c -> launch(cn, v));
         v.setOnLongClickListener(c -> {
-            startDrag(it, false, v.icon);
+            startDrag(it, false, v.icon, false);
             return true;
         });
         return v;
@@ -496,6 +610,7 @@ public class HomeActivity extends Activity {
     // ---------------------------------------------------------------- opening things
 
     private void launch(ComponentName cn, View v) {
+        Usage.bump(this, cn);
         Intent i = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(cn)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
         try {
@@ -507,32 +622,110 @@ public class HomeActivity extends Activity {
         }
     }
 
-    private void showHomeMenu() {
-        final List<String> names = new ArrayList<>();
-        names.add("Widgets");
-        names.add("Wallpaper");
-        names.add("Launcher settings");
-        names.add("Add a page");
-        if (ws.getPageCount() > 1 && pageIsEmpty(ws.nearestPage())) {
-            names.add("Remove this empty page");
-        }
-        new AlertDialog.Builder(this)
-                .setItems(names.toArray(new String[0]), (d, which) -> {
-                    String n = names.get(which);
-                    if (n.equals("Widgets")) {
-                        WidgetPicker.show(this, this::addWidget);
-                    } else if (n.equals("Wallpaper")) {
-                        startActivity(Intent.createChooser(new Intent(Intent.ACTION_SET_WALLPAPER), "Wallpaper"));
-                    } else if (n.equals("Launcher settings")) {
-                        startActivity(new Intent(this, SettingsActivity.class));
-                    } else if (n.equals("Add a page")) {
-                        Store.setPages(this, ws.getPageCount() + 1);
-                        rebuild();
-                        ws.snapTo(ws.getPageCount() - 1);
+    private void showAppMenu(final AppInfo app) {
+        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle(app.label)
+                .setItems(new String[]{"Categories", "Put on home screen", "App info", "Uninstall"}, (dd, which) -> {
+                    if (which == 0) {
+                        drawer.showCategoryDialog(app);
+                    } else if (which == 1) {
+                        putOnHome(app);
+                    } else if (which == 2) {
+                        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.parse("package:" + app.cn.getPackageName())));
                     } else {
-                        removePage(ws.nearestPage());
+                        try {
+                            startActivity(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + app.cn.getPackageName())));
+                        } catch (RuntimeException e) {
+                            Toast.makeText(this, "That app cannot be uninstalled here.", Toast.LENGTH_SHORT).show();
+                        }
                     }
                 }).show();
+    }
+
+    private void putOnHome(AppInfo app) {
+        Item it = new Item();
+        it.pkg = app.cn.getPackageName();
+        it.cls = app.cn.getClassName();
+        int start = ws.nearestPage();
+        for (int k = 0; k < ws.getPageCount(); k++) {
+            int p = (start + k) % ws.getPageCount();
+            int[] f = Store.nearestFree(items, Item.HOME, p, 0, 0, 1, 1, look.cols, look.rows, null);
+            if (f != null) {
+                it.id = Store.nextId(this);
+                it.page = p;
+                it.x = f[0];
+                it.y = f[1];
+                items.add(it);
+                Store.save(this, items);
+                closeDrawer(true);
+                rebuild();
+                ws.snapTo(p);
+                return;
+            }
+        }
+        Toast.makeText(this, "No room on the home screen pages.", Toast.LENGTH_SHORT).show();
+    }
+
+    // ---------------------------------------------------------------- page previews (edit mode)
+
+    private void enterEditMode() {
+        if (editMode || drag != null) {
+            return;
+        }
+        editMode = true;
+        ws.setEditMode(true);
+        ws.setPivotX(ws.getWidth() / 2f);
+        ws.setPivotY(ws.getHeight() / 2f);
+        ws.animate().scaleX(0.7f).scaleY(0.7f).setDuration(200).start();
+        dockPanel.animate().alpha(0.25f).setDuration(200).start();
+        editBar.setVisibility(View.VISIBLE);
+        updateEditLabel();
+        root.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+    }
+
+    private void exitEditMode() {
+        if (!editMode) {
+            return;
+        }
+        editMode = false;
+        ws.setEditMode(false);
+        ws.animate().scaleX(1f).scaleY(1f).setDuration(200).start();
+        dockPanel.animate().alpha(1f).setDuration(200).start();
+        editBar.setVisibility(View.GONE);
+    }
+
+    private void updateEditLabel() {
+        editLabel.setText("Page " + (ws.nearestPage() + 1) + " of " + ws.getPageCount());
+    }
+
+    private void addPage() {
+        int keep = ws.nearestPage();
+        Store.setPages(this, ws.getPageCount() + 1);
+        rebuild();
+        ws.setPageNow(keep);
+        ws.snapTo(ws.getPageCount() - 1);
+        updateEditLabel();
+    }
+
+    private void confirmRemovePage() {
+        final int page = ws.nearestPage();
+        if (ws.getPageCount() <= 1) {
+            Toast.makeText(this, "A home screen needs at least one page.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        int n = 0;
+        for (Item it : items) {
+            if (it.container == Item.HOME && it.page == page) {
+                n++;
+            }
+        }
+        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Remove page " + (page + 1) + "?")
+                .setMessage(n == 0 ? "This page is empty."
+                        : "The " + n + " icon" + (n == 1 ? "" : "s") + " and widget(s) on this page will be removed too.")
+                .setPositiveButton("Remove", (dd, w) -> removePage(page))
+                .setNegativeButton("Cancel", null).show();
     }
 
     private boolean pageIsEmpty(int page) {
@@ -545,6 +738,19 @@ public class HomeActivity extends Activity {
     }
 
     private void removePage(int page) {
+        for (int i = items.size() - 1; i >= 0; i--) {
+            Item it = items.get(i);
+            if (it.container == Item.HOME && it.page == page) {
+                if (it.isWidget()) {
+                    try {
+                        host.deleteAppWidgetId(it.widgetId);
+                    } catch (RuntimeException ignored) {
+                        // already gone
+                    }
+                }
+                items.remove(i);
+            }
+        }
         for (Item it : items) {
             if (it.container == Item.HOME && it.page > page) {
                 it.page--;
@@ -555,6 +761,7 @@ public class HomeActivity extends Activity {
         restorePage = Math.max(0, page - 1);
         ws.removeAllViews();
         rebuild();
+        updateEditLabel();
     }
 
     // ---------------------------------------------------------------- drawer
@@ -580,7 +787,7 @@ public class HomeActivity extends Activity {
         if (imm != null) {
             imm.hideSoftInputFromWindow(drawer.getWindowToken(), 0);
         }
-        drawer.resetSearch();
+        drawer.resetView();
         animateBlur(1f, 0f);
         if (instant) {
             drawer.animate().cancel();
@@ -724,16 +931,19 @@ public class HomeActivity extends Activity {
         }
         Bitmap snap = Bitmap.createBitmap(Math.max(1, v.getWidth()), Math.max(1, v.getHeight()), Bitmap.Config.ARGB_8888);
         v.draw(new Canvas(snap));
-        startDrag((Item) tag, false, snap);
+        startDrag((Item) tag, false, snap, false);
     }
 
     // ---------------------------------------------------------------- dragging
 
-    private void startDrag(Item it, boolean isNew, Bitmap picture) {
+    private void startDrag(Item it, boolean isNew, Bitmap picture, boolean fromDrawer) {
         ws.cancelGestures();
         Drag d = new Drag();
         d.item = it;
         d.isNew = isNew;
+        d.fromDrawer = fromDrawer;
+        d.startX = rawX;
+        d.startY = rawY;
         d.ghost = new ImageView(this);
         d.ghost.setImageBitmap(picture);
         d.ghost.setAlpha(0.9f);
@@ -748,8 +958,15 @@ public class HomeActivity extends Activity {
         if (!isNew) {
             handler.post(this::rebuild);
         }
+        if (!fromDrawer) {
+            showDropBar();
+        }
+    }
+
+    private void showDropBar() {
+        Item it = drag.item;
         dropBar.setVisibility(View.VISIBLE);
-        dropRemove.setVisibility(isNew ? View.GONE : View.VISIBLE);
+        dropRemove.setVisibility(drag.isNew ? View.GONE : View.VISIBLE);
         dropInfo.setVisibility(it.isWidget() ? View.GONE : View.VISIBLE);
         dropUninstall.setVisibility(it.isWidget() ? View.GONE : View.VISIBLE);
     }
@@ -774,6 +991,9 @@ public class HomeActivity extends Activity {
         rawX = ev.getRawX();
         rawY = ev.getRawY();
         if (drag == null) {
+            if (!drawerOpen && !editMode && twoFingers(ev)) {
+                return true;
+            }
             return super.dispatchTouchEvent(ev);
         }
         if (!drag.cancelSent) {
@@ -785,8 +1005,17 @@ public class HomeActivity extends Activity {
         }
         switch (ev.getActionMasked()) {
             case MotionEvent.ACTION_MOVE:
+                if (drag.fromDrawer && !drag.drawerClosed
+                        && Math.hypot(rawX - drag.startX, rawY - drag.startY) > 28 * density) {
+                    // the finger has moved: the drawer gets out of the way and the icon goes to the desktop
+                    drag.drawerClosed = true;
+                    closeDrawer(true);
+                    showDropBar();
+                }
                 moveGhost();
-                updateTargets();
+                if (!drag.fromDrawer || drag.drawerClosed) {
+                    updateTargets();
+                }
                 break;
             case MotionEvent.ACTION_UP:
                 finishDrag();
@@ -798,6 +1027,46 @@ public class HomeActivity extends Activity {
                 break;
         }
         return true;
+    }
+
+    /** Two-finger gestures on the desktop: swipe up opens settings, pinching outward shows recent apps. */
+    private boolean twoFingers(MotionEvent ev) {
+        int action = ev.getActionMasked();
+        if (action == MotionEvent.ACTION_DOWN) {
+            twoFingerDone = false;
+        }
+        if (action == MotionEvent.ACTION_POINTER_DOWN && ev.getPointerCount() == 2) {
+            twoFingerDone = false;
+            pinchStart = (float) Math.hypot(ev.getX(0) - ev.getX(1), ev.getY(0) - ev.getY(1));
+            twoStartY = (ev.getY(0) + ev.getY(1)) / 2f;
+            return false;
+        }
+        if (action == MotionEvent.ACTION_MOVE && ev.getPointerCount() == 2 && !twoFingerDone) {
+            float dist = (float) Math.hypot(ev.getX(0) - ev.getX(1), ev.getY(0) - ev.getY(1));
+            float midY = (ev.getY(0) + ev.getY(1)) / 2f;
+            boolean pinch = pinchStart > 0 && dist > pinchStart * 1.4f && dist - pinchStart > 60 * density;
+            boolean swipe = twoStartY - midY > 90 * density && Math.abs(dist - pinchStart) < 50 * density;
+            if (pinch || swipe) {
+                twoFingerDone = true;
+                MotionEvent c = MotionEvent.obtain(ev);
+                c.setAction(MotionEvent.ACTION_CANCEL);
+                super.dispatchTouchEvent(c);
+                c.recycle();
+                if (pinch) {
+                    Gestures.recents(this);
+                } else {
+                    startActivity(new Intent(this, SettingsActivity.class));
+                }
+                return true;
+            }
+        }
+        if (twoFingerDone) {
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                twoFingerDone = false;
+            }
+            return true;   // the rest of this touch belongs to the gesture
+        }
+        return false;
     }
 
     private boolean over(View v, float x, float y) {
@@ -912,6 +1181,12 @@ public class HomeActivity extends Activity {
             return;
         }
         final Item it = d.item;
+        if (d.fromDrawer && !d.drawerClosed) {
+            endDragVisuals();
+            drag = null;
+            showAppMenu(new AppInfo(Catalog.labelOf(this, it.pkg, it.cls), new ComponentName(it.pkg, it.cls)));
+            return;
+        }
         if (!d.isNew && over(dropRemove, rawX, rawY)) {
             endDragVisuals();
             drag = null;

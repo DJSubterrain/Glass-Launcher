@@ -23,8 +23,8 @@ final class Icons {
         CACHE.evictAll();
     }
 
-    static Bitmap get(Context c, ComponentName cn, int px, int shape) {
-        String key = cn.flattenToShortString() + "|" + px + "|" + shape;
+    static Bitmap get(Context c, ComponentName cn, int px, int shape, String pack) {
+        String key = cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack;
         Bitmap b = CACHE.get(key);
         if (b != null) {
             return b;
@@ -35,7 +35,16 @@ final class Icons {
         } catch (Exception e) {
             d = c.getPackageManager().getDefaultActivityIcon();
         }
-        b = render(d, px, shape);
+        IconPack ip = IconPack.get(c, pack);
+        if (ip != null) {
+            b = ip.icon(cn, px);
+            if (b == null) {
+                b = ip.fallback(d, px);
+            }
+        }
+        if (b == null) {
+            b = render(d, px, shape);
+        }
         CACHE.put(key, b);
         return b;
     }

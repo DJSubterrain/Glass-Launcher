@@ -28,6 +28,7 @@ final class CellLayout extends ViewGroup {
     final int rows;
     private final Paint hi = new Paint(Paint.ANTI_ALIAS_FLAG);
     private RectF highlight;
+    private int dividerRow = -1;
 
     CellLayout(Context c, int cols, int rows) {
         super(c);
@@ -95,6 +96,12 @@ final class CellLayout extends ViewGroup {
         invalidate();
     }
 
+    /** Draws a thin line under the given row (-1 for none). */
+    void setDividerAfterRow(int row) {
+        dividerRow = row;
+        invalidate();
+    }
+
     void clearHighlight() {
         if (highlight != null) {
             highlight = null;
@@ -104,6 +111,12 @@ final class CellLayout extends ViewGroup {
 
     @Override
     protected void onDraw(Canvas canvas) {
+        if (dividerRow >= 0) {
+            hi.setColor(0x55FFFFFF);
+            float y = (dividerRow + 1) * cellH();
+            canvas.drawRect(getWidth() * 0.08f, y - 1, getWidth() * 0.92f, y, hi);
+            hi.setColor(0x44FFFFFF);
+        }
         if (highlight != null) {
             canvas.drawRoundRect(highlight, 24, 24, hi);
         }

@@ -25,7 +25,24 @@ final class LPrefs {
     static final String K_NEXT_ID = "next_id";
     static final String K_PAGES = "pages";
     static final String K_SEEDED = "seeded";
+    static final String K_DRAWER_ROWS = "drawer_rows";
+    static final String K_DRAWER_COLS = "drawer_cols";
+    static final String K_PACK_HOME = "pack_home";
+    static final String K_PACK_DRAWER = "pack_drawer";
+    static final String K_CATS = "cats";
+    static final String K_USAGE = "usage";
+    static final String K_DOCK_STYLE = "dock_style";
+    static final String K_DOCK_SHOW = "dock_show";
+    static final String K_LABELS_DRAWER = "labels_drawer";
+    static final String K_LABEL_SP_DRAWER = "label_sp_drawer";
+    static final String K_BOLD = "bold";
+    static final String K_BOLD_DRAWER = "bold_drawer";
+    static final String K_TAB_STYLE = "tab_style";
+    static final String K_TAB_SP = "tab_sp";
+    static final String K_PINNED = "pinned_row";
 
+    static final String[] DOCK_STYLES = {"No background", "Glass bar", "Glass sheet rising from the bottom"};
+    static final String[] TAB_STYLES = {"Text only", "Tabs (glass chips)", "Folded (tabs to the right tucked behind)"};
     static final String[] SHAPES = {"Original (as the app made it)", "Circle", "Squircle", "Rounded square", "Square"};
 
     static SharedPreferences get(Context c) {
@@ -56,6 +73,19 @@ final class LPrefs {
         int dockAlpha;
         int drawerAlpha;
         boolean blur;
+        int dockStyle;
+        boolean dockShow;
+        boolean labelsDrawer;
+        int labelSpDrawer;
+        boolean bold;
+        boolean boldDrawer;
+        int tabStyle;
+        int tabSp;
+        boolean pinned;
+        int drawerRows;
+        int drawerCols;
+        String packHome;
+        String packDrawer;
         int rev;
 
         static Look load(Context c) {
@@ -71,8 +101,21 @@ final class LPrefs {
             l.shape = clamp(p.getInt(K_SHAPE, 0), 0, SHAPES.length - 1);
             l.tint = p.getInt(K_TINT, 0xFF8E939C) | 0xFF000000;
             l.dockAlpha = clamp(p.getInt(K_DOCK_ALPHA, 40), 0, 100);
-            l.drawerAlpha = clamp(p.getInt(K_DRAWER_ALPHA, 55), 0, 100);
+            l.drawerAlpha = clamp(p.getInt(K_DRAWER_ALPHA, 12), 0, 100);
             l.blur = p.getBoolean(K_BLUR, true);
+            l.dockStyle = clamp(p.getInt(K_DOCK_STYLE, 0), 0, 2);
+            l.dockShow = p.getBoolean(K_DOCK_SHOW, true);
+            l.labelsDrawer = p.getBoolean(K_LABELS_DRAWER, true);
+            l.labelSpDrawer = clamp(p.getInt(K_LABEL_SP_DRAWER, 12), 8, 18);
+            l.bold = p.getBoolean(K_BOLD, false);
+            l.boldDrawer = p.getBoolean(K_BOLD_DRAWER, false);
+            l.tabStyle = clamp(p.getInt(K_TAB_STYLE, 0), 0, 2);
+            l.tabSp = clamp(p.getInt(K_TAB_SP, 14), 10, 20);
+            l.pinned = p.getBoolean(K_PINNED, true);
+            l.drawerRows = clamp(p.getInt(K_DRAWER_ROWS, 5), 3, 8);
+            l.drawerCols = clamp(p.getInt(K_DRAWER_COLS, 4), 3, 6);
+            l.packHome = p.getString(K_PACK_HOME, "");
+            l.packDrawer = p.getString(K_PACK_DRAWER, "");
             l.rev = p.getInt(K_REV, 0);
             return l;
         }

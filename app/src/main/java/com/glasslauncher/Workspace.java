@@ -13,11 +13,17 @@ import android.widget.OverScroller;
 /** The swipeable pages of the home screen. */
 final class Workspace extends ViewGroup {
     interface Listener {
-        void onSwipeUp();
+        default void onSwipeUp() { }
 
-        void onLongPressEmpty();
+        default void onSwipeDown() { }
 
-        void onScrolled();
+        default void onLongPressEmpty() { }
+
+        default void onScrolled() { }
+
+        default void onDoubleTap() { }
+
+        default void onEditTap() { }
     }
 
     private static final int IDLE = 0;
@@ -36,6 +42,8 @@ final class Workspace extends ViewGroup {
     private float downY;
     private float lastX;
     private int page;
+    private boolean editMode;
+    private long lastTap;
 
     private final Runnable longPress = () -> {
         if (state == IDLE) {
@@ -53,6 +61,11 @@ final class Workspace extends ViewGroup {
         ViewConfiguration vc = ViewConfiguration.get(c);
         slop = vc.getScaledTouchSlop();
         minFling = vc.getScaledMinimumFlingVelocity() * 4;
+    }
+
+    /** In edit mode every touch belongs to the pages themselves: swipe to change page, tap to leave. */
+    void setEditMode(boolean on) {
+        editMode = on;
     }
 
     void setListener(Listener l) {
@@ -146,11 +159,19 @@ final class Workspace extends ViewGroup {
             lastX = e.getX();
             handler.removeCallbacks(longPress);
             scroller.forceFinished(true);
+        } else if (editMode) {
+            return;
         } else if (-dy > slop * 3 && Math.abs(dy) > Math.abs(dx) * 1.5f) {
             state = SWIPED;
             handler.removeCallbacks(longPress);
             if (listener != null) {
                 listener.onSwipeUp();
+            }
+        } else if (dy > slop * 3 && Math.abs(dy) > Math.abs(dx) * 1.5f) {
+            state = SWIPED;
+            handler.removeCallbacks(longPress);
+            if (listener != null) {
+                listener.onSwipeDown();
             }
         }
     }
@@ -158,6 +179,15 @@ final class Workspace extends ViewGroup {
     @Override
     public boolean onInterceptTouchEvent(MotionEvent e) {
         track(e);
+        if (editMode) {
+            if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                downX = e.getX();
+                downY = e.getY();
+                lastX = downX;
+                state = IDLE;
+            }
+            return true;
+        }
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 downX = e.getX();
@@ -197,7 +227,9 @@ final class Workspace extends ViewGroup {
                 downY = e.getY();
                 lastX = downX;
                 state = IDLE;
-                handler.postDelayed(longPress, ViewConfiguration.getLongPressTimeout());
+                if (!editMode) {
+                    handler.postDelayed(longPress, ViewConfiguration.getLongPressTimeout());
+                }
                 return true;
             case MotionEvent.ACTION_MOVE:
                 if (state == IDLE) {
@@ -214,6 +246,24 @@ final class Workspace extends ViewGroup {
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
                 handler.removeCallbacks(longPress);
+                if (e.getActionMasked() == MotionEvent.ACTION_UP && state == IDLE
+                        && Math.abs(e.getX() - downX) < slop && Math.abs(e.getY() - downY) < slop) {
+                    if (editMode) {
+                        if (listener != null) {
+                            listener.onEditTap();
+                        }
+                    } else {
+                        long now = System.currentTimeMillis();
+                        if (now - lastTap < 320) {
+                            lastTap = 0;
+                            if (listener != null) {
+                                listener.onDoubleTap();
+                            }
+                        } else {
+                            lastTap = now;
+                        }
+                    }
+                }
                 if (state == SCROLLING) {
                     int w = Math.max(1, getWidth());
                     tracker.computeCurrentVelocity(1000);

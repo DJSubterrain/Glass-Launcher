@@ -8,6 +8,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.Gravity;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
@@ -20,28 +21,93 @@ import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-/** Settings for the launcher. Changes apply to the home screen straight away. */
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Settings, split into pages like Nova's: a list of sections on the first screen, each opening its own page.
+ * Changes apply to the home screen straight away.
+ */
 public class SettingsActivity extends Activity {
+    private static final String EXTRA_PAGE = "page";
+
     private SharedPreferences prefs;
     private LinearLayout page;
     private float density;
+    private String section;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         density = getResources().getDisplayMetrics().density;
         prefs = LPrefs.get(this);
-        setTitle("Glass Launcher");
+        section = getIntent().getStringExtra(EXTRA_PAGE);
 
         ScrollView sv = new ScrollView(this);
         page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setPadding(dp(20), dp(12), dp(20), dp(40));
+        page.setPadding(dp(20), dp(8), dp(20), dp(40));
         sv.addView(page);
         setContentView(sv);
 
-        heading("Home app");
-        note("Android only shows the launcher you choose as your home app. Pick Glass Launcher in the next screen.");
+        if (section == null) {
+            setTitle("Glass Launcher");
+            buildMain();
+        } else {
+            if (getActionBar() != null) {
+                getActionBar().setDisplayHomeAsUpEnabled(true);
+            }
+            switch (section) {
+                case "home":
+                    setTitle("Home screen");
+                    buildHome();
+                    break;
+                case "dock":
+                    setTitle("Dock");
+                    buildDock();
+                    break;
+                case "drawer":
+                    setTitle("App drawer");
+                    buildDrawer();
+                    break;
+                case "look":
+                    setTitle("Look & feel");
+                    buildLook();
+                    break;
+                case "gestures":
+                    setTitle("Gestures");
+                    buildGestures();
+                    break;
+                default:
+                    setTitle("About");
+                    buildAbout();
+                    break;
+            }
+        }
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if ("gestures".equals(section)) {
+            page.removeAllViews();
+            buildGestures();
+        }
+    }
+
+    // ---------------------------------------------------------------- pages
+
+    private void buildMain() {
         button("Make Glass Launcher my home app", v -> {
             try {
                 startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));
@@ -49,25 +115,63 @@ public class SettingsActivity extends Activity {
                 startActivity(new Intent(Settings.ACTION_SETTINGS));
             }
         });
+        entry("Home screen", "Grid, page layout and names under icons", "home");
+        entry("Dock", "Show or hide it and choose its background", "dock");
+        entry("App drawer", "Pages, grid, tabs and names under icons", "drawer");
+        entry("Look & feel", "Icon size, shape, icon packs and glass tint", "look");
+        entry("Gestures", "Swipes, double tap and pinch on the desktop", "gestures");
+        entry("About", "Version and information", "about");
+    }
 
-        heading("Home screen");
+    private void buildHome() {
         slider("Rows: %d", LPrefs.K_ROWS, 3, 8, 6);
         slider("Columns: %d", LPrefs.K_COLS, 3, 6, 5);
-        slider("Icons in the dock: %d", LPrefs.K_DOCK, 3, 6, 5);
+        heading("Names under icons");
+        check("Show the name under each icon", LPrefs.K_LABELS, true);
+        slider("Name size: %d sp", LPrefs.K_LABEL_SP, 8, 16, 11);
+        check("Bold names", LPrefs.K_BOLD, false);
+    }
 
+    private void buildDock() {
+        check("Show the dock", LPrefs.K_DOCK_SHOW, true);
+        note("Icons you put in the dock are kept while it is hidden.");
+        heading("Background");
+        spinner(LPrefs.DOCK_STYLES, LPrefs.K_DOCK_STYLE, 0);
+        slider("Icons in the dock: %d", LPrefs.K_DOCK, 3, 6, 5);
+        slider("Glass opacity: %d%%", LPrefs.K_DOCK_ALPHA, 0, 100, 40);
+    }
+
+    private void buildDrawer() {
+        heading("Layout of each page");
+        slider("Columns: %d", LPrefs.K_DRAWER_COLS, 3, 6, 4);
+        slider("Rows: %d", LPrefs.K_DRAWER_ROWS, 3, 8, 5);
+        note("Apps run alphabetically left to right, row by row, and carry on at the top left of the next page.");
+        check("Pin the most used apps in the first row", LPrefs.K_PINNED, true);
+        heading("Names under icons");
+        check("Show the name under each icon", LPrefs.K_LABELS_DRAWER, true);
+        slider("Name size: %d sp", LPrefs.K_LABEL_SP_DRAWER, 8, 18, 12);
+        check("Bold names", LPrefs.K_BOLD_DRAWER, false);
+        heading("Category tabs");
+        note("Hold an app in the drawer and let go without moving it to choose its category. "
+                + "Hold a tab to rename or delete it, and tap + to make a new one.");
+        spinner(LPrefs.TAB_STYLES, LPrefs.K_TAB_STYLE, 0);
+        slider("Tab text size: %d sp", LPrefs.K_TAB_SP, 10, 20, 14);
+        heading("Background");
+        slider("Glass opacity: %d%%", LPrefs.K_DRAWER_ALPHA, 0, 100, 12);
+        check("Blur the wallpaper behind the drawer (Android 12 and later)", LPrefs.K_BLUR, true);
+    }
+
+    private void buildLook() {
         heading("Icons");
         slider("Icon size: %d%%", LPrefs.K_ICON, 50, 140, 100);
         spinner(LPrefs.SHAPES, LPrefs.K_SHAPE, 0);
-        check("Show app names", LPrefs.K_LABELS, true);
-        slider("Name size: %d sp", LPrefs.K_LABEL_SP, 8, 16, 11);
+        note("The shape applies to icons that are not from an icon pack.");
+        heading("Icon packs");
+        packRow("Desktop and dock icons", LPrefs.K_PACK_HOME);
+        packRow("App drawer icons", LPrefs.K_PACK_DRAWER);
+        heading("Colours");
         colourRow("Name colour", LPrefs.K_LABEL_COL, 0xFFFFFFFF);
-
-        heading("Glass");
         colourRow("Glass tint", LPrefs.K_TINT, 0xFF8E939C);
-        slider("Dock opacity: %d%%", LPrefs.K_DOCK_ALPHA, 0, 100, 40);
-        slider("App drawer opacity: %d%%", LPrefs.K_DRAWER_ALPHA, 0, 100, 55);
-        check("Blur the wallpaper behind the app drawer (Android 12 and later)", LPrefs.K_BLUR, true);
-
         heading("Layout");
         button("Reset the home screen layout", v -> new AlertDialog.Builder(this)
                 .setTitle("Reset the layout?")
@@ -77,16 +181,40 @@ public class SettingsActivity extends Activity {
                     LPrefs.bump(this);
                 })
                 .setNegativeButton("Cancel", null).show());
+    }
 
-        heading("About");
+    private void buildGestures() {
+        boolean on = Gestures.enabled();
+        TextView st = new TextView(this);
+        st.setText(on ? "Gesture service: on" : "Gesture service: off");
+        st.setTextSize(16);
+        st.setTypeface(null, android.graphics.Typeface.BOLD);
+        st.setPadding(0, dp(12), 0, dp(4));
+        page.addView(st);
+        note("Locking the screen, opening recent apps and pulling down the notification tray need Android's "
+                + "accessibility switch. Glass Launcher's service does not read your screen. "
+                + "Find it under Installed apps → Glass Launcher.");
+        button("Open accessibility settings", v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+        heading("On the desktop");
+        note("• Swipe up: open the app drawer\n"
+                + "• Swipe down: open the notification tray\n"
+                + "• Double tap an empty spot: lock the screen (unlock the usual way)\n"
+                + "• Two-finger swipe up: open these settings\n"
+                + "• Hold an empty spot: page previews, with + and − to add or remove a page\n"
+                + "• Pinch outward: show recent apps");
+    }
+
+    private void buildAbout() {
         String ver = "";
         try {
             ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
         } catch (Exception ignored) {
             // leave blank
         }
-        note("Glass Launcher " + ver + ". No ads, no accounts, no network access.");
+        note("Glass Launcher " + ver + "\nNo ads, no accounts and no network access.");
     }
+
+    // ---------------------------------------------------------------- building blocks
 
     private int dp(float v) {
         return Math.round(v * density);
@@ -94,16 +222,34 @@ public class SettingsActivity extends Activity {
 
     private void changed() {
         Icons.clear();
+        IconPack.forget();
         LPrefs.bump(this);
+    }
+
+    private void entry(String title, String subtitle, String target) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(dp(4), dp(16), dp(4), dp(16));
+        TextView t = new TextView(this);
+        t.setText(title);
+        t.setTextSize(19);
+        row.addView(t);
+        TextView s = new TextView(this);
+        s.setText(subtitle);
+        s.setTextSize(14);
+        s.setTextColor(0xFFB0B0B0);
+        row.addView(s);
+        row.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class).putExtra(EXTRA_PAGE, target)));
+        page.addView(row);
     }
 
     private void heading(String text) {
         TextView t = new TextView(this);
         t.setText(text);
-        t.setTextSize(18);
-        t.setTextColor(0xFF555555);
+        t.setTextSize(16);
+        t.setTextColor(0xFF8AB4F8);
         t.setTypeface(null, android.graphics.Typeface.BOLD);
-        t.setPadding(0, dp(26), 0, dp(6));
+        t.setPadding(0, dp(24), 0, dp(6));
         page.addView(t);
     }
 
@@ -111,8 +257,8 @@ public class SettingsActivity extends Activity {
         TextView t = new TextView(this);
         t.setText(text);
         t.setTextSize(13);
-        t.setTextColor(0xFF777777);
-        t.setPadding(0, 0, 0, dp(6));
+        t.setTextColor(0xFFB0B0B0);
+        t.setPadding(0, dp(4), 0, dp(6));
         page.addView(t);
     }
 
@@ -137,7 +283,7 @@ public class SettingsActivity extends Activity {
 
     private void slider(String format, String key, int min, int max, int def) {
         final TextView label = new TextView(this);
-        label.setPadding(0, dp(10), 0, 0);
+        label.setPadding(0, dp(12), 0, 0);
         page.addView(label);
         final SeekBar bar = new SeekBar(this);
         bar.setMax(max - min);
@@ -179,6 +325,43 @@ public class SettingsActivity extends Activity {
             public void onNothingSelected(AdapterView<?> p) { }
         });
         page.addView(sp);
+    }
+
+    private void packRow(final String title, final String key) {
+        final Button b = new Button(this);
+        b.setAllCaps(false);
+        b.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        final Map<String, String> packs = IconPack.list(this);
+        final Runnable paintIt = () -> {
+            String cur = prefs.getString(key, "");
+            String name = cur.isEmpty() ? "System icons" : packs.containsKey(cur) ? packs.get(cur) : cur;
+            b.setText(title + "\n" + name);
+        };
+        paintIt.run();
+        b.setOnClickListener(v -> {
+            final List<String> ids = new ArrayList<>();
+            final List<String> names = new ArrayList<>();
+            ids.add("");
+            names.add("System icons (no icon pack)");
+            for (Map.Entry<String, String> e : packs.entrySet()) {
+                ids.add(e.getKey());
+                names.add(e.getValue());
+            }
+            int checked = Math.max(0, ids.indexOf(prefs.getString(key, "")));
+            new AlertDialog.Builder(this).setTitle(title)
+                    .setSingleChoiceItems(names.toArray(new String[0]), checked, (d, which) -> {
+                        prefs.edit().putString(key, ids.get(which)).apply();
+                        paintIt.run();
+                        changed();
+                        d.dismiss();
+                    })
+                    .setNegativeButton("Cancel", null).show();
+        });
+        page.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (packs.isEmpty() && "pack_home".equals(key)) {
+            note("No icon packs were found. Install one from the Play Store (for example any pack that lists "
+                    + "itself as Nova, ADW or Apex compatible) and it will appear here.");
+        }
     }
 
     private void colourRow(String title, String key, int def) {
