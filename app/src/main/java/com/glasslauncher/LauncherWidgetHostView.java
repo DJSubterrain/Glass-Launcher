@@ -1,0 +1,77 @@
+package com.glasslauncher;
+
+import android.appwidget.AppWidgetHostView;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+
+/** A widget that notices a long press, so it can be picked up and moved. */
+final class LauncherWidgetHostView extends AppWidgetHostView {
+    interface OnLong {
+        void onLong(LauncherWidgetHostView v);
+    }
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final int slop;
+    private OnLong onLong;
+    private float downX;
+    private float downY;
+    private boolean fired;
+
+    private final Runnable fire = () -> {
+        fired = true;
+        if (onLong != null) {
+            onLong.onLong(this);
+        }
+    };
+
+    LauncherWidgetHostView(Context c) {
+        super(c);
+        slop = ViewConfiguration.get(c).getScaledTouchSlop();
+    }
+
+    void setOnLong(OnLong l) {
+        onLong = l;
+    }
+
+    @Override
+    public boolean onInterceptTouchEvent(MotionEvent e) {
+        switch (e.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                fired = false;
+                downX = e.getX();
+                downY = e.getY();
+                handler.postDelayed(fire, ViewConfiguration.getLongPressTimeout());
+                break;
+            case MotionEvent.ACTION_MOVE:
+                if (Math.abs(e.getX() - downX) > slop || Math.abs(e.getY() - downY) > slop) {
+                    handler.removeCallbacks(fire);
+                }
+                break;
+            case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_CANCEL:
+                handler.removeCallbacks(fire);
+                break;
+            default:
+                break;
+        }
+        return fired;
+    }
+
+    @Override
+    protected void onLayout(boolean changed, int l, int t, int r, int b) {
+        super.onLayout(changed, l, t, r, b);
+        if (changed) {
+            float d = getResources().getDisplayMetrics().density;
+            int w = Math.round((r - l) / d);
+            int h = Math.round((b - t) / d);
+            try {
+                updateAppWidgetSize(null, w, h, w, h);
+            } catch (RuntimeException ignored) {
+                // some widgets reject size updates; they keep their default size
+            }
+        }
+    }
+}

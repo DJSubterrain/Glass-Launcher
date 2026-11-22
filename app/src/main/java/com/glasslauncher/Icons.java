@@ -1,0 +1,119 @@
+package com.glasslauncher;
+
+import android.content.ComponentName;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.AdaptiveIconDrawable;
+import android.graphics.drawable.Drawable;
+import android.util.LruCache;
+
+/** Loads app icons and cuts them to the chosen shape. */
+final class Icons {
+    private Icons() { }
+
+    private static final LruCache<String, Bitmap> CACHE = new LruCache<>(260);
+
+    static void clear() {
+        CACHE.evictAll();
+    }
+
+    static Bitmap get(Context c, ComponentName cn, int px, int shape) {
+        String key = cn.flattenToShortString() + "|" + px + "|" + shape;
+        Bitmap b = CACHE.get(key);
+        if (b != null) {
+            return b;
+        }
+        Drawable d;
+        try {
+            d = c.getPackageManager().getActivityIcon(cn);
+        } catch (Exception e) {
+            d = c.getPackageManager().getDefaultActivityIcon();
+        }
+        b = render(d, px, shape);
+        CACHE.put(key, b);
+        return b;
+    }
+
+    /** The icon's outline for a shape, filling a square of the given size. */
+    static Path shapePath(int shape, float s) {
+        Path p = new Path();
+        switch (shape) {
+            case 1:
+                p.addOval(new RectF(0, 0, s, s), Path.Direction.CW);
+                break;
+            case 2: {
+                // a squircle: |x|^4 + |y|^4 = 1
+                int n = 72;
+                for (int i = 0; i <= n; i++) {
+                    double t = 2 * Math.PI * i / n;
+                    double cs = Math.cos(t);
+                    double sn = Math.sin(t);
+                    float x = (float) (Math.signum(cs) * Math.sqrt(Math.abs(cs)));
+                    float y = (float) (Math.signum(sn) * Math.sqrt(Math.abs(sn)));
+                    float px = s / 2f + x * s / 2f;
+                    float py = s / 2f + y * s / 2f;
+                    if (i == 0) {
+                        p.moveTo(px, py);
+                    } else {
+                        p.lineTo(px, py);
+                    }
+                }
+                p.close();
+                break;
+            }
+            case 3:
+                p.addRoundRect(new RectF(0, 0, s, s), s * 0.22f, s * 0.22f, Path.Direction.CW);
+                break;
+            default:
+                p.addRect(new RectF(0, 0, s, s), Path.Direction.CW);
+                break;
+        }
+        return p;
+    }
+
+    private static Bitmap render(Drawable d, int px, int shape) {
+        Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(bmp);
+        if (shape == 0) {
+            d.setBounds(0, 0, px, px);
+            d.draw(cv);
+            return bmp;
+        }
+        if (d instanceof AdaptiveIconDrawable) {
+            AdaptiveIconDrawable a = (AdaptiveIconDrawable) d;
+            int o = Math.round(px * 0.25f);   // the layers are 108dp, of which 72dp shows
+            Drawable bg = a.getBackground();
+            Drawable fg = a.getForeground();
+            if (bg != null) {
+                bg.setBounds(-o, -o, px + o, px + o);
+                bg.draw(cv);
+            }
+            if (fg != null) {
+                fg.setBounds(-o, -o, px + o, px + o);
+                fg.draw(cv);
+            }
+        } else {
+            Paint back = new Paint(Paint.ANTI_ALIAS_FLAG);
+            back.setColor(0xFFF1F1F1);
+            cv.drawRect(0, 0, px, px, back);
+            int in = Math.round(px * 0.16f);
+            d.setBounds(in, in, px - in, px - in);
+            d.draw(cv);
+        }
+        Bitmap mask = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
+        Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        fill.setColor(0xFF000000);
+        new Canvas(mask).drawPath(shapePath(shape, px), fill);
+        Paint dstIn = new Paint(Paint.ANTI_ALIAS_FLAG);
+        dstIn.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        cv.drawBitmap(mask, 0, 0, dstIn);
+        mask.recycle();
+        return bmp;
+    }
+}
