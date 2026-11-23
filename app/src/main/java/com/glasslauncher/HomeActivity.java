@@ -269,6 +269,11 @@ public class HomeActivity extends Activity {
             }
 
             @Override
+            public void onMenu(AppInfo app) {
+                showAppMenu(app);
+            }
+
+            @Override
             public void onPlay() {
                 Intent i = getPackageManager().getLaunchIntentForPackage("com.android.vending");
                 if (i == null) {
@@ -1178,12 +1183,14 @@ public class HomeActivity extends Activity {
     private void showAppMenu(final AppInfo app) {
         new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
                 .setTitle(app.label)
-                .setItems(new String[]{"Categories", "Put on home screen", "App info", "Uninstall"}, (dd, which) -> {
+                .setItems(new String[]{"Pin to desktop", "Pin to dock", "Categories", "App info", "Uninstall"}, (dd, which) -> {
                     if (which == 0) {
-                        drawer.showCategoryDialog(app);
-                    } else if (which == 1) {
                         putOnHome(app);
+                    } else if (which == 1) {
+                        putOnDock(app);
                     } else if (which == 2) {
+                        drawer.showCategoryDialog(app);
+                    } else if (which == 3) {
                         startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                                 Uri.parse("package:" + app.cn.getPackageName())));
                     } else {
@@ -1194,6 +1201,35 @@ public class HomeActivity extends Activity {
                         }
                     }
                 }).show();
+    }
+
+    /** Puts the app in the first free dock slot (looking through every dock page), or says the dock is full. */
+    private void putOnDock(AppInfo app) {
+        if (!look.dockShow) {
+            Toast.makeText(this, "Unable to pin, the dock is turned off", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        for (int p = 0; p < look.dockPages; p++) {
+            int[] f = Store.nearestFree(items, Item.DOCK, p, 0, 0, 1, 1, look.dock, 1, null);
+            if (f != null) {
+                Item it = new Item();
+                it.pkg = app.cn.getPackageName();
+                it.cls = app.cn.getClassName();
+                it.id = Store.nextId(this);
+                it.container = Item.DOCK;
+                it.page = p;
+                it.x = f[0];
+                it.y = 0;
+                items.add(it);
+                Store.save(this, items);
+                dockPage = p;
+                closeDrawer(true);
+                rebuild();
+                Toast.makeText(this, app.label + " pinned to the dock", Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
+        Toast.makeText(this, "Unable to pin, dock is full", Toast.LENGTH_SHORT).show();
     }
 
     private void putOnHome(AppInfo app) {

@@ -33,6 +33,8 @@ final class Drawer extends LinearLayout {
 
         void onPickUp(AppInfo app, Bitmap icon);
 
+        void onMenu(AppInfo app);
+
         void onPlay();
 
         void onClose();
@@ -659,6 +661,12 @@ final class Drawer extends LinearLayout {
         list.setOnItemClickListener((p, v, pos, id) -> {
             dlg.dismiss();
             listener.onLaunch(shown.get(pos), Drawer.this);
+        });
+        list.setOnItemLongClickListener((p, v, pos, id) -> {
+            AppInfo a = shown.get(pos);
+            dlg.dismiss();
+            listener.onMenu(a);
+            return true;
         });
         input.setOnEditorActionListener((v, actionId, ev) -> {
             if (!shown.isEmpty()) {

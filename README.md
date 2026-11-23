@@ -84,3 +84,7 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
 - Swipe left / right act on the last / first page, where there is no further page. Home button acts when already on the default page.
 - Home settings: Default page (where Home returns to).
 - Importing a Nova backup now brings its gesture actions over.
+
+## 0.7.1
+- App menu in the drawer (hold an app and let go without moving) and in drawer search (hold a result): Pin to desktop,
+  Pin to dock (first free dock slot on any dock page; "Unable to pin, dock is full" if there is none), Categories, App info, Uninstall.
