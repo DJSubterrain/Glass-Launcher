@@ -225,6 +225,9 @@ public class SettingsActivity extends Activity {
         } else if (section == null) {
             clearPage();   // the home app button disappears once the launcher is the default
             buildMain();
+        } else if ("home".equals(section)) {
+            clearPage();   // the notification access note changes after the person allows it
+            buildHome();
         }
     }
 
@@ -280,6 +283,18 @@ public class SettingsActivity extends Activity {
                         .setPositiveButton("OK", null).show();
             }
         });
+        button("Share a backup\u2026", v -> {
+            try {
+                ShareProvider.shareBackup(this);
+            } catch (Exception e) {
+                new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                        .setTitle("Could not share")
+                        .setMessage(e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage())
+                        .setPositiveButton("OK", null).show();
+            }
+        });
+        note("Makes a backup and opens the share sheet, so you can send it to Drive, email it to yourself or keep it anywhere "
+                + "without choosing a folder first.");
         button("Import a Glass Launcher backup", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
                 .setTitle("Replace your setup?")
                 .setMessage("Your current layout and settings will be replaced by the ones in the backup.")
@@ -379,9 +394,32 @@ public class SettingsActivity extends Activity {
         slider("Rows: %d", LPrefs.K_ROWS, 3, 14, 6);
         slider("Columns: %d", LPrefs.K_COLS, 3, 10, 5);
         slider("Default page: %d", LPrefs.K_DEFAULT_PAGE, 1, 10, 1);
+        note("The page the Home button returns to, and the \"Default page\" gesture action.");
         slider("Dim the wallpaper: %d%%", LPrefs.K_DIM, 0, 70, 0);
         note("Darkens the wallpaper behind your icons so names stay easy to read. 0 leaves it as it is.");
-        note("The page the Home button returns to, and the \"Default page\" gesture action.");
+        heading("Moving between pages");
+        spinner(LPrefs.PAGE_FX, LPrefs.K_PAGE_FX, 0);
+        note("How the pages look as you swipe from one to the next.");
+        heading("Icon actions");
+        check("Swipe up on an icon for its menu", LPrefs.K_ICON_SWIPE, false);
+        note("Swiping up from an app opens its menu (shortcuts, pin, rename, hide and more); from a folder it opens the folder. "
+                + "Swiping up from empty space still runs your Swipe up gesture.");
+        heading("Notification dots");
+        check("Show a dot on icons that have notifications", LPrefs.K_NOTIF_DOTS, false);
+        boolean access = Notifs.hasAccess(this);
+        note(access ? "Notification access is allowed. The launcher only counts notifications for each app; it never reads them."
+                : "This needs notification access, which you allow in Android's settings. The launcher only counts notifications "
+                + "for each app and never reads them. On Android 13 and later, if the switch there is greyed out, open Glass Launcher's "
+                + "App info, tap the three dots at the top right and choose Allow restricted settings.");
+        if (!access) {
+            button("Allow notification access", v -> {
+                try {
+                    startActivity(Notifs.accessSettings());
+                } catch (RuntimeException e) {
+                    Toast.makeText(this, "Could not open that settings page.", Toast.LENGTH_LONG).show();
+                }
+            });
+        }
         heading("Edit tray");
         colourRow("Tray tint", LPrefs.K_TRAY_TINT, 0xFF0A0C11);
         slider("Tray opacity: %d%%", LPrefs.K_TRAY_ALPHA, 0, 100, 94);
@@ -434,6 +472,13 @@ public class SettingsActivity extends Activity {
         slider("Rows: %d", LPrefs.K_DRAWER_ROWS, 3, 8, 5);
         note("Apps run alphabetically left to right, row by row, and carry on at the top left of the next page.");
         check("Pin the most used apps in the first row", LPrefs.K_PINNED, true);
+        slider("Space above the icons: %d dp", LPrefs.K_DRAWER_TOP, 0, 60, 0);
+        heading("Order of apps");
+        spinner(LPrefs.DRAWER_SORTS, LPrefs.K_DRAWER_SORT, 0);
+        check("Show an A\u2013Z strip down the right edge", LPrefs.K_ALPHA_BAR, false);
+        note("The strip appears when apps are sorted A to Z or Z to A. Touch or slide along it to jump to a letter.");
+        check("Swipe past the last page to change tab", LPrefs.K_TAB_SWIPE, false);
+        note("Swiping left on the last page goes to the next tab, and swiping right on the first page goes back.");
         heading("Names under icons");
         check("Show the name under each icon", LPrefs.K_LABELS_DRAWER, true);
         slider("Name size: %d sp", LPrefs.K_LABEL_SP_DRAWER, 8, 18, 12);
@@ -454,6 +499,9 @@ public class SettingsActivity extends Activity {
         heading("Search");
         check("Show search results as icons with names (instead of a list)", LPrefs.K_SEARCH_GRID, false);
         note("You can also switch between the two with the button inside the search box.");
+        slider("Suggested apps before you type: %d", LPrefs.K_SEARCH_SUGGEST, 0, 24, 8);
+        note("Your most used apps, shown when the search box is empty. 0 shows none.");
+        check("Offer to search the web for what I typed", LPrefs.K_SEARCH_WEB, false);
         heading("Hidden apps");
         check("Enable hidden apps", LPrefs.K_HIDDEN_ON, true);
         note("Shows an eye icon at the top right of the app drawer. It opens your hidden apps after your fingerprint, face or "
@@ -536,6 +584,9 @@ public class SettingsActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33) {
             check("Themed glass icons", LPrefs.K_ICON_THEMED, false);
             spinner(LPrefs.GLYPH_COLOURS, LPrefs.K_ICON_GLYPH, 0);
+            check("Tint the glass", LPrefs.K_ICON_TINT_ON, false);
+            colourRow("Glass tint colour", LPrefs.K_ICON_TINT, 0xFF2F6BFF);
+            slider("Tint strength: %d%%", LPrefs.K_ICON_TINT_AMT, 0, 100, 45);
             note("Draws apps that have a single-colour icon as a clear glass tile with a light rim and the symbol on it. "
                     + "The symbol colour is chosen above. Apps without a single-colour icon keep their normal icon.");
         } else {

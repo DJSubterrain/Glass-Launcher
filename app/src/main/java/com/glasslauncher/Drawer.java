@@ -133,6 +133,16 @@ final class Drawer extends LinearLayout {
             }
 
             @Override
+            public void onSwipeLeft() {
+                switchTab(1);
+            }
+
+            @Override
+            public void onSwipeRight() {
+                switchTab(-1);
+            }
+
+            @Override
             public void onScrolled() {
                 updateDots();
             }
@@ -142,13 +152,149 @@ final class Drawer extends LinearLayout {
                 post(this::buildPages);
             }
         });
-        addView(pager, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        pagerBox = new FrameLayout(c);
+        pagerBox.setClipChildren(false);
+        pagerBox.addView(pager, new FrameLayout.LayoutParams(-1, -1));
+        letterBar = new LetterBar(c);
+        letterBar.setVisibility(GONE);
+        pagerBox.addView(letterBar, new FrameLayout.LayoutParams(Math.round(26 * d), -1, Gravity.END));
+        addView(pagerBox, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         dots = new DotsView(c);
         addView(dots, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.round(20 * d)));
     }
 
     private ImageView eye;
+    private final FrameLayout pagerBox;
+    private final LetterBar letterBar;
+    private final java.util.LinkedHashMap<Character, Integer> letterPage = new java.util.LinkedHashMap<>();
+    private final java.util.HashMap<String, Long> installed = new java.util.HashMap<>();
+
+    /** A strip of letters down the right edge; touching one jumps to the first app starting with it. */
+    private final class LetterBar extends View {
+        private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private List<Character> letters = new ArrayList<>();
+        private int active = -1;
+
+        LetterBar(Context c) {
+            super(c);
+            p.setTextAlign(android.graphics.Paint.Align.CENTER);
+            p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        }
+
+        void setLetters(List<Character> l) {
+            letters = l;
+            active = -1;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(android.graphics.Canvas cv) {
+            int n = letters.size();
+            if (n == 0) {
+                return;
+            }
+            float step = Math.min(getHeight() / (float) n, 22 * d);
+            float top = (getHeight() - step * n) / 2f;
+            p.setTextSize(Math.min(11 * d, step * 0.62f));
+            for (int i = 0; i < n; i++) {
+                p.setColor(i == active ? Skin.accent(getContext()) | 0xFF000000 : 0xCCFFFFFF);
+                cv.drawText(String.valueOf(letters.get(i)), getWidth() / 2f,
+                        top + step * i + step / 2f + p.getTextSize() * 0.35f, p);
+            }
+        }
+
+        @Override
+        public boolean onTouchEvent(android.view.MotionEvent e) {
+            int n = letters.size();
+            if (n == 0) {
+                return false;
+            }
+            switch (e.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN:
+                case android.view.MotionEvent.ACTION_MOVE:
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    float step = Math.min(getHeight() / (float) n, 22 * d);
+                    float top = (getHeight() - step * n) / 2f;
+                    int i = Math.max(0, Math.min(n - 1, (int) ((e.getY() - top) / step)));
+                    if (i != active) {
+                        active = i;
+                        invalidate();
+                        Integer pg = letterPage.get(letters.get(i));
+                        if (pg != null && pg < pager.getPageCount()) {
+                            pager.setPageNow(pg);
+                            performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
+                        }
+                    }
+                    return true;
+                default:
+                    active = -1;
+                    invalidate();
+                    return true;
+            }
+        }
+    }
+
+    /** Swiping past the last (or first) page moves to the next (or previous) tab. */
+    private void switchTab(int dir) {
+        if (look == null || !look.tabSwipe) {
+            return;
+        }
+        List<String> names = tabNames();
+        names.remove(ADD);
+        int i = names.indexOf(tab) + dir;
+        if (i < 0 || i >= names.size()) {
+            return;
+        }
+        tab = names.get(i);
+        buildTabs();
+        pager.setPageNow(0);
+        buildPages();
+    }
+
+    private void sortApps(List<AppInfo> apps) {
+        switch (look.drawerSort) {
+            case 1:
+                java.util.Collections.reverse(apps);
+                break;
+            case 2:
+                if (installed.isEmpty()) {
+                    android.content.pm.PackageManager pm = getContext().getPackageManager();
+                    for (AppInfo a : apps) {
+                        String pkg = a.cn.getPackageName();
+                        if (!installed.containsKey(pkg)) {
+                            try {
+                                installed.put(pkg, pm.getPackageInfo(pkg, 0).firstInstallTime);
+                            } catch (Exception e) {
+                                installed.put(pkg, 0L);
+                            }
+                        }
+                    }
+                }
+                java.util.Collections.sort(apps, (x, y) -> {
+                    Long lx = installed.get(x.cn.getPackageName());
+                    Long ly = installed.get(y.cn.getPackageName());
+                    return Long.compare(ly == null ? 0 : ly, lx == null ? 0 : lx);
+                });
+                break;
+            case 3:
+                try {
+                    final org.json.JSONObject o = new org.json.JSONObject(LPrefs.get(getContext()).getString(LPrefs.K_USAGE, "{}"));
+                    java.util.Collections.sort(apps, (x, y) ->
+                            o.optInt(y.cn.flattenToString(), 0) - o.optInt(x.cn.flattenToString(), 0));
+                } catch (Exception ignored) {
+                    // keep the alphabetical order
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    private static char letterOf(AppInfo a) {
+        char c = a.lower.isEmpty() ? '#' : Character.toUpperCase(a.lower.charAt(0));
+        return Character.isLetter(c) ? c : '#';
+    }
 
     private android.app.Activity activity() {
         Context c = getContext();
@@ -195,6 +341,8 @@ final class Drawer extends LinearLayout {
             return;                     // nothing the drawer shows has changed
         }
         builtSignature = sig;
+        installed.clear();
+        pagerBox.setPadding(0, Math.round(look.drawerTop * d), 0, 0);
         if (eye != null) {
             eye.setVisibility(LPrefs.get(getContext()).getBoolean(LPrefs.K_HIDDEN_ON, true) ? VISIBLE : GONE);
         }
@@ -384,6 +532,7 @@ final class Drawer extends LinearLayout {
         int cols = look.drawerCols;
         int rows = look.drawerRows;
         List<AppInfo> apps = listForTab();
+        sortApps(apps);
         List<AppInfo> pinned = tab == null && look.pinned ? Usage.top(getContext(), all, cols) : new ArrayList<>();
         List<Object> list = new ArrayList<>();
         if (tab == null) {
@@ -402,6 +551,7 @@ final class Drawer extends LinearLayout {
         px = Math.max(Math.round(24 * d), Math.min(px, Math.round(cellH - labelH - 8 * d)));
 
         pager.removeAllViews();
+        letterPage.clear();
         pageSlots.clear();
         filled.clear();
         iconSize = px;
@@ -420,13 +570,28 @@ final class Drawer extends LinearLayout {
             }
             int cap = (rows - startRow) * cols;
             for (int i = 0; i < cap && idx < list.size(); i++, idx++) {
-                slots.add(new Object[]{list.get(idx), i % cols, startRow + i / cols});
+                Object o = list.get(idx);
+                if (o instanceof AppInfo && !letterPage.containsKey(letterOf((AppInfo) o))) {
+                    letterPage.put(letterOf((AppInfo) o), page);
+                }
+                slots.add(new Object[]{o, i % cols, startRow + i / cols});
             }
             pageSlots.add(slots);
             filled.add(false);
             pager.addView(cl, new ViewGroup.LayoutParams(-1, -1));
             page++;
         }
+        List<Character> letters = new ArrayList<>(letterPage.keySet());
+        java.util.Collections.sort(letters);
+        if (letters.remove(Character.valueOf('#'))) {
+            letters.add('#');
+        }
+        if (look.drawerSort == 1) {
+            java.util.Collections.reverse(letters);
+        }
+        boolean showBar = look.alphaBar && look.drawerSort <= 1 && letters.size() > 1;
+        letterBar.setVisibility(showBar ? VISIBLE : GONE);
+        letterBar.setLetters(showBar ? letters : new ArrayList<Character>());
         pager.setPageNow(Math.min(keep, page - 1));
         fillAround(pager.getCurrentPage());
         updateDots();
@@ -497,6 +662,11 @@ final class Drawer extends LinearLayout {
         Bitmap bmp = FolderUi.icon(getContext(), keys, px, look.shape, look.packDrawer);
         final IconView v = new IconView(getContext(), look.labelsDrawer, look.labelSpDrawer, look.boldDrawer,
                 look.labelCol, name, bmp, px);
+        List<String> pk = new ArrayList<>();
+        for (AppInfo a : membersOf(name)) {
+            pk.add(a.cn.getPackageName());
+        }
+        v.badgeFor(pk, look.notifDots);
         v.setGravity(Gravity.CENTER);          // centred in its cell, so the spacing above the first row matches the rest
         v.setOnClickListener(x -> showFolder(name, v));
         v.setOnLongClickListener(x -> {
@@ -634,6 +804,7 @@ final class Drawer extends LinearLayout {
         Bitmap bmp = Icons.get(getContext(), a.cn, px, look.shape, look.packDrawer);
         final IconView v = new IconView(getContext(), look.labelsDrawer, look.labelSpDrawer, look.boldDrawer,
                 look.labelCol, a.label, bmp, px);
+        v.badgeFor(java.util.Collections.singletonList(a.cn.getPackageName()), look.notifDots);
         v.setGravity(Gravity.CENTER);
         v.setOnClickListener(x -> listener.onLaunch(a, v));
         v.setOnLongClickListener(x -> {
@@ -750,13 +921,23 @@ final class Drawer extends LinearLayout {
         empty.setVisibility(View.GONE);
         body.addView(empty, new FrameLayout.LayoutParams(-1, -2));
         panel.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        final TextView web = new TextView(c);
+        web.setTextSize(15);
+        web.setTextColor(0xFFFFFFFF);
+        web.setGravity(Gravity.CENTER);
+        web.setSingleLine(true);
+        web.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        web.setPadding(Math.round(20 * d), Math.round(12 * d), Math.round(20 * d), Math.round(12 * d));
+        web.setBackground(ripple(24));
+        web.setVisibility(View.GONE);
+        panel.addView(web, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         final boolean[] asGrid = {pr.getBoolean(LPrefs.K_SEARCH_GRID, false)};
         final Runnable refresh = () -> {
             String q = query[0];
             shown.clear();
             if (q.isEmpty()) {
-                shown.addAll(Usage.top(c, all, 8));
+                shown.addAll(Usage.top(c, all, LPrefs.clamp(pr.getInt(LPrefs.K_SEARCH_SUGGEST, 8), 0, 24)));
             } else {
                 List<AppInfo> rest = new ArrayList<>();
                 for (AppInfo a : all) {
@@ -779,6 +960,9 @@ final class Drawer extends LinearLayout {
             empty.setVisibility(noMatch ? View.VISIBLE : View.GONE);
             none.setText("No apps match \u201C" + q + "\u201D");
             store.setText("Search the Play Store for \u201C" + q + "\u201D");
+            boolean webOn = !q.isEmpty() && pr.getBoolean(LPrefs.K_SEARCH_WEB, false);
+            web.setVisibility(webOn ? View.VISIBLE : View.GONE);
+            web.setText("Search the web for \u201C" + q + "\u201D");
         };
         mode.setOnClickListener(v -> {
             asGrid[0] = !asGrid[0];
@@ -786,6 +970,17 @@ final class Drawer extends LinearLayout {
             refresh.run();
         });
         clear.setOnClickListener(v -> input.setText(""));
+        web.setOnClickListener(v -> {
+            String q = query[0];
+            dlg.dismiss();
+            try {
+                c.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                        Uri.parse("https://www.google.com/search?q=" + Uri.encode(q)))
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (RuntimeException e) {
+                android.widget.Toast.makeText(c, "No browser found.", android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
         store.setOnClickListener(v -> {
             String q = Uri.encode(query[0]);
             dlg.dismiss();

@@ -124,7 +124,12 @@ final class Skin {
             return "";
         }
         int g = p(c).getInt(LPrefs.K_ICON_GLYPH, 0);
-        return "|t" + g + (g == 1 ? Integer.toHexString(accent(c)) : "");
+        String tint = "";
+        if (p(c).getBoolean(LPrefs.K_ICON_TINT_ON, false)) {
+            tint = "|c" + Integer.toHexString(p(c).getInt(LPrefs.K_ICON_TINT, 0xFF2F6BFF))
+                    + "@" + p(c).getInt(LPrefs.K_ICON_TINT_AMT, 45);
+        }
+        return "|t" + g + (g == 1 ? Integer.toHexString(accent(c)) : "") + tint;
     }
 
     static boolean glassIcons(Context c) {

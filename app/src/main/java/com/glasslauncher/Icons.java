@@ -72,6 +72,17 @@ final class Icons {
                 new int[]{0x44FFFFFF, 0x00FFFFFF, 0x00FFFFFF, 0x38FFFFFF}, new float[]{0f, 0.42f, 0.68f, 1f},
                 android.graphics.Shader.TileMode.CLAMP));
         cv.drawRect(0, 0, px, px, p);
+        // an optional colour through the glass: strongest at the top left, fading across the tile
+        android.content.SharedPreferences tp = LPrefs.get(c);
+        if (tp.getBoolean(LPrefs.K_ICON_TINT_ON, false)) {
+            int tc = tp.getInt(LPrefs.K_ICON_TINT, 0xFF2F6BFF) & 0xFFFFFF;
+            float amt = LPrefs.clamp(tp.getInt(LPrefs.K_ICON_TINT_AMT, 45), 0, 100) / 100f;
+            p.setShader(new android.graphics.LinearGradient(0, 0, px, px,
+                    new int[]{(Math.round(amt * 200) << 24) | tc, (Math.round(amt * 120) << 24) | tc},
+                    null, android.graphics.Shader.TileMode.CLAMP));
+            cv.drawRect(0, 0, px, px, p);
+            p.setShader(null);
+        }
         // a soft glow just inside the edge
         Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
         glow.setStyle(Paint.Style.STROKE);

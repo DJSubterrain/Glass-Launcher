@@ -259,6 +259,22 @@ public class HomeActivity extends Activity {
             }
 
             @Override
+            public void onIconSwipeUp(View icon) {
+                Object tag = icon.getTag();
+                if (!(tag instanceof Item)) {
+                    return;
+                }
+                Item it = (Item) tag;
+                icon.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+                if (it.isFolder()) {
+                    showFolder(it);
+                } else if (it.pkg != null && it.cls != null) {
+                    showAppMenu(new AppInfo(Catalog.labelOf(HomeActivity.this, it.pkg, it.cls),
+                            new ComponentName(it.pkg, it.cls)));
+                }
+            }
+
+            @Override
             public void onScrolled() {
                 updateDots();
                 if (editMode) {
@@ -505,6 +521,7 @@ public class HomeActivity extends Activity {
         try {
             handler.removeCallbacks(packagesChanged);
             handler.removeCallbacks(darkTick);
+            Notifs.setListener(null);
             if (wallListener != null) {
                 android.app.WallpaperManager.getInstance(this).removeOnColorsChangedListener(wallListener);
             }
@@ -723,6 +740,9 @@ public class HomeActivity extends Activity {
             widgetRev = look.rev;
         }
         int keepPage = ws.getChildCount() > 0 ? ws.getCurrentPage() : restorePage;
+        ws.setEffect(look.pageFx);
+        ws.setIconSwipe(look.iconSwipe);
+        Notifs.setListener(look.notifDots ? this::refreshBadges : null);
         normalise();
 
         if (look.dockStyle == 0) {
@@ -997,6 +1017,7 @@ public class HomeActivity extends Activity {
                     it.name.isEmpty() ? "Folder" : it.name,
                     FolderUi.icon(this, it.apps, fpx, look.shape, look.packHome), fpx);
             fv.setTag(it);
+            fv.badgeFor(packagesOf(it), look.notifDots);
             fv.setOnClickListener(c -> showFolder(it));
             fv.setOnLongClickListener(c -> {
                 startDrag(it, false, fv.icon, false);
@@ -1009,12 +1030,36 @@ public class HomeActivity extends Activity {
         final IconView v = new IconView(this, look.labels, look.labelSp, look.bold, look.labelCol,
                 labelOf(it.pkg, it.cls), Icons.get(this, cn, px, look.shape, look.packHome), px);
         v.setTag(it);
+        v.badgeFor(java.util.Collections.singletonList(it.pkg), look.notifDots);
         v.setOnClickListener(c -> launch(cn, v));
         v.setOnLongClickListener(c -> {
             startDrag(it, false, v.icon, false);
             return true;
         });
         return v;
+    }
+
+    /** Updates the notification dots on the desktop, the dock and the drawer. */
+    private void refreshBadges() {
+        if (look == null) {
+            return;
+        }
+        IconView.refreshAll(ws, look.notifDots);
+        if (dockWs != null) {
+            IconView.refreshAll(dockWs, look.notifDots);
+        }
+        IconView.refreshAll(drawer, look.notifDots);
+    }
+
+    private static List<String> packagesOf(Item folder) {
+        List<String> out = new ArrayList<>();
+        for (String key : folder.apps) {
+            String[] pc = splitApp(key);
+            if (pc != null) {
+                out.add(pc[0]);
+            }
+        }
+        return out;
     }
 
     private void updateDots() {

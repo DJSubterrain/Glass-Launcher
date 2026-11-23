@@ -11,10 +11,16 @@ import android.widget.TextView;
 /** An app icon with its name underneath. */
 final class IconView extends TextView {
     Bitmap icon;
+    private final int iconPx;
+    private final float density;
+    private java.util.List<String> badgePkgs;
+    private int badge;
+    private android.graphics.Paint dotPaint;
 
     IconView(Context c, boolean showLabel, int sp, boolean bold, int colour, String label, Bitmap icon, int iconPx) {
         super(c);
         this.icon = icon;
+        this.iconPx = iconPx;
         float d = c.getResources().getDisplayMetrics().density;
         setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
         setSingleLine(true);
@@ -31,7 +37,61 @@ final class IconView extends TextView {
         setCompoundDrawables(null, bd, null, null);
         setCompoundDrawablePadding(Math.round(showLabel ? 4 * d : 0));
         setPadding(Math.round(2 * d), Math.round(showLabel ? 6 * d : 10 * d), Math.round(2 * d), Math.round(2 * d));
+        density = d;
         setClickable(true);
         setLongClickable(true);
+    }
+
+    /** The packages whose notifications put a dot on this icon (one for an app, several for a folder). */
+    IconView badgeFor(java.util.List<String> pkgs, boolean enabled) {
+        badgePkgs = pkgs;
+        refreshBadge(enabled);
+        return this;
+    }
+
+    /** Re-reads the notification counts; draws only when something changed. */
+    void refreshBadge(boolean enabled) {
+        int n = 0;
+        if (enabled && badgePkgs != null) {
+            for (String p : badgePkgs) {
+                n += Notifs.count(p);
+            }
+        }
+        if (n != badge) {
+            badge = n;
+            invalidate();
+        }
+    }
+
+    /** Refreshes every icon below a view. */
+    static void refreshAll(android.view.View root, boolean enabled) {
+        if (root instanceof IconView) {
+            ((IconView) root).refreshBadge(enabled);
+        } else if (root instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) root;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                refreshAll(g.getChildAt(i), enabled);
+            }
+        }
+    }
+
+    @Override
+    protected void onDraw(android.graphics.Canvas c) {
+        super.onDraw(c);
+        if (badge > 0) {
+            if (dotPaint == null) {
+                dotPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            }
+            float r = Math.max(5f * density, iconPx * 0.11f);
+            float cx = (getWidth() + iconPx) / 2f - r * 0.4f;
+            float cy = getPaddingTop() + r * 0.6f;
+            dotPaint.setStyle(android.graphics.Paint.Style.FILL);
+            dotPaint.setColor(Skin.accent(getContext()) | 0xFF000000);
+            c.drawCircle(cx, cy, r, dotPaint);
+            dotPaint.setStyle(android.graphics.Paint.Style.STROKE);
+            dotPaint.setStrokeWidth(Math.max(1.5f, 1.5f * density));
+            dotPaint.setColor(0xEEFFFFFF);
+            c.drawCircle(cx, cy, r, dotPaint);
+        }
     }
 }

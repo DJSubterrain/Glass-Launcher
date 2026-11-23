@@ -31,6 +31,9 @@ final class Workspace extends ViewGroup {
 
         default void onDoubleTapSwipeUp() { }
 
+        /** An upward swipe that began on an icon (only when the setting is on). */
+        default void onIconSwipeUp(View icon) { }
+
         default void onDoubleTapSwipeDown() { }
     }
 
@@ -55,6 +58,96 @@ final class Workspace extends ViewGroup {
     private boolean wrap;
     private float downScroll;
     private boolean dtMode;
+    private int effect;
+    private boolean iconSwipe;
+
+    /** 0 plain slide, 1 fade, 2 zoom out, 3 cube, 4 tilt. */
+    void setEffect(int fx) {
+        if (fx != effect) {
+            effect = fx;
+            for (int i = 0; i < getChildCount(); i++) {
+                resetChild(getChildAt(i));
+            }
+            applyEffect();
+        }
+    }
+
+    void setIconSwipe(boolean on) {
+        iconSwipe = on;
+    }
+
+    private static void resetChild(View v) {
+        v.setAlpha(1f);
+        v.setScaleX(1f);
+        v.setScaleY(1f);
+        v.setRotationY(0f);
+        v.setRotation(0f);
+        v.setTranslationX(0f);
+    }
+
+    private void applyEffect() {
+        if (effect == 0 || getWidth() == 0) {
+            return;
+        }
+        float w = getWidth();
+        float h = getHeight();
+        int sx = getScrollX();
+        for (int i = 0; i < getChildCount(); i++) {
+            View v = getChildAt(i);
+            float t = (v.getLeft() - sx) / w;           // 0 on screen, -1 one page left, +1 one page right
+            float a = Math.min(1f, Math.abs(t));
+            if (Math.abs(t) >= 1f || t == 0f) {
+                resetChild(v);
+                continue;
+            }
+            switch (effect) {
+                case 1:
+                    v.setAlpha(1f - a);
+                    break;
+                case 2:
+                    v.setPivotX(w / 2f);
+                    v.setPivotY(h / 2f);
+                    v.setScaleX(1f - 0.25f * a);
+                    v.setScaleY(1f - 0.25f * a);
+                    v.setAlpha(1f - 0.6f * a);
+                    break;
+                case 3:
+                    v.setCameraDistance(w * 12f);
+                    v.setPivotX(t < 0 ? w : 0f);
+                    v.setPivotY(h / 2f);
+                    v.setRotationY(90f * t);
+                    v.setAlpha(1f - 0.4f * a);
+                    break;
+                default:
+                    v.setPivotX(w / 2f);
+                    v.setPivotY(h * 1.1f);
+                    v.setRotation(-14f * t);
+                    v.setAlpha(1f - 0.5f * a);
+                    break;
+            }
+        }
+    }
+
+    /** The icon under a point (in this view's coordinates) on the page that is showing, if there is one. */
+    private View iconAt(float x, float y) {
+        if (getChildCount() == 0) {
+            return null;
+        }
+        View page = getChildAt(nearestPage());
+        if (!(page instanceof ViewGroup)) {
+            return null;
+        }
+        float px = x + getScrollX() - page.getLeft();
+        float py = y - page.getTop();
+        ViewGroup g = (ViewGroup) page;
+        for (int i = g.getChildCount() - 1; i >= 0; i--) {
+            View c = g.getChildAt(i);
+            if (c instanceof IconView && px >= c.getLeft() && px <= c.getRight() && py >= c.getTop() && py <= c.getBottom()) {
+                return c;
+            }
+        }
+        return null;
+    }
 
     /** With this on, swiping past the last page carries on round to the first (and the other way). */
     void setWrap(boolean on) {
@@ -171,6 +264,7 @@ final class Workspace extends ViewGroup {
     protected void onScrollChanged(int l, int t, int oldl, int oldt) {
         super.onScrollChanged(l, t, oldl, oldt);
         updateWrapLayout();
+        applyEffect();
         if (listener != null) {
             listener.onScrolled();
         }
@@ -216,7 +310,10 @@ final class Workspace extends ViewGroup {
         } else if (-dy > slop * 3 && Math.abs(dy) > Math.abs(dx) * 1.5f) {
             state = SWIPED;
             handler.removeCallbacks(longPress);
-            if (listener != null) {
+            View icon = iconSwipe && !dtMode ? iconAt(downX, downY) : null;
+            if (icon != null && listener != null) {
+                listener.onIconSwipeUp(icon);
+            } else if (listener != null) {
                 if (dtMode) {
                     lastTap = 0;
                     listener.onDoubleTapSwipeUp();

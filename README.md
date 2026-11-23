@@ -198,3 +198,22 @@ All of the additions are optional and off by default unless noted.
 - Home: "Dim the wallpaper" slider. App drawer: "Blur strength" slider.
 - About > Support: the launcher can record its own crashes and errors to a short log on the phone; copy, share or clear it. It is
   never sent anywhere on its own.
+
+## 0.14.0
+Every addition is optional and off (or unchanged) until you turn it on.
+- Home > Moving between pages: Slide (as before), Fade, Zoom out, Cube or Tilt while you swipe between pages.
+- Home > Icon actions: swipe up on an app for its menu (or on a folder to open it). Swiping up from empty space still runs your
+  Swipe up gesture.
+- Home > Notification dots: a dot on icons (desktop, dock, folders and the drawer) whose app has notifications. It needs notification
+  access (the launcher only counts notifications per app and never reads them; ongoing ones such as music players do not count).
+  On Android 13+ you may need App info > menu > Allow restricted settings first.
+- App drawer: order of apps (A to Z, Z to A, newest installs first, most used first), an A-Z strip down the right edge (touch or
+  slide to jump), "swipe past the last page to change tab", and an adjustable space above the icons.
+- Search: how many suggested apps appear before you type (0 to 24) and an optional "Search the web for ..." row.
+- Backup: "Share a backup..." opens the share sheet with a fresh backup file (Drive, email, anywhere) without picking a folder.
+- Build: the GitHub workflow now caches Gradle's downloads, so later builds are quicker. This file must be pasted into
+  .github/workflows/build-apk.yml on github.com by hand.
+
+## 0.14.1
+- Look & feel > Icons: "Tint the glass" for the themed glass icons, with a colour (default sapphire blue) and a strength slider. The
+  colour shows through the frosted tile from the top left and fades across it. Off by default.
