@@ -440,9 +440,22 @@ public class HomeActivity extends Activity {
         boolean changed = false;
         for (int i = items.size() - 1; i >= 0; i--) {
             Item it = items.get(i);
-            if (!it.isWidget() && !Catalog.exists(this, it.pkg, it.cls)) {
+            if (it.isApp() && !Catalog.exists(this, it.pkg, it.cls)) {
                 items.remove(i);
                 changed = true;
+            } else if (it.isFolder()) {
+                for (int k = it.apps.size() - 1; k >= 0; k--) {
+                    String[] pc = splitApp(it.apps.get(k));
+                    if (pc == null || !Catalog.exists(this, pc[0], pc[1])) {
+                        it.apps.remove(k);
+                        changed = true;
+                    }
+                }
+                if (it.apps.isEmpty()) {
+                    items.remove(i);
+                } else if (it.apps.size() == 1) {
+                    unfold(it);
+                }
             }
         }
         if (changed) {
@@ -513,10 +526,45 @@ public class HomeActivity extends Activity {
     }
 
     /** Makes sure every item sits on a free spot inside the current grid. */
+    /** The launcher activity to use for a saved app: itself if launchable, else its package's, else null. */
+    private ComponentName launchable(String pkg, String cls) {
+        String key = pkg + "/" + cls;
+        if (okApps.contains(key)) {
+            return new ComponentName(pkg, cls);
+        }
+        PackageManager pm = getPackageManager();
+        Intent q = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(pkg);
+        ComponentName first = null;
+        for (ResolveInfo r : pm.queryIntentActivities(q, 0)) {
+            if (r.activityInfo.name.equals(cls)) {
+                okApps.add(key);
+                return new ComponentName(pkg, cls);
+            }
+            if (first == null) {
+                first = new ComponentName(r.activityInfo.packageName, r.activityInfo.name);
+            }
+        }
+        return first;
+    }
+
+    private final java.util.HashSet<String> okApps = new java.util.HashSet<>();
+
     private void normalise() {
         List<Item> placed = new ArrayList<>();
         boolean changed = false;
         for (Item it : new ArrayList<>(items)) {
+            if (it.isApp()) {
+                ComponentName cn = launchable(it.pkg, it.cls);
+                if (cn == null) {
+                    items.remove(it);           // not a launchable app any more: it would be an invisible blank
+                    changed = true;
+                    continue;
+                }
+                if (!cn.getClassName().equals(it.cls)) {
+                    it.cls = cn.getClassName();
+                    changed = true;
+                }
+            }
             int cols = it.container == Item.DOCK ? look.dock : look.cols;
             int rows = it.container == Item.DOCK ? 1 : look.rows;
             if (it.spanX > cols) {
@@ -575,6 +623,19 @@ public class HomeActivity extends Activity {
             hv.setTag(it);
             return hv;
         }
+        if (it.isFolder()) {
+            int fpx = iconPx();
+            final IconView fv = new IconView(this, look.labels, look.labelSp, look.bold, look.labelCol,
+                    it.name.isEmpty() ? "Folder" : it.name,
+                    FolderUi.icon(this, it.apps, fpx, look.shape, look.packHome), fpx);
+            fv.setTag(it);
+            fv.setOnClickListener(c -> showFolder(it));
+            fv.setOnLongClickListener(c -> {
+                startDrag(it, false, fv.icon, false);
+                return true;
+            });
+            return fv;
+        }
         ComponentName cn = new ComponentName(it.pkg, it.cls);
         int px = iconPx();
         final IconView v = new IconView(this, look.labels, look.labelSp, look.bold, look.labelCol,
@@ -596,6 +657,140 @@ public class HomeActivity extends Activity {
         dots.set(ws.getPageCount(), ws.getScrollX() / (float) ws.getWidth());
     }
 
+    private static String[] splitApp(String key) {
+        return FolderUi.split(key);
+    }
+
+    /** A folder left with one app becomes that app again. */
+    private void unfold(Item f) {
+        String[] pc = splitApp(f.apps.get(0));
+        f.type = Item.APP;
+        f.pkg = pc[0];
+        f.cls = pc[1];
+        f.apps.clear();
+        f.name = "";
+    }
+
+    /** Drops app `it` onto `target`: makes a folder of the two, or adds it to the folder already there. */
+    private void mergeInto(Item target, Item it, boolean isNew) {
+        String key = it.pkg + "/" + it.cls;
+        if (target.isFolder()) {
+            if (!target.apps.contains(key)) {
+                target.apps.add(key);
+            }
+        } else {
+            target.apps = new ArrayList<>(java.util.Arrays.asList(target.pkg + "/" + target.cls, key));
+            target.type = Item.FOLDER;
+            target.name = "Folder";
+            target.pkg = "";
+            target.cls = "";
+        }
+        if (!isNew) {
+            items.remove(it);
+        }
+        Store.save(this, items);
+        trimEmptyTrailingPages();
+        rebuild();
+    }
+
+    private void showFolder(final Item folder) {
+        final android.app.Dialog dlg = new android.app.Dialog(this);
+        dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = Math.round(14 * density);
+        box.setPadding(pad, pad, pad, pad);
+        box.setBackground(new GlassDrawable(0xFF202020, 70, 26 * density, false, density));
+        final android.widget.EditText name = new android.widget.EditText(this);
+        name.setText(folder.name);
+        name.setHint("Folder");
+        name.setTextColor(0xFFFFFFFF);
+        name.setHintTextColor(0x88FFFFFF);
+        name.setTextSize(18);
+        name.setGravity(android.view.Gravity.CENTER);
+        name.setSingleLine(true);
+        name.setBackground(null);
+        box.addView(name, new LinearLayout.LayoutParams(-1, -2));
+        int cols = 4;
+        int px = Math.round(48 * density);
+        LinearLayout row = null;
+        for (int i = 0; i < folder.apps.size(); i++) {
+            if (i % cols == 0) {
+                row = new LinearLayout(this);
+                box.addView(row, new LinearLayout.LayoutParams(-1, -2));
+            }
+            final String key = folder.apps.get(i);
+            final String[] pc = splitApp(key);
+            if (pc == null) {
+                continue;
+            }
+            final ComponentName cn = new ComponentName(pc[0], pc[1]);
+            final IconView v = new IconView(this, true, 11, false, 0xFFFFFFFF, labelOf(pc[0], pc[1]),
+                    Icons.get(this, cn, px, look.shape, look.packHome), px);
+            v.setOnClickListener(c -> {
+                dlg.dismiss();
+                launch(cn, v);
+            });
+            v.setOnLongClickListener(c -> {
+                new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                        .setTitle(labelOf(pc[0], pc[1]))
+                        .setItems(new String[]{"Take out of the folder", "App info"}, (d2, which) -> {
+                            if (which == 0) {
+                                dlg.dismiss();
+                                takeOut(folder, key);
+                            } else {
+                                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                        Uri.parse("package:" + pc[0])));
+                            }
+                        }).show();
+                return true;
+            });
+            row.addView(v, new LinearLayout.LayoutParams(0, -2, 1f));
+        }
+        dlg.setContentView(box);
+        dlg.setOnDismissListener(d -> {
+            String n = name.getText().toString().trim();
+            if (items.contains(folder) && folder.isFolder() && !n.equals(folder.name)) {
+                folder.name = n;
+                Store.save(this, items);
+                rebuild();
+            }
+        });
+        android.view.Window w = dlg.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+            w.setLayout(Math.round(getResources().getDisplayMetrics().widthPixels * 0.92f), -2);
+        }
+        dlg.show();
+    }
+
+    private void takeOut(Item folder, String key) {
+        int cols = folder.container == Item.DOCK ? look.dock : look.cols;
+        int rows = folder.container == Item.DOCK ? 1 : look.rows;
+        folder.apps.remove(key);
+        int[] f = Store.nearestFree(items, folder.container, folder.page, folder.x, folder.y, 1, 1, cols, rows, null);
+        if (f == null) {
+            folder.apps.add(key);
+            Toast.makeText(this, "No room next to the folder.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String[] pc = splitApp(key);
+        Item it = new Item();
+        it.id = Store.nextId(this);
+        it.container = folder.container;
+        it.page = folder.page;
+        it.x = f[0];
+        it.y = f[1];
+        it.pkg = pc[0];
+        it.cls = pc[1];
+        items.add(it);
+        if (folder.apps.size() == 1) {
+            unfold(folder);
+        }
+        Store.save(this, items);
+        rebuild();
+    }
+
     private void seedDefaults() {
         look = LPrefs.Look.load(this);
         Intent[] wanted = {
@@ -615,10 +810,15 @@ public class HomeActivity extends Activity {
             Item it = new Item();
             it.id = Store.nextId(this);
             it.container = Item.DOCK;
-            it.x = slot++;
-            it.pkg = r.activityInfo.packageName;
-            it.cls = r.activityInfo.name;
+            it.x = slot;
+            ComponentName cn = launchable(r.activityInfo.packageName, r.activityInfo.name);
+            if (cn == null) {
+                continue;
+            }
+            it.pkg = cn.getPackageName();
+            it.cls = cn.getClassName();
             items.add(it);
+            slot++;
         }
         LPrefs.get(this).edit().putBoolean(LPrefs.K_SEEDED, true).apply();
         Store.save(this, items);
@@ -994,8 +1194,8 @@ public class HomeActivity extends Activity {
         Item it = drag.item;
         dropBar.setVisibility(View.VISIBLE);
         dropRemove.setVisibility(drag.isNew ? View.GONE : View.VISIBLE);
-        dropInfo.setVisibility(it.isWidget() ? View.GONE : View.VISIBLE);
-        dropUninstall.setVisibility(it.isWidget() ? View.GONE : View.VISIBLE);
+        dropInfo.setVisibility(it.isApp() ? View.VISIBLE : View.GONE);
+        dropUninstall.setVisibility(it.isApp() ? View.VISIBLE : View.GONE);
     }
 
     private void performHaptic() {
@@ -1188,6 +1388,20 @@ public class HomeActivity extends Activity {
         cx = Math.max(0, Math.min(layout.cols - sx, cx));
         cy = Math.max(0, Math.min(layout.rows - sy, cy));
         int container = dock ? Item.DOCK : Item.HOME;
+        if (it.isApp() && sx == 1 && sy == 1) {
+            float fx = (rawX - loc[0]) / layout.cellW();
+            fx -= (float) Math.floor(fx);
+            if (fx > 0.25f && fx < 0.75f) {
+                int ox = (int) ((rawX - loc[0]) / layout.cellW());
+                int oy = dock ? 0 : (int) ((rawY - 24 * density - loc[1]) / layout.cellH());
+                for (Item o : items) {
+                    if (o != it && (o.isApp() || o.isFolder()) && o.container == container
+                            && (dock || o.page == page) && o.x == ox && o.y == oy) {
+                        return new int[]{container, page, ox, oy, 1};
+                    }
+                }
+            }
+        }
         if (dock) {
             return new int[]{Item.DOCK, 0, cx, 0};   // the slot under the finger; occupants swap
         }
@@ -1238,7 +1452,7 @@ public class HomeActivity extends Activity {
             removeItem(it);
             return;
         }
-        if (!it.isWidget() && over(dropInfo, rawX, rawY)) {
+        if (it.isApp() && over(dropInfo, rawX, rawY)) {
             endDragVisuals();
             drag = null;
             startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + it.pkg))
@@ -1246,7 +1460,7 @@ public class HomeActivity extends Activity {
             rebuild();
             return;
         }
-        if (!it.isWidget() && over(dropUninstall, rawX, rawY)) {
+        if (it.isApp() && over(dropUninstall, rawX, rawY)) {
             endDragVisuals();
             drag = null;
             try {
@@ -1267,6 +1481,15 @@ public class HomeActivity extends Activity {
             }
             rebuild();
             return;
+        }
+        if (spot.length > 4 && spot[4] == 1) {
+            for (Item o : items) {
+                if (o != it && (o.isApp() || o.isFolder()) && o.container == spot[0]
+                        && (spot[0] == Item.DOCK || o.page == spot[1]) && o.x == spot[2] && o.y == spot[3]) {
+                    mergeInto(o, it, d.isNew);
+                    return;
+                }
+            }
         }
         if (spot[0] == Item.DOCK) {
             Item occupant = null;

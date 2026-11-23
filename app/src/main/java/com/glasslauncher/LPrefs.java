@@ -40,6 +40,7 @@ final class LPrefs {
     static final String K_TAB_STYLE = "tab_style";
     static final String K_TAB_SP = "tab_sp";
     static final String K_PINNED = "pinned_row";
+    static final String K_PENDING_WIDGETS = "pending_widgets";
 
     static final String[] DOCK_STYLES = {"No background", "Glass bar", "Glass sheet rising from the bottom"};
     static final String[] TAB_STYLES = {"Text only", "Tabs (glass chips)", "Folded (tabs to the right tucked behind)"};
@@ -91,7 +92,7 @@ final class LPrefs {
         static Look load(Context c) {
             SharedPreferences p = get(c);
             Look l = new Look();
-            l.rows = clamp(p.getInt(K_ROWS, 6), 3, 8);
+            l.rows = clamp(p.getInt(K_ROWS, 6), 3, 9);
             l.cols = clamp(p.getInt(K_COLS, 5), 3, 6);
             l.dock = clamp(p.getInt(K_DOCK, 5), 3, 6);
             l.iconPct = clamp(p.getInt(K_ICON, 100), 50, 140);

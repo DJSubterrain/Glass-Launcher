@@ -1,7 +1,11 @@
 package com.glasslauncher;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** One thing placed on the home screen or dock: an app icon or a widget. */
 final class Item {
@@ -9,6 +13,7 @@ final class Item {
     static final int DOCK = 1;
     static final String APP = "app";
     static final String WIDGET = "widget";
+    static final String FOLDER = "folder";
 
     long id;
     String type = APP;
@@ -21,6 +26,9 @@ final class Item {
     String pkg = "";
     String cls = "";
     int widgetId = -1;
+    String name = "";
+    /** For a folder: its apps, each as "package/class". */
+    List<String> apps = new ArrayList<>();
 
     JSONObject toJson() throws JSONException {
         JSONObject o = new JSONObject();
@@ -35,6 +43,10 @@ final class Item {
         o.put("pkg", pkg);
         o.put("cls", cls);
         o.put("w", widgetId);
+        if (isFolder()) {
+            o.put("n", name);
+            o.put("a", new JSONArray(apps));
+        }
         return o;
     }
 
@@ -51,7 +63,22 @@ final class Item {
         i.pkg = o.optString("pkg");
         i.cls = o.optString("cls");
         i.widgetId = o.optInt("w", -1);
+        i.name = o.optString("n", "");
+        JSONArray a = o.optJSONArray("a");
+        if (a != null) {
+            for (int k = 0; k < a.length(); k++) {
+                i.apps.add(a.optString(k));
+            }
+        }
         return i;
+    }
+
+    boolean isFolder() {
+        return FOLDER.equals(type);
+    }
+
+    boolean isApp() {
+        return APP.equals(type);
     }
 
     boolean isWidget() {

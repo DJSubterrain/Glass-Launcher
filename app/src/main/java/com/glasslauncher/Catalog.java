@@ -29,6 +29,21 @@ final class Catalog {
         return out;
     }
 
+    /** The launcher activity to use for pkg/cls: itself if launchable, else the package's first one, else null. */
+    static ComponentName launchable(Context c, String pkg, String cls) {
+        Intent q = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(pkg);
+        ComponentName first = null;
+        for (ResolveInfo r : c.getPackageManager().queryIntentActivities(q, 0)) {
+            if (r.activityInfo.name.equals(cls)) {
+                return new ComponentName(pkg, cls);
+            }
+            if (first == null) {
+                first = new ComponentName(r.activityInfo.packageName, r.activityInfo.name);
+            }
+        }
+        return first;
+    }
+
     static boolean exists(Context c, String pkg, String cls) {
         try {
             c.getPackageManager().getActivityInfo(new ComponentName(pkg, cls), 0);

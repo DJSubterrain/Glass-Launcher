@@ -15,7 +15,7 @@ No third-party libraries and no network access.
 - Settings in pages, like Nova.
 
 ## Coming next
-Folders, gesture options, backup and restore, widget resizing, landscape.
+Gesture options, backup and restore, widget resizing, landscape, restoring widgets from a Nova backup.
 
 
 ## 0.2.1
@@ -26,3 +26,13 @@ Folders, gesture options, backup and restore, widget resizing, landscape.
 
 ## 0.2.2
 - Dock: drop onto any slot; dropping on an occupied slot swaps the icons
+
+## 0.2.3
+- Fixed phantom dock icons (non-launchable apps saved as blank icons filled slots and caused "dock is full")
+
+## 0.3.0
+- Folders on the desktop and dock: drop an app on another app (aim at the middle of it) to make a folder; drop on a folder to add;
+  tap to open, rename at the top, hold an app inside to take it out.
+- Settings > Import a Nova backup: reads a .novabackup (home pages, dock, drawer tabs/groups, grid, icon pack, label sizes).
+  Widgets are not restored; add them again.
+- Desktop grid can now be up to 9 rows.

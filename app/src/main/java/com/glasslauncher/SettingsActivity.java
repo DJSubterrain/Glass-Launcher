@@ -97,6 +97,25 @@ public class SettingsActivity extends Activity {
     }
 
     @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != 77 || res != RESULT_OK || data == null || data.getData() == null) {
+            return;
+        }
+        String msg;
+        try {
+            msg = NovaImport.run(this, data.getData());
+        } catch (Exception e) {
+            msg = "The import failed: " + e.getClass().getSimpleName()
+                    + (e.getMessage() == null ? "" : " - " + e.getMessage());
+        }
+        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Nova import")
+                .setMessage(msg)
+                .setPositiveButton("OK", null).show();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         if ("gestures".equals(section)) {
@@ -121,10 +140,21 @@ public class SettingsActivity extends Activity {
         entry("Look & feel", "Icon size, shape, icon packs and glass tint", "look");
         entry("Gestures", "Swipes, double tap and pinch on the desktop", "gestures");
         entry("About", "Version and information", "about");
+        heading("Move from Nova Launcher");
+        note("Choose a .novabackup file made in Nova (Nova Settings > Backup & import settings). This replaces your current "
+                + "home screen, dock, drawer tabs and grid settings.");
+        button("Import a Nova backup", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Replace your layout?")
+                .setMessage("Your current home screen, dock and drawer tabs will be replaced by the ones in the backup.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Choose file", (d, w) -> {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                    startActivityForResult(i, 77);
+                }).show());
     }
 
     private void buildHome() {
-        slider("Rows: %d", LPrefs.K_ROWS, 3, 8, 6);
+        slider("Rows: %d", LPrefs.K_ROWS, 3, 9, 6);
         slider("Columns: %d", LPrefs.K_COLS, 3, 6, 5);
         heading("Names under icons");
         check("Show the name under each icon", LPrefs.K_LABELS, true);
