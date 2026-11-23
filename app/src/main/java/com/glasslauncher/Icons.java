@@ -130,7 +130,7 @@ final class Icons {
     private static boolean isDark(Bitmap b) {
         int w = b.getWidth(), h = b.getHeight();
         int step = Math.max(1, Math.min(w, h) / 48);
-        double sum = 0;
+        double sum = 0, darkSum = 0;
         int count = 0;
         for (int y = 0; y < h; y += step) {
             for (int x = 0; x < w; x += step) {
@@ -139,11 +139,15 @@ final class Icons {
                 if (a > 48) {
                     double l = (0.299 * ((px >> 16) & 255) + 0.587 * ((px >> 8) & 255) + 0.114 * (px & 255)) / 255.0;
                     sum += l * a;
+                    if (l < 0.40) {
+                        darkSum += a;
+                    }
                     count += a;
                 }
             }
         }
-        return count > 0 && sum / count < 0.38;
+        // mostly dark overall, or with a large dark part (a light badge round a dark logo still counts)
+        return count > 0 && (sum / count < 0.38 || darkSum / count >= 0.30);
     }
 
     /** Colours turned to greys (darker colours darker greys), kept light enough to read on frosted glass. */

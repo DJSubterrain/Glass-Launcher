@@ -250,3 +250,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.15.1
 - Greyscale icons: an icon that is mostly dark (Protect Scotland, Remote Fingerprint Unlock, the Rolex watch face and the like) has
   its colours inverted first and is then turned to grey, so it no longer disappears as dark grey on the frosted glass.
+
+## 0.15.2
+- Greyscale icons: the "mostly dark" test now also catches icons where a large part (30% or more) is dark, such as Protect Scotland's
+  dark NHS badge on a light square, so they are inverted before the greyscale step too.
