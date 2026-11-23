@@ -86,6 +86,10 @@ final class Icons {
         if (mono == null) {
             return null;
         }
+        float cov = coverage(mono);
+        if (cov > 0.70f || cov < 0.01f) {
+            return null;        // a solid block or an empty layer is no symbol: use the fallback instead
+        }
         return tile(c, px, shape, mono.mutate(), null, false, false);
     }
 
@@ -270,6 +274,8 @@ final class Icons {
         int o = Math.round(px * 0.25f);
         int mode = LPrefs.get(c).getInt(LPrefs.K_ICON_GLYPH, 0);
         int colour = mode == 1 ? Skin.accent(c) : mode == 2 ? 0xFF1B1E26 : 0xFFFFFFFF;
+        cv.save();
+        cv.clipPath(path);      // nothing may spill outside the tile
         if (glyph != null) {
             glyph.setBounds(-o, -o + Math.round(px * 0.012f), px + o, px + o + Math.round(px * 0.012f));
             glyph.setTint(0x33000000);
@@ -306,6 +312,7 @@ final class Icons {
             }
             cv.drawBitmap(colourIcon, off, off, gp);
         }
+        cv.restore();
         return bmp;
     }
 

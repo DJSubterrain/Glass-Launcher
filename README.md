@@ -254,3 +254,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.15.2
 - Greyscale icons: the "mostly dark" test now also catches icons where a large part (30% or more) is dark, such as Protect Scotland's
   dark NHS badge on a light square, so they are inverted before the greyscale step too.
+
+## 0.15.3
+- Glass icons: a symbol can no longer spill outside its tile (Sygic, Translate), and an app whose single-colour icon is just a
+  solid block (Snap Setup, TAG Heuer Carrera) now gets the greyscale fallback instead of a blank square.
