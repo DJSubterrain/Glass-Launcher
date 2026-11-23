@@ -20,6 +20,8 @@ final class Cats {
     }
 
     final List<String> names = new ArrayList<>();
+    /** Categories that show as a folder in the Apps list instead of a tab. */
+    final java.util.Set<String> folders = new java.util.HashSet<>();
     final Map<String, Assign> assign = new HashMap<>();
 
     static Cats load(Context c) {
@@ -30,6 +32,14 @@ final class Cats {
             if (n != null) {
                 for (int i = 0; i < n.length(); i++) {
                     k.names.add(n.getString(i));
+                }
+            }
+            JSONArray fo = o.optJSONArray("folders");
+            if (fo != null) {
+                for (int i = 0; i < fo.length(); i++) {
+                    if (k.names.contains(fo.getString(i))) {
+                        k.folders.add(fo.getString(i));
+                    }
                 }
             }
             JSONObject a = o.optJSONObject("assign");
@@ -57,6 +67,7 @@ final class Cats {
         try {
             JSONObject o = new JSONObject();
             o.put("names", new JSONArray(names));
+            o.put("folders", new JSONArray(folders));
             JSONObject a = new JSONObject();
             for (Map.Entry<String, Assign> e : assign.entrySet()) {
                 JSONObject v = new JSONObject();
@@ -88,12 +99,38 @@ final class Cats {
         return true;
     }
 
+    boolean isFolder(String name) {
+        return folders.contains(name);
+    }
+
+    /** Category names that are tabs along the top. */
+    List<String> tabs() {
+        List<String> t = new ArrayList<>(names);
+        t.removeAll(folders);
+        return t;
+    }
+
+    /** Category names that are folders in the Apps list, alphabetically. */
+    List<String> folderList() {
+        List<String> f = new ArrayList<>();
+        for (String n : names) {
+            if (folders.contains(n)) {
+                f.add(n);
+            }
+        }
+        java.util.Collections.sort(f, String::compareToIgnoreCase);
+        return f;
+    }
+
     void rename(String old, String now) {
         now = now.trim();
         if (now.isEmpty() || names.contains(now) || !names.contains(old)) {
             return;
         }
         names.set(names.indexOf(old), now);
+        if (folders.remove(old)) {
+            folders.add(now);
+        }
         for (Assign a : assign.values()) {
             if (old.equals(a.cat)) {
                 a.cat = now;
@@ -103,6 +140,7 @@ final class Cats {
 
     void delete(String name) {
         names.remove(name);
+        folders.remove(name);
         java.util.Iterator<Assign> it = assign.values().iterator();
         while (it.hasNext()) {
             if (name.equals(it.next().cat)) {

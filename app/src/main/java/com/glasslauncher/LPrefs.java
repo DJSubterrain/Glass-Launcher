@@ -12,6 +12,8 @@ final class LPrefs {
     static final String K_COLS = "cols";
     static final String K_DOCK = "dock";
     static final String K_ICON = "icon_pct";
+    static final String K_ICON_DOCK = "icon_pct_dock";
+    static final String K_ICON_DRAWER = "icon_pct_drawer";
     static final String K_LABEL_SP = "label_sp";
     static final String K_LABELS = "labels";
     static final String K_LABEL_COL = "label_col";
@@ -66,6 +68,8 @@ final class LPrefs {
         int cols;
         int dock;
         int iconPct;
+        int iconPctDock;
+        int iconPctDrawer;
         int labelSp;
         boolean labels;
         int labelCol;
@@ -95,7 +99,9 @@ final class LPrefs {
             l.rows = clamp(p.getInt(K_ROWS, 6), 3, 9);
             l.cols = clamp(p.getInt(K_COLS, 5), 3, 6);
             l.dock = clamp(p.getInt(K_DOCK, 5), 3, 6);
-            l.iconPct = clamp(p.getInt(K_ICON, 100), 50, 140);
+            l.iconPct = clamp(p.getInt(K_ICON, 100), 40, 200);
+            l.iconPctDock = clamp(p.getInt(K_ICON_DOCK, l.iconPct), 40, 200);
+            l.iconPctDrawer = clamp(p.getInt(K_ICON_DRAWER, l.iconPct), 40, 200);
             l.labelSp = clamp(p.getInt(K_LABEL_SP, 11), 8, 16);
             l.labels = p.getBoolean(K_LABELS, true);
             l.labelCol = p.getInt(K_LABEL_COL, 0xFFFFFFFF) | 0xFF000000;

@@ -95,9 +95,13 @@ final class NovaImport {
         ed.putInt(LPrefs.K_DRAWER_ROWS, LPrefs.clamp(num(pr.get("drawer_app_grid_rows"), 5), 3, 8));
         String[] d = specs(pr.get("desktop_cellspecs"));
         if (d != null) {
-            ed.putInt(LPrefs.K_ICON, LPrefs.clamp(Math.round(fl(d[0], 1f) * 100), 50, 140));
+            ed.putInt(LPrefs.K_ICON, LPrefs.clamp(Math.round(fl(d[0], 1f) * 100), 40, 200));
             ed.putBoolean(LPrefs.K_LABELS, Boolean.parseBoolean(d[1]));
             ed.putInt(LPrefs.K_LABEL_SP, LPrefs.clamp(Math.round(fl(d[2], 11f)), 8, 16));
+        }
+        String[] dk = specs(pr.get("dock_cellspecs"));
+        if (dk != null) {
+            ed.putInt(LPrefs.K_ICON_DOCK, LPrefs.clamp(Math.round(fl(dk[0], 1f) * 100), 40, 200));
         }
         String[] w = specs(pr.get("drawer_cellspecs"));
         if (w != null) {
@@ -137,7 +141,6 @@ final class NovaImport {
         int missing = 0;
         int skippedDock = 0;
         List<String> widgets = new ArrayList<>();
-        JSONArray pending = new JSONArray();
         long id = LPrefs.get(c).getLong(LPrefs.K_NEXT_ID, 1);
         Cursor q = db.rawQuery("select title,intent,container,screen,cellX,cellY,spanX,spanY,itemType,appWidgetProvider "
                 + "from favorites where container in (" + DESKTOP + "," + DOCK + ") order by container,screen,cellY,cellX", null);
@@ -148,20 +151,22 @@ final class NovaImport {
                 int type = q.getInt(8);
                 if (type == 4) {
                     String prov = q.getString(9);
-                    if (container == DESKTOP && prov != null && !prov.contains("#custom-widget")) {
-                        try {
-                            JSONObject o = new JSONObject();
-                            o.put("provider", prov);
-                            o.put("page", screen);
-                            o.put("x", Math.round(q.getDouble(4)));
-                            o.put("y", Math.round(q.getDouble(5)));
-                            o.put("sx", Math.max(1, (int) Math.round(q.getDouble(6))));
-                            o.put("sy", Math.max(1, (int) Math.round(q.getDouble(7))));
-                            pending.put(o);
-                        } catch (Exception ignored) {
-                            // skip it
-                        }
-                        widgets.add(prov);
+                    ComponentName pc = prov == null || prov.contains("#custom-widget") ? null : splitComponent(prov);
+                    if (container == DESKTOP && pc != null) {
+                        Item ph = new Item();
+                        ph.id = id++;
+                        ph.type = Item.PLACEHOLDER;
+                        ph.pkg = pc.getPackageName();
+                        ph.cls = pc.getClassName().startsWith(".") ? ph.pkg + pc.getClassName() : pc.getClassName();
+                        ph.name = widgetName(c, pc);
+                        ph.container = Item.HOME;
+                        ph.page = screen;
+                        ph.spanX = LPrefs.clamp((int) Math.round(q.getDouble(6)), 1, look.cols);
+                        ph.spanY = LPrefs.clamp((int) Math.round(q.getDouble(7)), 1, look.rows);
+                        ph.x = LPrefs.clamp((int) Math.round(q.getDouble(4)), 0, look.cols - ph.spanX);
+                        ph.y = LPrefs.clamp((int) Math.round(q.getDouble(5)), 0, look.rows - ph.spanY);
+                        items.add(ph);
+                        widgets.add(ph.name);
                         pages = Math.max(pages, screen + 1);
                     }
                     continue;
@@ -207,7 +212,7 @@ final class NovaImport {
         for (Item it : items) {
             int cols = it.container == Item.DOCK ? look.dock : look.cols;
             int rows = it.container == Item.DOCK ? 1 : look.rows;
-            int[] f = Store.nearestFree(placed, it.container, it.page, it.x, it.y, 1, 1, cols, rows, null);
+            int[] f = Store.nearestFree(placed, it.container, it.page, it.x, it.y, it.spanX, it.spanY, cols, rows, null);
             if (f != null) {
                 it.x = f[0];
                 it.y = f[1];
@@ -216,7 +221,6 @@ final class NovaImport {
         }
         ed.putLong(LPrefs.K_NEXT_ID, id);
         ed.putInt(LPrefs.K_PAGES, pages);
-        ed.putString(LPrefs.K_PENDING_WIDGETS, pending.toString());
         Store.save(c, placed);
         rep.append("Home screen: ").append(apps).append(" apps on ").append(pages).append(" pages (plus the dock)\n");
         if (missing > 0) {
@@ -226,7 +230,8 @@ final class NovaImport {
             rep.append(skippedDock).append(" apps on Nova's second dock page were left out.\n");
         }
         if (!widgets.isEmpty()) {
-            rep.append(widgets.size()).append(" widgets need adding again (Android does not let a backup restore them).\n");
+            rep.append(widgets.size()).append(" widgets are marked where they were: tap a marker to choose the widget "
+                    + "(Android does not let a backup restore them).\n");
         }
     }
 
@@ -237,6 +242,7 @@ final class NovaImport {
         List<long[]> order = new ArrayList<>();   // {tabOrder, id}
         Map<Long, String> names = new HashMap<>();
         Map<Long, Boolean> hide = new HashMap<>();
+        java.util.Set<Long> folderGroup = new java.util.HashSet<>();
         Cursor g = db.rawQuery("select _id,title,groupType,tabOrder,hideApps from drawer_groups", null);
         try {
             while (g.moveToNext()) {
@@ -247,6 +253,9 @@ final class NovaImport {
                 long gid = g.getLong(0);
                 names.put(gid, g.getString(1));
                 hide.put(gid, g.getInt(4) != 0);
+                if ("FOLDER_APP_GROUP".equals(type)) {
+                    folderGroup.add(gid);
+                }
                 // tabs first (by their order), then the groups that were folders in Nova's drawer
                 long rank = "TAB_APP_GROUP".equals(type) ? g.getInt(3) : 1000 + gid;
                 order.add(new long[]{rank, gid});
@@ -263,7 +272,11 @@ final class NovaImport {
             if (name == null || name.trim().isEmpty()) {
                 continue;
             }
+            boolean existed = cats.names.contains(name);
             cats.add(name);   // a name used twice (a tab and a folder) becomes one category
+            if (!existed && folderGroup.contains(gid)) {
+                cats.folders.add(name);
+            }
             Cursor a = db.rawQuery("select component from appgroups where groupId=" + gid, null);
             int n = 0;
             try {
@@ -291,10 +304,11 @@ final class NovaImport {
                 assigned += n;
             } else {
                 cats.names.remove(name);
+                cats.folders.remove(name);
             }
         }
         cats.save(c);
-        rep.append("App drawer: ").append(groups).append(" tabs with ").append(assigned).append(" apps in them\n");
+        rep.append("App drawer: ").append(groups).append(" tabs and folders with ").append(assigned).append(" apps in them\n");
     }
 
     // ---------------------------------------------------------------- helpers
@@ -310,6 +324,26 @@ final class NovaImport {
         }
         int e = intent.indexOf(';', i);
         return splitComponent(e < 0 ? intent.substring(i + 10) : intent.substring(i + 10, e));
+    }
+
+    /** A readable name for a widget provider, even when it is not installed here. */
+    private static String widgetName(Context c, ComponentName cn) {
+        android.content.pm.PackageManager pm = c.getPackageManager();
+        try {
+            CharSequence l = pm.getReceiverInfo(cn, 0).loadLabel(pm);
+            String app = pm.getApplicationLabel(pm.getApplicationInfo(cn.getPackageName(), 0)).toString();
+            if (l != null && l.length() > 0 && !l.toString().equals(app)) {
+                return app + " " + l;
+            }
+            return app;
+        } catch (Exception e) {
+            String n = cn.getClassName();
+            n = n.substring(n.lastIndexOf('.') + 1).replace("WidgetProvider", "").replace("Widget", "")
+                    .replace("Receiver", "").replace("Provider", "");
+            String pkg = cn.getPackageName();
+            String last = pkg.substring(pkg.lastIndexOf('.') + 1);
+            return (last + " " + n).trim();
+        }
     }
 
     private static ComponentName splitComponent(String s) {

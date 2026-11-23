@@ -155,7 +155,7 @@ final class Drawer extends LinearLayout {
         all.clear();
         all.addAll(apps);
         cats = Cats.load(getContext());
-        if (tab != null && !cats.names.contains(tab)) {
+        if (tab != null && !cats.tabs().contains(tab)) {
             tab = null;
         }
         buildTabs();
@@ -185,7 +185,7 @@ final class Drawer extends LinearLayout {
     private List<String> tabNames() {
         List<String> t = new ArrayList<>();
         t.add(null);
-        t.addAll(cats.names);
+        t.addAll(cats.tabs());
         t.add(ADD);
         return t;
     }
@@ -337,13 +337,22 @@ final class Drawer extends LinearLayout {
         int keep = pager.getChildCount() > 0 ? pager.getCurrentPage() : 0;
         int cols = look.drawerCols;
         int rows = look.drawerRows;
-        List<AppInfo> list = listForTab();
-        List<AppInfo> pinned = tab == null && look.pinned ? Usage.top(getContext(), list, cols) : new ArrayList<>();
+        List<AppInfo> apps = listForTab();
+        List<AppInfo> pinned = tab == null && look.pinned ? Usage.top(getContext(), apps, cols) : new ArrayList<>();
+        List<Object> list = new ArrayList<>();
+        if (tab == null) {
+            for (String f : cats.folderList()) {
+                if (!membersOf(f).isEmpty()) {
+                    list.add(f);
+                }
+            }
+        }
+        list.addAll(apps);
 
         float cellW = w / (float) cols;
         float cellH = h / (float) rows;
         float labelH = look.labelsDrawer ? look.labelSpDrawer * d * 1.3f + 12 * d : 14 * d;
-        int px = Math.min(Math.round(52 * d * look.iconPct / 100f), Math.round(cellW * 0.82f));
+        int px = Math.min(Math.round(52 * d * look.iconPctDrawer / 100f), Math.round(cellW * 0.82f));
         px = Math.max(Math.round(24 * d), Math.min(px, Math.round(cellH - labelH - 8 * d)));
 
         pager.removeAllViews();
@@ -384,10 +393,95 @@ final class Drawer extends LinearLayout {
                 filled.set(i, true);
                 CellLayout cl = (CellLayout) pager.pageView(i);
                 for (Object[] sl : pageSlots.get(i)) {
-                    cl.addView(iconFor((AppInfo) sl[0], iconSize), new CellLayout.LP((Integer) sl[1], (Integer) sl[2], 1, 1));
+                    View iv = sl[0] instanceof AppInfo ? iconFor((AppInfo) sl[0], iconSize)
+                            : folderTile((String) sl[0], iconSize);
+                    cl.addView(iv, new CellLayout.LP((Integer) sl[1], (Integer) sl[2], 1, 1));
                 }
             }
         }
+    }
+
+    private List<AppInfo> membersOf(String folder) {
+        List<AppInfo> out = new ArrayList<>();
+        for (AppInfo a : all) {
+            Cats.Assign as = cats.of(a.cn);
+            if (as != null && folder.equals(as.cat)) {
+                out.add(a);
+            }
+        }
+        return out;
+    }
+
+    private View folderTile(final String name, int px) {
+        List<String> keys = new ArrayList<>();
+        for (AppInfo a : membersOf(name)) {
+            keys.add(a.cn.getPackageName() + "/" + a.cn.getClassName());
+        }
+        Bitmap bmp = FolderUi.icon(getContext(), keys, px, look.shape, look.packDrawer);
+        final IconView v = new IconView(getContext(), look.labelsDrawer, look.labelSpDrawer, look.boldDrawer,
+                look.labelCol, name, bmp, px);
+        v.setOnClickListener(x -> showFolder(name, v));
+        v.setOnLongClickListener(x -> {
+            categoryMenu(name);
+            return true;
+        });
+        return v;
+    }
+
+    /** Opens a folder as a dark panel under (or over) its tile, like Nova's. */
+    private void showFolder(String name, View tile) {
+        final Context c = getContext();
+        final List<AppInfo> apps = membersOf(name);
+        int sw = getResources().getDisplayMetrics().widthPixels;
+        int sh = getResources().getDisplayMetrics().heightPixels;
+        int cols = 4;
+        int px = Math.round(46 * d);
+        LinearLayout grid = new LinearLayout(c);
+        grid.setOrientation(VERTICAL);
+        int pad = Math.round(10 * d);
+        grid.setPadding(pad, pad, pad, pad);
+        LinearLayout row = null;
+        final PopupWindowHolder holder = new PopupWindowHolder();
+        for (int i = 0; i < apps.size(); i++) {
+            if (i % cols == 0) {
+                row = new LinearLayout(c);
+                grid.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
+            final AppInfo a = apps.get(i);
+            final Bitmap bmp = Icons.get(c, a.cn, px, look.shape, look.packDrawer);
+            final IconView v = new IconView(c, true, 11, false, 0xFFFFFFFF, a.label, bmp, px);
+            v.setOnClickListener(x -> {
+                holder.pw.dismiss();
+                listener.onLaunch(a, v);
+            });
+            v.setOnLongClickListener(x -> {
+                holder.pw.dismiss();
+                listener.onPickUp(a, bmp);
+                return true;
+            });
+            row.addView(v, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        }
+        android.widget.ScrollView sv = new android.widget.ScrollView(c);
+        sv.addView(grid);
+        sv.setBackground(new GlassDrawable(0xFF000000, 88, 22 * d, false, d));
+        int width = Math.round(sw * 0.94f);
+        int maxH = Math.round(sh * 0.5f);
+        sv.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.UNSPECIFIED);
+        int height = Math.min(sv.getMeasuredHeight(), maxH);
+        holder.pw = new android.widget.PopupWindow(sv, width, height, true);
+        holder.pw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+        holder.pw.setOutsideTouchable(true);
+        int[] loc = new int[2];
+        tile.getLocationOnScreen(loc);
+        int y = loc[1] + tile.getHeight() + Math.round(6 * d);
+        if (y + height > sh - Math.round(24 * d)) {
+            y = Math.max(Math.round(48 * d), loc[1] - height - Math.round(6 * d));
+        }
+        holder.pw.showAtLocation(this, Gravity.TOP | Gravity.START, (sw - width) / 2, y);
+    }
+
+    private static final class PopupWindowHolder {
+        android.widget.PopupWindow pw;
     }
 
     private View iconFor(final AppInfo a, int px) {
@@ -490,15 +584,19 @@ final class Drawer extends LinearLayout {
     }
 
     private void newCategory() {
-        askName("New category", "", name -> {
-            if (cats.add(name)) {
-                cats.save(getContext());
-                tab = name.trim();
-                expanded = false;
-                buildTabs();
-                buildPages();
-            }
-        });
+        askName("New category", "", name -> dialog().setTitle("Show \"" + name.trim() + "\" as")
+                .setItems(new String[]{"A tab along the top", "A folder in the Apps list"}, (dd, which) -> {
+                    if (cats.add(name)) {
+                        if (which == 1) {
+                            cats.folders.add(name.trim());
+                        }
+                        cats.save(getContext());
+                        tab = which == 1 ? null : name.trim();
+                        expanded = false;
+                        buildTabs();
+                        buildPages();
+                    }
+                }).show());
     }
 
     private void categoryMenu(final String name) {
@@ -545,7 +643,8 @@ final class Drawer extends LinearLayout {
         for (int i = 0; i < options.size(); i++) {
             RadioButton rb = new RadioButton(c);
             rb.setId(i + 1);
-            rb.setText(options.get(i) == null ? "No category (main list only)" : options.get(i));
+            rb.setText(options.get(i) == null ? "No category (main list only)"
+                    : options.get(i) + (cats.isFolder(options.get(i)) ? "  (folder)" : ""));
             g.addView(rb);
             if ((options.get(i) == null && cur == null) || (cur != null && cur.cat.equals(options.get(i)))) {
                 rb.setChecked(true);
@@ -556,6 +655,9 @@ final class Drawer extends LinearLayout {
         fresh.setHint("Or make a new category");
         fresh.setSingleLine(true);
         box.addView(fresh);
+        final CheckBox asFolder = new CheckBox(c);
+        asFolder.setText("Make the new one a folder, not a tab");
+        box.addView(asFolder);
         final CheckBox also = new CheckBox(c);
         also.setText("Also show in the main Apps list");
         also.setChecked(cur == null || !cur.hidden);
@@ -568,6 +670,9 @@ final class Drawer extends LinearLayout {
                     String typed = fresh.getText().toString().trim();
                     if (!typed.isEmpty() && cats.add(typed)) {
                         chosen = typed;
+                        if (asFolder.isChecked()) {
+                            cats.folders.add(typed);
+                        }
                     } else if (!typed.isEmpty() && cats.names.contains(typed)) {
                         chosen = typed;
                     }

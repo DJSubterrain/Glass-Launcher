@@ -154,6 +154,7 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildHome() {
+        slider("Icon size: %d%%", LPrefs.K_ICON, 40, 200, 100);
         slider("Rows: %d", LPrefs.K_ROWS, 3, 9, 6);
         slider("Columns: %d", LPrefs.K_COLS, 3, 6, 5);
         heading("Names under icons");
@@ -167,12 +168,14 @@ public class SettingsActivity extends Activity {
         note("Icons you put in the dock are kept while it is hidden.");
         heading("Background");
         spinner(LPrefs.DOCK_STYLES, LPrefs.K_DOCK_STYLE, 0);
+        slider("Icon size: %d%%", LPrefs.K_ICON_DOCK, 40, 200, 100);
         slider("Icons in the dock: %d", LPrefs.K_DOCK, 3, 6, 5);
         slider("Glass opacity: %d%%", LPrefs.K_DOCK_ALPHA, 0, 100, 40);
     }
 
     private void buildDrawer() {
         heading("Layout of each page");
+        slider("Icon size: %d%%", LPrefs.K_ICON_DRAWER, 40, 200, 100);
         slider("Columns: %d", LPrefs.K_DRAWER_COLS, 3, 6, 4);
         slider("Rows: %d", LPrefs.K_DRAWER_ROWS, 3, 8, 5);
         note("Apps run alphabetically left to right, row by row, and carry on at the top left of the next page.");
@@ -193,7 +196,6 @@ public class SettingsActivity extends Activity {
 
     private void buildLook() {
         heading("Icons");
-        slider("Icon size: %d%%", LPrefs.K_ICON, 50, 140, 100);
         spinner(LPrefs.SHAPES, LPrefs.K_SHAPE, 0);
         note("The shape applies to icons that are not from an icon pack.");
         heading("Icon packs");
@@ -325,10 +327,43 @@ public class SettingsActivity extends Activity {
         int start = LPrefs.clamp(prefs.getInt(key, def), min, max);
         bar.setProgress(start - min);
         label.setText(String.format(format, start));
+        final android.widget.EditText box = new android.widget.EditText(this);
+        box.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        box.setSingleLine(true);
+        box.setGravity(Gravity.CENTER);
+        box.setTextColor(0xFFFFFFFF);
+        box.setText(String.valueOf(start));
+        final Runnable commit = () -> {
+            int v;
+            try {
+                v = Integer.parseInt(box.getText().toString().trim());
+            } catch (NumberFormatException e) {
+                v = prefs.getInt(key, def);
+            }
+            v = LPrefs.clamp(v, min, max);
+            box.setText(String.valueOf(v));
+            bar.setProgress(v - min);
+            label.setText(String.format(format, v));
+            prefs.edit().putInt(key, v).apply();
+            changed();
+        };
+        box.setOnEditorActionListener((tv, action, ev) -> {
+            commit.run();
+            box.clearFocus();
+            return false;
+        });
+        box.setOnFocusChangeListener((v2, focus) -> {
+            if (!focus) {
+                commit.run();
+            }
+        });
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar s, int p, boolean fromUser) {
                 label.setText(String.format(format, p + min));
+                if (fromUser) {
+                    box.setText(String.valueOf(p + min));
+                }
             }
 
             @Override
@@ -340,7 +375,11 @@ public class SettingsActivity extends Activity {
                 changed();
             }
         });
-        page.addView(bar);
+        LinearLayout line = new LinearLayout(this);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        line.addView(bar, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        line.addView(box, new LinearLayout.LayoutParams(dp(72), ViewGroup.LayoutParams.WRAP_CONTENT));
+        page.addView(line);
     }
 
     private void spinner(String[] items, String key, int def) {

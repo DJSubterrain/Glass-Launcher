@@ -31,8 +31,15 @@ Gesture options, backup and restore, widget resizing, landscape, restoring widge
 - Fixed phantom dock icons (non-launchable apps saved as blank icons filled slots and caused "dock is full")
 
 ## 0.3.0
-- Folders on the desktop and dock: drop an app on another app (aim at the middle of it) to make a folder; drop on a folder to add;
+- Folders on the desktop: drop an app on another app (aim at the middle of it) to make a folder; drop on a folder to add;
   tap to open, rename at the top, hold an app inside to take it out.
 - Settings > Import a Nova backup: reads a .novabackup (home pages, dock, drawer tabs/groups, grid, icon pack, label sizes).
   Widgets are not restored; add them again.
 - Desktop grid can now be up to 9 rows.
+
+## 0.4.0
+- Icon size separately for desktop, dock and app drawer (40-200%), each slider has a box for an exact number (all sliders do).
+- No folders in the dock any more (the dock just swaps icons).
+- App drawer folders (like Nova): shown at the top of the Apps list, tap to open a dark panel. New categories can be a tab or a folder;
+  a Nova import brings its drawer folders over as folders.
+- Nova import marks each widget with a tap-to-choose marker (named after the widget) at its old position and size.

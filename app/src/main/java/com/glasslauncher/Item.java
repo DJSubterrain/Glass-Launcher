@@ -14,6 +14,8 @@ final class Item {
     static final String APP = "app";
     static final String WIDGET = "widget";
     static final String FOLDER = "folder";
+    /** A marker where a widget from an imported layout belongs; tapping it lets the user choose the widget. */
+    static final String PLACEHOLDER = "ph";
 
     long id;
     String type = APP;
@@ -43,8 +45,10 @@ final class Item {
         o.put("pkg", pkg);
         o.put("cls", cls);
         o.put("w", widgetId);
-        if (isFolder()) {
+        if (isFolder() || isPlaceholder()) {
             o.put("n", name);
+        }
+        if (isFolder()) {
             o.put("a", new JSONArray(apps));
         }
         return o;
@@ -71,6 +75,10 @@ final class Item {
             }
         }
         return i;
+    }
+
+    boolean isPlaceholder() {
+        return PLACEHOLDER.equals(type);
     }
 
     boolean isFolder() {

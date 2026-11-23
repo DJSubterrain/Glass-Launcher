@@ -83,6 +83,8 @@ public class HomeActivity extends Activity {
     private AppWidgetHost host;
     private AppWidgetManager widgetMgr;
     private int pendingWidgetId = -1;
+    /** The marker a chosen widget is about to take the place of. */
+    private Item replacing;
 
     private int topInset;
     private int bottomInset;
@@ -198,7 +200,10 @@ public class HomeActivity extends Activity {
         tools.setGravity(Gravity.CENTER);
         tools.addView(editButton("Widgets", v -> {
             exitEditMode();
-            WidgetPicker.show(this, this::addWidget);
+            WidgetPicker.show(this, info -> {
+                replacing = null;
+                addWidget(info);
+            });
         }), new LinearLayout.LayoutParams(Math.round(104 * density), Math.round(44 * density)));
         tools.addView(editButton("Wallpaper", v -> {
             exitEditMode();
@@ -374,7 +379,8 @@ public class HomeActivity extends Activity {
         if (look == null) {
             return;
         }
-        int dockH = Math.round(100 * density);
+        int dockH = Math.max(Math.round(100 * density),
+                iconPx(true) + Math.round((look.labels ? look.labelSp * 1.4f + 4 : 0) * density) + Math.round(34 * density));
         boolean showDock = look.dockShow;
         boolean sheet = look.dockStyle == 2;
         int dotsH = Math.round(16 * density);
@@ -416,9 +422,13 @@ public class HomeActivity extends Activity {
     }
 
     private int iconPx() {
-        int base = Math.round(52 * density * look.iconPct / 100f);
-        float cell = (getResources().getDisplayMetrics().widthPixels - 8 * density) / look.cols;
-        return Math.min(base, Math.round(cell * 0.86f));
+        return iconPx(false);
+    }
+
+    private int iconPx(boolean dock) {
+        int base = Math.round(52 * density * (dock ? look.iconPctDock : look.iconPct) / 100f);
+        float cell = (getResources().getDisplayMetrics().widthPixels - 8 * density) / (dock ? look.dock : look.cols);
+        return Math.min(base, Math.round(cell * 0.92f));
     }
 
     private final java.util.Map<String, String> labels = new java.util.HashMap<>();
@@ -623,6 +633,9 @@ public class HomeActivity extends Activity {
             hv.setTag(it);
             return hv;
         }
+        if (it.isPlaceholder()) {
+            return placeholderView(it);
+        }
         if (it.isFolder()) {
             int fpx = iconPx();
             final IconView fv = new IconView(this, look.labels, look.labelSp, look.bold, look.labelCol,
@@ -637,7 +650,7 @@ public class HomeActivity extends Activity {
             return fv;
         }
         ComponentName cn = new ComponentName(it.pkg, it.cls);
-        int px = iconPx();
+        int px = iconPx(it.container == Item.DOCK);
         final IconView v = new IconView(this, look.labels, look.labelSp, look.bold, look.labelCol,
                 labelOf(it.pkg, it.cls), Icons.get(this, cn, px, look.shape, look.packHome), px);
         v.setTag(it);
@@ -655,6 +668,45 @@ public class HomeActivity extends Activity {
             return;
         }
         dots.set(ws.getPageCount(), ws.getScrollX() / (float) ws.getWidth());
+    }
+
+    private View placeholderView(final Item it) {
+        final TextView t = new TextView(this);
+        t.setText("\uFF0B\n" + (it.name.isEmpty() ? "Widget" : it.name) + "\nTap to choose");
+        t.setGravity(Gravity.CENTER);
+        t.setTextColor(0xFFFFFFFF);
+        t.setTextSize(12);
+        t.setShadowLayer(3 * density, 0, density, 0xAA000000);
+        t.setPadding(Math.round(6 * density), Math.round(6 * density), Math.round(6 * density), Math.round(6 * density));
+        t.setBackground(new GlassDrawable(0xFF8E939C, 28, 16 * density, false, density));
+        t.setTag(it);
+        t.setClickable(true);
+        t.setOnClickListener(v -> chooseWidgetFor(it));
+        t.setOnLongClickListener(v -> {
+            Bitmap snap = Bitmap.createBitmap(Math.max(1, t.getWidth()), Math.max(1, t.getHeight()), Bitmap.Config.ARGB_8888);
+            t.draw(new Canvas(snap));
+            startDrag(it, false, snap, false);
+            return true;
+        });
+        return t;
+    }
+
+    private void chooseWidgetFor(final Item marker) {
+        final android.appwidget.AppWidgetProviderInfo suggested = WidgetPicker.find(this, marker.pkg, marker.cls);
+        final WidgetPicker.Listener pick = info -> {
+            replacing = marker;
+            addWidget(info);
+        };
+        if (suggested != null) {
+            new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                    .setTitle(marker.name.isEmpty() ? "Widget" : marker.name)
+                    .setMessage("This widget is installed. Put it here?")
+                    .setPositiveButton("Put it here", (d, w) -> pick.picked(suggested))
+                    .setNeutralButton("Choose another", (d, w) -> WidgetPicker.show(this, "Choose a widget", pick))
+                    .setNegativeButton("Cancel", null).show();
+        } else {
+            WidgetPicker.show(this, "Choose a widget for " + (marker.name.isEmpty() ? "this spot" : marker.name), pick);
+        }
     }
 
     private static String[] splitApp(String key) {
@@ -1061,6 +1113,7 @@ public class HomeActivity extends Activity {
                 startActivityForResult(i, REQ_BIND);
             } catch (RuntimeException e) {
                 host.deleteAppWidgetId(id);
+                replacing = null;
                 Toast.makeText(this, "Android would not allow that widget.", Toast.LENGTH_SHORT).show();
             }
         }
@@ -1089,9 +1142,11 @@ public class HomeActivity extends Activity {
                 id = data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
             }
             if (id < 0) {
+                replacing = null;
                 return;
             }
             if (result != RESULT_OK) {
+                replacing = null;
                 host.deleteAppWidgetId(id);
                 return;
             }
@@ -1130,6 +1185,22 @@ public class HomeActivity extends Activity {
         it.spanX = sx;
         it.spanY = sy;
         it.container = Item.HOME;
+        if (replacing != null && items.contains(replacing)) {
+            Item m = replacing;
+            replacing = null;
+            items.remove(m);
+            it.spanX = m.spanX;
+            it.spanY = m.spanY;
+            it.page = m.page;
+            it.x = m.x;
+            it.y = m.y;
+            items.add(it);
+            Store.save(this, items);
+            restorePage = it.page;
+            rebuild();
+            return;
+        }
+        replacing = null;
         int start = ws.nearestPage();
         int total = Math.max(ws.getPageCount(), 1);
         for (int k = 0; k <= total + 2; k++) {
@@ -1175,8 +1246,9 @@ public class HomeActivity extends Activity {
         d.ghost.setImageBitmap(picture);
         d.ghost.setAlpha(0.9f);
         d.ghost.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        int w = it.isWidget() ? picture.getWidth() : Math.round(picture.getWidth() * 1.15f);
-        int h = it.isWidget() ? picture.getHeight() : Math.round(picture.getHeight() * 1.15f);
+        boolean big = it.isWidget() || it.isPlaceholder();
+        int w = big ? picture.getWidth() : Math.round(picture.getWidth() * 1.15f);
+        int h = big ? picture.getHeight() : Math.round(picture.getHeight() * 1.15f);
         root.addView(d.ghost, new FrameLayout.LayoutParams(w, h));
         drag = d;
         performHaptic();
@@ -1365,7 +1437,7 @@ public class HomeActivity extends Activity {
     /** Where the dragged item would land: {container, page, x, y}, or null if nowhere. */
     private int[] targetSpot() {
         Item it = drag.item;
-        boolean dock = !it.isWidget() && over(dockPanel, rawX, rawY);
+        boolean dock = it.isApp() && over(dockPanel, rawX, rawY);
         CellLayout layout;
         int page = ws.nearestPage();
         if (dock) {
@@ -1388,7 +1460,7 @@ public class HomeActivity extends Activity {
         cx = Math.max(0, Math.min(layout.cols - sx, cx));
         cy = Math.max(0, Math.min(layout.rows - sy, cy));
         int container = dock ? Item.DOCK : Item.HOME;
-        if (it.isApp() && sx == 1 && sy == 1) {
+        if (!dock && it.isApp() && sx == 1 && sy == 1) {
             float fx = (rawX - loc[0]) / layout.cellW();
             fx -= (float) Math.floor(fx);
             if (fx > 0.25f && fx < 0.75f) {

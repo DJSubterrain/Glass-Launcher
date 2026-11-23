@@ -18,6 +18,20 @@ final class WidgetPicker {
     private WidgetPicker() { }
 
     static void show(Context c, Listener l) {
+        show(c, "Add a widget", l);
+    }
+
+    /** The installed widget with this provider, or null. */
+    static AppWidgetProviderInfo find(Context c, String pkg, String cls) {
+        for (AppWidgetProviderInfo i : AppWidgetManager.getInstance(c).getInstalledProviders()) {
+            if (i.provider.getPackageName().equals(pkg) && i.provider.getClassName().equals(cls)) {
+                return i;
+            }
+        }
+        return null;
+    }
+
+    static void show(Context c, String title, Listener l) {
         final AppWidgetManager mgr = AppWidgetManager.getInstance(c);
         final List<AppWidgetProviderInfo> infos = new ArrayList<>(mgr.getInstalledProviders());
         final android.content.pm.PackageManager pm = c.getPackageManager();
@@ -27,7 +41,7 @@ final class WidgetPicker {
             names[i] = name(c, infos.get(i));
         }
         new AlertDialog.Builder(c)
-                .setTitle("Add a widget")
+                .setTitle(title)
                 .setItems(names, (d, which) -> l.picked(infos.get(which)))
                 .setNegativeButton("Cancel", null)
                 .show();
