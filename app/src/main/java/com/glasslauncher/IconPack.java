@@ -62,7 +62,7 @@ final class IconPack {
     }
 
     static synchronized IconPack get(Context c, String pkg) {
-        if (pkg == null || pkg.isEmpty() || Skin.GLASS_PACK.equals(pkg)) {
+        if (pkg == null || pkg.isEmpty() || Skin.ownPack(pkg)) {
             return null;        // "Glass icons" is drawn by the launcher itself, not read from an app
         }
         if (CACHE.containsKey(pkg)) {

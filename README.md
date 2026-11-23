@@ -274,3 +274,9 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Faster start after a reboot: the launcher's own start-up took about 1.6 seconds on a cold start, much of it reading every app's
   name from its package. The names are now remembered between runs (and checked against the packages in the background, with the
   screen refreshed only if one changed), so a cold start does not repeat that work.
+
+## 0.17.0
+- New icon set "iOS Clear" (Look & feel > Icon packs, for the home screen and dock and for the app drawer separately; Android 13+).
+  Based on iOS 26's Clear look: the tile is much more see-through than the frosted "Glass icons (themed)" ones, the wallpaper shows
+  through, the edge is one crisp bright line that fades round the tile, light gathers just inside it, and the symbol is white with a
+  little transparency. It uses the same single-colour icons, the same fallback choice for apps without one, and the same tint option.

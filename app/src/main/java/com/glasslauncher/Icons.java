@@ -81,7 +81,7 @@ final class Icons {
      * The "themed" look: a clear, frosted glass tile with a double light rim, and the app's single-colour (monochrome)
      * icon on it. Returns null for an app that has no monochrome icon.
      */
-    private static Bitmap themed(Context c, ComponentName cn, Drawable d, int px, int shape) {
+    private static Bitmap themed(Context c, ComponentName cn, Drawable d, int px, int shape, boolean clear) {
         Drawable mono = monochrome(c, cn, d);
         if (mono == null) {
             return null;
@@ -90,7 +90,7 @@ final class Icons {
         if (cov > 0.70f || cov < 0.01f) {
             return null;        // a solid block or an empty layer is no symbol: use the fallback instead
         }
-        return tile(c, px, shape, mono.mutate(), null, false, false);
+        return tile(c, px, shape, mono.mutate(), null, false, false, clear);
     }
 
     /**
@@ -99,6 +99,7 @@ final class Icons {
      */
     private static Bitmap fallbackTile(Context c, Drawable d, int px, int shape, String pack) {
         int mode = Skin.themedFallback(c, pack);
+        final boolean clear = Skin.CLEAR_PACK.equals(pack);
         if (mode == 0) {
             return null;
         }
@@ -108,16 +109,16 @@ final class Icons {
                 float[] st = sample(fg);        // [coverage, dark?] from one drawing
                 float cov = st[0];
                 if (mode == 2 && cov > 0.04f && cov < 0.70f) {
-                    return tile(c, px, shape, fg.mutate(), null, false, false);
+                    return tile(c, px, shape, fg.mutate(), null, false, false, clear);
                 }
                 if (mode == 3 && cov > 0.04f && cov < 0.85f) {
                     // the logo itself, in shades of grey (colours flipped first if it is mostly dark)
-                    return tile(c, px, shape, fg.mutate(), null, true, st[1] > 0f);
+                    return tile(c, px, shape, fg.mutate(), null, true, st[1] > 0f, clear);
                 }
             }
         }
         Bitmap small = render(d, Math.round(px * 0.64f), shape == 0 ? 3 : shape);
-        return tile(c, px, shape, null, small, mode == 3, mode == 3 && isDark(small));
+        return tile(c, px, shape, null, small, mode == 3, mode == 3 && isDark(small), clear);
     }
 
     /** One drawing of an icon layer, measured twice: how much of it is drawn on, and whether it is mostly dark. */
@@ -215,6 +216,51 @@ final class Icons {
         cv.drawPath(path, glow);
     }
 
+    /** The body of a "clear" tile: much more see-through than the frosted one, lit softly from the top left. */
+    static void frostClear(Canvas cv, float s, Path path) {
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setShader(new android.graphics.LinearGradient(0, 0, 0, s,
+                new int[]{0x32FFFFFF, 0x16FFFFFF, 0x1CFFFFFF}, new float[]{0f, 0.5f, 1f}, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(0, 0, s, s, p);
+        p.setShader(new android.graphics.RadialGradient(s * 0.28f, s * 0.18f, s * 0.80f,
+                new int[]{0x3CFFFFFF, 0x0CFFFFFF, 0x00FFFFFF}, new float[]{0f, 0.5f, 1f}, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(0, 0, s, s, p);
+        p.setShader(null);
+        // light gathering just inside the edge, as on a thick pane of clear glass
+        Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
+        glow.setStyle(Paint.Style.STROKE);
+        glow.setStrokeWidth(s * 0.14f);
+        glow.setColor(0x30FFFFFF);
+        glow.setMaskFilter(new android.graphics.BlurMaskFilter(Math.max(1f, s * 0.06f), android.graphics.BlurMaskFilter.Blur.NORMAL));
+        cv.drawPath(path, glow);
+    }
+
+    /** One crisp, bright edge that fades round the tile, and a faint line inside it. */
+    static void drawRimsClear(Canvas cv, Path path, int px) {
+        float w = Math.max(1.4f, px * 0.022f);
+        android.graphics.Matrix m = new android.graphics.Matrix();
+        m.setScale((px - w) / px, (px - w) / px, px / 2f, px / 2f);
+        Path outer = new Path();
+        path.transform(m, outer);
+        Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rim.setStyle(Paint.Style.STROKE);
+        rim.setStrokeWidth(w);
+        rim.setShader(new android.graphics.LinearGradient(0, 0, px, px,
+                new int[]{0xE6FFFFFF, 0x38FFFFFF, 0x38FFFFFF, 0xB8FFFFFF}, new float[]{0f, 0.38f, 0.62f, 1f},
+                android.graphics.Shader.TileMode.CLAMP));
+        cv.drawPath(outer, rim);
+        float k = 1f - 0.08f;
+        android.graphics.Matrix m2 = new android.graphics.Matrix();
+        m2.setScale(k, k, px / 2f, px / 2f);
+        Path inner = new Path();
+        outer.transform(m2, inner);
+        rim.setStrokeWidth(Math.max(1f, w * 0.5f));
+        rim.setShader(new android.graphics.LinearGradient(0, 0, px, px,
+                new int[]{0x50FFFFFF, 0x08FFFFFF, 0x08FFFFFF, 0x40FFFFFF}, new float[]{0f, 0.38f, 0.62f, 1f},
+                android.graphics.Shader.TileMode.CLAMP));
+        cv.drawPath(inner, rim);
+    }
+
     /** The double rim of a glass tile: bright at opposite corners, then a fainter line just inside it. */
     static void drawRims(Canvas cv, Path path, int px) {
         float w = Math.max(1.5f, px * 0.028f);
@@ -249,12 +295,12 @@ final class Icons {
         }
     };
 
-    private static Bitmap tileBase(Context c, int px, int sh) {
+    private static Bitmap tileBase(Context c, int px, int sh, boolean clear) {
         android.content.SharedPreferences tp = LPrefs.get(c);
         boolean tinted = tp.getBoolean(LPrefs.K_ICON_TINT_ON, false);
         int tc = tp.getInt(LPrefs.K_ICON_TINT, 0xFF2F6BFF) & 0xFFFFFF;
         int amt = LPrefs.clamp(tp.getInt(LPrefs.K_ICON_TINT_AMT, 45), 0, 100);
-        String key = px + "|" + sh + (tinted ? "|" + tc + "@" + amt : "");
+        String key = px + "|" + sh + (clear ? "|clear" : "") + (tinted ? "|" + tc + "@" + amt : "");
         Bitmap base = BASES.get(key);
         if (base != null) {
             return base;
@@ -265,7 +311,11 @@ final class Icons {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         cv.save();
         cv.clipPath(path);
-        frost(cv, px, path);
+        if (clear) {
+            frostClear(cv, px, path);
+        } else {
+            frost(cv, px, path);
+        }
         if (tinted) {
             p.setShader(new android.graphics.LinearGradient(0, 0, px, px,
                     new int[]{(Math.round(amt / 100f * 200) << 24) | tc, (Math.round(amt / 100f * 120) << 24) | tc},
@@ -273,17 +323,22 @@ final class Icons {
             cv.drawRect(0, 0, px, px, p);
         }
         cv.restore();
-        drawRims(cv, path, px);
+        if (clear) {
+            drawRimsClear(cv, path, px);
+        } else {
+            drawRims(cv, path, px);
+        }
         BASES.put(key, base);
         return base;
     }
 
     /** The glass tile with either a tinted glyph or a small coloured icon on it. */
-    private static Bitmap tile(Context c, int px, int shape, Drawable glyph, Bitmap colourIcon, boolean grey, boolean invert) {
+    private static Bitmap tile(Context c, int px, int shape, Drawable glyph, Bitmap colourIcon, boolean grey, boolean invert,
+                               boolean clear) {
         int sh = shape == 0 ? 3 : shape;
         Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(bmp);
-        cv.drawBitmap(tileBase(c, px, sh), 0, 0, null);
+        cv.drawBitmap(tileBase(c, px, sh, clear), 0, 0, null);
         Path path = shapePath(sh, px);
         // the glyph, with a faint shadow under it
         int o = Math.round(px * 0.25f);
@@ -293,7 +348,7 @@ final class Icons {
         cv.clipPath(path);      // nothing may spill outside the tile
         if (glyph != null) {
             glyph.setBounds(-o, -o + Math.round(px * 0.012f), px + o, px + o + Math.round(px * 0.012f));
-            glyph.setTint(0x33000000);
+            glyph.setTint(clear ? 0x22000000 : 0x33000000);
             glyph.draw(cv);
             glyph.setBounds(-o, -o, px + o, px + o);
             if (grey) {
@@ -309,9 +364,14 @@ final class Icons {
                 Paint gp = new Paint(Paint.ANTI_ALIAS_FLAG);
                 gp.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
                 gp.setShader(new android.graphics.LinearGradient(0, px * 0.2f, 0, px * 0.9f,
-                        0xFFFFFFFF, 0xFFD3E0EC, android.graphics.Shader.TileMode.CLAMP));
+                        0xFFFFFFFF, clear ? 0xFFE4EEF7 : 0xFFD3E0EC, android.graphics.Shader.TileMode.CLAMP));
                 lc.drawRect(0, 0, px, px, gp);
-                cv.drawBitmap(layer, 0, 0, null);
+                Paint lp = null;
+                if (clear) {
+                    lp = new Paint(Paint.ANTI_ALIAS_FLAG);
+                    lp.setAlpha(238);           // a little see-through, like glass
+                }
+                cv.drawBitmap(layer, 0, 0, lp);
                 layer.recycle();
             } else {
                 glyph.setTint(colour);
@@ -397,7 +457,7 @@ final class Icons {
             }
         }
         if (b == null && Skin.themedIcons(c, pack)) {
-            b = themed(c, cn, d, px, shape);      // null when the app has no monochrome icon: it keeps its own
+            b = themed(c, cn, d, px, shape, Skin.CLEAR_PACK.equals(pack));      // null when the app has no monochrome icon: it keeps its own
             if (b == null) {
                 b = fallbackTile(c, d, px, shape, pack);   // unless the person asked for one to be made
             }

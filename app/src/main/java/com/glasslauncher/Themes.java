@@ -124,10 +124,10 @@ final class Themes {
             e.putInt(LPrefs.K_ICON_GLYPH, 0);
             e.putBoolean(LPrefs.K_ICON_TINT_ON, false);
         } else {
-            if (Skin.GLASS_PACK.equals(cur.getString(LPrefs.K_PACK_HOME, ""))) {
+            if (Skin.ownPack(cur.getString(LPrefs.K_PACK_HOME, ""))) {
                 e.putString(LPrefs.K_PACK_HOME, "");
             }
-            if (Skin.GLASS_PACK.equals(cur.getString(LPrefs.K_PACK_DRAWER, ""))) {
+            if (Skin.ownPack(cur.getString(LPrefs.K_PACK_DRAWER, ""))) {
                 e.putString(LPrefs.K_PACK_DRAWER, "");
             }
         }

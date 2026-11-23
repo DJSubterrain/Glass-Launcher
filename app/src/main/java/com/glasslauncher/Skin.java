@@ -116,6 +116,13 @@ final class Skin {
 
     /** The id that stands for the launcher's own glass icons in the icon pack choice. */
     static final String GLASS_PACK = "glass:themed";
+    /** The launcher's own clearer, more see-through glass icons (like iOS 26's "Clear" look). */
+    static final String CLEAR_PACK = "glass:clear";
+
+    /** True for either of the launcher's own icon sets, which are drawn here and not read from an icon pack app. */
+    static boolean ownPack(String pack) {
+        return GLASS_PACK.equals(pack) || CLEAR_PACK.equals(pack);
+    }
 
     /** Themed icons everywhere that uses the system's icons. */
     static boolean themedIcons(Context c) {
@@ -127,7 +134,7 @@ final class Skin {
         if (Build.VERSION.SDK_INT < 33) {
             return false;
         }
-        if (GLASS_PACK.equals(pack)) {
+        if (ownPack(pack)) {
             return true;
         }
         return (pack == null || pack.isEmpty()) && themedIcons(c);

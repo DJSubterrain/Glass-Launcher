@@ -669,8 +669,8 @@ public class SettingsActivity extends Activity {
             if (sample.length() > 0) {
                 msg.append("\n\nFor example: ").append(sample);
             }
-            boolean realPack = (!home.isEmpty() && !Skin.GLASS_PACK.equals(home))
-                    || (!drawerPack.isEmpty() && !Skin.GLASS_PACK.equals(drawerPack));
+            boolean realPack = (!home.isEmpty() && !Skin.ownPack(home))
+                    || (!drawerPack.isEmpty() && !Skin.ownPack(drawerPack));
             if (usable > 0 && realPack) {
                 msg.append("\n\nAn icon pack is set, and its icons are used instead of themed ones.");
             }
@@ -1492,6 +1492,7 @@ public class SettingsActivity extends Activity {
         final Runnable paintIt = () -> {
             String cur = prefs.getString(key, "");
             String name = cur.isEmpty() ? "System icons" : Skin.GLASS_PACK.equals(cur) ? "Glass icons (themed)"
+                    : Skin.CLEAR_PACK.equals(cur) ? "iOS Clear icons"
                     : packs.containsKey(cur) ? packs.get(cur) : cur;
             b.setText(title + "\n" + name);
         };
@@ -1504,6 +1505,8 @@ public class SettingsActivity extends Activity {
             if (Build.VERSION.SDK_INT >= 33) {
                 ids.add(Skin.GLASS_PACK);
                 names.add("Glass icons (themed)");
+                ids.add(Skin.CLEAR_PACK);
+                names.add("iOS Clear icons");
             }
             for (Map.Entry<String, String> e : packs.entrySet()) {
                 ids.add(e.getKey());
