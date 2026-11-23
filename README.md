@@ -43,3 +43,12 @@ Gesture options, backup and restore, widget resizing, landscape, restoring widge
 - App drawer folders (like Nova): shown at the top of the Apps list, tap to open a dark panel. New categories can be a tab or a folder;
   a Nova import brings its drawer folders over as folders.
 - Nova import marks each widget with a tap-to-choose marker (named after the widget) at its old position and size.
+
+## 0.5.0
+- Widgets: hold one and let go without moving to get Resize / Edit widget / Remove. Resize shows a frame with dots to drag
+  (whole cells, only into free space); tap outside or press back to finish. Widget markers can be resized the same way.
+- An icon pack icon that comes out see-through now falls back to the app's own icon (and then Android's default icon).
+- Drawer: the most used apps are always the first row, then folders, then the rest (apps inside folders count too).
+- Drawer swipes: icons are prepared in the background and four pages ahead, so the first swipe to a page is smooth.
+- Dragging: a big widget's ghost is shown smaller, a failed drop always says "No room there", and a drag that somehow
+  never ended is cancelled by the next touch or when the launcher is left.

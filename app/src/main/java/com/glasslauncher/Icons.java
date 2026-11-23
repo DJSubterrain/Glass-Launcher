@@ -37,16 +37,44 @@ final class Icons {
         }
         IconPack ip = IconPack.get(c, pack);
         if (ip != null) {
-            b = ip.icon(cn, px);
-            if (b == null) {
-                b = ip.fallback(d, px);
+            try {
+                b = ip.icon(cn, px);
+                if (b == null || blank(b)) {
+                    b = ip.fallback(d, px);
+                }
+            } catch (RuntimeException e) {
+                b = null;
+            }
+            if (b != null && blank(b)) {
+                b = null;     // the pack gave nothing visible: use the app's own icon
             }
         }
         if (b == null) {
             b = render(d, px, shape);
+            if (blank(b)) {
+                b = render(c.getPackageManager().getDefaultActivityIcon(), px, shape);
+            }
         }
         CACHE.put(key, b);
         return b;
+    }
+
+    /** True if almost nothing in the bitmap can be seen (fully see-through). */
+    static boolean blank(Bitmap b) {
+        int w = b.getWidth();
+        int h = b.getHeight();
+        int seen = 0;
+        int step = Math.max(1, Math.min(w, h) / 24);
+        int total = 0;
+        for (int y = 0; y < h; y += step) {
+            for (int x = 0; x < w; x += step) {
+                total++;
+                if ((b.getPixel(x, y) >>> 24) > 30) {
+                    seen++;
+                }
+            }
+        }
+        return total > 0 && seen * 100 < total;     // under 1% of sampled points visible
     }
 
     /** The icon's outline for a shape, filling a square of the given size. */

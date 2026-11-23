@@ -43,6 +43,9 @@ import java.util.List;
 public class HomeActivity extends Activity {
     private static final int REQ_BIND = 41;
     private static final int REQ_CONFIGURE = 42;
+    private static final int REQ_RECONFIGURE = 43;
+    private ResizeOverlay resizer;
+    private Item resizing;
     private static final int HOST_ID = 2026;
 
     /** What is being dragged right now. */
@@ -326,6 +329,9 @@ public class HomeActivity extends Activity {
 
     @Override
     protected void onStop() {
+        if (drag != null) {
+            cancelDrag();
+        }
         try {
             host.stopListening();
         } catch (RuntimeException ignored) {
@@ -363,7 +369,10 @@ public class HomeActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (drag != null) {
+        if (resizer != null) {
+            int[] c = resizer.current();
+            finishResize(c[0], c[1], c[2], c[3]);
+        } else if (drag != null) {
             cancelDrag();
         } else if (editMode) {
             exitEditMode();
@@ -631,6 +640,12 @@ public class HomeActivity extends Activity {
             }
             AppWidgetHostView hv = host.createView(this, it.widgetId, info);
             hv.setTag(it);
+            float cw = getResources().getDisplayMetrics().widthPixels / (float) look.cols / density;
+            float ch = (ws.getHeight() > 0 ? ws.getHeight() : getResources().getDisplayMetrics().heightPixels * 0.7f)
+                    / (float) look.rows / density;
+            int wdp = Math.round(cw * it.spanX);
+            int hdp = Math.round(ch * it.spanY);
+            hv.updateAppWidgetSize(null, wdp, hdp, wdp, hdp);
             return hv;
         }
         if (it.isPlaceholder()) {
@@ -668,6 +683,73 @@ public class HomeActivity extends Activity {
             return;
         }
         dots.set(ws.getPageCount(), ws.getScrollX() / (float) ws.getWidth());
+    }
+
+    private void showWidgetMenu(final Item it) {
+        final List<String> labels = new ArrayList<>();
+        labels.add("Resize");
+        AppWidgetProviderInfo info = it.isWidget() ? widgetMgr.getAppWidgetInfo(it.widgetId) : null;
+        final boolean canEdit = info != null && info.configure != null;
+        if (canEdit) {
+            labels.add("Edit widget");
+        }
+        labels.add("Remove");
+        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle(it.isWidget() ? "Widget" : it.name)
+                .setItems(labels.toArray(new String[0]), (d, which) -> {
+                    String choice = labels.get(which);
+                    if (choice.equals("Resize")) {
+                        startResize(it);
+                    } else if (choice.equals("Edit widget")) {
+                        try {
+                            host.startAppWidgetConfigureActivityForResult(this, it.widgetId, 0, REQ_RECONFIGURE, null);
+                        } catch (RuntimeException e) {
+                            Toast.makeText(this, "That widget has no settings to open.", Toast.LENGTH_SHORT).show();
+                        }
+                    } else {
+                        removeItem(it);
+                    }
+                }).show();
+    }
+
+    private void startResize(final Item it) {
+        if (it.page < 0 || it.page >= ws.getPageCount() || resizer != null) {
+            return;
+        }
+        final CellLayout layout = (CellLayout) ws.pageView(it.page);
+        resizing = it;
+        resizer = new ResizeOverlay(this, layout, it, new ResizeOverlay.Host() {
+            @Override
+            public boolean fits(int x, int y, int sx, int sy) {
+                return Store.fits(items, Item.HOME, it.page, x, y, sx, sy, layout.cols, layout.rows, it);
+            }
+
+            @Override
+            public void done(int x, int y, int sx, int sy) {
+                finishResize(x, y, sx, sy);
+            }
+        });
+        root.addView(resizer, new FrameLayout.LayoutParams(-1, -1));
+        Toast.makeText(this, "Drag the dots to resize. Tap outside to finish.", Toast.LENGTH_SHORT).show();
+    }
+
+    private void finishResize(int x, int y, int sx, int sy) {
+        if (resizer == null) {
+            return;
+        }
+        root.removeView(resizer);
+        resizer = null;
+        Item it = resizing;
+        resizing = null;
+        if (it != null && items.contains(it)) {
+            it.x = x;
+            it.y = y;
+            it.spanX = sx;
+            it.spanY = sy;
+            Store.save(this, items);
+            restorePage = it.page;
+            rebuild();
+        }
     }
 
     private View placeholderView(final Item it) {
@@ -1135,6 +1217,10 @@ public class HomeActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int result, Intent data) {
         super.onActivityResult(req, result, data);
+        if (req == REQ_RECONFIGURE) {
+            rebuild();
+            return;
+        }
         if (req == REQ_BIND || req == REQ_CONFIGURE) {
             int id = pendingWidgetId;
             pendingWidgetId = -1;
@@ -1245,11 +1331,18 @@ public class HomeActivity extends Activity {
         d.ghost = new ImageView(this);
         d.ghost.setImageBitmap(picture);
         d.ghost.setAlpha(0.9f);
+        d.ghost.setTag("ghost");
         d.ghost.setScaleType(ImageView.ScaleType.FIT_CENTER);
         boolean big = it.isWidget() || it.isPlaceholder();
         int w = big ? picture.getWidth() : Math.round(picture.getWidth() * 1.15f);
         int h = big ? picture.getHeight() : Math.round(picture.getHeight() * 1.15f);
         root.addView(d.ghost, new FrameLayout.LayoutParams(w, h));
+        int sw0 = getResources().getDisplayMetrics().widthPixels;
+        if (big && w > sw0 * 0.5f) {
+            float sc = sw0 * 0.5f / w;     // a big widget is shown smaller so the page underneath stays visible
+            d.ghost.setScaleX(sc);
+            d.ghost.setScaleY(sc);
+        }
         drag = d;
         performHaptic();
         moveGhost();
@@ -1289,6 +1382,9 @@ public class HomeActivity extends Activity {
     public boolean dispatchTouchEvent(MotionEvent ev) {
         rawX = ev.getRawX();
         rawY = ev.getRawY();
+        if (drag != null && ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            cancelDrag();     // a drag that never got its finger-up must not trap the screen
+        }
         if (drag == null) {
             if (!drawerOpen && !editMode && twoFingers(ev)) {
                 return true;
@@ -1484,10 +1580,16 @@ public class HomeActivity extends Activity {
         return new int[]{container, page, f[0], f[1]};
     }
 
-    private void endDragVisuals() {
-        if (drag != null && drag.ghost != null) {
-            root.removeView(drag.ghost);
+    private void removeStrayGhosts() {
+        for (int i = root.getChildCount() - 1; i >= 0; i--) {
+            if ("ghost".equals(root.getChildAt(i).getTag())) {
+                root.removeViewAt(i);
+            }
         }
+    }
+
+    private void endDragVisuals() {
+        removeStrayGhosts();
         dropBar.setVisibility(View.GONE);
         for (int i = 0; i < ws.getPageCount(); i++) {
             ((CellLayout) ws.pageView(i)).clearHighlight();
@@ -1516,6 +1618,14 @@ public class HomeActivity extends Activity {
             endDragVisuals();
             drag = null;
             showAppMenu(new AppInfo(Catalog.labelOf(this, it.pkg, it.cls), new ComponentName(it.pkg, it.cls)));
+            return;
+        }
+        if (!d.fromDrawer && !d.isNew && (it.isWidget() || it.isPlaceholder())
+                && Math.hypot(rawX - d.startX, rawY - d.startY) <= 12 * density) {
+            endDragVisuals();
+            drag = null;
+            rebuild();
+            showWidgetMenu(it);
             return;
         }
         if (!d.isNew && over(dropRemove, rawX, rawY)) {
@@ -1548,9 +1658,7 @@ public class HomeActivity extends Activity {
         endDragVisuals();
         drag = null;
         if (spot == null) {
-            if (d.isNew) {
-                Toast.makeText(this, "No room there.", Toast.LENGTH_SHORT).show();
-            }
+            Toast.makeText(this, "No room there.", Toast.LENGTH_SHORT).show();
             rebuild();
             return;
         }

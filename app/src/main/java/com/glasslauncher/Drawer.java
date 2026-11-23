@@ -338,7 +338,7 @@ final class Drawer extends LinearLayout {
         int cols = look.drawerCols;
         int rows = look.drawerRows;
         List<AppInfo> apps = listForTab();
-        List<AppInfo> pinned = tab == null && look.pinned ? Usage.top(getContext(), apps, cols) : new ArrayList<>();
+        List<AppInfo> pinned = tab == null && look.pinned ? Usage.top(getContext(), all, cols) : new ArrayList<>();
         List<Object> list = new ArrayList<>();
         if (tab == null) {
             for (String f : cats.folderList()) {
@@ -384,11 +384,12 @@ final class Drawer extends LinearLayout {
         pager.setPageNow(Math.min(keep, page - 1));
         fillAround(pager.getCurrentPage());
         updateDots();
+        warmIcons(list, px);
     }
 
     /** Icons are only made for the page on screen and its neighbours, which keeps the drawer quick to open. */
     private void fillAround(int p) {
-        for (int i = Math.max(0, p - 1); i <= Math.min(pager.getPageCount() - 1, p + 1); i++) {
+        for (int i = Math.max(0, p - 1); i <= Math.min(pager.getPageCount() - 1, p + 2); i++) {
             if (i < filled.size() && !filled.get(i)) {
                 filled.set(i, true);
                 CellLayout cl = (CellLayout) pager.pageView(i);
@@ -399,6 +400,36 @@ final class Drawer extends LinearLayout {
                 }
             }
         }
+    }
+
+    private int warmGeneration;
+
+    /**
+     * Makes every icon of the list on a background thread, so that when a page first comes into view its icons
+     * are already in the cache and the swipe does not have to wait for them.
+     */
+    private void warmIcons(final List<Object> list, final int px) {
+        final int gen = ++warmGeneration;
+        final Context c = getContext().getApplicationContext();
+        final int shape = look.shape;
+        final String pack = look.packDrawer;
+        final List<Object> copy = new ArrayList<>(list);
+        Thread t = new Thread(() -> {
+            for (Object o : copy) {
+                if (gen != warmGeneration) {
+                    return;
+                }
+                if (o instanceof AppInfo) {
+                    try {
+                        Icons.get(c, ((AppInfo) o).cn, px, shape, pack);
+                    } catch (RuntimeException ignored) {
+                        // that icon is made on demand instead
+                    }
+                }
+            }
+        }, "icon-warm");
+        t.setPriority(Thread.MIN_PRIORITY);
+        t.start();
     }
 
     private List<AppInfo> membersOf(String folder) {

@@ -168,7 +168,14 @@ final class IconPack {
             name = map.get(cn.getPackageName() + "/" + cn.getClassName());
         }
         Drawable d = drawable(name);
-        return d == null ? null : draw(d, px);
+        if (d == null) {
+            return null;
+        }
+        try {
+            return draw(d, px);
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     /** The app's own icon dressed in the pack's back, mask and overlay, or null if the pack has none. */
