@@ -166,3 +166,7 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
   presets or any colour), a picture shape picker (Original, Circle, Squircle, Rounded, Square) and "Glass finish on icons".
 - Settings screen restyled: gradient background and glass cards with a background colour, tint and opacity of their own
   (Look & feel > Settings screen); accent-coloured headings, sliders and switches.
+
+## 0.12.1
+- App drawer: icons and names are now centred in their cell instead of sitting at its top, so the pinned (most used) row is no longer
+  tight against the line under the tabs, and the spacing above the first row, between rows and around the divider is even.

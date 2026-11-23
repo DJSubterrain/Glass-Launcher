@@ -474,6 +474,7 @@ final class Drawer extends LinearLayout {
         Bitmap bmp = FolderUi.icon(getContext(), keys, px, look.shape, look.packDrawer);
         final IconView v = new IconView(getContext(), look.labelsDrawer, look.labelSpDrawer, look.boldDrawer,
                 look.labelCol, name, bmp, px);
+        v.setGravity(Gravity.CENTER);          // centred in its cell, so the spacing above the first row matches the rest
         v.setOnClickListener(x -> showFolder(name, v));
         v.setOnLongClickListener(x -> {
             categoryMenu(name);
@@ -610,6 +611,7 @@ final class Drawer extends LinearLayout {
         Bitmap bmp = Icons.get(getContext(), a.cn, px, look.shape, look.packDrawer);
         final IconView v = new IconView(getContext(), look.labelsDrawer, look.labelSpDrawer, look.boldDrawer,
                 look.labelCol, a.label, bmp, px);
+        v.setGravity(Gravity.CENTER);
         v.setOnClickListener(x -> listener.onLaunch(a, v));
         v.setOnLongClickListener(x -> {
             listener.onPickUp(a, bmp);
