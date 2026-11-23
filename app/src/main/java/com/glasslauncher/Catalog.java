@@ -15,15 +15,32 @@ import java.util.Locale;
 final class Catalog {
     private Catalog() { }
 
+    /** App labels as the system gave them: reading each from its package is the slow part of loading the list. */
+    private static final java.util.Map<String, String> LABELS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Forget the remembered labels (an app was installed, updated or removed). */
+    static void invalidate() {
+        LABELS.clear();
+    }
+
     static List<AppInfo> load(Context c) {
         PackageManager pm = c.getPackageManager();
         Intent main = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
         List<AppInfo> out = new ArrayList<>();
         for (ResolveInfo r : pm.queryIntentActivities(main, 0)) {
             ComponentName cn = new ComponentName(r.activityInfo.packageName, r.activityInfo.name);
-            CharSequence label = r.loadLabel(pm);
             String custom = Tweaks.name(c, cn);
-            out.add(new AppInfo(custom != null ? custom : label == null ? cn.getPackageName() : label.toString(), cn));
+            String name = custom;
+            if (name == null) {
+                String key = cn.flattenToShortString();
+                name = LABELS.get(key);
+                if (name == null) {
+                    CharSequence label = r.loadLabel(pm);
+                    name = label == null ? cn.getPackageName() : label.toString();
+                    LABELS.put(key, name);
+                }
+            }
+            out.add(new AppInfo(name, cn));
         }
         Collections.sort(out, (a, b) -> a.lower.compareTo(b.lower));
         return out;

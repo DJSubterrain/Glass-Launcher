@@ -173,6 +173,7 @@ public class HomeActivity extends Activity {
     /** Reads the app list on a background thread, then redraws once on the main thread. */
     private final Runnable packagesChanged = () -> {
         final Context app = getApplicationContext();
+        Catalog.invalidate();
         new Thread(() -> {
             final List<AppInfo> fresh = Catalog.load(app);
             handler.post(() -> {

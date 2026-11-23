@@ -105,13 +105,14 @@ final class Icons {
         if (mode >= 2 && d instanceof AdaptiveIconDrawable) {
             Drawable fg = ((AdaptiveIconDrawable) d).getForeground();
             if (fg != null) {
-                float cov = coverage(fg);
+                float[] st = sample(fg);        // [coverage, dark?] from one drawing
+                float cov = st[0];
                 if (mode == 2 && cov > 0.04f && cov < 0.70f) {
                     return tile(c, px, shape, fg.mutate(), null, false, false);
                 }
                 if (mode == 3 && cov > 0.04f && cov < 0.85f) {
                     // the logo itself, in shades of grey (colours flipped first if it is mostly dark)
-                    return tile(c, px, shape, fg.mutate(), null, true, isDark(fg));
+                    return tile(c, px, shape, fg.mutate(), null, true, st[1] > 0f);
                 }
             }
         }
@@ -119,16 +120,24 @@ final class Icons {
         return tile(c, px, shape, null, small, mode == 3, mode == 3 && isDark(small));
     }
 
-    /** True when most of what an icon draws is dark, so it would vanish as dark grey on glass. */
-    private static boolean isDark(Drawable fg) {
+    /** One drawing of an icon layer, measured twice: how much of it is drawn on, and whether it is mostly dark. */
+    private static float[] sample(Drawable fg) {
         int n = 48;
         Bitmap b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);
-        fg.setBounds(-n / 4, -n / 4, n + n / 4, n + n / 4);
+        fg.setBounds(-n / 4, -n / 4, n + n / 4, n + n / 4);   // the visible part of a layer is its middle two thirds
         fg.draw(cv);
-        boolean dark = isDark(b);
+        int on = 0;
+        for (int y = 0; y < n; y++) {
+            for (int x = 0; x < n; x++) {
+                if ((b.getPixel(x, y) >>> 24) > 48) {
+                    on++;
+                }
+            }
+        }
+        float[] out = {on / (float) (n * n), isDark(b) ? 1f : 0f};
         b.recycle();
-        return dark;
+        return out;
     }
 
     private static boolean isDark(Bitmap b) {
@@ -179,21 +188,7 @@ final class Icons {
 
     /** The share (0 to 1) of an adaptive icon's visible foreground that is drawn on: small for a logo, 1 for a solid block. */
     private static float coverage(Drawable fg) {
-        int n = 48;
-        Bitmap b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888);
-        Canvas cv = new Canvas(b);
-        fg.setBounds(-n / 4, -n / 4, n + n / 4, n + n / 4);   // the visible part of a layer is its middle two thirds
-        fg.draw(cv);
-        int on = 0;
-        for (int y = 0; y < n; y++) {
-            for (int x = 0; x < n; x++) {
-                if ((b.getPixel(x, y) >>> 24) > 48) {
-                    on++;
-                }
-            }
-        }
-        b.recycle();
-        return on / (float) (n * n);
+        return sample(fg)[0];
     }
 
     /** The frosted body of a glass tile (call with the canvas clipped to the tile's outline). */
@@ -246,30 +241,50 @@ final class Icons {
         cv.drawPath(inner, rim);
     }
 
+    /** The empty frosted tile (body, tint and rims) is the same for every icon, so it is made once per size and look. */
+    private static final LruCache<String, Bitmap> BASES = new LruCache<String, Bitmap>(8 * 1024 * 1024) {
+        @Override
+        protected int sizeOf(String key, Bitmap b) {
+            return b.getByteCount();
+        }
+    };
+
+    private static Bitmap tileBase(Context c, int px, int sh) {
+        android.content.SharedPreferences tp = LPrefs.get(c);
+        boolean tinted = tp.getBoolean(LPrefs.K_ICON_TINT_ON, false);
+        int tc = tp.getInt(LPrefs.K_ICON_TINT, 0xFF2F6BFF) & 0xFFFFFF;
+        int amt = LPrefs.clamp(tp.getInt(LPrefs.K_ICON_TINT_AMT, 45), 0, 100);
+        String key = px + "|" + sh + (tinted ? "|" + tc + "@" + amt : "");
+        Bitmap base = BASES.get(key);
+        if (base != null) {
+            return base;
+        }
+        base = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(base);
+        Path path = shapePath(sh, px);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        cv.save();
+        cv.clipPath(path);
+        frost(cv, px, path);
+        if (tinted) {
+            p.setShader(new android.graphics.LinearGradient(0, 0, px, px,
+                    new int[]{(Math.round(amt / 100f * 200) << 24) | tc, (Math.round(amt / 100f * 120) << 24) | tc},
+                    null, android.graphics.Shader.TileMode.CLAMP));
+            cv.drawRect(0, 0, px, px, p);
+        }
+        cv.restore();
+        drawRims(cv, path, px);
+        BASES.put(key, base);
+        return base;
+    }
+
     /** The glass tile with either a tinted glyph or a small coloured icon on it. */
     private static Bitmap tile(Context c, int px, int shape, Drawable glyph, Bitmap colourIcon, boolean grey, boolean invert) {
         int sh = shape == 0 ? 3 : shape;
         Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(bmp);
+        cv.drawBitmap(tileBase(c, px, sh), 0, 0, null);
         Path path = shapePath(sh, px);
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        // the body: frosted, with soft diffused light so it reads as blurred glass
-        cv.save();
-        cv.clipPath(path);
-        frost(cv, px, path);
-        // an optional colour through the glass: strongest at the top left, fading across the tile
-        android.content.SharedPreferences tp = LPrefs.get(c);
-        if (tp.getBoolean(LPrefs.K_ICON_TINT_ON, false)) {
-            int tc = tp.getInt(LPrefs.K_ICON_TINT, 0xFF2F6BFF) & 0xFFFFFF;
-            float amt = LPrefs.clamp(tp.getInt(LPrefs.K_ICON_TINT_AMT, 45), 0, 100) / 100f;
-            p.setShader(new android.graphics.LinearGradient(0, 0, px, px,
-                    new int[]{(Math.round(amt * 200) << 24) | tc, (Math.round(amt * 120) << 24) | tc},
-                    null, android.graphics.Shader.TileMode.CLAMP));
-            cv.drawRect(0, 0, px, px, p);
-            p.setShader(null);
-        }
-        cv.restore();
-        drawRims(cv, path, px);
         // the glyph, with a faint shadow under it
         int o = Math.round(px * 0.25f);
         int mode = LPrefs.get(c).getInt(LPrefs.K_ICON_GLYPH, 0);

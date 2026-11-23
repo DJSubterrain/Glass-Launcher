@@ -258,3 +258,9 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.15.3
 - Glass icons: a symbol can no longer spill outside its tile (Sygic, Translate), and an app whose single-colour icon is just a
   solid block (Snap Setup, TAG Heuer Carrera) now gets the greyscale fallback instead of a blank square.
+
+## 0.16.0
+- Faster glass icons: the frosted body of a tile (frost, tint and rims) is drawn once per size and reused by every icon, and an icon
+  layer is measured with one drawing instead of two or three.
+- Faster start-up and settings changes: app names are remembered between reloads of the app list (only re-read when an app is
+  installed, updated or removed), so changing a setting no longer re-reads every app's name from its package.
