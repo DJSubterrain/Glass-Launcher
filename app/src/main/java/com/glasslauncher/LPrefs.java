@@ -82,6 +82,7 @@ final class LPrefs {
     static final String K_ICON_TINT_ON = "icon_tint_on";
     static final String K_ICON_TINT = "icon_tint";
     static final String K_ICON_TINT_AMT = "icon_tint_amount";
+    static final String K_ICON_FALLBACK = "icon_fallback";
     static final String K_NOTIF_DOTS = "notif_dots";
     static final String K_PAGE_FX = "page_effect";
     static final String K_ICON_SWIPE = "icon_swipe_up";
@@ -94,6 +95,8 @@ final class LPrefs {
     static final String[] DARK_MODES = {"Off", "On", "Follow the system", "On a schedule"};
     static final String[] PAGE_FX = {"Slide (plain)", "Fade", "Zoom out", "Cube", "Tilt"};
     static final String[] DRAWER_SORTS = {"A to Z", "Z to A", "Newest installs first", "Most used first"};
+    static final String[] FALLBACKS = {"Keep their own icon", "Their own icon on a glass tile",
+            "A silhouette of their icon on a glass tile"};
     static final String[] GLYPH_COLOURS = {"White", "Accent colour", "Dark"};
 
     static final String[] DOCK_STYLES = {"No background", "Glass bar", "Glass sheet rising from the bottom"};

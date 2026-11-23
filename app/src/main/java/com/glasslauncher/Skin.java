@@ -129,7 +129,12 @@ final class Skin {
             tint = "|c" + Integer.toHexString(p(c).getInt(LPrefs.K_ICON_TINT, 0xFF2F6BFF))
                     + "@" + p(c).getInt(LPrefs.K_ICON_TINT_AMT, 45);
         }
-        return "|t" + g + (g == 1 ? Integer.toHexString(accent(c)) : "") + tint;
+        return "|f" + themedFallback(c) + "|t" + g + (g == 1 ? Integer.toHexString(accent(c)) : "") + tint;
+    }
+
+    /** What to do with an app that has no single-colour icon: 0 keep it, 1 small icon on glass, 2 silhouette on glass. */
+    static int themedFallback(Context c) {
+        return themedIcons(c) ? LPrefs.clamp(p(c).getInt(LPrefs.K_ICON_FALLBACK, 0), 0, 2) : 0;
     }
 
     static boolean glassIcons(Context c) {

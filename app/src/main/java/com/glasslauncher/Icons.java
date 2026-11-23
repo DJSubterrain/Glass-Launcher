@@ -86,7 +86,49 @@ final class Icons {
         if (mono == null) {
             return null;
         }
-        mono = mono.mutate();
+        return tile(c, px, shape, mono.mutate(), null);
+    }
+
+    /**
+     * For an app with no single-colour icon, if the person asked for one to be made: either a white silhouette of its
+     * icon's foreground, or its own icon shrunk onto the glass tile. Null when the setting is off.
+     */
+    private static Bitmap fallbackTile(Context c, Drawable d, int px, int shape) {
+        int mode = Skin.themedFallback(c);
+        if (mode == 0) {
+            return null;
+        }
+        if (mode == 2 && d instanceof AdaptiveIconDrawable) {
+            Drawable fg = ((AdaptiveIconDrawable) d).getForeground();
+            if (fg != null && silhouetteOk(fg)) {
+                return tile(c, px, shape, fg.mutate(), null);
+            }
+        }
+        Bitmap small = render(d, Math.round(px * 0.64f), shape == 0 ? 3 : shape);
+        return tile(c, px, shape, null, small);
+    }
+
+    /** True when the foreground layer is a logo (some of it, but not a solid block) that makes a readable silhouette. */
+    private static boolean silhouetteOk(Drawable fg) {
+        int n = 48;
+        Bitmap b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(b);
+        fg.setBounds(-n / 4, -n / 4, n + n / 4, n + n / 4);   // the visible part of a layer is its middle two thirds
+        fg.draw(cv);
+        int on = 0;
+        for (int y = 0; y < n; y++) {
+            for (int x = 0; x < n; x++) {
+                if ((b.getPixel(x, y) >>> 24) > 48) {
+                    on++;
+                }
+            }
+        }
+        b.recycle();
+        return on > n * n * 0.04 && on < n * n * 0.70;
+    }
+
+    /** The glass tile with either a tinted glyph or a small coloured icon on it. */
+    private static Bitmap tile(Context c, int px, int shape, Drawable glyph, Bitmap colourIcon) {
         int sh = shape == 0 ? 3 : shape;
         Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(bmp);
@@ -147,12 +189,18 @@ final class Icons {
         int o = Math.round(px * 0.25f);
         int mode = LPrefs.get(c).getInt(LPrefs.K_ICON_GLYPH, 0);
         int colour = mode == 1 ? Skin.accent(c) : mode == 2 ? 0xFF1B1E26 : 0xFFFFFFFF;
-        mono.setBounds(-o, -o + Math.round(px * 0.012f), px + o, px + o + Math.round(px * 0.012f));
-        mono.setTint(0x33000000);
-        mono.draw(cv);
-        mono.setBounds(-o, -o, px + o, px + o);
-        mono.setTint(colour);
-        mono.draw(cv);
+        if (glyph != null) {
+            glyph.setBounds(-o, -o + Math.round(px * 0.012f), px + o, px + o + Math.round(px * 0.012f));
+            glyph.setTint(0x33000000);
+            glyph.draw(cv);
+            glyph.setBounds(-o, -o, px + o, px + o);
+            glyph.setTint(colour);
+            glyph.draw(cv);
+        }
+        if (colourIcon != null) {
+            float off = (px - colourIcon.getWidth()) / 2f;
+            cv.drawBitmap(colourIcon, off, off, null);
+        }
         return bmp;
     }
 
@@ -223,6 +271,9 @@ final class Icons {
         }
         if (b == null && Skin.themedIcons(c)) {
             b = themed(c, cn, d, px, shape);      // null when the app has no monochrome icon: it keeps its own
+            if (b == null) {
+                b = fallbackTile(c, d, px, shape);   // unless the person asked for one to be made
+            }
         }
         if (b == null) {
             b = render(d, px, shape);

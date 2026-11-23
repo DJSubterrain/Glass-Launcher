@@ -590,6 +590,10 @@ public class SettingsActivity extends Activity {
             note("Draws apps that have a single-colour icon as a clear glass tile with a light rim and the symbol on it. "
                     + "The symbol colour is chosen above. Apps without a single-colour icon keep their normal icon, and an icon "
                     + "pack's icons are left alone.");
+            note("Apps that have no single-colour icon:");
+            spinner(LPrefs.FALLBACKS, LPrefs.K_ICON_FALLBACK, 0);
+            note("A silhouette works well for logos on a plain background; where an icon can't be reduced to a clean shape "
+                    + "(a photo or a solid square) it falls back to the small icon on glass.");
             button("Check which apps have themed icons", v -> checkThemed());
         } else {
             note("Themed glass icons need Android 13 or later.");
