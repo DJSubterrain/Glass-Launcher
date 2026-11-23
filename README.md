@@ -154,3 +154,15 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
   the hex code in a box, and glass Copy / Paste buttons. Paste accepts #RRGGBB, RRGGBB, #RGB and #AARRGGBB.
 - Backups include every setting, including the new ones, the recent widget list, hidden apps, renamed apps and icon choices, and now
   also pictures chosen as app icons (stored inside the backup file).
+
+## 0.12.0
+- Folders redrawn like an app library: a large frosted glass tile with a soft shadow and a bright rim, four big icons inside (with
+  more than four apps, the last slot holds a small cluster of the next ones). Open folders sit on a rounded glass panel with a bold
+  title.
+- Themes (Settings > Themes): Liquid Glass, Classic, Frosted, Dark Glass and Aurora. A theme sets glass colours and opacity, dark
+  mode, accent colour, button style, icon shape, icon glass finish and the settings screen's own colours. Layout, icons and gestures
+  are untouched.
+- Look & feel: Dark mode (deeper glass on folders, buttons, panels, dock, drawer, tray and settings), Accent colour (five gradient
+  presets or any colour), a picture shape picker (Original, Circle, Squircle, Rounded, Square) and "Glass finish on icons".
+- Settings screen restyled: gradient background and glass cards with a background colour, tint and opacity of their own
+  (Look & feel > Settings screen); accent-coloured headings, sliders and switches.

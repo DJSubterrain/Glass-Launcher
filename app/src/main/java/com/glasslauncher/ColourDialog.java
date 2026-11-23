@@ -148,7 +148,7 @@ final class ColourDialog {
 
         final Dialog dlg = new Dialog(c, android.R.style.Theme_Material_Dialog_NoActionBar);
         Window win = dlg.getWindow();
-        win.setBackgroundDrawable(new GlassDrawable(0xFF12141A, 97, 28 * density, false, density));
+        win.setBackgroundDrawable(Skin.panel(c, density, 28 * density));
         win.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
 
         final LinearLayout box = new LinearLayout(c);

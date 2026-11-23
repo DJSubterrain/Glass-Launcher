@@ -523,7 +523,7 @@ final class Drawer extends LinearLayout {
         }
         android.widget.ScrollView sv = new android.widget.ScrollView(c);
         sv.addView(grid);
-        sv.setBackground(new GlassDrawable(0xFF000000, 88, 22 * d, false, d));
+        sv.setBackground(Skin.folderPanel(c, d, 30 * d));
         int width = Math.round(sw * 0.94f);
         int maxH = Math.round(sh * 0.5f);
         sv.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.UNSPECIFIED);
@@ -641,7 +641,7 @@ final class Drawer extends LinearLayout {
         root.setOnClickListener(v -> dlg.dismiss());
         final LinearLayout panel = new LinearLayout(c);
         panel.setOrientation(VERTICAL);
-        panel.setBackground(new GlassDrawable(0xFF12141A, 92, 28 * d, false, d));
+        panel.setBackground(Skin.panel(c, d, 28 * d));
         panel.setPadding(pad, pad, pad, pad / 2);
         panel.setClickable(true);
         FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(-1, -1);
@@ -717,7 +717,7 @@ final class Drawer extends LinearLayout {
         empty.addView(none);
         final TextView store = new TextView(c);
         store.setTextSize(15);
-        store.setTextColor(0xFF8AB4F8);
+        store.setTextColor(Skin.accent(c));
         store.setGravity(Gravity.CENTER);
         store.setPadding(Math.round(20 * d), Math.round(14 * d), Math.round(20 * d), Math.round(14 * d));
         store.setBackground(ripple(24));
@@ -839,7 +839,7 @@ final class Drawer extends LinearLayout {
         root.setOnClickListener(v -> dlg.dismiss());
         final LinearLayout panel = new LinearLayout(c);
         panel.setOrientation(VERTICAL);
-        panel.setBackground(new GlassDrawable(0xFF12141A, 92, 28 * d, false, d));
+        panel.setBackground(Skin.panel(c, d, 28 * d));
         panel.setPadding(pad, pad, pad, pad / 2);
         panel.setClickable(true);
         FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(-1, -1);
@@ -987,7 +987,7 @@ final class Drawer extends LinearLayout {
             int at = q.isEmpty() ? -1 : label.toLowerCase().indexOf(q);
             if (at >= 0) {
                 sp.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), at, at + q.length(), 0);
-                sp.setSpan(new android.text.style.ForegroundColorSpan(0xFF8AB4F8), at, at + q.length(), 0);
+                sp.setSpan(new android.text.style.ForegroundColorSpan(Skin.accent(getContext())), at, at + q.length(), 0);
             }
             return sp;
         }

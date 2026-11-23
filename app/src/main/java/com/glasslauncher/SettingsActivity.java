@@ -38,7 +38,9 @@ public class SettingsActivity extends Activity {
     private static final String EXTRA_PAGE = "page";
 
     private SharedPreferences prefs;
-    private LinearLayout page;
+    private LinearLayout rootPage;     // everything on the screen
+    private LinearLayout card;         // the glass card that the current section's controls go into
+    private boolean main;              // the first screen puts each row on its own card
     private float density;
     private String section;
 
@@ -49,12 +51,15 @@ public class SettingsActivity extends Activity {
         prefs = LPrefs.get(this);
         section = getIntent().getStringExtra(EXTRA_PAGE);
 
+        applyWindow();
         ScrollView sv = new ScrollView(this);
-        page = new LinearLayout(this);
-        page.setOrientation(LinearLayout.VERTICAL);
-        page.setPadding(dp(20), dp(8), dp(20), dp(40));
-        sv.addView(page);
+        sv.setVerticalScrollBarEnabled(false);
+        rootPage = new LinearLayout(this);
+        rootPage.setOrientation(LinearLayout.VERTICAL);
+        rootPage.setPadding(dp(16), dp(8), dp(16), dp(40));
+        sv.addView(rootPage);
         setContentView(sv);
+        main = section == null;
 
         if (section == null) {
             setTitle("Glass Launcher");
@@ -67,6 +72,10 @@ public class SettingsActivity extends Activity {
                 case "home":
                     setTitle("Home screen");
                     buildHome();
+                    break;
+                case "themes":
+                    setTitle("Themes");
+                    buildThemes();
                     break;
                 case "widgets":
                     setTitle("Widgets");
@@ -183,10 +192,10 @@ public class SettingsActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if ("gestures".equals(section)) {
-            page.removeAllViews();
+            clearPage();
             buildGestures();
         } else if (section == null) {
-            page.removeAllViews();   // the home app button disappears once the launcher is the default
+            clearPage();   // the home app button disappears once the launcher is the default
             buildMain();
         }
     }
@@ -221,7 +230,7 @@ public class SettingsActivity extends Activity {
             startActivityForResult(i, REQ_TREE);
         });
         line.addView(browse);
-        page.addView(line);
+        put(line);
         note("Opens your phone's file picker, where you can also make a new folder. Choose a folder in Google Drive, "
                 + "Dropbox or OneDrive (if their apps are installed) to back up to the cloud. The place you choose is "
                 + "remembered. Files are named Glass_Launcher_Backup_ followed by the date and time.");
@@ -298,6 +307,7 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildMain() {
+        entry("Themes", "Liquid Glass, Classic, Frosted, Dark Glass and Aurora", "themes");
         entry("Home screen", "Grid, page layout and names under icons", "home");
         entry("Widgets", "Locking, corner radius and hold time", "widgets");
         entry("Dock", "Show or hide it and choose its background", "dock");
@@ -449,9 +459,16 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildLook() {
+        heading("Dark mode");
+        check("Dark mode", LPrefs.K_DARK, false);
+        note("A deeper, darker glass for folders, buttons, panels, the dock, the app drawer, the tray and these settings.");
+        heading("Accent colour");
+        accentRow();
+        note("Used for headings, switches, sliders and highlights.");
         heading("Icons");
-        spinner(LPrefs.SHAPES, LPrefs.K_SHAPE, 0);
-        note("The shape applies to icons that are not from an icon pack.");
+        shapeRow();
+        check("Glass finish on icons", LPrefs.K_ICON_GLASS, false);
+        note("Adds a light sheen and a bright rim to icons. It needs a shape chosen above; Original leaves icons as the app drew them.");
         heading("Icon packs");
         packRow("Desktop and dock icons", LPrefs.K_PACK_HOME);
         packRow("App drawer icons", LPrefs.K_PACK_DRAWER);
@@ -460,8 +477,185 @@ public class SettingsActivity extends Activity {
         colourRow("Glass tint", LPrefs.K_TINT, 0xFF8E939C);
         heading("Buttons");
         spinner(LPrefs.BUTTON_STYLES, LPrefs.K_BUTTON_STYLE, 0);
-        note("The shape of the glass buttons, such as the \u2212 and + that add and remove pages. "
-                + "Buttons in this menu follow it when you open the page again.");
+        note("The shape of the glass buttons, such as the \u2212 and + that add and remove pages.");
+        heading("Settings screen");
+        colourRow("Background colour", LPrefs.K_SET_BG, 0xFF10182C);
+        colourRow("Card tint", LPrefs.K_SET_TINT, 0xFFB8C4E0);
+        slider("Glass opacity: %d%%", LPrefs.K_SET_ALPHA, 0, 100, 24);
+    }
+
+    private void buildThemes() {
+        main = true;       // each theme is its own glass card
+        note("Pick a look. A theme sets the glass colours and opacity, dark mode, accent colour, button style, icon shape and "
+                + "glass finish, and the look of these settings. Your layout, icons, gestures and other settings stay as they are.");
+        final String cur = Themes.current(this);
+        for (final Themes.Theme t : Themes.ALL) {
+            final boolean sel = t.id.equals(cur);
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(12), dp(12), dp(14), dp(12));
+            row.setBackground(sel ? new GlassDrawable(Skin.accent(this), 38, dp(22), false, density) : cardBg());
+            View tile = new View(this);
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(
+                    android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{t.previewA, t.previewB});
+            g.setCornerRadius(dp(16));
+            g.setStroke(Math.max(1, dp(1.5f)), 0xAAFFFFFF);
+            tile.setBackground(g);
+            row.addView(tile, new LinearLayout.LayoutParams(dp(64), dp(64)));
+            LinearLayout texts = new LinearLayout(this);
+            texts.setOrientation(LinearLayout.VERTICAL);
+            texts.setPadding(dp(16), 0, dp(8), 0);
+            TextView n = new TextView(this);
+            n.setText(t.name);
+            n.setTextSize(18);
+            n.setTextColor(0xFFFFFFFF);
+            n.setTypeface(null, android.graphics.Typeface.BOLD);
+            texts.addView(n);
+            TextView d = new TextView(this);
+            d.setText(t.blurb);
+            d.setTextSize(14);
+            d.setTextColor(0xFFC0C6D4);
+            texts.addView(d);
+            row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+            TextView mark = new TextView(this);
+            mark.setText(sel ? "\u2713" : "\u203A");
+            mark.setTextSize(sel ? 22 : 28);
+            mark.setTextColor(sel ? 0xFFFFFFFF : 0x99FFFFFF);
+            row.addView(mark);
+            row.setOnClickListener(v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                    .setTitle(t.name)
+                    .setMessage("Apply this theme? It replaces your glass colours, opacity, buttons and icon style.")
+                    .setPositiveButton("Apply", (dl, w) -> {
+                        Themes.apply(this, t);
+                        recreate();
+                    })
+                    .setNegativeButton("Cancel", null).show());
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+            lp.bottomMargin = dp(10);
+            rootPage.addView(row, lp);
+        }
+    }
+
+    /** A row of gradient circles to pick the accent colour, and one to choose any colour. */
+    private void accentRow() {
+        final int cur = Skin.accent(this);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, dp(8), 0, dp(4));
+        for (int i = 0; i <= Skin.ACCENTS.length; i++) {
+            final boolean custom = i == Skin.ACCENTS.length;
+            final int col = custom ? 0 : Skin.ACCENTS[i];
+            TextView dot = new TextView(this);
+            dot.setGravity(Gravity.CENTER);
+            dot.setTextSize(22);
+            dot.setTextColor(0xFFFFFFFF);
+            android.graphics.drawable.GradientDrawable g;
+            boolean sel;
+            if (custom) {
+                g = new android.graphics.drawable.GradientDrawable();
+                g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+                g.setColor(0x33FFFFFF);
+                dot.setText("+");
+                sel = false;
+                boolean preset = false;
+                for (int a : Skin.ACCENTS) {
+                    preset |= a == cur;
+                }
+                sel = !preset;
+                if (sel) {
+                    g.setColor(cur);
+                    dot.setText("");
+                }
+            } else {
+                g = new android.graphics.drawable.GradientDrawable(
+                        android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+                        new int[]{col, Skin.ACCENTS_END[i]});
+                g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+                sel = col == cur;
+            }
+            g.setStroke(sel ? dp(3) : Math.max(1, dp(1)), sel ? 0xFFFFFFFF : 0x66FFFFFF);
+            dot.setBackground(g);
+            dot.setOnClickListener(v -> {
+                if (custom) {
+                    ColourDialog.show(this, "Accent colour", cur, c -> {
+                        prefs.edit().putInt(LPrefs.K_ACCENT, c | 0xFF000000).apply();
+                        changed();
+                        restyleIf(LPrefs.K_ACCENT);
+                    });
+                } else {
+                    prefs.edit().putInt(LPrefs.K_ACCENT, col).apply();
+                    changed();
+                    restyleIf(LPrefs.K_ACCENT);
+                }
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(46), 1f);
+            lp.leftMargin = dp(4);
+            lp.rightMargin = dp(4);
+            row.addView(dot, lp);
+        }
+        put(row);
+    }
+
+    /** One tile per icon shape, drawn as that shape. */
+    private void shapeRow() {
+        final int cur = LPrefs.clamp(prefs.getInt(LPrefs.K_SHAPE, 0), 0, LPrefs.SHAPES.length - 1);
+        final String[] names = {"Original", "Circle", "Squircle", "Rounded", "Square"};
+        LinearLayout row = new LinearLayout(this);
+        row.setPadding(0, dp(8), 0, dp(4));
+        for (int i = 0; i < LPrefs.SHAPES.length; i++) {
+            final int shape = i;
+            LinearLayout cell = new LinearLayout(this);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(Gravity.CENTER_HORIZONTAL);
+            cell.setPadding(dp(2), dp(8), dp(2), dp(8));
+            if (i == cur) {
+                cell.setBackground(new GlassDrawable(Skin.accent(this), 40, dp(16), false, density));
+            }
+            final int accent = Skin.accent(this);
+            View tile = new View(this) {
+                @Override
+                protected void onDraw(android.graphics.Canvas cv) {
+                    float s = Math.min(getWidth(), getHeight());
+                    android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                    android.graphics.Path path = Icons.shapePath(shape == 0 ? 3 : shape, s);
+                    if (shape == 0) {
+                        p.setStyle(android.graphics.Paint.Style.STROKE);
+                        p.setStrokeWidth(dp(2));
+                        p.setColor(0xCCFFFFFF);
+                        p.setPathEffect(new android.graphics.DashPathEffect(new float[]{dp(5), dp(4)}, 0));
+                        android.graphics.Matrix m = new android.graphics.Matrix();
+                        m.setScale((s - dp(4)) / s, (s - dp(4)) / s, s / 2f, s / 2f);
+                        path.transform(m);
+                        cv.drawPath(path, p);
+                        return;
+                    }
+                    p.setShader(new android.graphics.LinearGradient(0, 0, s, s,
+                            new int[]{0xFFFFFFFF, accent}, null, android.graphics.Shader.TileMode.CLAMP));
+                    p.setAlpha(230);
+                    cv.drawPath(path, p);
+                    p.setShader(null);
+                    p.setStyle(android.graphics.Paint.Style.STROKE);
+                    p.setStrokeWidth(dp(1.5f));
+                    p.setColor(0xCCFFFFFF);
+                    cv.drawPath(path, p);
+                }
+            };
+            cell.addView(tile, new LinearLayout.LayoutParams(dp(44), dp(44)));
+            TextView cap = new TextView(this);
+            cap.setText(names[i]);
+            cap.setTextSize(11);
+            cap.setTextColor(i == cur ? 0xFFFFFFFF : 0xCCFFFFFF);
+            cap.setGravity(Gravity.CENTER);
+            cap.setPadding(0, dp(4), 0, 0);
+            cell.addView(cap);
+            cell.setOnClickListener(v -> {
+                prefs.edit().putInt(LPrefs.K_SHAPE, shape).apply();
+                changed();
+                recreate();
+            });
+            row.addView(cell, new LinearLayout.LayoutParams(0, -2, 1f));
+        }
+        put(row);
     }
 
     private void buildGestures() {
@@ -479,7 +673,7 @@ public class SettingsActivity extends Activity {
         st.setTextSize(16);
         st.setTypeface(null, android.graphics.Typeface.BOLD);
         st.setPadding(0, dp(4), 0, dp(4));
-        page.addView(st);
+        put(st);
         note("Locking the screen, opening recent apps, quick settings, the power menu, screenshots and pulling down the "
                 + "notification tray need Android's accessibility switch. Glass Launcher's service does not read your screen. "
                 + "Find it under Installed apps → Glass Launcher.");
@@ -505,13 +699,13 @@ public class SettingsActivity extends Activity {
         sub.setTextColor(0xFFB0B0B0);
         row.addView(sub);
         row.setOnClickListener(v -> showActionPicker(id, title));
-        page.addView(row);
+        put(row);
     }
 
     private void chosen(String id, String action) {
         GestureMap.set(this, id, action);
         LPrefs.bump(this);
-        page.removeAllViews();
+        clearPage();
         buildGestures();
     }
 
@@ -710,6 +904,68 @@ public class SettingsActivity extends Activity {
 
     // ---------------------------------------------------------------- building blocks
 
+    /** The settings screen has a background colour and glass tint of its own (Look & feel > Settings screen). */
+    private void applyWindow() {
+        int bg = prefs.getInt(LPrefs.K_SET_BG, 0xFF10182C) | 0xFF000000;
+        if (Skin.dark(this)) {
+            bg = Skin.mix(bg, 0xFF000000, 0.55f);
+        }
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+                new int[]{Skin.mix(bg, 0xFFFFFFFF, 0.16f), bg, Skin.mix(bg, 0xFF000000, 0.40f)});
+        getWindow().setBackgroundDrawable(g);
+        getWindow().setStatusBarColor(Skin.mix(bg, 0xFFFFFFFF, 0.10f));
+        getWindow().setNavigationBarColor(Skin.mix(bg, 0xFF000000, 0.40f));
+        if (getActionBar() != null) {
+            getActionBar().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Skin.mix(bg, 0xFFFFFFFF, 0.10f)));
+        }
+    }
+
+    private android.graphics.drawable.Drawable cardBg() {
+        int tint = Skin.tint(this, prefs.getInt(LPrefs.K_SET_TINT, 0xFFB8C4E0));
+        int alpha = Skin.alpha(this, LPrefs.clamp(prefs.getInt(LPrefs.K_SET_ALPHA, 24), 0, 100));
+        return new GlassDrawable(tint, alpha, dp(22), false, density);
+    }
+
+    /** Adds a control to the current glass card (one card per section, started by a heading). */
+    private void put(View v) {
+        put(v, null);
+    }
+
+    private void put(View v, ViewGroup.LayoutParams lp) {
+        if (main) {
+            rootPage.addView(v, lp == null ? new LinearLayout.LayoutParams(-1, -2) : lp);
+            return;
+        }
+        if (card == null) {
+            card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setBackground(cardBg());
+            card.setPadding(dp(16), dp(8), dp(16), dp(12));
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, -2);
+            cp.bottomMargin = dp(4);
+            rootPage.addView(card, cp);
+        }
+        if (lp == null) {
+            card.addView(v);
+        } else {
+            card.addView(v, lp);
+        }
+    }
+
+    private void clearPage() {
+        rootPage.removeAllViews();
+        card = null;
+    }
+
+    /** Settings that change the look of this screen itself: redraw it. */
+    private void restyleIf(String key) {
+        if (LPrefs.K_SET_BG.equals(key) || LPrefs.K_SET_TINT.equals(key) || LPrefs.K_SET_ALPHA.equals(key)
+                || LPrefs.K_DARK.equals(key) || LPrefs.K_ACCENT.equals(key) || LPrefs.K_BUTTON_STYLE.equals(key)) {
+            recreate();
+        }
+    }
+
     private int dp(float v) {
         return Math.round(v * density);
     }
@@ -722,39 +978,52 @@ public class SettingsActivity extends Activity {
 
     private void entry(String title, String subtitle, String target) {
         LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.VERTICAL);
-        row.setPadding(dp(4), dp(16), dp(4), dp(16));
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(18), dp(16), dp(14), dp(16));
+        row.setBackground(cardBg());
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
         TextView t = new TextView(this);
         t.setText(title);
         t.setTextSize(19);
+        t.setTextColor(0xFFFFFFFF);
         t.setTypeface(null, android.graphics.Typeface.BOLD);
-        row.addView(t);
-        TextView s = new TextView(this);
-        s.setText(subtitle);
-        s.setTextSize(14);
-        s.setTextColor(0xFFB0B0B0);
-        row.addView(s);
+        texts.addView(t);
+        TextView st = new TextView(this);
+        st.setText(subtitle);
+        st.setTextSize(14);
+        st.setTextColor(0xFFB0B0B0);
+        texts.addView(st);
+        row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView chev = new TextView(this);
+        chev.setText("\u203A");
+        chev.setTextSize(28);
+        chev.setTextColor(0x99FFFFFF);
+        row.addView(chev);
         row.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class).putExtra(EXTRA_PAGE, target)));
-        page.addView(row);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.bottomMargin = dp(10);
+        rootPage.addView(row, lp);
     }
 
     private void heading(String text) {
         TextView t = new TextView(this);
         t.setText(text);
         t.setTextSize(16);
-        t.setTextColor(0xFF8AB4F8);
+        t.setTextColor(Skin.accent(this));
         t.setTypeface(null, android.graphics.Typeface.BOLD);
-        t.setPadding(0, dp(24), 0, dp(6));
-        page.addView(t);
+        t.setPadding(dp(6), dp(20), 0, dp(8));
+        card = null;                 // the next control starts a new glass card under this heading
+        rootPage.addView(t);
     }
 
     private void note(String text) {
         TextView t = new TextView(this);
         t.setText(text);
         t.setTextSize(13);
-        t.setTextColor(0xFFB0B0B0);
+        t.setTextColor(0xFFB8C0D0);
         t.setPadding(0, dp(4), 0, dp(6));
-        page.addView(t);
+        put(t);
     }
 
     private void button(String text, View.OnClickListener l) {
@@ -768,25 +1037,31 @@ public class SettingsActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
         lp.topMargin = dp(10);
         lp.bottomMargin = dp(6);
-        page.addView(b, lp);
+        put(b, lp);
     }
 
     private void check(String text, String key, boolean def) {
         CheckBox c = new CheckBox(this);
         c.setText(text);
+        c.setTextColor(0xFFFFFFFF);
+        c.setButtonTintList(android.content.res.ColorStateList.valueOf(Skin.accent(this)));
         c.setChecked(prefs.getBoolean(key, def));
         c.setOnCheckedChangeListener((v, on) -> {
             prefs.edit().putBoolean(key, on).apply();
             changed();
+            restyleIf(key);
         });
-        page.addView(c);
+        put(c);
     }
 
     private void slider(String format, String key, int min, int max, int def) {
         final TextView label = new TextView(this);
         label.setPadding(0, dp(12), 0, 0);
-        page.addView(label);
+        put(label);
+        label.setTextColor(0xFFFFFFFF);
         final SeekBar bar = new SeekBar(this);
+        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(Skin.accent(this)));
+        bar.setThumbTintList(android.content.res.ColorStateList.valueOf(Skin.accent(this)));
         bar.setMax(max - min);
         int start = LPrefs.clamp(prefs.getInt(key, def), min, max);
         bar.setProgress(start - min);
@@ -798,6 +1073,11 @@ public class SettingsActivity extends Activity {
         box.setSingleLine(true);
         box.setGravity(Gravity.CENTER);
         box.setTextColor(0xFFFFFFFF);
+        android.graphics.drawable.GradientDrawable boxBg = new android.graphics.drawable.GradientDrawable();
+        boxBg.setCornerRadius(dp(14));
+        boxBg.setColor(0x26FFFFFF);
+        boxBg.setStroke(Math.max(1, dp(1)), 0x40FFFFFF);
+        box.setBackground(boxBg);
         box.setText(String.valueOf(start));
         final Runnable commit = () -> {
             int v;
@@ -812,6 +1092,7 @@ public class SettingsActivity extends Activity {
             label.setText(String.format(format, v));
             prefs.edit().putInt(key, v).apply();
             changed();
+            restyleIf(key);
         };
         box.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
         box.setOnEditorActionListener((tv, action, ev) -> {
@@ -846,37 +1127,44 @@ public class SettingsActivity extends Activity {
             public void onStopTrackingTouch(SeekBar s) {
                 prefs.edit().putInt(key, s.getProgress() + min).apply();
                 changed();
+                restyleIf(key);
             }
         });
         LinearLayout line = new LinearLayout(this);
         line.setGravity(Gravity.CENTER_VERTICAL);
         line.addView(bar, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         line.addView(box, new LinearLayout.LayoutParams(dp(72), ViewGroup.LayoutParams.WRAP_CONTENT));
-        page.addView(line);
+        put(line);
     }
 
     private void spinner(String[] items, String key, int def) {
         Spinner sp = new Spinner(this);
         sp.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, items));
         sp.setSelection(LPrefs.clamp(prefs.getInt(key, def), 0, items.length - 1));
+        sp.setPopupBackgroundDrawable(Skin.panel(this, density, dp(16)));
         sp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> p, View v, int pos, long id) {
                 if (pos != prefs.getInt(key, def)) {
                     prefs.edit().putInt(key, pos).apply();
                     changed();
+                    restyleIf(key);
                 }
             }
 
             @Override
             public void onNothingSelected(AdapterView<?> p) { }
         });
-        page.addView(sp);
+        put(sp);
     }
 
     private void packRow(final String title, final String key) {
         final Button b = new Button(this);
         b.setAllCaps(false);
+        b.setTextColor(0xFFFFFFFF);
+        b.setStateListAnimator(null);
+        GlassButton.apply(b);
+        b.setPadding(dp(16), dp(8), dp(16), dp(8));
         b.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         final Map<String, String> packs = IconPack.list(this);
         final Runnable paintIt = () -> {
@@ -904,7 +1192,7 @@ public class SettingsActivity extends Activity {
                     })
                     .setNegativeButton("Cancel", null).show();
         });
-        page.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        put(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (packs.isEmpty() && "pack_home".equals(key)) {
             note("No icon packs were found. Install one from the Play Store (for example any pack that lists "
                     + "itself as Nova, ADW or Apex compatible) and it will appear here.");
@@ -935,10 +1223,11 @@ public class SettingsActivity extends Activity {
             prefs.edit().putInt(key, col | 0xFF000000).apply();
             paintIt.run();
             changed();
+            restyleIf(key);
         }));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56));
         lp.topMargin = dp(10);
         lp.bottomMargin = dp(4);
-        page.addView(b, lp);
+        put(b, lp);
     }
 }

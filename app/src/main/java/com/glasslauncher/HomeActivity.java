@@ -631,13 +631,13 @@ public class HomeActivity extends Activity {
         if (look.dockStyle == 0) {
             dockPanel.setBackground(null);
         } else if (look.dockStyle == 1) {
-            dockPanel.setBackground(new GlassDrawable(look.tint, look.dockAlpha, 30 * density, false, density));
+            dockPanel.setBackground(new GlassDrawable(Skin.tint(this, look.tint), Skin.alpha(this, look.dockAlpha), 30 * density, false, density));
         } else {
-            dockPanel.setBackground(new GlassDrawable(look.tint, look.dockAlpha, 30 * density, true, density));
+            dockPanel.setBackground(new GlassDrawable(Skin.tint(this, look.tint), Skin.alpha(this, look.dockAlpha), 30 * density, true, density));
         }
-        drawer.setBackground(new GlassDrawable(look.drawerTint, look.drawerAlpha, 0, false, density));
+        drawer.setBackground(new GlassDrawable(Skin.tint(this, look.drawerTint), Skin.alpha(this, look.drawerAlpha), 0, false, density));
         if (editBar != null) {
-            editBar.setBackground(new GlassDrawable(look.trayTint, look.trayAlpha, 30 * density, true, density));
+            editBar.setBackground(new GlassDrawable(Skin.tint(this, look.trayTint), Skin.alpha(this, look.trayAlpha), 30 * density, true, density));
         }
         if (minusBtn != null) {
             GlassButton.apply(minusBtn);
@@ -1134,13 +1134,14 @@ public class HomeActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         int pad = Math.round(14 * density);
         box.setPadding(pad, pad, pad, pad);
-        box.setBackground(new GlassDrawable(0xFF202020, 70, 26 * density, false, density));
+        box.setBackground(Skin.folderPanel(this, density, 30 * density));
         final android.widget.EditText name = new android.widget.EditText(this);
         name.setText(folder.name);
         name.setHint("Folder");
         name.setTextColor(0xFFFFFFFF);
         name.setHintTextColor(0x88FFFFFF);
-        name.setTextSize(18);
+        name.setTextSize(20);
+        name.setTypeface(null, android.graphics.Typeface.BOLD);
         name.setGravity(android.view.Gravity.CENTER);
         name.setSingleLine(true);
         name.setBackground(null);

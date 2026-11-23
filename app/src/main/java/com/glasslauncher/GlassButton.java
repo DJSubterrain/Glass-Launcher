@@ -26,6 +26,7 @@ final class GlassButton extends Drawable {
 
     private final float radius;      // 0 or less means a full pill
     private final float density;
+    private final boolean dark;
     private final float stroke;
     private final Paint body = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint sheen = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -35,9 +36,10 @@ final class GlassButton extends Drawable {
     private final Path path = new Path();
     private boolean pressed;
 
-    GlassButton(float radiusPx, float density) {
+    GlassButton(float radiusPx, float density, boolean dark) {
         this.radius = radiusPx;
         this.density = density;
+        this.dark = dark;
         this.stroke = Math.max(1.5f, 1.6f * density);
         glow.setStyle(Paint.Style.STROKE);
         glow.setStrokeWidth(stroke * 5f);
@@ -53,7 +55,7 @@ final class GlassButton extends Drawable {
 
     static Drawable create(Context c) {
         float d = c.getResources().getDisplayMetrics().density;
-        return new GlassButton(style(c) == STYLE_PILL ? -1f : 14f * d, d);
+        return new GlassButton(style(c) == STYLE_PILL ? -1f : 14f * d, d, Skin.dark(c));
     }
 
     /** A ready-made glass button with centred white text. */
@@ -106,7 +108,9 @@ final class GlassButton extends Drawable {
 
         // The body: dark enough to read white text on any wallpaper, lighter towards the top.
         body.setShader(new LinearGradient(0, b.top, 0, b.bottom,
-                new int[]{withAlpha(0xFF2A2F3C, 0.42f), withAlpha(0xFF14161D, 0.50f)}, null, Shader.TileMode.CLAMP));
+                dark ? new int[]{withAlpha(0xFF1B1E28, 0.64f), withAlpha(0xFF08090D, 0.74f)}
+                        : new int[]{withAlpha(0xFF2A2F3C, 0.42f), withAlpha(0xFF14161D, 0.50f)},
+                null, Shader.TileMode.CLAMP));
         // A broad diagonal sheen with a second soft patch near the bottom right, like the reference.
         sheen.setShader(new LinearGradient(b.left, b.top, b.right, b.bottom,
                 new int[]{withAlpha(Color.WHITE, 0.20f), withAlpha(Color.WHITE, 0.02f),

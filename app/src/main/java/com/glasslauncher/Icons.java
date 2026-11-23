@@ -24,6 +24,50 @@ final class Icons {
     }
 
     static Bitmap get(Context c, ComponentName cn, int px, int shape, String pack) {
+        if (shape == 0 || !Skin.glassIcons(c)) {
+            return plain(c, cn, px, shape, pack);
+        }
+        String ov = Tweaks.icon(c, cn);
+        String key = "glass|" + cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack + "|" + (ov == null ? "" : ov);
+        Bitmap b = CACHE.get(key);
+        if (b == null) {
+            b = glassFinish(plain(c, cn, px, shape, pack), shape);
+            CACHE.put(key, b);
+        }
+        return b;
+    }
+
+    /** A light diagonal sheen over the icon and a rim that catches the light at opposite corners. */
+    private static Bitmap glassFinish(Bitmap src, int shape) {
+        Bitmap b = src.copy(Bitmap.Config.ARGB_8888, true);
+        int s = b.getWidth();
+        Canvas cv = new Canvas(b);
+        Path path = shapePath(shape, s);
+        cv.save();
+        cv.clipPath(path);
+        Paint sheen = new Paint(Paint.ANTI_ALIAS_FLAG);
+        sheen.setShader(new android.graphics.LinearGradient(0, 0, s, s,
+                new int[]{0x59FFFFFF, 0x00FFFFFF, 0x00FFFFFF, 0x38FFFFFF}, new float[]{0f, 0.45f, 0.7f, 1f},
+                android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(0, 0, s, s, sheen);
+        cv.restore();
+        float w = Math.max(1.5f, s * 0.04f);
+        float k = (s - w) / s;
+        android.graphics.Matrix m = new android.graphics.Matrix();
+        m.setScale(k, k, s / 2f, s / 2f);
+        Path inner = new Path();
+        path.transform(m, inner);
+        Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rim.setStyle(Paint.Style.STROKE);
+        rim.setStrokeWidth(w);
+        rim.setShader(new android.graphics.LinearGradient(0, 0, s, s,
+                new int[]{0xEEFFFFFF, 0x22FFFFFF, 0x22FFFFFF, 0xCCFFFFFF}, new float[]{0f, 0.35f, 0.65f, 1f},
+                android.graphics.Shader.TileMode.CLAMP));
+        cv.drawPath(inner, rim);
+        return b;
+    }
+
+    private static Bitmap plain(Context c, ComponentName cn, int px, int shape, String pack) {
         String ov = Tweaks.icon(c, cn);
         String key = cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack + "|" + (ov == null ? "" : ov);
         Bitmap b = CACHE.get(key);

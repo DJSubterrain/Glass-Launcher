@@ -63,6 +63,13 @@ final class LPrefs {
     static final String K_TRAY_ALPHA = "tray_alpha";
     static final String K_DRAWER_TINT = "drawer_tint";
     static final String K_RECENT_WIDGETS = "recent_widgets";
+    static final String K_DARK = "dark_mode";
+    static final String K_ACCENT = "accent";
+    static final String K_ICON_GLASS = "icon_glass";
+    static final String K_THEME = "theme_id";
+    static final String K_SET_BG = "settings_bg";
+    static final String K_SET_TINT = "settings_tint";
+    static final String K_SET_ALPHA = "settings_alpha";
 
     static final String[] DOCK_STYLES = {"No background", "Glass bar", "Glass sheet rising from the bottom"};
     static final String[] TAB_STYLES = {"Text only", "Tabs (glass chips)", "Folded (tabs to the right tucked behind)"};

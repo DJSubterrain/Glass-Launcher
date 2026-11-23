@@ -4,8 +4,10 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.Shader;
 
 import java.util.List;
 
@@ -14,28 +16,63 @@ final class FolderUi {
     private FolderUi() { }
 
     static Bitmap icon(Context c, List<String> apps, int px, int shape, String pack) {
+        final boolean dark = Skin.dark(c);
         Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(bmp);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        float r = px * (shape == 1 ? 0.5f : shape == 4 ? 0.08f : 0.3f);
-        RectF box = new RectF(px * 0.03f, px * 0.03f, px * 0.97f, px * 0.97f);
-        p.setColor(0x40FFFFFF);
+        float r = px * (shape == 1 ? 0.5f : shape == 4 ? 0.1f : 0.29f);
+        float in = px * 0.045f;
+        RectF box = new RectF(in, in, px - in, px - in);
+        // soft shadow under the tile
+        p.setColor(dark ? 0xFF0B0D12 : 0xFF8A94A8);
+        p.setShadowLayer(px * 0.05f, 0, px * 0.02f, 0x55000000);
         cv.drawRoundRect(box, r, r, p);
+        p.clearShadowLayer();
+        // frosted body: nearly clear glass, a little lighter at the top
+        p.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR));
+        cv.drawRoundRect(box, r, r, p);
+        p.setXfermode(null);
+        p.setShader(new LinearGradient(0, box.top, 0, box.bottom,
+                dark ? new int[]{0xA0262A36, 0xB00C0E14} : new int[]{0x80FFFFFF, 0x4DFFFFFF}, null, Shader.TileMode.CLAMP));
+        cv.drawRoundRect(box, r, r, p);
+        p.setShader(new LinearGradient(box.left, box.top, box.right, box.bottom,
+                new int[]{0x40FFFFFF, 0x00FFFFFF, 0x00FFFFFF, 0x2EFFFFFF}, new float[]{0f, 0.4f, 0.65f, 1f}, Shader.TileMode.CLAMP));
+        cv.drawRoundRect(box, r, r, p);
+        // bright rim at opposite corners
+        p.setShader(new LinearGradient(box.left, box.top, box.right, box.bottom,
+                new int[]{0xE6FFFFFF, 0x22FFFFFF, 0x22FFFFFF, 0xC0FFFFFF}, new float[]{0f, 0.35f, 0.65f, 1f}, Shader.TileMode.CLAMP));
         p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(Math.max(1f, px * 0.02f));
-        p.setColor(0x80FFFFFF);
+        p.setStrokeWidth(Math.max(1.5f, px * 0.022f));
         cv.drawRoundRect(box, r, r, p);
-        int mini = Math.round(px * 0.34f);
-        float gap = px * 0.06f;
+        p.setShader(null);
+
+        // two by two icons; with more than four apps the last slot holds a small cluster of the next ones
+        int mini = Math.round(px * 0.36f);
+        float gap = px * 0.07f;
         float start = (px - 2 * mini - gap) / 2f;
-        for (int i = 0; i < Math.min(4, apps.size()); i++) {
+        int n = apps.size();
+        for (int i = 0; i < Math.min(4, n); i++) {
+            float x = start + (i % 2) * (mini + gap);
+            float y = start + (i / 2) * (mini + gap);
+            if (i == 3 && n > 4) {
+                int tiny = Math.round(mini * 0.44f);
+                float tg = mini * 0.1f;
+                float ts = x + (mini - 2 * tiny - tg) / 2f;
+                float ty = y + (mini - 2 * tiny - tg) / 2f;
+                for (int j = 0; j < Math.min(4, n - 3); j++) {
+                    String[] pc = split(apps.get(3 + j));
+                    if (pc != null) {
+                        Bitmap b = Icons.get(c, new ComponentName(pc[0], pc[1]), tiny, shape, pack);
+                        cv.drawBitmap(b, ts + (j % 2) * (tiny + tg), ty + (j / 2) * (tiny + tg), null);
+                    }
+                }
+                continue;
+            }
             String[] pc = split(apps.get(i));
             if (pc == null) {
                 continue;
             }
             Bitmap b = Icons.get(c, new ComponentName(pc[0], pc[1]), mini, shape, pack);
-            float x = start + (i % 2) * (mini + gap);
-            float y = start + (i / 2) * (mini + gap);
             cv.drawBitmap(b, x, y, null);
         }
         return bmp;

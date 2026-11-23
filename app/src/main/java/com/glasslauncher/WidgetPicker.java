@@ -112,7 +112,7 @@ final class WidgetPicker {
         root.setOnClickListener(v -> dlg.dismiss());
         LinearLayout panel = new LinearLayout(c);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setBackground(new GlassDrawable(0xFF12141A, 92, 28 * d, false, d));
+        panel.setBackground(Skin.panel(c, d, 28 * d));
         panel.setPadding(pad, pad, pad, pad / 2);
         panel.setClickable(true);
         FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(-1, -1);
@@ -237,7 +237,7 @@ final class WidgetPicker {
                 texts.setOrientation(LinearLayout.VERTICAL);
                 texts.setPadding(Math.round(16 * d), 0, 0, 0);
                 TextView t = new TextView(c);
-                t.setText(marked(apps.get(info), query[0]));
+                t.setText(marked(c, apps.get(info), query[0]));
                 t.setTextColor(0xFFFFFFFF);
                 t.setTextSize(17);
                 t.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -247,7 +247,7 @@ final class WidgetPicker {
                 int cw = cells(info.minWidth, d);
                 int ch = cells(info.minHeight, d);
                 String label = w == null || w.equalsIgnoreCase(apps.get(info)) ? "" : w + "   ";
-                sub.setText(android.text.TextUtils.concat(marked(label, query[0]), cw + " \u00D7 " + ch));
+                sub.setText(android.text.TextUtils.concat(marked(c, label, query[0]), cw + " \u00D7 " + ch));
                 sub.setTextColor(0x99FFFFFF);
                 sub.setTextSize(13);
                 texts.addView(sub);
@@ -345,11 +345,11 @@ final class WidgetPicker {
         return Math.max(1, Math.round((px / d + 30f) / 70f));
     }
 
-    private static CharSequence marked(String label, String q) {
+    private static CharSequence marked(Context c, String label, String q) {
         android.text.SpannableString sp = new android.text.SpannableString(label);
         int at = q.isEmpty() ? -1 : label.toLowerCase().indexOf(q);
         if (at >= 0) {
-            sp.setSpan(new android.text.style.ForegroundColorSpan(0xFF8AB4F8), at, at + q.length(), 0);
+            sp.setSpan(new android.text.style.ForegroundColorSpan(Skin.accent(c)), at, at + q.length(), 0);
         }
         return sp;
     }
