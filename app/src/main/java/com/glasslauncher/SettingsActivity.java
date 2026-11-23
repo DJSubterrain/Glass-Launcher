@@ -194,7 +194,12 @@ public class SettingsActivity extends Activity {
         note("Locking the screen, opening recent apps and pulling down the notification tray need Android's "
                 + "accessibility switch. Glass Launcher's service does not read your screen. "
                 + "Find it under Installed apps → Glass Launcher.");
-        button("Open accessibility settings", v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+        note("If Android says \"App was denied access\" or \"Restricted setting\", do this first: open Glass Launcher's "
+                + "app info below, tap the ⋮ menu at the top right, choose \"Allow restricted settings\", then switch "
+                + "the service on. (Android blocks this for apps installed outside the Play Store until you allow it.)");
+        button("1. Open Glass Launcher's app info", v -> startActivity(new Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + getPackageName()))));
+        button("2. Open accessibility settings", v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
         heading("On the desktop");
         note("• Swipe up: open the app drawer\n"
                 + "• Swipe down: open the notification tray\n"

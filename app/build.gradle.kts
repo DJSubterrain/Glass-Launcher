@@ -10,8 +10,8 @@ android {
         applicationId = "com.glasslauncher"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
     }
 
     // A fixed signing key kept in the repository, so every build installs over the last one.
@@ -26,6 +26,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // a debuggable app runs noticeably slower, so the build GitHub makes is not marked debuggable
+            isDebuggable = false
+        }
         release {
             isMinifyEnabled = false
         }

@@ -73,6 +73,9 @@ final class Drawer extends LinearLayout {
     private boolean expanded;
     private int builtW;
     private int builtH;
+    private int iconSize;
+    private final List<List<Object[]>> pageSlots = new ArrayList<>();
+    private final List<Boolean> filled = new ArrayList<>();
 
     Drawer(Context c, Listener l) {
         super(c);
@@ -315,6 +318,7 @@ final class Drawer extends LinearLayout {
 
     private void updateDots() {
         if (pager.getWidth() > 0) {
+            fillAround(pager.nearestPage());
             dots.set(pager.getPageCount(), pager.getScrollX() / (float) pager.getWidth());
         }
     }
@@ -343,29 +347,46 @@ final class Drawer extends LinearLayout {
         px = Math.max(Math.round(24 * d), Math.min(px, Math.round(cellH - labelH - 8 * d)));
 
         pager.removeAllViews();
+        pageSlots.clear();
+        filled.clear();
+        iconSize = px;
         int idx = 0;
         int page = 0;
         while (idx < list.size() || page == 0) {
             CellLayout cl = new CellLayout(getContext(), cols, rows);
+            List<Object[]> slots = new ArrayList<>();
             int startRow = 0;
             if (page == 0 && !pinned.isEmpty()) {
                 for (int i = 0; i < pinned.size(); i++) {
-                    cl.addView(iconFor(pinned.get(i), px), new CellLayout.LP(i, 0, 1, 1));
+                    slots.add(new Object[]{pinned.get(i), i, 0});
                 }
                 cl.setDividerAfterRow(0);
                 startRow = 1;
             }
             int cap = (rows - startRow) * cols;
             for (int i = 0; i < cap && idx < list.size(); i++, idx++) {
-                cl.addView(iconFor(list.get(idx), px), new CellLayout.LP(i % cols, startRow + i / cols, 1, 1));
+                slots.add(new Object[]{list.get(idx), i % cols, startRow + i / cols});
             }
+            pageSlots.add(slots);
+            filled.add(false);
             pager.addView(cl, new ViewGroup.LayoutParams(-1, -1));
             page++;
         }
         pager.setPageNow(Math.min(keep, page - 1));
+        fillAround(pager.getCurrentPage());
         updateDots();
-        if (page > 0) {
-            dots.set(pager.getPageCount(), pager.getCurrentPage());
+    }
+
+    /** Icons are only made for the page on screen and its neighbours, which keeps the drawer quick to open. */
+    private void fillAround(int p) {
+        for (int i = Math.max(0, p - 1); i <= Math.min(pager.getPageCount() - 1, p + 1); i++) {
+            if (i < filled.size() && !filled.get(i)) {
+                filled.set(i, true);
+                CellLayout cl = (CellLayout) pager.pageView(i);
+                for (Object[] sl : pageSlots.get(i)) {
+                    cl.addView(iconFor((AppInfo) sl[0], iconSize), new CellLayout.LP((Integer) sl[1], (Integer) sl[2], 1, 1));
+                }
+            }
         }
     }
 

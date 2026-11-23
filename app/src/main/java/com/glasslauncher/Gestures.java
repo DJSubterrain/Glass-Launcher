@@ -52,8 +52,9 @@ final class Gestures {
             new AlertDialog.Builder(c)
                     .setTitle("Turn on gestures")
                     .setMessage("Android only lets a launcher " + what + " through an accessibility service. "
-                            + "Glass Launcher's service does not read your screen. Turn it on under "
-                            + "Installed apps → Glass Launcher.")
+                            + "Glass Launcher's service does not read your screen. If Android says the setting is "
+                            + "restricted, open Glass Launcher's app info, tap ⋮ and choose Allow restricted "
+                            + "settings. Then turn the service on under Installed apps → Glass Launcher.")
                     .setPositiveButton("Open settings", (d, w) ->
                             c.startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
                                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)))

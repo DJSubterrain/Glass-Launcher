@@ -222,7 +222,13 @@ public class HomeActivity extends Activity {
                 Item it = new Item();
                 it.pkg = app.cn.getPackageName();
                 it.cls = app.cn.getClassName();
-                startDrag(it, true, icon, true);
+                try {
+                    startDrag(it, true, icon, true);
+                } catch (RuntimeException e) {
+                    drag = null;
+                    Toast.makeText(HomeActivity.this, "Could not pick that app up: " + e.getClass().getSimpleName()
+                            + (e.getMessage() == null ? "" : " - " + e.getMessage()), Toast.LENGTH_LONG).show();
+                }
             }
 
             @Override
@@ -415,8 +421,19 @@ public class HomeActivity extends Activity {
         return Math.min(base, Math.round(cell * 0.86f));
     }
 
+    private final java.util.Map<String, String> labels = new java.util.HashMap<>();
+
     private void reloadApps() {
         apps = Catalog.load(this);
+        labels.clear();
+        for (AppInfo a : apps) {
+            labels.put(a.cn.flattenToString(), a.label);
+        }
+    }
+
+    private String labelOf(String pkg, String cls) {
+        String l = labels.get(pkg + "/" + cls);
+        return l != null ? l : Catalog.labelOf(this, pkg, cls);
     }
 
     private void purgeMissing() {
@@ -561,7 +578,7 @@ public class HomeActivity extends Activity {
         ComponentName cn = new ComponentName(it.pkg, it.cls);
         int px = iconPx();
         final IconView v = new IconView(this, look.labels, look.labelSp, look.bold, look.labelCol,
-                Catalog.labelOf(this, it.pkg, it.cls), Icons.get(this, cn, px, look.shape, look.packHome), px);
+                labelOf(it.pkg, it.cls), Icons.get(this, cn, px, look.shape, look.packHome), px);
         v.setTag(it);
         v.setOnClickListener(c -> launch(cn, v));
         v.setOnLongClickListener(c -> {
@@ -774,7 +791,8 @@ public class HomeActivity extends Activity {
         drawer.setVisibility(View.VISIBLE);
         drawer.setTranslationY(root.getHeight());
         drawer.animate().translationY(0).setDuration(240).start();
-        animateBlur(0f, 1f);
+        homeVisible(false, true);
+        setBlur(true);
     }
 
     private void closeDrawer(boolean instant) {
@@ -788,7 +806,8 @@ public class HomeActivity extends Activity {
             imm.hideSoftInputFromWindow(drawer.getWindowToken(), 0);
         }
         drawer.resetView();
-        animateBlur(1f, 0f);
+        setBlur(false);
+        homeVisible(true, !instant);
         if (instant) {
             drawer.animate().cancel();
             drawer.setVisibility(View.GONE);
@@ -802,21 +821,29 @@ public class HomeActivity extends Activity {
                 }).start();
     }
 
-    private void animateBlur(float from, float to) {
+    /** The desktop fades out under the drawer, so only the wallpaper shows behind it. */
+    private void homeVisible(boolean show, boolean animate) {
+        float a = show ? 1f : 0f;
+        View[] parts = {ws, dots, dockPanel};
+        for (View v : parts) {
+            v.animate().cancel();
+            if (animate) {
+                v.animate().alpha(a).setDuration(200).start();
+            } else {
+                v.setAlpha(a);
+            }
+        }
+    }
+
+    private void setBlur(boolean on) {
         if (Build.VERSION.SDK_INT < 31 || look == null || !look.blur) {
             return;
         }
-        final int max = Math.round(40 * density);
-        ValueAnimator a = ValueAnimator.ofFloat(from, to);
-        a.setDuration(240);
-        a.addUpdateListener(v -> {
-            try {
-                getWindow().setBackgroundBlurRadius(Math.round(max * (float) v.getAnimatedValue()));
-            } catch (RuntimeException ignored) {
-                // blur is a bonus; some devices do not support it
-            }
-        });
-        a.start();
+        try {
+            getWindow().setBackgroundBlurRadius(on ? Math.round(32 * density) : 0);
+        } catch (RuntimeException ignored) {
+            // blur is a bonus; some devices do not support it
+        }
     }
 
     // ---------------------------------------------------------------- widgets
@@ -1003,10 +1030,25 @@ public class HomeActivity extends Activity {
             super.dispatchTouchEvent(c);
             c.recycle();
         }
+        try {
+            handleDragEvent(ev);
+        } catch (RuntimeException e) {
+            Toast.makeText(this, "Drag problem: " + e.getClass().getSimpleName()
+                    + (e.getMessage() == null ? "" : " - " + e.getMessage()), Toast.LENGTH_LONG).show();
+            try {
+                cancelDrag();
+            } catch (RuntimeException ignored) {
+                drag = null;
+            }
+        }
+        return true;
+    }
+
+    private void handleDragEvent(MotionEvent ev) {
         switch (ev.getActionMasked()) {
             case MotionEvent.ACTION_MOVE:
                 if (drag.fromDrawer && !drag.drawerClosed
-                        && Math.hypot(rawX - drag.startX, rawY - drag.startY) > 28 * density) {
+                        && Math.hypot(rawX - drag.startX, rawY - drag.startY) > 12 * density) {
                     // the finger has moved: the drawer gets out of the way and the icon goes to the desktop
                     drag.drawerClosed = true;
                     closeDrawer(true);
@@ -1026,7 +1068,6 @@ public class HomeActivity extends Activity {
             default:
                 break;
         }
-        return true;
     }
 
     /** Two-finger gestures on the desktop: swipe up opens settings, pinching outward shows recent apps. */
@@ -1181,7 +1222,8 @@ public class HomeActivity extends Activity {
             return;
         }
         final Item it = d.item;
-        if (d.fromDrawer && !d.drawerClosed) {
+        if (d.fromDrawer && !d.drawerClosed
+                && Math.hypot(rawX - d.startX, rawY - d.startY) <= 12 * density) {
             endDragVisuals();
             drag = null;
             showAppMenu(new AppInfo(Catalog.labelOf(this, it.pkg, it.cls), new ComponentName(it.pkg, it.cls)));

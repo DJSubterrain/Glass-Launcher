@@ -17,7 +17,7 @@ import android.util.LruCache;
 final class Icons {
     private Icons() { }
 
-    private static final LruCache<String, Bitmap> CACHE = new LruCache<>(260);
+    private static final LruCache<String, Bitmap> CACHE = new LruCache<>(700);
 
     static void clear() {
         CACHE.evictAll();
