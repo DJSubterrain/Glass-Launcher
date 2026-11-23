@@ -93,8 +93,8 @@ final class Icons {
      * For an app with no single-colour icon, if the person asked for one to be made: either a white silhouette of its
      * icon's foreground, or its own icon shrunk onto the glass tile. Null when the setting is off.
      */
-    private static Bitmap fallbackTile(Context c, Drawable d, int px, int shape) {
-        int mode = Skin.themedFallback(c);
+    private static Bitmap fallbackTile(Context c, Drawable d, int px, int shape, String pack) {
+        int mode = Skin.themedFallback(c, pack);
         if (mode == 0) {
             return null;
         }
@@ -237,7 +237,7 @@ final class Icons {
     private static Bitmap plain(Context c, ComponentName cn, int px, int shape, String pack) {
         String ov = Tweaks.icon(c, cn);
         String key = cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack + "|" + (ov == null ? "" : ov)
-                + Skin.iconKey(c);
+                + Skin.iconKey(c, pack);
         Bitmap b = CACHE.get(key);
         if (b != null) {
             return b;
@@ -269,10 +269,10 @@ final class Icons {
                 b = null;     // the pack gave an empty tile: use the app's own icon
             }
         }
-        if (b == null && Skin.themedIcons(c)) {
+        if (b == null && Skin.themedIcons(c, pack)) {
             b = themed(c, cn, d, px, shape);      // null when the app has no monochrome icon: it keeps its own
             if (b == null) {
-                b = fallbackTile(c, d, px, shape);   // unless the person asked for one to be made
+                b = fallbackTile(c, d, px, shape, pack);   // unless the person asked for one to be made
             }
         }
         if (b == null) {

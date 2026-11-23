@@ -582,7 +582,8 @@ public class SettingsActivity extends Activity {
         check("Glass finish on icons", LPrefs.K_ICON_GLASS, false);
         note("Adds a light sheen and a bright rim to icons. It needs a shape chosen above; Original leaves icons as the app drew them.");
         if (Build.VERSION.SDK_INT >= 33) {
-            check("Themed glass icons", LPrefs.K_ICON_THEMED, false);
+            check("Themed glass icons for system icons", LPrefs.K_ICON_THEMED, false);
+            note("You can also pick \"Glass icons (themed)\" under Icon packs below, separately for the desktop and the drawer.");
             spinner(LPrefs.GLYPH_COLOURS, LPrefs.K_ICON_GLYPH, 0);
             check("Tint the glass", LPrefs.K_ICON_TINT_ON, false);
             colourRow("Glass tint colour", LPrefs.K_ICON_TINT, 0xFF2F6BFF);
@@ -634,10 +635,12 @@ public class SettingsActivity extends Activity {
             final String drawerPack = prefs.getString(LPrefs.K_PACK_DRAWER, "");
             final StringBuilder msg = new StringBuilder();
             msg.append("Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n");
-            msg.append("Themed glass icons: ").append(Skin.themedIcons(this) ? "on" : "off").append("\n");
+            msg.append("Desktop and dock icons: ").append(Skin.themedIcons(this, prefs.getString(LPrefs.K_PACK_HOME, ""))
+                    ? "themed glass" : "not themed").append("\n");
+            msg.append("App drawer icons: ").append(Skin.themedIcons(this, prefs.getString(LPrefs.K_PACK_DRAWER, ""))
+                    ? "themed glass" : "not themed").append("\n");
             msg.append("Icon shape: ").append(LPrefs.SHAPES[LPrefs.clamp(prefs.getInt(LPrefs.K_SHAPE, 0), 0, LPrefs.SHAPES.length - 1)]).append("\n");
-            msg.append("Icon pack on the desktop: ").append(home.isEmpty() ? "none" : home).append("\n");
-            msg.append("Icon pack in the drawer: ").append(drawerPack.isEmpty() ? "none" : drawerPack).append("\n\n");
+            msg.append("\n");
             msg.append(apps.size()).append(" apps checked.\n");
             msg.append(adaptive).append(" have an adaptive icon.\n");
             msg.append(viaIcon).append(" have a single-colour layer in the icon itself.\n");
@@ -645,7 +648,9 @@ public class SettingsActivity extends Activity {
             if (sample.length() > 0) {
                 msg.append("\n\nFor example: ").append(sample);
             }
-            if (usable > 0 && (!home.isEmpty() || !drawerPack.isEmpty())) {
+            boolean realPack = (!home.isEmpty() && !Skin.GLASS_PACK.equals(home))
+                    || (!drawerPack.isEmpty() && !Skin.GLASS_PACK.equals(drawerPack));
+            if (usable > 0 && realPack) {
                 msg.append("\n\nAn icon pack is set, and its icons are used instead of themed ones.");
             }
             final int total = usable;
@@ -1465,7 +1470,8 @@ public class SettingsActivity extends Activity {
         final Map<String, String> packs = IconPack.list(this);
         final Runnable paintIt = () -> {
             String cur = prefs.getString(key, "");
-            String name = cur.isEmpty() ? "System icons" : packs.containsKey(cur) ? packs.get(cur) : cur;
+            String name = cur.isEmpty() ? "System icons" : Skin.GLASS_PACK.equals(cur) ? "Glass icons (themed)"
+                    : packs.containsKey(cur) ? packs.get(cur) : cur;
             b.setText(title + "\n" + name);
         };
         paintIt.run();
@@ -1474,6 +1480,10 @@ public class SettingsActivity extends Activity {
             final List<String> names = new ArrayList<>();
             ids.add("");
             names.add("System icons (no icon pack)");
+            if (Build.VERSION.SDK_INT >= 33) {
+                ids.add(Skin.GLASS_PACK);
+                names.add("Glass icons (themed)");
+            }
             for (Map.Entry<String, String> e : packs.entrySet()) {
                 ids.add(e.getKey());
                 names.add(e.getValue());

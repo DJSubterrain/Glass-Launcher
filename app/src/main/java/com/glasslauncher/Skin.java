@@ -114,13 +114,28 @@ final class Skin {
         return p.getInt(LPrefs.K_ACCENT, DEFAULT_ACCENT) | 0xFF000000;
     }
 
+    /** The id that stands for the launcher's own glass icons in the icon pack choice. */
+    static final String GLASS_PACK = "glass:themed";
+
+    /** Themed icons everywhere that uses the system's icons. */
     static boolean themedIcons(Context c) {
         return Build.VERSION.SDK_INT >= 33 && p(c).getBoolean(LPrefs.K_ICON_THEMED, false);
     }
 
+    /** Whether icons for a place whose icon pack choice is {@code pack} are drawn as themed glass icons. */
+    static boolean themedIcons(Context c, String pack) {
+        if (Build.VERSION.SDK_INT < 33) {
+            return false;
+        }
+        if (GLASS_PACK.equals(pack)) {
+            return true;
+        }
+        return (pack == null || pack.isEmpty()) && themedIcons(c);
+    }
+
     /** Part of an icon's cache key: anything here that changes makes icons be drawn again. */
-    static String iconKey(Context c) {
-        if (!themedIcons(c)) {
+    static String iconKey(Context c, String pack) {
+        if (!themedIcons(c, pack)) {
             return "";
         }
         int g = p(c).getInt(LPrefs.K_ICON_GLYPH, 0);
@@ -129,12 +144,12 @@ final class Skin {
             tint = "|c" + Integer.toHexString(p(c).getInt(LPrefs.K_ICON_TINT, 0xFF2F6BFF))
                     + "@" + p(c).getInt(LPrefs.K_ICON_TINT_AMT, 45);
         }
-        return "|f" + themedFallback(c) + "|t" + g + (g == 1 ? Integer.toHexString(accent(c)) : "") + tint;
+        return "|f" + themedFallback(c, pack) + "|t" + g + (g == 1 ? Integer.toHexString(accent(c)) : "") + tint;
     }
 
     /** What to do with an app that has no single-colour icon: 0 keep it, 1 small icon on glass, 2 silhouette on glass. */
-    static int themedFallback(Context c) {
-        return themedIcons(c) ? LPrefs.clamp(p(c).getInt(LPrefs.K_ICON_FALLBACK, 0), 0, 2) : 0;
+    static int themedFallback(Context c, String pack) {
+        return themedIcons(c, pack) ? LPrefs.clamp(p(c).getInt(LPrefs.K_ICON_FALLBACK, 0), 0, 2) : 0;
     }
 
     static boolean glassIcons(Context c) {

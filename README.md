@@ -227,3 +227,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Themed glass icons: a new choice for apps that have no single-colour icon (Look & feel > Icons): keep their own icon (as
   before), put their own icon small on a glass tile, or make a white silhouette of their icon on a glass tile. A silhouette is
   only used where the icon's foreground reduces to a clean shape; otherwise the small icon on glass is used.
+
+## 0.14.4
+- "Glass icons (themed)" is now a choice in the Icon packs list (Look & feel), picked separately for the desktop/dock and for the
+  app drawer, alongside "System icons" and any installed icon pack. The tint, symbol colour and "apps with no single-colour icon"
+  choices apply to it. The old switch is now "Themed glass icons for system icons".
