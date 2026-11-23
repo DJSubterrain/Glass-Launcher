@@ -65,8 +65,8 @@ final class Store {
             if (i == ignore || i.container != container) {
                 continue;
             }
-            if (container == Item.HOME && i.page != page) {
-                continue;
+            if (i.page != page) {
+                continue;      // home pages and dock pages are separate: only the same page counts
             }
             if (x < i.x + i.spanX && i.x < x + sx && y < i.y + i.spanY && i.y < y + sy) {
                 return false;

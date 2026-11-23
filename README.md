@@ -110,3 +110,7 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
   use touches (like the 1x1 light buttons) never gets told when the home screen takes a swipe over, so the timer ran on and
   picked the widget up about a second later. The timer now lives in the home screen, which sees every touch, and stops the moment
   the finger moves.
+
+## 0.8.3
+- Fixed "Dock is full" when only the first dock page was full: the free-space check ignored which dock page an icon was on, so every
+  dock page counted as one. It now looks at each page separately (this also fixes dropping or pinning onto a later dock page).
