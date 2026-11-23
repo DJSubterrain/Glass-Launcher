@@ -83,6 +83,10 @@ public class HomeActivity extends Activity {
     private boolean twoFingerDone;
     private float pinchStart;
     private float twoStartY;
+    private float twoStartAngle;
+    private boolean stopped;
+    private boolean dockOff;
+    private boolean barHidden;
     private LinearLayout dropBar;
     private TextView dropRemove;
     private TextView dropInfo;
@@ -142,17 +146,17 @@ public class HomeActivity extends Activity {
         ws.setListener(new Workspace.Listener() {
             @Override
             public void onSwipeUp() {
-                openDrawer();
+                perform(GestureMap.get(HomeActivity.this, "swipe_up"));
             }
 
             @Override
             public void onSwipeDown() {
-                Gestures.notifications(HomeActivity.this);
+                perform(GestureMap.get(HomeActivity.this, "swipe_down"));
             }
 
             @Override
             public void onDoubleTap() {
-                Gestures.lockScreen(HomeActivity.this);
+                perform(GestureMap.get(HomeActivity.this, "double_tap"));
             }
 
             @Override
@@ -163,6 +167,26 @@ public class HomeActivity extends Activity {
             @Override
             public void onEditTap() {
                 exitEditMode();
+            }
+
+            @Override
+            public void onSwipeLeft() {
+                perform(GestureMap.get(HomeActivity.this, "swipe_left"));
+            }
+
+            @Override
+            public void onSwipeRight() {
+                perform(GestureMap.get(HomeActivity.this, "swipe_right"));
+            }
+
+            @Override
+            public void onDoubleTapSwipeUp() {
+                perform(GestureMap.get(HomeActivity.this, "dt_up"));
+            }
+
+            @Override
+            public void onDoubleTapSwipeDown() {
+                perform(GestureMap.get(HomeActivity.this, "dt_down"));
             }
 
             @Override
@@ -329,6 +353,7 @@ public class HomeActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        stopped = false;
         try {
             host.startListening();
         } catch (RuntimeException ignored) {
@@ -338,6 +363,7 @@ public class HomeActivity extends Activity {
 
     @Override
     protected void onStop() {
+        stopped = true;
         if (drag != null) {
             cancelDrag();
         }
@@ -372,7 +398,13 @@ public class HomeActivity extends Activity {
         } else if (drawerOpen) {
             closeDrawer(true);
         } else if (ws != null) {
-            ws.snapTo(0);
+            int home = defaultPage();
+            if (!stopped && ws.nearestPage() == home) {
+                // Home pressed while already looking at the default page
+                perform(GestureMap.get(this, "home"));
+            } else {
+                ws.snapTo(home);
+            }
         }
     }
 
@@ -402,7 +434,7 @@ public class HomeActivity extends Activity {
         }
         int dockH = Math.max(Math.round(100 * density),
                 iconPx(true) + Math.round((look.labels ? look.labelSp * 1.4f + 4 : 0) * density) + Math.round(34 * density));
-        boolean showDock = look.dockShow;
+        boolean showDock = look.dockShow && !dockOff;
         boolean sheet = look.dockStyle == 2;
         int dotsH = Math.round(16 * density);
 
@@ -527,17 +559,17 @@ public class HomeActivity extends Activity {
         dockWs.setListener(new Workspace.Listener() {
             @Override
             public void onSwipeUp() {
-                openDrawer();
+                perform(GestureMap.get(HomeActivity.this, "swipe_up"));
             }
 
             @Override
             public void onSwipeDown() {
-                Gestures.notifications(HomeActivity.this);
+                perform(GestureMap.get(HomeActivity.this, "swipe_down"));
             }
 
             @Override
             public void onDoubleTap() {
-                Gestures.lockScreen(HomeActivity.this);
+                perform(GestureMap.get(HomeActivity.this, "double_tap"));
             }
 
             @Override
@@ -1645,7 +1677,11 @@ public class HomeActivity extends Activity {
         }
     }
 
-    /** Two-finger gestures on the desktop: swipe up opens settings, pinching outward shows recent apps. */
+    private static float angleOf(MotionEvent ev) {
+        return (float) Math.toDegrees(Math.atan2(ev.getY(1) - ev.getY(0), ev.getX(1) - ev.getX(0)));
+    }
+
+    /** Two-finger gestures on the desktop: swipe up / down, pinch in / out and rotating. */
     private boolean twoFingers(MotionEvent ev) {
         int action = ev.getActionMasked();
         if (action == MotionEvent.ACTION_DOWN) {
@@ -1655,24 +1691,43 @@ public class HomeActivity extends Activity {
             twoFingerDone = false;
             pinchStart = (float) Math.hypot(ev.getX(0) - ev.getX(1), ev.getY(0) - ev.getY(1));
             twoStartY = (ev.getY(0) + ev.getY(1)) / 2f;
+            twoStartAngle = angleOf(ev);
             return false;
         }
         if (action == MotionEvent.ACTION_MOVE && ev.getPointerCount() == 2 && !twoFingerDone) {
             float dist = (float) Math.hypot(ev.getX(0) - ev.getX(1), ev.getY(0) - ev.getY(1));
             float midY = (ev.getY(0) + ev.getY(1)) / 2f;
-            boolean pinch = pinchStart > 0 && dist > pinchStart * 1.4f && dist - pinchStart > 60 * density;
-            boolean swipe = twoStartY - midY > 90 * density && Math.abs(dist - pinchStart) < 50 * density;
-            if (pinch || swipe) {
+            float rot = angleOf(ev) - twoStartAngle;
+            while (rot > 180) {
+                rot -= 360;
+            }
+            while (rot < -180) {
+                rot += 360;
+            }
+            float grow = dist - pinchStart;
+            float rise = twoStartY - midY;
+            String id = null;
+            if (pinchStart > 0 && Math.abs(rot) > 28 && Math.abs(grow) < 70 * density) {
+                id = rot > 0 ? "rot_cw" : "rot_ccw";      // the screen's y axis points down, so positive is clockwise
+            } else if (pinchStart > 0 && dist > pinchStart * 1.4f && grow > 60 * density) {
+                id = "pinch_out";
+            } else if (pinchStart > 0 && dist < pinchStart * 0.7f && -grow > 60 * density) {
+                id = "pinch_in";
+            } else if (Math.abs(grow) < 50 * density && Math.abs(rot) < 20) {
+                if (rise > 90 * density) {
+                    id = "two_up";
+                } else if (-rise > 90 * density) {
+                    id = "two_down";
+                }
+            }
+            String act = id == null ? "none" : GestureMap.get(this, id);
+            if (!"none".equals(act)) {
                 twoFingerDone = true;
                 MotionEvent c = MotionEvent.obtain(ev);
                 c.setAction(MotionEvent.ACTION_CANCEL);
                 super.dispatchTouchEvent(c);
                 c.recycle();
-                if (pinch) {
-                    Gestures.recents(this);
-                } else {
-                    startActivity(new Intent(this, SettingsActivity.class));
-                }
+                perform(act);
                 return true;
             }
         }
@@ -1683,6 +1738,137 @@ public class HomeActivity extends Activity {
             return true;   // the rest of this touch belongs to the gesture
         }
         return false;
+    }
+
+    // ---------------------------------------------------------------- gesture actions
+
+    private int defaultPage() {
+        int want = LPrefs.get(this).getInt(LPrefs.K_DEFAULT_PAGE, 1) - 1;
+        return LPrefs.clamp(want, 0, Math.max(0, ws.getPageCount() - 1));
+    }
+
+    private void toggleDock() {
+        dockOff = !dockOff;
+        applyInsets();
+    }
+
+    private void toggleStatusBar() {
+        barHidden = !barHidden;
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.view.WindowInsetsController wc = getWindow().getInsetsController();
+            if (wc != null) {
+                if (barHidden) {
+                    wc.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                    wc.hide(android.view.WindowInsets.Type.statusBars());
+                } else {
+                    wc.show(android.view.WindowInsets.Type.statusBars());
+                }
+            }
+        } else {
+            View dv = getWindow().getDecorView();
+            int f = dv.getSystemUiVisibility();
+            dv.setSystemUiVisibility(barHidden ? f | View.SYSTEM_UI_FLAG_FULLSCREEN : f & ~View.SYSTEM_UI_FLAG_FULLSCREEN);
+        }
+    }
+
+    /** Runs the action chosen for a gesture (see GestureMap for how actions are written). */
+    void perform(String action) {
+        if (action == null || "none".equals(action) || look == null) {
+            return;
+        }
+        try {
+            if (action.startsWith("app:")) {
+                String s = action.substring(4);
+                int i = s.indexOf('/');
+                if (i > 0) {
+                    startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+                            .setComponent(new ComponentName(s.substring(0, i), s.substring(i + 1)))
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                }
+                return;
+            }
+            if (action.startsWith("short:")) {
+                String s = action.substring(6);
+                int i = s.indexOf('\n');
+                Intent in = Intent.parseUri(s.substring(i + 1), 0);
+                in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(in);
+                return;
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, "That gesture could not open its app or shortcut.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!action.startsWith("nova:")) {
+            return;
+        }
+        String id = action.substring(5);
+        if (id.startsWith("jump:")) {
+            try {
+                int n = Integer.parseInt(id.substring(5)) - 1;
+                if (!drawerOpen && !editMode) {
+                    ws.snapTo(LPrefs.clamp(n, 0, Math.max(0, ws.getPageCount() - 1)));
+                }
+            } catch (NumberFormatException ignored) {
+                // a damaged setting does nothing
+            }
+            return;
+        }
+        switch (id) {
+            case "drawer":
+                if (!editMode) {
+                    openDrawer();
+                }
+                break;
+            case "notifications":
+                Gestures.notifications(this);
+                break;
+            case "quick":
+                Gestures.quickSettings(this);
+                break;
+            case "recents":
+                Gestures.recents(this);
+                break;
+            case "lock":
+                Gestures.lockScreen(this);
+                break;
+            case "search":
+                if (!editMode) {
+                    openDrawer();
+                    drawer.openSearch();
+                }
+                break;
+            case "assistant":
+                Gestures.assistant(this);
+                break;
+            case "statusbar":
+                toggleStatusBar();
+                break;
+            case "dock":
+                toggleDock();
+                break;
+            case "defpage":
+                if (!drawerOpen && !editMode) {
+                    ws.snapTo(defaultPage());
+                }
+                break;
+            case "previews":
+                if (!drawerOpen && !editMode) {
+                    enterEditMode();
+                }
+                break;
+            case "settings":
+                startActivity(new Intent(this, SettingsActivity.class));
+                break;
+            case "power":
+                Gestures.powerMenu(this);
+                break;
+            case "screenshot":
+                Gestures.screenshot(this);
+                break;
+            default:
+                break;
+        }
     }
 
     private boolean over(View v, float x, float y) {

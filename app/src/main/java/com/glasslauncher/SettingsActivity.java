@@ -18,6 +18,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.ListView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
@@ -106,6 +107,21 @@ public class SettingsActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == REQ_SHORTCUT) {
+            if (res == RESULT_OK && data != null && pendingGesture != null) {
+                Intent target = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT);
+                String name = data.getStringExtra(Intent.EXTRA_SHORTCUT_NAME);
+                if (target != null) {
+                    GestureMap.set(this, pendingGesture, "short:" + (name == null ? "Shortcut" : name.replace('\n', ' '))
+                            + "\n" + target.toUri(0));
+                    LPrefs.bump(this);
+                } else {
+                    Toast.makeText(this, "That shortcut did not give anything to open.", Toast.LENGTH_LONG).show();
+                }
+            }
+            pendingGesture = null;
+            return;
+        }
         if (res != RESULT_OK || data == null || data.getData() == null) {
             return;
         }
@@ -164,6 +180,8 @@ public class SettingsActivity extends Activity {
 
     private static final int REQ_TREE = 71;
     private static final int REQ_IMPORT = 70;
+    private static final int REQ_SHORTCUT = 72;
+    private String pendingGesture;
 
     private void buildBackup() {
         heading("Backup location");
@@ -295,6 +313,8 @@ public class SettingsActivity extends Activity {
         note("A longer hold stops a slow swipe between pages from picking a widget up. The finger must also stay still.");
         slider("Rows: %d", LPrefs.K_ROWS, 3, 14, 6);
         slider("Columns: %d", LPrefs.K_COLS, 3, 10, 5);
+        slider("Default page: %d", LPrefs.K_DEFAULT_PAGE, 1, 10, 1);
+        note("The page the Home button returns to, and the \"Default page\" gesture action.");
         heading("Names under icons");
         check("Show the name under each icon", LPrefs.K_LABELS, true);
         slider("Name size: %d sp", LPrefs.K_LABEL_SP, 8, 16, 11);
@@ -361,15 +381,23 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildGestures() {
+        heading("Gestures");
+        for (String[] g : GestureMap.GESTURES) {
+            gestureRow(g[0], g[1]);
+        }
+        note("Swipe left / right work on the last / first page, where there is no further page to swipe to. "
+                + "Double tap + swipe: tap once, then tap again and swipe without lifting. "
+                + "Home button: runs when you press Home while already on the default page.");
+        heading("Accessibility switch");
         boolean on = Gestures.enabled();
         TextView st = new TextView(this);
         st.setText(on ? "Gesture service: on" : "Gesture service: off");
         st.setTextSize(16);
         st.setTypeface(null, android.graphics.Typeface.BOLD);
-        st.setPadding(0, dp(12), 0, dp(4));
+        st.setPadding(0, dp(4), 0, dp(4));
         page.addView(st);
-        note("Locking the screen, opening recent apps and pulling down the notification tray need Android's "
-                + "accessibility switch. Glass Launcher's service does not read your screen. "
+        note("Locking the screen, opening recent apps, quick settings, the power menu, screenshots and pulling down the "
+                + "notification tray need Android's accessibility switch. Glass Launcher's service does not read your screen. "
                 + "Find it under Installed apps → Glass Launcher.");
         note("If Android says \"App was denied access\" or \"Restricted setting\", do this first: open Glass Launcher's "
                 + "app info below, tap the ⋮ menu at the top right, choose \"Allow restricted settings\", then switch "
@@ -377,13 +405,213 @@ public class SettingsActivity extends Activity {
         button("1. Open Glass Launcher's app info", v -> startActivity(new Intent(
                 Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + getPackageName()))));
         button("2. Open accessibility settings", v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
-        heading("On the desktop");
-        note("• Swipe up: open the app drawer\n"
-                + "• Swipe down: open the notification tray\n"
-                + "• Double tap an empty spot: lock the screen (unlock the usual way)\n"
-                + "• Two-finger swipe up: open these settings\n"
-                + "• Hold an empty spot: page previews, with + and − to add or remove a page\n"
-                + "• Pinch outward: show recent apps");
+    }
+
+    private void gestureRow(final String id, final String title) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(dp(4), dp(12), dp(4), dp(12));
+        TextView t = new TextView(this);
+        t.setText(title);
+        t.setTextSize(18);
+        row.addView(t);
+        TextView sub = new TextView(this);
+        sub.setText(GestureMap.label(this, GestureMap.get(this, id)));
+        sub.setTextSize(14);
+        sub.setTextColor(0xFFB0B0B0);
+        row.addView(sub);
+        row.setOnClickListener(v -> showActionPicker(id, title));
+        page.addView(row);
+    }
+
+    private void chosen(String id, String action) {
+        GestureMap.set(this, id, action);
+        LPrefs.bump(this);
+        page.removeAllViews();
+        buildGestures();
+    }
+
+    /** One row of the action picker. */
+    private static final class Opt {
+        final String label;
+        final String glyph;
+        final android.graphics.drawable.Drawable icon;
+        final Runnable pick;
+
+        Opt(String label, String glyph, android.graphics.drawable.Drawable icon, Runnable pick) {
+            this.label = label;
+            this.glyph = glyph;
+            this.icon = icon;
+            this.pick = pick;
+        }
+    }
+
+    /** Full-screen picker with the same three tabs as Nova's: built-in actions, apps and shortcuts. */
+    private void showActionPicker(final String id, String title) {
+        final android.app.Dialog d = new android.app.Dialog(this, android.R.style.Theme_Material_NoActionBar);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(0xFF111111);
+
+        LinearLayout bar = new LinearLayout(this);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setBackgroundColor(0xFF303030);
+        bar.setPadding(dp(8), dp(28), dp(16), dp(10));
+        TextView close = new TextView(this);
+        close.setText("\u2715");
+        close.setTextSize(22);
+        close.setTextColor(0xFFFFFFFF);
+        close.setGravity(Gravity.CENTER);
+        close.setOnClickListener(v -> d.dismiss());
+        bar.addView(close, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        TextView head = new TextView(this);
+        head.setText(title);
+        head.setTextSize(22);
+        head.setTextColor(0xFFFFFFFF);
+        head.setPadding(dp(12), 0, 0, 0);
+        bar.addView(head);
+        root.addView(bar);
+
+        final String[] names = {"LAUNCHER", "APPS", "SHORTCUTS"};
+        final TextView[] tabs = new TextView[3];
+        LinearLayout tabRow = new LinearLayout(this);
+        tabRow.setBackgroundColor(0xFF26324A);
+        final ListView list = new ListView(this);
+        list.setDivider(null);
+        final Runnable[] show = new Runnable[1];
+        final int[] current = {0};
+        for (int i = 0; i < 3; i++) {
+            final int which = i;
+            TextView tv = new TextView(this);
+            tv.setText(names[i]);
+            tv.setTextSize(14);
+            tv.setTypeface(null, android.graphics.Typeface.BOLD);
+            tv.setGravity(Gravity.CENTER);
+            tv.setPadding(0, dp(14), 0, dp(14));
+            tv.setOnClickListener(v -> {
+                current[0] = which;
+                show[0].run();
+            });
+            tabs[i] = tv;
+            tabRow.addView(tv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        }
+        root.addView(tabRow);
+        root.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        show[0] = () -> {
+            for (int i = 0; i < 3; i++) {
+                tabs[i].setTextColor(i == current[0] ? 0xFFFFFFFF : 0xFF8FA0C0);
+                tabs[i].setBackgroundColor(i == current[0] ? 0xFF3A4C72 : 0x00000000);
+            }
+            final List<Opt> opts = current[0] == 0 ? launcherOptions(id, d)
+                    : current[0] == 1 ? appOptions(id, d) : shortcutOptions(id, d);
+            list.setAdapter(new ArrayAdapter<Opt>(this, 0, opts) {
+                @Override
+                public View getView(int pos, View convert, ViewGroup parent) {
+                    Opt o = opts.get(pos);
+                    LinearLayout line = new LinearLayout(getContext());
+                    line.setGravity(Gravity.CENTER_VERTICAL);
+                    line.setPadding(dp(14), dp(7), dp(14), dp(7));
+                    if (o.icon != null) {
+                        android.widget.ImageView iv = new android.widget.ImageView(getContext());
+                        iv.setImageDrawable(o.icon);
+                        line.addView(iv, new LinearLayout.LayoutParams(dp(44), dp(44)));
+                    } else {
+                        TextView g = new TextView(getContext());
+                        g.setText(o.glyph);
+                        g.setTextSize(18);
+                        g.setTextColor(0xFFFFFFFF);
+                        g.setGravity(Gravity.CENTER);
+                        GradientDrawable bg = new GradientDrawable();
+                        bg.setShape(GradientDrawable.OVAL);
+                        bg.setColor(0xFF303030);
+                        g.setBackground(bg);
+                        line.addView(g, new LinearLayout.LayoutParams(dp(44), dp(44)));
+                    }
+                    TextView tv = new TextView(getContext());
+                    tv.setText(o.label);
+                    tv.setTextSize(18);
+                    tv.setTextColor(0xFFE8E8E8);
+                    tv.setPadding(dp(18), 0, 0, 0);
+                    line.addView(tv);
+                    return line;
+                }
+            });
+            list.setOnItemClickListener((p, v, pos, rid) -> opts.get(pos).pick.run());
+        };
+        show[0].run();
+        d.setContentView(root);
+        d.show();
+    }
+
+    private List<Opt> launcherOptions(final String id, final android.app.Dialog d) {
+        List<Opt> out = new ArrayList<>();
+        out.add(new Opt("None", "\u2205", null, () -> {
+            d.dismiss();
+            chosen(id, "none");
+        }));
+        for (final String[] a : GestureMap.ACTIONS) {
+            out.add(new Opt(a[1], a[2], null, () -> {
+                if ("jump".equals(a[0])) {
+                    choosePage(id, d);
+                    return;
+                }
+                d.dismiss();
+                chosen(id, "nova:" + a[0]);
+            }));
+        }
+        return out;
+    }
+
+    private void choosePage(final String id, final android.app.Dialog d) {
+        int n = Math.max(1, Math.min(10, Store.pages(this)));
+        final String[] names = new String[n];
+        for (int i = 0; i < n; i++) {
+            names[i] = "Page " + (i + 1);
+        }
+        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Jump to which page?")
+                .setItems(names, (dlg, which) -> {
+                    d.dismiss();
+                    chosen(id, "nova:jump:" + (which + 1));
+                })
+                .setNegativeButton("Cancel", null).show();
+    }
+
+    private List<Opt> appOptions(final String id, final android.app.Dialog d) {
+        List<Opt> out = new ArrayList<>();
+        LPrefs.Look look = LPrefs.Look.load(this);
+        int px = dp(44);
+        for (final AppInfo a : Catalog.load(this)) {
+            android.graphics.drawable.BitmapDrawable ic = new android.graphics.drawable.BitmapDrawable(getResources(),
+                    Icons.get(this, a.cn, px, look.shape, look.packDrawer));
+            out.add(new Opt(a.label, null, ic, () -> {
+                d.dismiss();
+                chosen(id, "app:" + a.cn.getPackageName() + "/" + a.cn.getClassName());
+            }));
+        }
+        return out;
+    }
+
+    private List<Opt> shortcutOptions(final String id, final android.app.Dialog d) {
+        List<Opt> out = new ArrayList<>();
+        android.content.pm.PackageManager pm = getPackageManager();
+        List<android.content.pm.ResolveInfo> found = pm.queryIntentActivities(new Intent(Intent.ACTION_CREATE_SHORTCUT), 0);
+        java.util.Collections.sort(found, new android.content.pm.ResolveInfo.DisplayNameComparator(pm));
+        for (final android.content.pm.ResolveInfo r : found) {
+            out.add(new Opt(String.valueOf(r.loadLabel(pm)), null, r.loadIcon(pm), () -> {
+                pendingGesture = id;
+                d.dismiss();
+                try {
+                    startActivityForResult(new Intent(Intent.ACTION_CREATE_SHORTCUT).setClassName(
+                            r.activityInfo.packageName, r.activityInfo.name), REQ_SHORTCUT);
+                } catch (RuntimeException e) {
+                    pendingGesture = null;
+                    Toast.makeText(this, "That app would not open its shortcut list.", Toast.LENGTH_LONG).show();
+                }
+            }));
+        }
+        return out;
     }
 
     private void buildAbout() {

@@ -53,6 +53,7 @@ final class LPrefs {
     static final String K_FIRST_ASKED = "first_run_asked";
     static final String K_WIDGET_HOLD = "widget_hold_ms";
     static final String K_PENDING_WIDGETS = "pending_widgets";
+    static final String K_DEFAULT_PAGE = "default_page";
 
     static final String[] DOCK_STYLES = {"No background", "Glass bar", "Glass sheet rising from the bottom"};
     static final String[] TAB_STYLES = {"Text only", "Tabs (glass chips)", "Folded (tabs to the right tucked behind)"};

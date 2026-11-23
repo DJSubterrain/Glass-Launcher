@@ -47,6 +47,32 @@ final class Gestures {
         }
     }
 
+    static void quickSettings(Context c) {
+        global(c, AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS, "open quick settings");
+    }
+
+    static void powerMenu(Context c) {
+        global(c, AccessibilityService.GLOBAL_ACTION_POWER_DIALOG, "show the power menu");
+    }
+
+    static void screenshot(Context c) {
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            global(c, AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT, "take a screenshot");
+        }
+    }
+
+    static void assistant(Context c) {
+        try {
+            c.startActivity(new Intent(Intent.ACTION_ASSIST).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (RuntimeException e) {
+            try {
+                c.startActivity(new Intent(Intent.ACTION_VOICE_COMMAND).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (RuntimeException e2) {
+                Toast.makeText(c, "No assistant app found.", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
     private static void askToEnable(Context c, String what) {
         try {
             new AlertDialog.Builder(c)

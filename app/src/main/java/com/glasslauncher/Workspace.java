@@ -24,6 +24,14 @@ final class Workspace extends ViewGroup {
         default void onDoubleTap() { }
 
         default void onEditTap() { }
+
+        default void onSwipeLeft() { }
+
+        default void onSwipeRight() { }
+
+        default void onDoubleTapSwipeUp() { }
+
+        default void onDoubleTapSwipeDown() { }
     }
 
     private static final int IDLE = 0;
@@ -45,6 +53,8 @@ final class Workspace extends ViewGroup {
     private boolean editMode;
     private long lastTap;
     private boolean wrap;
+    private float downScroll;
+    private boolean dtMode;
 
     /** With this on, swiping past the last page carries on round to the first (and the other way). */
     void setWrap(boolean on) {
@@ -207,13 +217,23 @@ final class Workspace extends ViewGroup {
             state = SWIPED;
             handler.removeCallbacks(longPress);
             if (listener != null) {
-                listener.onSwipeUp();
+                if (dtMode) {
+                    lastTap = 0;
+                    listener.onDoubleTapSwipeUp();
+                } else {
+                    listener.onSwipeUp();
+                }
             }
         } else if (dy > slop * 3 && Math.abs(dy) > Math.abs(dx) * 1.5f) {
             state = SWIPED;
             handler.removeCallbacks(longPress);
             if (listener != null) {
-                listener.onSwipeDown();
+                if (dtMode) {
+                    lastTap = 0;
+                    listener.onDoubleTapSwipeDown();
+                } else {
+                    listener.onSwipeDown();
+                }
             }
         }
     }
@@ -236,6 +256,8 @@ final class Workspace extends ViewGroup {
                 downY = e.getY();
                 lastX = downX;
                 state = IDLE;
+                downScroll = getScrollX();
+                dtMode = System.currentTimeMillis() - lastTap < 320;
                 if (!scroller.isFinished()) {
                     scroller.forceFinished(true);
                     state = SCROLLING;
@@ -322,6 +344,17 @@ final class Workspace extends ViewGroup {
                         target = Math.max(lo, Math.min(hi, target));
                     }
                     snapTo(target);
+                    // a swipe on the first or last page that has nowhere to go runs the left / right gesture
+                    if (e.getActionMasked() == MotionEvent.ACTION_UP && !editMode && !wraps() && listener != null) {
+                        int start = Math.round(downScroll / (float) w);
+                        float moved = e.getX() - downX;
+                        float need = 64 * getResources().getDisplayMetrics().density;
+                        if (target == start && moved > need && start == 0) {
+                            listener.onSwipeRight();
+                        } else if (target == start && moved < -need && start == getChildCount() - 1) {
+                            listener.onSwipeLeft();
+                        }
+                    }
                 }
                 state = IDLE;
                 release();

@@ -15,7 +15,7 @@ No third-party libraries and no network access.
 - Settings in pages, like Nova.
 
 ## Coming next
-Gesture options, backup and restore, widget resizing, landscape, restoring widgets from a Nova backup.
+Landscape, and restoring widgets beyond tap-to-choose markers.
 
 
 ## 0.2.1
@@ -74,3 +74,13 @@ Gesture options, backup and restore, widget resizing, landscape, restoring widge
 - Fixed a slow page swipe starting on a widget picking the widget up (the hold timer was not stopped when the swipe began).
 - Settings > Home screen > Lock widgets: a hold never drags a widget, it opens the menu.
 - Resize handles sit inside the frame and are excluded from the back gesture, so widgets at the screen edge can be resized.
+
+## 0.7.0
+- Gestures settings now lists the same gestures as Nova: swipe up / down / left / right, double tap, double tap + swipe up / down,
+  two finger swipe up / down, pinch in / out, two finger rotation (both ways) and the Home button. Tap one to choose its action.
+- Action picker with three tabs like Nova's: LAUNCHER (None, App drawer, Expand notifications, Expand quick settings, Recent apps,
+  Screen lock, Drawer search, Assistant, Toggle notification bar, Toggle dock, Default page, Jump to page, Desktop previews,
+  Glass Launcher settings, Power menu, Take screenshot), APPS (open any app) and SHORTCUTS (any app's shortcut, e.g. a contact or a call).
+- Swipe left / right act on the last / first page, where there is no further page. Home button acts when already on the default page.
+- Home settings: Default page (where Home returns to).
+- Importing a Nova backup now brings its gesture actions over.

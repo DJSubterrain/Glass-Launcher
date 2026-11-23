@@ -60,6 +60,7 @@ final class NovaImport {
         try {
             SharedPreferences.Editor ed = LPrefs.get(c).edit();
             applySettings(c, pr, ed, report);
+            importGestures(c, pr, ed, report);
             Look look = new Look(pr);
             importLayout(c, db, look, ed, report);
             importDrawer(c, db, report);
@@ -130,6 +131,110 @@ final class NovaImport {
             }
         }
         rep.append("Grid: ").append(l.cols).append(" x ").append(l.rows).append(", dock ").append(l.dock).append("\n");
+    }
+
+    // ---------------------------------------------------------------- gestures
+
+    /** Nova key, then the Glass Launcher gesture id. A gesture missing from the backup is left as it is. */
+    private static final String[][] GESTURE_KEYS = {
+            {"gesture_swipe_up", "swipe_up"},
+            {"gesture_swipe_down", "swipe_down"},
+            {"gesture_swipe_left", "swipe_left"},
+            {"gesture_swipe_right", "swipe_right"},
+            {"gesture_double_tap", "double_tap"},
+            {"gesture_double_tap_swipe_up", "dt_up"},
+            {"gesture_double_tap_swipe_down", "dt_down"},
+            {"gesture_two_finger_scroll_up", "two_up"},
+            {"gesture_two_finger_scroll_down", "two_down"},
+            {"gesture_pinch", "pinch_in"},
+            {"gesture_pinch_out", "pinch_out"},
+            {"gesture_rotate_ccw", "rot_ccw"},
+            {"gesture_rotate_cw", "rot_cw"},
+            {"home_button_intent", "home"},
+    };
+
+    private static void importGestures(Context c, Map<String, String> pr, SharedPreferences.Editor ed, StringBuilder rep) {
+        int done = 0;
+        List<String> skipped = new ArrayList<>();
+        for (String[] k : GESTURE_KEYS) {
+            String raw = pr.get(k[0]);
+            if (raw == null || raw.trim().isEmpty()) {
+                continue;
+            }
+            String act = gestureAction(c, raw);
+            if (act == null) {
+                int i = raw.indexOf("$#");
+                skipped.add((i > 0 ? raw.substring(0, i) : raw) + " (" + k[1] + ")");
+                continue;
+            }
+            ed.putString(GestureMap.key(k[1]), act);
+            done++;
+        }
+        if (done > 0) {
+            rep.append("Gestures: ").append(done).append(" brought over.\n");
+        }
+        for (String s : skipped) {
+            rep.append("Gesture action not available here, left as it was: ").append(s).append("\n");
+        }
+    }
+
+    /** Turns one of Nova's gesture actions into a Glass Launcher action, or null if there is no match. */
+    private static String gestureAction(Context c, String raw) {
+        int i = raw.indexOf("$#");
+        String label = i > 0 ? raw.substring(0, i) : "";
+        String uri = i >= 0 ? raw.substring(i + 1) : raw;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("S\\.LAUNCHER_ACTION=([A-Z_]+)").matcher(uri);
+        if (m.find()) {
+            switch (m.group(1)) {
+                case "APP_DRAWER":
+                    return "nova:drawer";
+                case "EXPAND_STATUS_BAR":
+                    return "nova:notifications";
+                case "EXPAND_QUICK_SETTINGS":
+                case "EXPAND_SETTINGS_PANEL":
+                    return "nova:quick";
+                case "SHOW_RECENT_APPS":
+                    return "nova:recents";
+                case "SCREEN_OFF":
+                    return "nova:lock";
+                case "APP_SEARCH":
+                case "SEARCH":
+                    return "nova:search";
+                case "SHOW_PREVIEWS":
+                    return "nova:previews";
+                case "ASSISTANT":
+                case "VOICE_SEARCH":
+                    return "nova:assistant";
+                case "TOGGLE_STATUS_BAR":
+                    return "nova:statusbar";
+                case "TOGGLE_DOCK":
+                    return "nova:dock";
+                case "DEFAULT_PAGE":
+                    return "nova:defpage";
+                default:
+                    return null;
+            }
+        }
+        if (uri.contains("preferences.SettingsActivity")) {
+            return "nova:settings";
+        }
+        if (uri.contains("com.teslacoilsw.launcher")) {
+            return null;
+        }
+        try {
+            android.content.Intent in = android.content.Intent.parseUri(uri, 0);
+            ComponentName cn = in.getComponent();
+            if (cn != null && android.content.Intent.ACTION_MAIN.equals(in.getAction())
+                    && Catalog.exists(c, cn.getPackageName(), cn.getClassName())) {
+                return "app:" + cn.getPackageName() + "/" + cn.getClassName();
+            }
+            if (in.getAction() != null || cn != null) {
+                return "short:" + (label.isEmpty() ? "Shortcut" : label.replace('\n', ' ')) + "\n" + in.toUri(0);
+            }
+        } catch (Exception ignored) {
+            // not something we can open
+        }
+        return null;
     }
 
     // ---------------------------------------------------------------- home screen and dock

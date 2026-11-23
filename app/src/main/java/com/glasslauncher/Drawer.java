@@ -598,6 +598,11 @@ final class Drawer extends LinearLayout {
 
     // ---------------------------------------------------------------- search
 
+    /** Opens the search box (used by the search gesture). */
+    void openSearch() {
+        showSearch();
+    }
+
     private void showSearch() {
         final Context c = getContext();
         LinearLayout box = new LinearLayout(c);
