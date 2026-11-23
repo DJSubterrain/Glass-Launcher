@@ -63,8 +63,33 @@ final class ResizeOverlay extends View {
         return new RectF(ox + x * cw + 3 * d, oy + y * ch + 3 * d, ox + (x + sx) * cw - 3 * d, oy + (y + sy) * ch - 3 * d);
     }
 
+    /** The four grab points, set a little inside the frame so they can be reached at the very edge of the screen. */
+    private float[][] handles(RectF r) {
+        float in = 18 * d;
+        return new float[][]{{r.left + in, r.centerY()}, {r.centerX(), r.top + in},
+                {r.right - in, r.centerY()}, {r.centerX(), r.bottom - in}};
+    }
+
+    /** Keeps Android's back gesture from taking a drag that starts on a handle beside the screen edge. */
+    private void excludeFromGestures() {
+        if (android.os.Build.VERSION.SDK_INT < 29) {
+            return;
+        }
+        RectF r = rect();
+        float[][] pts = handles(r);
+        java.util.List<android.graphics.Rect> list = new java.util.ArrayList<>();
+        int half = Math.round(48 * d);
+        for (int i = 0; i < 4; i += 2) {         // the left and right handles are the ones by the side edges
+            int cx = Math.round(pts[i][0]);
+            int cy = Math.round(pts[i][1]);
+            list.add(new android.graphics.Rect(cx - half, cy - 2 * half, cx + half, cy + 2 * half));
+        }
+        setSystemGestureExclusionRects(list);
+    }
+
     @Override
     protected void onDraw(Canvas cv) {
+        excludeFromGestures();
         RectF r = rect();
         paint.setStyle(Paint.Style.FILL);
         paint.setColor(0x22FFFFFF);
@@ -73,7 +98,7 @@ final class ResizeOverlay extends View {
         paint.setStrokeWidth(2 * d);
         paint.setColor(0xFFFFFFFF);
         cv.drawRoundRect(r, 14 * d, 14 * d, paint);
-        float[][] pts = {{r.left, r.centerY()}, {r.centerX(), r.top}, {r.right, r.centerY()}, {r.centerX(), r.bottom}};
+        float[][] pts = handles(r);
         for (float[] p : pts) {
             paint.setStyle(Paint.Style.FILL);
             paint.setColor(0xFFFFFFFF);
@@ -93,7 +118,7 @@ final class ResizeOverlay extends View {
             case MotionEvent.ACTION_DOWN: {
                 RectF r = rect();
                 float reach = 30 * d;
-                float[][] pts = {{r.left, r.centerY()}, {r.centerX(), r.top}, {r.right, r.centerY()}, {r.centerX(), r.bottom}};
+                float[][] pts = handles(r);
                 handle = -1;
                 float best = reach;
                 for (int i = 0; i < 4; i++) {

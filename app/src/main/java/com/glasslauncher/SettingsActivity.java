@@ -283,6 +283,10 @@ public class SettingsActivity extends Activity {
 
     private void buildHome() {
         slider("Icon size: %d%%", LPrefs.K_ICON, 40, 200, 100);
+        heading("Widgets");
+        check("Lock widgets", LPrefs.K_WIDGETS_LOCK, false);
+        note("When on, holding a widget never drags it. It opens the menu (Resize, Edit, Remove) instead. "
+                + "Turn this off to move widgets to another spot or page.");
         heading("Widget corners");
         spinner(new String[]{"Leave as Android gives them", "Square", "Slightly rounded", "Rounded", "More rounded", "Very rounded"},
                 LPrefs.K_WIDGET_RADIUS, 2);

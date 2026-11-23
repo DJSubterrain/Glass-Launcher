@@ -69,3 +69,8 @@ Gesture options, backup and restore, widget resizing, landscape, restoring widge
 
 ## 0.6.1
 - Settings > Home screen > Widget corners: sets the corner radius the launcher offers to widgets (default: slightly rounded).
+
+## 0.6.2
+- Fixed a slow page swipe starting on a widget picking the widget up (the hold timer was not stopped when the swipe began).
+- Settings > Home screen > Lock widgets: a hold never drags a widget, it opens the menu.
+- Resize handles sit inside the frame and are excluded from the back gesture, so widgets at the screen edge can be resized.

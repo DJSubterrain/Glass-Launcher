@@ -40,13 +40,19 @@ final class LauncherWidgetHostView extends AppWidgetHostView {
         onLong = l;
     }
 
+    /**
+     * Watches every touch that reaches the widget. This must be here and not in onInterceptTouchEvent: once the
+     * home screen starts a page swipe, the widget only gets a CANCEL, and the interceptor is never asked again,
+     * so a slow swipe used to leave the hold timer running and pick the widget up half way through.
+     */
     @Override
-    public boolean onInterceptTouchEvent(MotionEvent e) {
+    public boolean dispatchTouchEvent(MotionEvent e) {
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 fired = false;
                 downX = e.getX();
                 downY = e.getY();
+                handler.removeCallbacks(fire);
                 handler.postDelayed(fire, holdMs);
                 break;
             case MotionEvent.ACTION_MOVE:
@@ -54,6 +60,7 @@ final class LauncherWidgetHostView extends AppWidgetHostView {
                     handler.removeCallbacks(fire);
                 }
                 break;
+            case MotionEvent.ACTION_POINTER_DOWN:
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
                 handler.removeCallbacks(fire);
@@ -61,6 +68,17 @@ final class LauncherWidgetHostView extends AppWidgetHostView {
             default:
                 break;
         }
+        return super.dispatchTouchEvent(e);
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        handler.removeCallbacks(fire);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public boolean onInterceptTouchEvent(MotionEvent e) {
         return fired;
     }
 

@@ -1515,6 +1515,11 @@ public class HomeActivity extends Activity {
         if (!(tag instanceof Item)) {
             return;
         }
+        if (LPrefs.get(this).getBoolean(LPrefs.K_WIDGETS_LOCK, false)) {
+            ws.cancelGestures();
+            showWidgetMenu((Item) tag);       // locked: a hold never drags, it only offers the menu
+            return;
+        }
         Bitmap snap = Bitmap.createBitmap(Math.max(1, v.getWidth()), Math.max(1, v.getHeight()), Bitmap.Config.ARGB_8888);
         v.draw(new Canvas(snap));
         startDrag((Item) tag, false, snap, false);
