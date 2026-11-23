@@ -434,6 +434,12 @@ public class HomeActivity extends Activity {
         }
         purgeMissing();
         rebuild();
+        // names come from what was remembered last time; check them against the packages in the background
+        Catalog.verify(this, () -> handler.post(() -> {
+            if (!isDestroyed() && !isFinishing()) {
+                refreshApps();
+            }
+        }));
     }
 
     /** A raised, shadowed button (it presses down when touched). */

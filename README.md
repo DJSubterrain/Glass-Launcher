@@ -269,3 +269,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - "Make Glass Launcher my home app" (shown on the main settings page until it is the default) now opens Android's own
   "make this your home app" question, so it takes one tap and a confirm. It falls back to the Home app settings screen if
   Android does not offer that question.
+
+## 0.16.2
+- Faster start after a reboot: the launcher's own start-up took about 1.6 seconds on a cold start, much of it reading every app's
+  name from its package. The names are now remembered between runs (and checked against the packages in the background, with the
+  screen refreshed only if one changed), so a cold start does not repeat that work.
