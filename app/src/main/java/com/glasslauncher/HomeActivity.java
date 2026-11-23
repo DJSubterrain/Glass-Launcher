@@ -341,7 +341,7 @@ public class HomeActivity extends Activity {
         }));
         editBar.addView(trayRow("\uD83D\uDDBC", "Wallpaper", "Change the wallpaper", v -> {
             exitEditMode();
-            startActivity(Intent.createChooser(new Intent(Intent.ACTION_SET_WALLPAPER), "Wallpaper"));
+            WallpaperPicker.show(this);
         }));
         editBar.addView(trayRow("\u2699", "Settings", "Glass Launcher settings", v -> {
             exitEditMode();

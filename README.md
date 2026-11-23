@@ -289,3 +289,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Look & feel > Settings screen: "See the wallpaper through the settings" lets your wallpaper show behind the settings (never the
   home screen, which stays hidden). "Background strength" sets how much of the background colour covers it (lower shows more of
   the wallpaper), and "Wallpaper blur" blurs it (Android 12 or newer; battery saver switches blur off).
+
+## 0.17.3
+- The wallpaper chooser (edit tray > Wallpaper) is now a glass panel in the launcher's style, over a see-through dim, listing the
+  apps that can set the wallpaper. Android's own chooser is a dark system sheet that cannot be restyled; it is still used as a
+  fallback if no app is found.
