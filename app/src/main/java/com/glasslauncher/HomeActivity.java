@@ -2178,20 +2178,45 @@ public class HomeActivity extends Activity {
         return (float) Math.toDegrees(Math.atan2(ev.getY(1) - ev.getY(0), ev.getX(1) - ev.getX(0)));
     }
 
-    /** Two-finger gestures on the desktop: swipe up / down, pinch in / out and rotating. */
+    private boolean twoActive;
+
+    private boolean anyTwoFingerGesture() {
+        for (String id : new String[]{"two_up", "two_down", "pinch_in", "pinch_out", "rot_ccw", "rot_cw"}) {
+            if (!"none".equals(GestureMap.get(this, id))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Two-finger gestures on the desktop: swipe up / down, pinch in / out and rotating. As soon as a second finger
+     * lands, the first finger's one-finger swipe (which would open the drawer or the notifications) is cancelled and
+     * the rest of the touch belongs to this method.
+     */
     private boolean twoFingers(MotionEvent ev) {
         int action = ev.getActionMasked();
         if (action == MotionEvent.ACTION_DOWN) {
             twoFingerDone = false;
+            twoActive = false;
         }
-        if (action == MotionEvent.ACTION_POINTER_DOWN && ev.getPointerCount() == 2) {
+        if (action == MotionEvent.ACTION_POINTER_DOWN && ev.getPointerCount() == 2 && !twoActive
+                && anyTwoFingerGesture()) {
+            twoActive = true;
             twoFingerDone = false;
             pinchStart = (float) Math.hypot(ev.getX(0) - ev.getX(1), ev.getY(0) - ev.getY(1));
             twoStartY = (ev.getY(0) + ev.getY(1)) / 2f;
             twoStartAngle = angleOf(ev);
+            MotionEvent c = MotionEvent.obtain(ev);
+            c.setAction(MotionEvent.ACTION_CANCEL);
+            super.dispatchTouchEvent(c);          // ends the one-finger swipe and any press in progress
+            c.recycle();
+            return true;
+        }
+        if (!twoActive) {
             return false;
         }
-        if (action == MotionEvent.ACTION_MOVE && ev.getPointerCount() == 2 && !twoFingerDone) {
+        if (action == MotionEvent.ACTION_MOVE && ev.getPointerCount() >= 2 && !twoFingerDone) {
             float dist = (float) Math.hypot(ev.getX(0) - ev.getX(1), ev.getY(0) - ev.getY(1));
             float midY = (ev.getY(0) + ev.getY(1)) / 2f;
             float rot = angleOf(ev) - twoStartAngle;
@@ -2210,31 +2235,25 @@ public class HomeActivity extends Activity {
                 id = "pinch_out";
             } else if (pinchStart > 0 && dist < pinchStart * 0.7f && -grow > 60 * density) {
                 id = "pinch_in";
-            } else if (Math.abs(grow) < 50 * density && Math.abs(rot) < 20) {
-                if (rise > 90 * density) {
+            } else if (Math.abs(grow) < 70 * density && Math.abs(rot) < 25) {
+                if (rise > 80 * density) {
                     id = "two_up";
-                } else if (-rise > 90 * density) {
+                } else if (-rise > 80 * density) {
                     id = "two_down";
                 }
             }
             String act = id == null ? "none" : GestureMap.get(this, id);
             if (!"none".equals(act)) {
                 twoFingerDone = true;
-                MotionEvent c = MotionEvent.obtain(ev);
-                c.setAction(MotionEvent.ACTION_CANCEL);
-                super.dispatchTouchEvent(c);
-                c.recycle();
+                performHaptic();
                 perform(act);
-                return true;
             }
         }
-        if (twoFingerDone) {
-            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
-                twoFingerDone = false;
-            }
-            return true;   // the rest of this touch belongs to the gesture
+        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+            twoActive = false;
+            twoFingerDone = false;
         }
-        return false;
+        return true;   // the rest of this touch belongs to the gestures
     }
 
     // ---------------------------------------------------------------- gesture actions

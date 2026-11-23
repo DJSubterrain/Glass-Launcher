@@ -801,10 +801,17 @@ public class SettingsActivity extends Activity {
             prefs.edit().putInt(key, v).apply();
             changed();
         };
+        box.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
         box.setOnEditorActionListener((tv, action, ev) -> {
             commit.run();
-            box.clearFocus();
-            return false;
+            // Close the keyboard but keep the cursor in this field; returning true stops the jump to the next one.
+            android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager)
+                    getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.hideSoftInputFromWindow(tv.getWindowToken(), 0);
+            }
+            box.setSelection(box.getText().length());
+            return true;
         });
         box.setOnFocusChangeListener((v2, focus) -> {
             if (!focus) {

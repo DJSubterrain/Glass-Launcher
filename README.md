@@ -125,3 +125,13 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
   About. Titles are bold. "Make Glass Launcher my home app" is at the bottom and hidden once it is the default home app.
 - Widget corners: the radius is now also applied to the widget's own background view, which is what draws the square corners on
   widgets such as Sony Digital Clock & Weather (untested on a device).
+
+## 0.9.1
+- Typing a value in a settings box and pressing Enter/Done now saves it and closes the keyboard, and the cursor stays in that box
+  instead of jumping to the next one. Tap another box to change it.
+
+## 0.9.2
+- Fixed two-finger gestures acting like one finger. The one-finger swipe (drawer / notifications) fired after only ~24 dp of
+  movement, before the two-finger gesture was recognised. Now, the moment a second finger lands, the one-finger swipe is cancelled
+  and the touch belongs to the two-finger gestures (swipe up/down, pinch, rotate). If no two-finger gesture is set, two fingers
+  pass through to widgets as before.
