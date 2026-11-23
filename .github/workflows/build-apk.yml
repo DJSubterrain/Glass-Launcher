@@ -24,7 +24,15 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
 
+      - name: Name the APK after the version
+        id: ver
+        run: |
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/Glass_Launcher_${VERSION}.apk"
+          echo "name=Glass_Launcher_${VERSION}" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-artifact@v4
         with:
-          name: GlassLauncher-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: ${{ steps.ver.outputs.name }}
+          path: dist/${{ steps.ver.outputs.name }}.apk
