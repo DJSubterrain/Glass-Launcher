@@ -80,6 +80,8 @@ public class HomeActivity extends Activity {
     private int dockPage;
     private Drawer drawer;
     private LinearLayout editBar;
+    private TextView minusBtn;
+    private TextView plusBtn;
     private TextView editLabel;
     private boolean editMode;
     private boolean twoFingerDone;
@@ -227,39 +229,54 @@ public class HomeActivity extends Activity {
         dropUninstall = dropTarget("Uninstall");
         root.addView(dropBar, new FrameLayout.LayoutParams(-1, Math.round(64 * density), Gravity.TOP));
 
+        // the page tray: slides up from the bottom when you hold an empty spot on the home screen
         editBar = new LinearLayout(this);
         editBar.setOrientation(LinearLayout.VERTICAL);
-        editBar.setGravity(Gravity.CENTER_HORIZONTAL);
         editBar.setVisibility(View.GONE);
+        editBar.setClickable(true);        // touches on the tray stay on the tray
+        editBar.setClipChildren(false);
+        editBar.setClipToPadding(false);
+        editBar.setBackground(new GlassDrawable(0xFF0A0C11, 94, 30 * density, true, density));
+        View grab = new View(this);
+        android.graphics.drawable.GradientDrawable grabBg = new android.graphics.drawable.GradientDrawable();
+        grabBg.setCornerRadius(4 * density);
+        grabBg.setColor(0x66FFFFFF);
+        grab.setBackground(grabBg);
+        LinearLayout.LayoutParams grabLp = new LinearLayout.LayoutParams(Math.round(40 * density), Math.round(4 * density));
+        grabLp.gravity = Gravity.CENTER_HORIZONTAL;
+        grabLp.bottomMargin = Math.round(14 * density);
+        editBar.addView(grab, grabLp);
+        LinearLayout pm = new LinearLayout(this);
+        pm.setGravity(Gravity.CENTER_VERTICAL);
+        pm.setClipChildren(false);
+        pm.setClipToPadding(false);
+        pm.setPadding(0, 0, 0, Math.round(14 * density));
+        minusBtn = raisedButton("\u2212", v -> confirmRemovePage());
+        pm.addView(minusBtn, new LinearLayout.LayoutParams(Math.round(72 * density), Math.round(56 * density)));
         editLabel = new TextView(this);
         editLabel.setTextColor(0xFFFFFFFF);
-        editLabel.setTextSize(15);
+        editLabel.setTextSize(16);
+        editLabel.setTypeface(null, android.graphics.Typeface.BOLD);
         editLabel.setGravity(Gravity.CENTER);
-        editLabel.setShadowLayer(3 * density, 0, density, 0xAA000000);
-        editBar.addView(editLabel, new LinearLayout.LayoutParams(-2, -2));
-        LinearLayout pm = new LinearLayout(this);
-        pm.setGravity(Gravity.CENTER);
-        pm.addView(editButton("\u2212", v -> confirmRemovePage()), new LinearLayout.LayoutParams(Math.round(72 * density), Math.round(56 * density)));
-        pm.addView(editButton("+", v -> addPage()), new LinearLayout.LayoutParams(Math.round(72 * density), Math.round(56 * density)));
-        editBar.addView(pm, new LinearLayout.LayoutParams(-2, -2));
-        LinearLayout tools = new LinearLayout(this);
-        tools.setGravity(Gravity.CENTER);
-        tools.addView(editButton("Widgets", v -> {
+        pm.addView(editLabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        plusBtn = raisedButton("+", v -> addPage());
+        pm.addView(plusBtn, new LinearLayout.LayoutParams(Math.round(72 * density), Math.round(56 * density)));
+        editBar.addView(pm, new LinearLayout.LayoutParams(-1, -2));
+        editBar.addView(trayRow("\u25A6", "Widgets", "Add a widget to the home screen", v -> {
             exitEditMode();
             WidgetPicker.show(this, info -> {
                 replacing = null;
                 addWidget(info);
             });
-        }), new LinearLayout.LayoutParams(Math.round(104 * density), Math.round(44 * density)));
-        tools.addView(editButton("Wallpaper", v -> {
+        }));
+        editBar.addView(trayRow("\uD83D\uDDBC", "Wallpaper", "Change the wallpaper", v -> {
             exitEditMode();
             startActivity(Intent.createChooser(new Intent(Intent.ACTION_SET_WALLPAPER), "Wallpaper"));
-        }), new LinearLayout.LayoutParams(Math.round(104 * density), Math.round(44 * density)));
-        tools.addView(editButton("Settings", v -> {
+        }));
+        editBar.addView(trayRow("\u2699", "Settings", "Glass Launcher settings", v -> {
             exitEditMode();
             startActivity(new Intent(this, SettingsActivity.class));
-        }), new LinearLayout.LayoutParams(Math.round(104 * density), Math.round(44 * density)));
-        editBar.addView(tools, new LinearLayout.LayoutParams(-2, -2));
+        }));
         root.addView(editBar, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
 
         drawer = new Drawer(this, new Drawer.Listener() {
@@ -332,17 +349,71 @@ public class HomeActivity extends Activity {
         rebuild();
     }
 
-    private TextView editButton(String text, View.OnClickListener l) {
+    /** A raised, shadowed button (it presses down when touched). */
+    private TextView raisedButton(String text, View.OnClickListener l) {
         TextView t = new TextView(this);
         t.setText(text);
         t.setTextColor(0xFFFFFFFF);
         t.setGravity(Gravity.CENTER);
-        t.setTextSize(text.length() == 1 ? 26 : 14);
-        t.setBackground(new GlassDrawable(0xFF202020, 55, 18 * density, false, density));
+        t.setTextSize(30);
+        t.setTypeface(null, android.graphics.Typeface.BOLD);
+        t.setShadowLayer(2 * density, 0, density, 0x99000000);
+        GlassButton.apply(t);
+        t.setElevation(8 * density);
+        if (Build.VERSION.SDK_INT >= 28) {
+            t.setOutlineAmbientShadowColor(0xFF000000);
+            t.setOutlineSpotShadowColor(0xFF000000);
+        }
         t.setOnClickListener(l);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, 0);
-        t.setLayoutParams(lp);
+        t.setOnTouchListener((v, e) -> {
+            int a = e.getActionMasked();
+            if (a == MotionEvent.ACTION_DOWN) {
+                v.animate().translationZ(-6 * density).translationY(3 * density).setDuration(70).start();
+            } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+                v.animate().translationZ(0).translationY(0).setDuration(110).start();
+            }
+            return false;
+        });
         return t;
+    }
+
+    /** One line of the tray: a round symbol, a bold name and a short description. */
+    private View trayRow(String glyph, String title, String subtitle, View.OnClickListener l) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(Math.round(6 * density), Math.round(8 * density), Math.round(6 * density), Math.round(8 * density));
+        android.graphics.drawable.GradientDrawable mask = new android.graphics.drawable.GradientDrawable();
+        mask.setColor(0xFFFFFFFF);
+        mask.setCornerRadius(18 * density);
+        row.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x33FFFFFF), null, mask));
+        TextView g = new TextView(this);
+        g.setText(glyph);
+        g.setTextSize(19);
+        g.setTextColor(0xFFFFFFFF);
+        g.setGravity(Gravity.CENTER);
+        android.graphics.drawable.GradientDrawable circle = new android.graphics.drawable.GradientDrawable();
+        circle.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        circle.setColor(0x26FFFFFF);
+        g.setBackground(circle);
+        row.addView(g, new LinearLayout.LayoutParams(Math.round(46 * density), Math.round(46 * density)));
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        texts.setPadding(Math.round(16 * density), 0, 0, 0);
+        TextView t = new TextView(this);
+        t.setText(title);
+        t.setTextSize(17);
+        t.setTextColor(0xFFFFFFFF);
+        t.setTypeface(null, android.graphics.Typeface.BOLD);
+        texts.addView(t);
+        TextView st = new TextView(this);
+        st.setText(subtitle);
+        st.setTextSize(13);
+        st.setTextColor(0xAAFFFFFF);
+        texts.addView(st);
+        row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.setOnClickListener(l);
+        return row;
     }
 
     private TextView dropTarget(String text) {
@@ -457,22 +528,26 @@ public class HomeActivity extends Activity {
         boolean sheet = look.dockStyle == 2;
         int dotsH = Math.round(16 * density);
 
+        // "Dock position" setting: positive lifts the dock, negative lowers it (never so far that icons leave the screen)
+        int off = Math.round(LPrefs.clamp(LPrefs.get(this).getInt(LPrefs.K_DOCK_OFFSET, 0), -60, 60) * density);
+        int sheetPad = Math.max(0, bottomInset + off);
+        int gap = Math.max(-Math.round(dockH * 0.2f), bottomInset + Math.round(6 * density) + off);
         FrameLayout.LayoutParams pl = (FrameLayout.LayoutParams) dockPanel.getLayoutParams();
-        pl.height = sheet ? dockH + bottomInset : dockH;
+        pl.height = sheet ? dockH + sheetPad : dockH;
         if (sheet) {
             pl.bottomMargin = 0;
             pl.leftMargin = 0;
             pl.rightMargin = 0;
         } else {
-            pl.bottomMargin = bottomInset + Math.round(6 * density);
+            pl.bottomMargin = gap;
             pl.leftMargin = Math.round(12 * density);
             pl.rightMargin = Math.round(12 * density);
         }
-        dockPanel.setPadding(0, 0, 0, sheet ? bottomInset : 0);
+        dockPanel.setPadding(0, 0, 0, sheet ? sheetPad : 0);
         dockPanel.setLayoutParams(pl);
         dockPanel.setVisibility(showDock ? View.VISIBLE : View.GONE);
 
-        int stackTop = showDock ? (sheet ? dockH + bottomInset : bottomInset + Math.round(6 * density) + dockH)
+        int stackTop = showDock ? (sheet ? dockH + sheetPad : Math.max(0, gap) + dockH)
                 : bottomInset + Math.round(8 * density);
 
         FrameLayout.LayoutParams dl = (FrameLayout.LayoutParams) dots.getLayoutParams();
@@ -488,7 +563,8 @@ public class HomeActivity extends Activity {
         bl.topMargin = topInset;
         dropBar.setLayoutParams(bl);
 
-        editBar.setPadding(0, 0, 0, bottomInset + Math.round(12 * density));
+        editBar.setPadding(Math.round(16 * density), Math.round(10 * density), Math.round(16 * density),
+                bottomInset + Math.round(12 * density));
 
         drawer.setInsets(topInset, bottomInset);
     }
@@ -560,6 +636,10 @@ public class HomeActivity extends Activity {
             dockPanel.setBackground(new GlassDrawable(look.tint, look.dockAlpha, 30 * density, true, density));
         }
         drawer.setBackground(new GlassDrawable(look.tint, look.drawerAlpha, 0, false, density));
+        if (minusBtn != null) {
+            GlassButton.apply(minusBtn);
+            GlassButton.apply(plusBtn);
+        }
         drawer.setApps(visibleApps(), look);
         applyInsets();
 
@@ -1547,9 +1627,8 @@ public class HomeActivity extends Activity {
         ws.setEditMode(true);
         ws.setPivotX(ws.getWidth() / 2f);
         ws.setPivotY(ws.getHeight() / 2f);
-        ws.animate().scaleX(0.7f).scaleY(0.7f).setDuration(200).start();
+        showTray();
         dockPanel.animate().alpha(0.25f).setDuration(200).start();
-        editBar.setVisibility(View.VISIBLE);
         updateEditLabel();
         root.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
     }
@@ -1560,9 +1639,35 @@ public class HomeActivity extends Activity {
         }
         editMode = false;
         ws.setEditMode(false);
-        ws.animate().scaleX(1f).scaleY(1f).setDuration(200).start();
+        ws.animate().scaleX(1f).scaleY(1f).translationY(0f).setDuration(200).start();
         dockPanel.animate().alpha(1f).setDuration(200).start();
-        editBar.setVisibility(View.GONE);
+        hideTray();
+    }
+
+    /** Slides the tray up and tucks the shrunken pages above it. */
+    private void showTray() {
+        editBar.setVisibility(View.VISIBLE);
+        editBar.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, root.getWidth()), View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        int h = editBar.getMeasuredHeight();
+        editBar.animate().cancel();
+        editBar.setTranslationY(h);
+        editBar.animate().translationY(0f).setDuration(240)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+        float scale = 0.7f;
+        float scaledBottom = ws.getTop() + ws.getHeight() / 2f + scale * ws.getHeight() / 2f;
+        float trayTop = root.getHeight() - h;
+        float shift = Math.min(0f, trayTop - 10 * density - scaledBottom);
+        ws.animate().scaleX(scale).scaleY(scale).translationY(shift).setDuration(240).start();
+    }
+
+    private void hideTray() {
+        editBar.animate().cancel();
+        editBar.animate().translationY(editBar.getHeight()).setDuration(200).withEndAction(() -> {
+            if (!editMode) {
+                editBar.setVisibility(View.GONE);
+            }
+        }).start();
     }
 
     private void updateEditLabel() {

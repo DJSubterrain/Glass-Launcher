@@ -114,3 +114,14 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
 ## 0.8.3
 - Fixed "Dock is full" when only the first dock page was full: the free-space check ignored which dock page an icon was on, so every
   dock page counted as one. It now looks at each page separately (this also fixes dropping or pinning onto a later dock page).
+
+## 0.9.0
+- Dock position: Settings > Dock > Position, "Distance from the bottom" (-60 to +60 dp, 0 is the old position; negative lowers the dock).
+- Long-pressing the home screen now slides up a dark glass tray from the bottom instead of floating buttons. The page − and +
+  buttons sit at its top; Widgets, Wallpaper and Settings are list rows.
+- Liquid-glass buttons (clear tinted body, inner glow, bright rim at opposite corners). Settings > Look & feel > Buttons chooses
+  Rounded rectangle or Pill. Used for the − / + page buttons and the buttons in settings.
+- Settings tidied: Home screen, Widgets (new), Dock, App drawer, Search & hidden apps (new), Look & feel, Gestures, Backup & restore,
+  About. Titles are bold. "Make Glass Launcher my home app" is at the bottom and hidden once it is the default home app.
+- Widget corners: the radius is now also applied to the widget's own background view, which is what draws the square corners on
+  widgets such as Sony Digital Clock & Weather (untested on a device).

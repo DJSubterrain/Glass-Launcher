@@ -2,6 +2,7 @@ package com.glasslauncher;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.drawable.GradientDrawable;
@@ -67,6 +68,10 @@ public class SettingsActivity extends Activity {
                     setTitle("Home screen");
                     buildHome();
                     break;
+                case "widgets":
+                    setTitle("Widgets");
+                    buildWidgets();
+                    break;
                 case "dock":
                     setTitle("Dock");
                     buildDock();
@@ -74,6 +79,10 @@ public class SettingsActivity extends Activity {
                 case "drawer":
                     setTitle("App drawer");
                     buildDrawer();
+                    break;
+                case "search":
+                    setTitle("Search & hidden apps");
+                    buildSearch();
                     break;
                 case "look":
                     setTitle("Look & feel");
@@ -173,6 +182,9 @@ public class SettingsActivity extends Activity {
         if ("gestures".equals(section)) {
             page.removeAllViews();
             buildGestures();
+        } else if (section == null) {
+            page.removeAllViews();   // the home app button disappears once the launcher is the default
+            buildMain();
         }
     }
 
@@ -283,25 +295,58 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildMain() {
-        button("Make Glass Launcher my home app", v -> {
-            try {
-                startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));
-            } catch (RuntimeException e) {
-                startActivity(new Intent(Settings.ACTION_SETTINGS));
-            }
-        });
         entry("Home screen", "Grid, page layout and names under icons", "home");
+        entry("Widgets", "Locking, corner radius and hold time", "widgets");
         entry("Dock", "Show or hide it and choose its background", "dock");
         entry("App drawer", "Pages, grid, tabs and names under icons", "drawer");
+        entry("Search & hidden apps", "How search results look and which apps are hidden", "search");
         entry("Look & feel", "Icon size, shape, icon packs and glass tint", "look");
         entry("Gestures", "Swipes, double tap and pinch on the desktop", "gestures");
-        entry("About", "Version and information", "about");
         entry("Backup & restore", "Export, import, automatic backups, move from Nova, reset", "backup");
+        entry("About", "Version and information", "about");
+        if (!isDefaultHome()) {
+            button("Make Glass Launcher my home app", v -> {
+                try {
+                    startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));
+                } catch (RuntimeException e) {
+                    startActivity(new Intent(Settings.ACTION_SETTINGS));
+                }
+            });
+        }
+    }
+
+    /** True when Glass Launcher is already the phone's home app. */
+    private boolean isDefaultHome() {
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                android.app.role.RoleManager rm = (android.app.role.RoleManager) getSystemService(Context.ROLE_SERVICE);
+                if (rm != null) {
+                    return rm.isRoleHeld(android.app.role.RoleManager.ROLE_HOME);
+                }
+            }
+            Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+            android.content.pm.ResolveInfo ri = getPackageManager().resolveActivity(home,
+                    android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
+            return ri != null && ri.activityInfo != null && getPackageName().equals(ri.activityInfo.packageName);
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     private void buildHome() {
         slider("Icon size: %d%%", LPrefs.K_ICON, 40, 200, 100);
-        heading("Widgets");
+        slider("Rows: %d", LPrefs.K_ROWS, 3, 14, 6);
+        slider("Columns: %d", LPrefs.K_COLS, 3, 10, 5);
+        slider("Default page: %d", LPrefs.K_DEFAULT_PAGE, 1, 10, 1);
+        note("The page the Home button returns to, and the \"Default page\" gesture action.");
+        heading("Names under icons");
+        check("Show the name under each icon", LPrefs.K_LABELS, true);
+        slider("Name size: %d sp", LPrefs.K_LABEL_SP, 8, 16, 11);
+        check("Bold names", LPrefs.K_BOLD, false);
+    }
+
+    private void buildWidgets() {
+        heading("Moving widgets");
         check("Lock widgets", LPrefs.K_WIDGETS_LOCK, false);
         note("When on, holding a widget never drags it. It opens the menu (Resize, Edit, Remove) instead. "
                 + "Turn this off to move widgets to another spot or page.");
@@ -313,14 +358,6 @@ public class SettingsActivity extends Activity {
         slider("Hold time to pick up a widget: %d ms", LPrefs.K_WIDGET_HOLD, 1000, 3000, 1000);
         note("A widget is only picked up after the finger has stayed still on it for this long (never under 1 second), "
                 + "so swipes between pages are ignored.");
-        slider("Rows: %d", LPrefs.K_ROWS, 3, 14, 6);
-        slider("Columns: %d", LPrefs.K_COLS, 3, 10, 5);
-        slider("Default page: %d", LPrefs.K_DEFAULT_PAGE, 1, 10, 1);
-        note("The page the Home button returns to, and the \"Default page\" gesture action.");
-        heading("Names under icons");
-        check("Show the name under each icon", LPrefs.K_LABELS, true);
-        slider("Name size: %d sp", LPrefs.K_LABEL_SP, 8, 16, 11);
-        check("Bold names", LPrefs.K_BOLD, false);
     }
 
     private void buildDock() {
@@ -330,6 +367,9 @@ public class SettingsActivity extends Activity {
         spinner(LPrefs.DOCK_STYLES, LPrefs.K_DOCK_STYLE, 0);
         slider("Icon size: %d%%", LPrefs.K_ICON_DOCK, 40, 200, 100);
         slider("Icons in the dock: %d", LPrefs.K_DOCK, 3, 6, 5);
+        heading("Position");
+        slider("Distance from the bottom: %d dp", LPrefs.K_DOCK_OFFSET, -60, 60, 0);
+        note("0 is the standard position. Use a negative number to move the dock lower, or a positive number to raise it.");
         heading("Dock pages");
         slider("Pages: %d", LPrefs.K_DOCK_PAGES, 1, 5, 1);
         note("With more than one page, swipe left and right on the dock to move between them.");
@@ -351,13 +391,6 @@ public class SettingsActivity extends Activity {
         check("Show the name under each icon", LPrefs.K_LABELS_DRAWER, true);
         slider("Name size: %d sp", LPrefs.K_LABEL_SP_DRAWER, 8, 18, 12);
         check("Bold names", LPrefs.K_BOLD_DRAWER, false);
-        heading("Search");
-        check("Show search results as icons with names (instead of a list)", LPrefs.K_SEARCH_GRID, false);
-        note("You can also switch between the two with the button inside the search box.");
-        heading("Hidden apps");
-        button("Choose apps to hide\u2026", v -> showHiddenApps());
-        note("Hide an app from the drawer (hold it and let go, then Hide from drawer). Hidden apps stay installed and keep "
-                + "working on the desktop.");
         heading("Category tabs");
         note("Hold an app in the drawer and let go without moving it to choose its category. "
                 + "Hold a tab to rename or delete it, and tap + to make a new one.");
@@ -366,6 +399,16 @@ public class SettingsActivity extends Activity {
         heading("Background");
         slider("Glass opacity: %d%%", LPrefs.K_DRAWER_ALPHA, 0, 100, 12);
         check("Blur the wallpaper behind the drawer (Android 12 and later)", LPrefs.K_BLUR, true);
+    }
+
+    private void buildSearch() {
+        heading("Search");
+        check("Show search results as icons with names (instead of a list)", LPrefs.K_SEARCH_GRID, false);
+        note("You can also switch between the two with the button inside the search box.");
+        heading("Hidden apps");
+        button("Choose apps to hide\u2026", v -> showHiddenApps());
+        note("Hide an app from the drawer (hold it and let go, then Hide from drawer). Hidden apps stay installed and keep "
+                + "working on the desktop.");
     }
 
     private void showHiddenApps() {
@@ -403,15 +446,10 @@ public class SettingsActivity extends Activity {
         heading("Colours");
         colourRow("Name colour", LPrefs.K_LABEL_COL, 0xFFFFFFFF);
         colourRow("Glass tint", LPrefs.K_TINT, 0xFF8E939C);
-        heading("Layout");
-        button("Reset the home screen layout", v -> new AlertDialog.Builder(this)
-                .setTitle("Reset the layout?")
-                .setMessage("This removes every icon and widget from the home screen and dock.")
-                .setPositiveButton("Reset", (d, w) -> {
-                    prefs.edit().remove(LPrefs.K_LAYOUT).remove(LPrefs.K_SEEDED).putInt(LPrefs.K_PAGES, 1).apply();
-                    LPrefs.bump(this);
-                })
-                .setNegativeButton("Cancel", null).show());
+        heading("Buttons");
+        spinner(LPrefs.BUTTON_STYLES, LPrefs.K_BUTTON_STYLE, 0);
+        note("The shape of the glass buttons, such as the \u2212 and + that add and remove pages. "
+                + "Buttons in this menu follow it when you open the page again.");
     }
 
     private void buildGestures() {
@@ -677,6 +715,7 @@ public class SettingsActivity extends Activity {
         TextView t = new TextView(this);
         t.setText(title);
         t.setTextSize(19);
+        t.setTypeface(null, android.graphics.Typeface.BOLD);
         row.addView(t);
         TextView s = new TextView(this);
         s.setText(subtitle);
@@ -710,8 +749,14 @@ public class SettingsActivity extends Activity {
         Button b = new Button(this);
         b.setText(text);
         b.setAllCaps(false);
+        b.setTextColor(0xFFFFFFFF);
+        b.setStateListAnimator(null);
+        GlassButton.apply(b);
         b.setOnClickListener(l);
-        page.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
+        lp.topMargin = dp(10);
+        lp.bottomMargin = dp(6);
+        page.addView(b, lp);
     }
 
     private void check(String text, String key, boolean def) {
@@ -735,7 +780,9 @@ public class SettingsActivity extends Activity {
         bar.setProgress(start - min);
         label.setText(String.format(format, start));
         final android.widget.EditText box = new android.widget.EditText(this);
-        box.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        box.setInputType(min < 0
+                ? android.text.InputType.TYPE_CLASS_NUMBER | android.text.InputType.TYPE_NUMBER_FLAG_SIGNED
+                : android.text.InputType.TYPE_CLASS_NUMBER);
         box.setSingleLine(true);
         box.setGravity(Gravity.CENTER);
         box.setTextColor(0xFFFFFFFF);
