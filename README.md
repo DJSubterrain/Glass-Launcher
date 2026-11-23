@@ -237,3 +237,12 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Apps with no single-colour icon: a fourth choice, "A greyscale version of their icon on a glass tile". Each colour of the
   icon's foreground becomes a shade of grey (kept light enough to read on frosted glass), so the design stays recognisable.
   Icons that cannot be reduced to a clean logo are shrunk onto the glass whole, also in grey.
+
+## 0.15.0
+- Glass icons redrawn closer to the iOS 26 ones: a clearer, lighter frosted tile with soft diffused light (a blurred look rather
+  than a flat tint), a brighter double rim and symbols that fade from white to a cool light grey. Greyscale icons are lighter.
+- New theme "iOS-Like": light frosted glass icons (the launcher's own glass icon set on the desktop and in the drawer, greyscale
+  for apps with no single-colour icon), light frosted folders and panels, pill buttons, a pale glass dock and a teal-blue
+  settings screen with light glass cards. Needs Android 13+ for the themed icons; on older Android it uses the glass finish.
+- Look & feel > Panels and folders: "Light frosted panels and folders (iOS style)" can be switched on without the theme. Folder
+  icons use the same frosted tile as the glass icons.

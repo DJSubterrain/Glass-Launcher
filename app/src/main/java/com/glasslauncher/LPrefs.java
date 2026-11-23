@@ -83,6 +83,7 @@ final class LPrefs {
     static final String K_ICON_TINT = "icon_tint";
     static final String K_ICON_TINT_AMT = "icon_tint_amount";
     static final String K_ICON_FALLBACK = "icon_fallback";
+    static final String K_IOS_STYLE = "ios_style";
     static final String K_NOTIF_DOTS = "notif_dots";
     static final String K_PAGE_FX = "page_effect";
     static final String K_ICON_SWIPE = "icon_swipe_up";

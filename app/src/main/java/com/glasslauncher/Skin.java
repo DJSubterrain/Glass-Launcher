@@ -174,14 +174,27 @@ final class Skin {
         return dark(c) ? Math.min(100, Math.round(pct + (100 - pct) * 0.38f)) : pct;
     }
 
+    /** The light, frosted look of iOS 26 for panels and folders (instead of near-black glass). */
+    static boolean ios(Context c) {
+        return p(c).getBoolean(LPrefs.K_IOS_STYLE, false);
+    }
+
     /** Pop-up panels (search, widgets, hidden apps, colour chooser). */
     static GlassDrawable panel(Context c, float density, float radiusPx) {
+        if (ios(c)) {
+            return dark(c) ? new GlassDrawable(0xFF1C2430, 78, radiusPx, false, density)
+                    : new GlassDrawable(0xFF5E7389, 66, radiusPx, false, density);
+        }
         return dark(c) ? new GlassDrawable(0xFF06070B, 95, radiusPx, false, density)
                 : new GlassDrawable(0xFF12141A, 92, radiusPx, false, density);
     }
 
     /** The panel an open folder sits on. */
     static GlassDrawable folderPanel(Context c, float density, float radiusPx) {
+        if (ios(c)) {
+            return dark(c) ? new GlassDrawable(0xFF1C2430, 62, radiusPx, false, density)
+                    : new GlassDrawable(0xFF8DA3B8, 52, radiusPx, false, density);
+        }
         return dark(c) ? new GlassDrawable(0xFF07080C, 90, radiusPx, false, density)
                 : new GlassDrawable(0xFF3A4254, 66, radiusPx, false, density);
     }

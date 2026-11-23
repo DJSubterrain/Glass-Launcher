@@ -553,6 +553,9 @@ public class SettingsActivity extends Activity {
         heading("Buttons");
         spinner(LPrefs.BUTTON_STYLES, LPrefs.K_BUTTON_STYLE, 0);
         note("The shape of the glass buttons, such as the \u2212 and + that add and remove pages.");
+        heading("Panels and folders");
+        check("Light frosted panels and folders (iOS style)", LPrefs.K_IOS_STYLE, false);
+        note("Folders and pop-up panels become light, frosted glass like the glass icons, instead of near-black glass.");
         heading("Settings screen");
         colourRow("Background colour", LPrefs.K_SET_BG, 0xFF10182C);
         colourRow("Card tint", LPrefs.K_SET_TINT, 0xFFB8C4E0);
@@ -783,9 +786,9 @@ public class SettingsActivity extends Activity {
                 cv.translate(x0 + (i % 2) * (s + gap), y0 + (i / 2) * (s + gap));
                 android.graphics.Path path = Icons.shapePath(t.shape == 0 ? 3 : t.shape, s);
                 p.setStyle(android.graphics.Paint.Style.FILL);
-                p.setColor(t.glassIcons ? 0x66FFFFFF : 0xDDFFFFFF);
+                p.setColor((t.glassIcons || t.glassPack) ? 0x66FFFFFF : 0xDDFFFFFF);
                 cv.drawPath(path, p);
-                if (t.glassIcons) {
+                if (t.glassIcons || t.glassPack) {
                     p.setStyle(android.graphics.Paint.Style.STROKE);
                     p.setStrokeWidth(Math.max(1f, d));
                     p.setColor(0xE6FFFFFF);

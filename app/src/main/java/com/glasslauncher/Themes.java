@@ -27,6 +27,16 @@ final class Themes {
         final int setBg;
         final int setTint;
         final int setAlpha;
+        boolean ios;              // light frosted panels and folders
+        boolean glassPack;        // the launcher's own themed glass icons (Android 13+)
+        int fallback;             // what to do with apps that have no single-colour icon (see LPrefs.FALLBACKS)
+
+        Theme ios(int fallbackMode) {
+            this.ios = true;
+            this.glassPack = true;
+            this.fallback = fallbackMode;
+            return this;
+        }
 
         Theme(String id, String name, String blurb, int previewA, int previewB, boolean dark, int accent, int tint,
               int dockAlpha, int drawerTint, int drawerAlpha, int trayTint, int trayAlpha, int buttons,
@@ -69,6 +79,9 @@ final class Themes {
             new Theme("aurora", "Aurora", "Colourful and vibrant.",
                     0xFFFF6FB5, 0xFF6B7BFF, false, 0xFFB86BFF, 0xFF6B4FC7, 40, 0xFF3A2A75, 40,
                     0xFF241A4A, 85, 1, true, 3, 0xFF1A1236, 0xFFC9A8FF, 22),
+            new Theme("ioslike", "iOS-Like", "Light frosted glass icons, folders and panels, with white and grey symbols.",
+                    0xFF2BB5A8, 0xFF1B3FA6, false, 0xFF0A84FF, 0xFFE8EEF5, 30, 0xFFDCE6F0, 22,
+                    0xFF3A4A5E, 62, 1, false, 3, 0xFF0C6B86, 0xFFFFFFFF, 22).ios(3),
     };
 
     static Theme find(String id) {
@@ -100,7 +113,24 @@ final class Themes {
         e.putInt(LPrefs.K_TRAY_TINT, t.trayTint);
         e.putInt(LPrefs.K_TRAY_ALPHA, t.trayAlpha);
         e.putInt(LPrefs.K_BUTTON_STYLE, t.buttons);
-        e.putBoolean(LPrefs.K_ICON_GLASS, t.glassIcons);
+        boolean themedOk = android.os.Build.VERSION.SDK_INT >= 33;
+        e.putBoolean(LPrefs.K_ICON_GLASS, t.glassIcons || (t.glassPack && !themedOk));
+        e.putBoolean(LPrefs.K_IOS_STYLE, t.ios);
+        SharedPreferences cur = LPrefs.get(c);
+        if (t.glassPack && themedOk) {
+            e.putString(LPrefs.K_PACK_HOME, Skin.GLASS_PACK);
+            e.putString(LPrefs.K_PACK_DRAWER, Skin.GLASS_PACK);
+            e.putInt(LPrefs.K_ICON_FALLBACK, t.fallback);
+            e.putInt(LPrefs.K_ICON_GLYPH, 0);
+            e.putBoolean(LPrefs.K_ICON_TINT_ON, false);
+        } else {
+            if (Skin.GLASS_PACK.equals(cur.getString(LPrefs.K_PACK_HOME, ""))) {
+                e.putString(LPrefs.K_PACK_HOME, "");
+            }
+            if (Skin.GLASS_PACK.equals(cur.getString(LPrefs.K_PACK_DRAWER, ""))) {
+                e.putString(LPrefs.K_PACK_DRAWER, "");
+            }
+        }
         e.putInt(LPrefs.K_SHAPE, t.shape);
         e.putInt(LPrefs.K_SET_BG, t.setBg);
         e.putInt(LPrefs.K_SET_TINT, t.setTint);

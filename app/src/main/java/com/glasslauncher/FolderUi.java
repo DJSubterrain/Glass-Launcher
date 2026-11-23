@@ -17,12 +17,36 @@ final class FolderUi {
 
     static Bitmap icon(Context c, List<String> apps, int px, int shape, String pack) {
         final boolean dark = Skin.dark(c);
+        final boolean ios = Skin.ios(c);
         Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(bmp);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         float r = px * (shape == 1 ? 0.5f : shape == 4 ? 0.1f : 0.29f);
         float in = px * 0.045f;
         RectF box = new RectF(in, in, px - in, px - in);
+        if (ios) {
+            // the same frosted tile as the glass icons
+            android.graphics.Path tile = new android.graphics.Path();
+            tile.addRoundRect(box, r, r, android.graphics.Path.Direction.CW);
+            p.setColor(0xFF8A94A8);
+            p.setShadowLayer(px * 0.05f, 0, px * 0.02f, 0x40000000);
+            cv.drawPath(tile, p);
+            p.clearShadowLayer();
+            p.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR));
+            cv.drawPath(tile, p);
+            p.setXfermode(null);
+            cv.save();
+            cv.clipPath(tile);
+            if (dark) {
+                p.setColor(0x70101620);
+                cv.drawRect(0, 0, px, px, p);
+            }
+            Icons.frost(cv, px, tile);
+            cv.restore();
+            Icons.drawRims(cv, tile, px);
+            drawMinis(c, cv, apps, px, shape, pack);
+            return bmp;
+        }
         // soft shadow under the tile
         p.setColor(dark ? 0xFF0B0D12 : 0xFF8A94A8);
         p.setShadowLayer(px * 0.05f, 0, px * 0.02f, 0x55000000);
@@ -46,7 +70,12 @@ final class FolderUi {
         cv.drawRoundRect(box, r, r, p);
         p.setShader(null);
 
-        // two by two icons; with more than four apps the last slot holds a small cluster of the next ones
+        drawMinis(c, cv, apps, px, shape, pack);
+        return bmp;
+    }
+
+    /** Two by two icons; with more than four apps the last slot holds a small cluster of the next ones. */
+    private static void drawMinis(Context c, Canvas cv, List<String> apps, int px, int shape, String pack) {
         int mini = Math.round(px * 0.36f);
         float gap = px * 0.07f;
         float start = (px - 2 * mini - gap) / 2f;
@@ -75,7 +104,6 @@ final class FolderUi {
             Bitmap b = Icons.get(c, new ComponentName(pc[0], pc[1]), mini, shape, pack);
             cv.drawBitmap(b, x, y, null);
         }
-        return bmp;
     }
 
     static String[] split(String key) {

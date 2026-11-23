@@ -119,9 +119,9 @@ final class Icons {
         android.graphics.ColorMatrix cm = new android.graphics.ColorMatrix();
         cm.setSaturation(0f);
         cm.postConcat(new android.graphics.ColorMatrix(new float[]{
-                0.72f, 0, 0, 0, 70,
-                0, 0.72f, 0, 0, 70,
-                0, 0, 0.72f, 0, 70,
+                0.55f, 0, 0, 0, 105,
+                0, 0.55f, 0, 0, 105,
+                0, 0, 0.55f, 0, 108,
                 0, 0, 0, 1f, 0}));
         return new android.graphics.ColorMatrixColorFilter(cm);
     }
@@ -145,42 +145,32 @@ final class Icons {
         return on / (float) (n * n);
     }
 
-    /** The glass tile with either a tinted glyph or a small coloured icon on it. */
-    private static Bitmap tile(Context c, int px, int shape, Drawable glyph, Bitmap colourIcon, boolean grey) {
-        int sh = shape == 0 ? 3 : shape;
-        Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
-        Canvas cv = new Canvas(bmp);
-        Path path = shapePath(sh, px);
+    /** The frosted body of a glass tile (call with the canvas clipped to the tile's outline). */
+    static void frost(Canvas cv, float s, Path path) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        // the body: frosted, a little lighter at the top
-        cv.save();
-        cv.clipPath(path);
-        p.setShader(new android.graphics.LinearGradient(0, 0, 0, px,
-                new int[]{0x5CFFFFFF, 0x30FFFFFF}, null, android.graphics.Shader.TileMode.CLAMP));
-        cv.drawRect(0, 0, px, px, p);
-        p.setShader(new android.graphics.LinearGradient(0, 0, px, px,
-                new int[]{0x44FFFFFF, 0x00FFFFFF, 0x00FFFFFF, 0x38FFFFFF}, new float[]{0f, 0.42f, 0.68f, 1f},
-                android.graphics.Shader.TileMode.CLAMP));
-        cv.drawRect(0, 0, px, px, p);
-        // an optional colour through the glass: strongest at the top left, fading across the tile
-        android.content.SharedPreferences tp = LPrefs.get(c);
-        if (tp.getBoolean(LPrefs.K_ICON_TINT_ON, false)) {
-            int tc = tp.getInt(LPrefs.K_ICON_TINT, 0xFF2F6BFF) & 0xFFFFFF;
-            float amt = LPrefs.clamp(tp.getInt(LPrefs.K_ICON_TINT_AMT, 45), 0, 100) / 100f;
-            p.setShader(new android.graphics.LinearGradient(0, 0, px, px,
-                    new int[]{(Math.round(amt * 200) << 24) | tc, (Math.round(amt * 120) << 24) | tc},
-                    null, android.graphics.Shader.TileMode.CLAMP));
-            cv.drawRect(0, 0, px, px, p);
-            p.setShader(null);
-        }
-        // a soft glow just inside the edge
+        p.setShader(new android.graphics.LinearGradient(0, 0, 0, s,
+                new int[]{0x70FFFFFF, 0x3CFFFFFF, 0x30FFFFFF}, new float[]{0f, 0.55f, 1f}, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(0, 0, s, s, p);
+        // diffused light at the top left
+        p.setShader(new android.graphics.RadialGradient(s * 0.30f, s * 0.20f, s * 0.85f,
+                new int[]{0x60FFFFFF, 0x18FFFFFF, 0x00FFFFFF}, new float[]{0f, 0.5f, 1f}, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(0, 0, s, s, p);
+        // a cool soft shade at the bottom right
+        p.setShader(new android.graphics.RadialGradient(s * 0.85f, s * 0.95f, s * 0.75f,
+                new int[]{0x2A304060, 0x00304060}, null, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(0, 0, s, s, p);
+        p.setShader(null);
+        // a blurred glow just inside the edge
         Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
         glow.setStyle(Paint.Style.STROKE);
-        glow.setStrokeWidth(px * 0.14f);
-        glow.setColor(0x1CFFFFFF);
+        glow.setStrokeWidth(s * 0.16f);
+        glow.setColor(0x2CFFFFFF);
+        glow.setMaskFilter(new android.graphics.BlurMaskFilter(Math.max(1f, s * 0.07f), android.graphics.BlurMaskFilter.Blur.NORMAL));
         cv.drawPath(path, glow);
-        cv.restore();
-        // the rim: bright at opposite corners, then a fainter line just inside it
+    }
+
+    /** The double rim of a glass tile: bright at opposite corners, then a fainter line just inside it. */
+    static void drawRims(Canvas cv, Path path, int px) {
         float w = Math.max(1.5f, px * 0.028f);
         android.graphics.Matrix m = new android.graphics.Matrix();
         m.setScale((px - w) / px, (px - w) / px, px / 2f, px / 2f);
@@ -203,6 +193,32 @@ final class Icons {
                 new int[]{0x70FFFFFF, 0x10FFFFFF, 0x10FFFFFF, 0x60FFFFFF}, new float[]{0f, 0.35f, 0.65f, 1f},
                 android.graphics.Shader.TileMode.CLAMP));
         cv.drawPath(inner, rim);
+    }
+
+    /** The glass tile with either a tinted glyph or a small coloured icon on it. */
+    private static Bitmap tile(Context c, int px, int shape, Drawable glyph, Bitmap colourIcon, boolean grey) {
+        int sh = shape == 0 ? 3 : shape;
+        Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(bmp);
+        Path path = shapePath(sh, px);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // the body: frosted, with soft diffused light so it reads as blurred glass
+        cv.save();
+        cv.clipPath(path);
+        frost(cv, px, path);
+        // an optional colour through the glass: strongest at the top left, fading across the tile
+        android.content.SharedPreferences tp = LPrefs.get(c);
+        if (tp.getBoolean(LPrefs.K_ICON_TINT_ON, false)) {
+            int tc = tp.getInt(LPrefs.K_ICON_TINT, 0xFF2F6BFF) & 0xFFFFFF;
+            float amt = LPrefs.clamp(tp.getInt(LPrefs.K_ICON_TINT_AMT, 45), 0, 100) / 100f;
+            p.setShader(new android.graphics.LinearGradient(0, 0, px, px,
+                    new int[]{(Math.round(amt * 200) << 24) | tc, (Math.round(amt * 120) << 24) | tc},
+                    null, android.graphics.Shader.TileMode.CLAMP));
+            cv.drawRect(0, 0, px, px, p);
+            p.setShader(null);
+        }
+        cv.restore();
+        drawRims(cv, path, px);
         // the glyph, with a faint shadow under it
         int o = Math.round(px * 0.25f);
         int mode = LPrefs.get(c).getInt(LPrefs.K_ICON_GLYPH, 0);
@@ -215,10 +231,24 @@ final class Icons {
             if (grey) {
                 glyph.setTintList(null);
                 glyph.setColorFilter(greyFilter());
+                glyph.draw(cv);
+            } else if (mode == 0) {
+                // white, a touch cooler and dimmer towards the bottom, like the stock glass icons
+                Bitmap layer = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
+                Canvas lc = new Canvas(layer);
+                glyph.setTint(0xFFFFFFFF);
+                glyph.draw(lc);
+                Paint gp = new Paint(Paint.ANTI_ALIAS_FLAG);
+                gp.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
+                gp.setShader(new android.graphics.LinearGradient(0, px * 0.2f, 0, px * 0.9f,
+                        0xFFFFFFFF, 0xFFD3E0EC, android.graphics.Shader.TileMode.CLAMP));
+                lc.drawRect(0, 0, px, px, gp);
+                cv.drawBitmap(layer, 0, 0, null);
+                layer.recycle();
             } else {
                 glyph.setTint(colour);
+                glyph.draw(cv);
             }
-            glyph.draw(cv);
         }
         if (colourIcon != null) {
             float off = (px - colourIcon.getWidth()) / 2f;
