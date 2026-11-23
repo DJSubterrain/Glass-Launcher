@@ -52,3 +52,6 @@ Gesture options, backup and restore, widget resizing, landscape, restoring widge
 - Drawer swipes: icons are prepared in the background and four pages ahead, so the first swipe to a page is smooth.
 - Dragging: a big widget's ghost is shown smaller, a failed drop always says "No room there", and a drag that somehow
   never ended is cancelled by the next touch or when the launcher is left.
+
+## 0.5.1
+- Widgets are picked up after a longer hold (default 800 ms, setting under Home screen) and only if the finger stays still.

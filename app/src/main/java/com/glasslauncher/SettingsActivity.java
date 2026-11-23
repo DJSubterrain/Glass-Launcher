@@ -155,6 +155,8 @@ public class SettingsActivity extends Activity {
 
     private void buildHome() {
         slider("Icon size: %d%%", LPrefs.K_ICON, 40, 200, 100);
+        slider("Hold time to pick up a widget: %d ms", LPrefs.K_WIDGET_HOLD, 300, 2000, 800);
+        note("A longer hold stops a slow swipe between pages from picking a widget up. The finger must also stay still.");
         slider("Rows: %d", LPrefs.K_ROWS, 3, 9, 6);
         slider("Columns: %d", LPrefs.K_COLS, 3, 6, 5);
         heading("Names under icons");

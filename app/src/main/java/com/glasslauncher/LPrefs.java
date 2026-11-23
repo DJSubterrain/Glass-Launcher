@@ -42,6 +42,7 @@ final class LPrefs {
     static final String K_TAB_STYLE = "tab_style";
     static final String K_TAB_SP = "tab_sp";
     static final String K_PINNED = "pinned_row";
+    static final String K_WIDGET_HOLD = "widget_hold_ms";
     static final String K_PENDING_WIDGETS = "pending_widgets";
 
     static final String[] DOCK_STYLES = {"No background", "Glass bar", "Glass sheet rising from the bottom"};

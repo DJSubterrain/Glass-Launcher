@@ -15,6 +15,7 @@ final class LauncherWidgetHostView extends AppWidgetHostView {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final int slop;
+    private final int holdMs;
     private OnLong onLong;
     private float downX;
     private float downY;
@@ -29,7 +30,10 @@ final class LauncherWidgetHostView extends AppWidgetHostView {
 
     LauncherWidgetHostView(Context c) {
         super(c);
-        slop = ViewConfiguration.get(c).getScaledTouchSlop();
+        // a finger that drifts even a little is a swipe, not a hold
+        slop = Math.min(ViewConfiguration.get(c).getScaledTouchSlop(),
+                Math.round(4 * c.getResources().getDisplayMetrics().density));
+        holdMs = LPrefs.clamp(LPrefs.get(c).getInt(LPrefs.K_WIDGET_HOLD, 800), 300, 2000);
     }
 
     void setOnLong(OnLong l) {
@@ -43,7 +47,7 @@ final class LauncherWidgetHostView extends AppWidgetHostView {
                 fired = false;
                 downX = e.getX();
                 downY = e.getY();
-                handler.postDelayed(fire, ViewConfiguration.getLongPressTimeout());
+                handler.postDelayed(fire, holdMs);
                 break;
             case MotionEvent.ACTION_MOVE:
                 if (Math.abs(e.getX() - downX) > slop || Math.abs(e.getY() - downY) > slop) {
