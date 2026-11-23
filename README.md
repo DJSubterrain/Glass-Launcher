@@ -232,3 +232,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - "Glass icons (themed)" is now a choice in the Icon packs list (Look & feel), picked separately for the desktop/dock and for the
   app drawer, alongside "System icons" and any installed icon pack. The tint, symbol colour and "apps with no single-colour icon"
   choices apply to it. The old switch is now "Themed glass icons for system icons".
+
+## 0.14.5
+- Apps with no single-colour icon: a fourth choice, "A greyscale version of their icon on a glass tile". Each colour of the
+  icon's foreground becomes a shade of grey (kept light enough to read on frosted glass), so the design stays recognisable.
+  Icons that cannot be reduced to a clean logo are shrunk onto the glass whole, also in grey.

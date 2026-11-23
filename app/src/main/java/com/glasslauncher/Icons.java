@@ -86,7 +86,7 @@ final class Icons {
         if (mono == null) {
             return null;
         }
-        return tile(c, px, shape, mono.mutate(), null);
+        return tile(c, px, shape, mono.mutate(), null, false);
     }
 
     /**
@@ -98,18 +98,36 @@ final class Icons {
         if (mode == 0) {
             return null;
         }
-        if (mode == 2 && d instanceof AdaptiveIconDrawable) {
+        if (mode >= 2 && d instanceof AdaptiveIconDrawable) {
             Drawable fg = ((AdaptiveIconDrawable) d).getForeground();
-            if (fg != null && silhouetteOk(fg)) {
-                return tile(c, px, shape, fg.mutate(), null);
+            if (fg != null) {
+                float cov = coverage(fg);
+                if (mode == 2 && cov > 0.04f && cov < 0.70f) {
+                    return tile(c, px, shape, fg.mutate(), null, false);
+                }
+                if (mode == 3 && cov > 0.04f && cov < 0.85f) {
+                    return tile(c, px, shape, fg.mutate(), null, true);     // the logo itself, in shades of grey
+                }
             }
         }
         Bitmap small = render(d, Math.round(px * 0.64f), shape == 0 ? 3 : shape);
-        return tile(c, px, shape, null, small);
+        return tile(c, px, shape, null, small, mode == 3);
     }
 
-    /** True when the foreground layer is a logo (some of it, but not a solid block) that makes a readable silhouette. */
-    private static boolean silhouetteOk(Drawable fg) {
+    /** Colours turned to greys (darker colours darker greys), kept light enough to read on frosted glass. */
+    private static android.graphics.ColorFilter greyFilter() {
+        android.graphics.ColorMatrix cm = new android.graphics.ColorMatrix();
+        cm.setSaturation(0f);
+        cm.postConcat(new android.graphics.ColorMatrix(new float[]{
+                0.72f, 0, 0, 0, 70,
+                0, 0.72f, 0, 0, 70,
+                0, 0, 0.72f, 0, 70,
+                0, 0, 0, 1f, 0}));
+        return new android.graphics.ColorMatrixColorFilter(cm);
+    }
+
+    /** The share (0 to 1) of an adaptive icon's visible foreground that is drawn on: small for a logo, 1 for a solid block. */
+    private static float coverage(Drawable fg) {
         int n = 48;
         Bitmap b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);
@@ -124,11 +142,11 @@ final class Icons {
             }
         }
         b.recycle();
-        return on > n * n * 0.04 && on < n * n * 0.70;
+        return on / (float) (n * n);
     }
 
     /** The glass tile with either a tinted glyph or a small coloured icon on it. */
-    private static Bitmap tile(Context c, int px, int shape, Drawable glyph, Bitmap colourIcon) {
+    private static Bitmap tile(Context c, int px, int shape, Drawable glyph, Bitmap colourIcon, boolean grey) {
         int sh = shape == 0 ? 3 : shape;
         Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(bmp);
@@ -194,12 +212,22 @@ final class Icons {
             glyph.setTint(0x33000000);
             glyph.draw(cv);
             glyph.setBounds(-o, -o, px + o, px + o);
-            glyph.setTint(colour);
+            if (grey) {
+                glyph.setTintList(null);
+                glyph.setColorFilter(greyFilter());
+            } else {
+                glyph.setTint(colour);
+            }
             glyph.draw(cv);
         }
         if (colourIcon != null) {
             float off = (px - colourIcon.getWidth()) / 2f;
-            cv.drawBitmap(colourIcon, off, off, null);
+            Paint gp = null;
+            if (grey) {
+                gp = new Paint(Paint.ANTI_ALIAS_FLAG);
+                gp.setColorFilter(greyFilter());
+            }
+            cv.drawBitmap(colourIcon, off, off, gp);
         }
         return bmp;
     }

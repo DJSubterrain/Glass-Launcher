@@ -96,7 +96,7 @@ final class LPrefs {
     static final String[] PAGE_FX = {"Slide (plain)", "Fade", "Zoom out", "Cube", "Tilt"};
     static final String[] DRAWER_SORTS = {"A to Z", "Z to A", "Newest installs first", "Most used first"};
     static final String[] FALLBACKS = {"Keep their own icon", "Their own icon on a glass tile",
-            "A silhouette of their icon on a glass tile"};
+            "A silhouette of their icon on a glass tile", "A greyscale version of their icon on a glass tile"};
     static final String[] GLYPH_COLOURS = {"White", "Accent colour", "Dark"};
 
     static final String[] DOCK_STYLES = {"No background", "Glass bar", "Glass sheet rising from the bottom"};

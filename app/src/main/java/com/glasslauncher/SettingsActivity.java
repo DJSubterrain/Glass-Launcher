@@ -593,8 +593,10 @@ public class SettingsActivity extends Activity {
                     + "pack's icons are left alone.");
             note("Apps that have no single-colour icon:");
             spinner(LPrefs.FALLBACKS, LPrefs.K_ICON_FALLBACK, 0);
-            note("A silhouette works well for logos on a plain background; where an icon can't be reduced to a clean shape "
-                    + "(a photo or a solid square) it falls back to the small icon on glass.");
+            note("Greyscale keeps the whole design: each colour becomes a shade of grey, so the icon stays recognisable on glass. "
+                    + "A silhouette is a single flat shape and works best for simple logos. Where an icon can't be reduced to a clean "
+                    + "logo (a photo or a solid square) the whole icon is shrunk onto the glass instead, in grey for the greyscale choice. "
+                    + "The symbol colour above does not change greyscale icons.");
             button("Check which apps have themed icons", v -> checkThemed());
         } else {
             note("Themed glass icons need Android 13 or later.");

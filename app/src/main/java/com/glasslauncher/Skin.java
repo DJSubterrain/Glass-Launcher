@@ -149,7 +149,7 @@ final class Skin {
 
     /** What to do with an app that has no single-colour icon: 0 keep it, 1 small icon on glass, 2 silhouette on glass. */
     static int themedFallback(Context c, String pack) {
-        return themedIcons(c, pack) ? LPrefs.clamp(p(c).getInt(LPrefs.K_ICON_FALLBACK, 0), 0, 2) : 0;
+        return themedIcons(c, pack) ? LPrefs.clamp(p(c).getInt(LPrefs.K_ICON_FALLBACK, 0), 0, 3) : 0;
     }
 
     static boolean glassIcons(Context c) {
