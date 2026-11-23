@@ -217,3 +217,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.14.1
 - Look & feel > Icons: "Tint the glass" for the themed glass icons, with a colour (default sapphire blue) and a strength slider. The
   colour shows through the frosted tile from the top left and fades across it. Off by default.
+
+## 0.14.2
+- Themed glass icons: if an app's own icon has no single-colour layer, the launcher now also asks Android's launcher service for it
+  (the route the stock launcher uses). Look & feel > Icons gains "Check which apps have themed icons", which reports how many
+  apps can be themed and what is set (shape, icon packs) so it is clear why icons do or do not change.

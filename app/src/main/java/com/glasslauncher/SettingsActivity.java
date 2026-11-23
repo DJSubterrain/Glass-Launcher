@@ -588,10 +588,72 @@ public class SettingsActivity extends Activity {
             colourRow("Glass tint colour", LPrefs.K_ICON_TINT, 0xFF2F6BFF);
             slider("Tint strength: %d%%", LPrefs.K_ICON_TINT_AMT, 0, 100, 45);
             note("Draws apps that have a single-colour icon as a clear glass tile with a light rim and the symbol on it. "
-                    + "The symbol colour is chosen above. Apps without a single-colour icon keep their normal icon.");
+                    + "The symbol colour is chosen above. Apps without a single-colour icon keep their normal icon, and an icon "
+                    + "pack's icons are left alone.");
+            button("Check which apps have themed icons", v -> checkThemed());
         } else {
             note("Themed glass icons need Android 13 or later.");
         }
+    }
+
+    /** Counts the apps that offer a single-colour icon and shows what the launcher is set to do with them. */
+    private void checkThemed() {
+        Toast.makeText(this, "Checking your apps\u2026", Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            List<AppInfo> apps = Catalog.load(this);
+            int adaptive = 0;
+            int viaIcon = 0;
+            int usable = 0;
+            StringBuilder sample = new StringBuilder();
+            for (AppInfo a : apps) {
+                android.graphics.drawable.Drawable d;
+                try {
+                    d = getPackageManager().getActivityIcon(a.cn);
+                } catch (Exception e) {
+                    continue;
+                }
+                boolean ad = d instanceof android.graphics.drawable.AdaptiveIconDrawable;
+                if (ad) {
+                    adaptive++;
+                    if (((android.graphics.drawable.AdaptiveIconDrawable) d).getMonochrome() != null) {
+                        viaIcon++;
+                    }
+                }
+                if (Icons.monochrome(this, a.cn, d) != null) {
+                    usable++;
+                    if (sample.length() < 120) {
+                        sample.append(sample.length() == 0 ? "" : ", ").append(a.label);
+                    }
+                }
+            }
+            final String home = prefs.getString(LPrefs.K_PACK_HOME, "");
+            final String drawerPack = prefs.getString(LPrefs.K_PACK_DRAWER, "");
+            final StringBuilder msg = new StringBuilder();
+            msg.append("Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n");
+            msg.append("Themed glass icons: ").append(Skin.themedIcons(this) ? "on" : "off").append("\n");
+            msg.append("Icon shape: ").append(LPrefs.SHAPES[LPrefs.clamp(prefs.getInt(LPrefs.K_SHAPE, 0), 0, LPrefs.SHAPES.length - 1)]).append("\n");
+            msg.append("Icon pack on the desktop: ").append(home.isEmpty() ? "none" : home).append("\n");
+            msg.append("Icon pack in the drawer: ").append(drawerPack.isEmpty() ? "none" : drawerPack).append("\n\n");
+            msg.append(apps.size()).append(" apps checked.\n");
+            msg.append(adaptive).append(" have an adaptive icon.\n");
+            msg.append(viaIcon).append(" have a single-colour layer in the icon itself.\n");
+            msg.append(usable).append(" can be themed in total.");
+            if (sample.length() > 0) {
+                msg.append("\n\nFor example: ").append(sample);
+            }
+            if (usable > 0 && (!home.isEmpty() || !drawerPack.isEmpty())) {
+                msg.append("\n\nAn icon pack is set, and its icons are used instead of themed ones.");
+            }
+            final int total = usable;
+            runOnUiThread(() -> {
+                if (!isFinishing()) {
+                    new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                            .setTitle(total == 0 ? "No apps can be themed" : "Themed icons")
+                            .setMessage(msg)
+                            .setPositiveButton("OK", null).show();
+                }
+            });
+        }, "themed-check").start();
     }
 
     private Button glassButton(String text) {

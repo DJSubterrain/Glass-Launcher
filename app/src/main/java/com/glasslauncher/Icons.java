@@ -45,14 +45,44 @@ final class Icons {
     }
 
     /**
+     * The app's single-colour icon: from the icon itself, or failing that from the system's launcher service
+     * (the route the stock launcher uses). Null if the app has none, or before Android 13.
+     */
+    static Drawable monochrome(Context c, ComponentName cn, Drawable d) {
+        if (android.os.Build.VERSION.SDK_INT < 33) {
+            return null;
+        }
+        if (d instanceof AdaptiveIconDrawable) {
+            Drawable m = ((AdaptiveIconDrawable) d).getMonochrome();
+            if (m != null) {
+                return m;
+            }
+        }
+        try {
+            android.content.pm.LauncherApps la = (android.content.pm.LauncherApps)
+                    c.getSystemService(Context.LAUNCHER_APPS_SERVICE);
+            if (la != null) {
+                android.content.pm.LauncherActivityInfo info = la.resolveActivity(
+                        new android.content.Intent().setComponent(cn), android.os.Process.myUserHandle());
+                if (info != null) {
+                    Drawable ic = info.getIcon(0);
+                    if (ic instanceof AdaptiveIconDrawable) {
+                        return ((AdaptiveIconDrawable) ic).getMonochrome();
+                    }
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // no single-colour icon from here either
+        }
+        return null;
+    }
+
+    /**
      * The "themed" look: a clear, frosted glass tile with a double light rim, and the app's single-colour (monochrome)
      * icon on it. Returns null for an app that has no monochrome icon.
      */
-    private static Bitmap themed(Context c, Drawable d, int px, int shape) {
-        if (android.os.Build.VERSION.SDK_INT < 33 || !(d instanceof AdaptiveIconDrawable)) {
-            return null;
-        }
-        Drawable mono = ((AdaptiveIconDrawable) d).getMonochrome();
+    private static Bitmap themed(Context c, ComponentName cn, Drawable d, int px, int shape) {
+        Drawable mono = monochrome(c, cn, d);
         if (mono == null) {
             return null;
         }
@@ -192,7 +222,7 @@ final class Icons {
             }
         }
         if (b == null && Skin.themedIcons(c)) {
-            b = themed(c, d, px, shape);      // null when the app has no monochrome icon: it keeps its own
+            b = themed(c, cn, d, px, shape);      // null when the app has no monochrome icon: it keeps its own
         }
         if (b == null) {
             b = render(d, px, shape);
