@@ -246,3 +246,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
   settings screen with light glass cards. Needs Android 13+ for the themed icons; on older Android it uses the glass finish.
 - Look & feel > Panels and folders: "Light frosted panels and folders (iOS style)" can be switched on without the theme. Folder
   icons use the same frosted tile as the glass icons.
+
+## 0.15.1
+- Greyscale icons: an icon that is mostly dark (Protect Scotland, Remote Fingerprint Unlock, the Rolex watch face and the like) has
+  its colours inverted first and is then turned to grey, so it no longer disappears as dark grey on the frosted glass.

@@ -86,7 +86,7 @@ final class Icons {
         if (mono == null) {
             return null;
         }
-        return tile(c, px, shape, mono.mutate(), null, false);
+        return tile(c, px, shape, mono.mutate(), null, false, false);
     }
 
     /**
@@ -103,21 +103,64 @@ final class Icons {
             if (fg != null) {
                 float cov = coverage(fg);
                 if (mode == 2 && cov > 0.04f && cov < 0.70f) {
-                    return tile(c, px, shape, fg.mutate(), null, false);
+                    return tile(c, px, shape, fg.mutate(), null, false, false);
                 }
                 if (mode == 3 && cov > 0.04f && cov < 0.85f) {
-                    return tile(c, px, shape, fg.mutate(), null, true);     // the logo itself, in shades of grey
+                    // the logo itself, in shades of grey (colours flipped first if it is mostly dark)
+                    return tile(c, px, shape, fg.mutate(), null, true, isDark(fg));
                 }
             }
         }
         Bitmap small = render(d, Math.round(px * 0.64f), shape == 0 ? 3 : shape);
-        return tile(c, px, shape, null, small, mode == 3);
+        return tile(c, px, shape, null, small, mode == 3, mode == 3 && isDark(small));
+    }
+
+    /** True when most of what an icon draws is dark, so it would vanish as dark grey on glass. */
+    private static boolean isDark(Drawable fg) {
+        int n = 48;
+        Bitmap b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(b);
+        fg.setBounds(-n / 4, -n / 4, n + n / 4, n + n / 4);
+        fg.draw(cv);
+        boolean dark = isDark(b);
+        b.recycle();
+        return dark;
+    }
+
+    private static boolean isDark(Bitmap b) {
+        int w = b.getWidth(), h = b.getHeight();
+        int step = Math.max(1, Math.min(w, h) / 48);
+        double sum = 0;
+        int count = 0;
+        for (int y = 0; y < h; y += step) {
+            for (int x = 0; x < w; x += step) {
+                int px = b.getPixel(x, y);
+                int a = px >>> 24;
+                if (a > 48) {
+                    double l = (0.299 * ((px >> 16) & 255) + 0.587 * ((px >> 8) & 255) + 0.114 * (px & 255)) / 255.0;
+                    sum += l * a;
+                    count += a;
+                }
+            }
+        }
+        return count > 0 && sum / count < 0.38;
     }
 
     /** Colours turned to greys (darker colours darker greys), kept light enough to read on frosted glass. */
-    private static android.graphics.ColorFilter greyFilter() {
+    private static android.graphics.ColorFilter greyFilter(boolean invert) {
         android.graphics.ColorMatrix cm = new android.graphics.ColorMatrix();
-        cm.setSaturation(0f);
+        if (invert) {
+            cm.set(new float[]{
+                    -1, 0, 0, 0, 255,
+                    0, -1, 0, 0, 255,
+                    0, 0, -1, 0, 255,
+                    0, 0, 0, 1, 0});
+            android.graphics.ColorMatrix sat = new android.graphics.ColorMatrix();
+            sat.setSaturation(0f);
+            cm.postConcat(sat);
+        } else {
+            cm.setSaturation(0f);
+        }
         cm.postConcat(new android.graphics.ColorMatrix(new float[]{
                 0.55f, 0, 0, 0, 105,
                 0, 0.55f, 0, 0, 105,
@@ -196,7 +239,7 @@ final class Icons {
     }
 
     /** The glass tile with either a tinted glyph or a small coloured icon on it. */
-    private static Bitmap tile(Context c, int px, int shape, Drawable glyph, Bitmap colourIcon, boolean grey) {
+    private static Bitmap tile(Context c, int px, int shape, Drawable glyph, Bitmap colourIcon, boolean grey, boolean invert) {
         int sh = shape == 0 ? 3 : shape;
         Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(bmp);
@@ -230,7 +273,7 @@ final class Icons {
             glyph.setBounds(-o, -o, px + o, px + o);
             if (grey) {
                 glyph.setTintList(null);
-                glyph.setColorFilter(greyFilter());
+                glyph.setColorFilter(greyFilter(invert));
                 glyph.draw(cv);
             } else if (mode == 0) {
                 // white, a touch cooler and dimmer towards the bottom, like the stock glass icons
@@ -255,7 +298,7 @@ final class Icons {
             Paint gp = null;
             if (grey) {
                 gp = new Paint(Paint.ANTI_ALIAS_FLAG);
-                gp.setColorFilter(greyFilter());
+                gp.setColorFilter(greyFilter(invert));
             }
             cv.drawBitmap(colourIcon, off, off, gp);
         }
