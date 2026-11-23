@@ -50,6 +50,7 @@ public class SettingsActivity extends Activity {
         density = getResources().getDisplayMetrics().density;
         prefs = LPrefs.get(this);
         section = getIntent().getStringExtra(EXTRA_PAGE);
+        sig = lookSig();
 
         applyWindow();
         main = section == null;
@@ -61,6 +62,7 @@ public class SettingsActivity extends Activity {
         head.setTextColor(0xFFFFFFFF);
         head.setTypeface(null, android.graphics.Typeface.BOLD);
         head.setPadding(dp(22), dp(22), dp(22), dp(6));
+        shade(head);
         frame.addView(head, new LinearLayout.LayoutParams(-1, -2));
         ScrollView sv = new ScrollView(this);
         sv.setVerticalScrollBarEnabled(false);
@@ -216,9 +218,32 @@ public class SettingsActivity extends Activity {
                 .setPositiveButton("OK", null).show();
     }
 
+    /** What the look of every settings page depends on: when it changes, pages already open must be drawn again. */
+    private String lookSig() {
+        StringBuilder b = new StringBuilder();
+        for (String k : new String[]{LPrefs.K_SET_BG, LPrefs.K_SET_TINT, LPrefs.K_SET_ALPHA, LPrefs.K_SET_VEIL,
+                LPrefs.K_SET_BLUR, LPrefs.K_DARK_MODE, LPrefs.K_ACCENT, LPrefs.K_BUTTON_STYLE}) {
+            b.append(prefs.getAll().get(k)).append('|');
+        }
+        b.append(prefs.getBoolean(LPrefs.K_SET_SEE, false)).append(prefs.getBoolean(LPrefs.K_ACCENT_WALL, false))
+                .append(Skin.dark(this));
+        return b.toString();
+    }
+
+    /** True when the settings let the wallpaper show through, so text and cards need a little more help to stay readable. */
+    private boolean see() {
+        return prefs.getBoolean(LPrefs.K_SET_SEE, false);
+    }
+
+    private String sig;
+
     @Override
     protected void onResume() {
         super.onResume();
+        if (sig != null && !sig.equals(lookSig())) {
+            recreate();         // a setting changed on another page: this page must look the same
+            return;
+        }
         if ("gestures".equals(section)) {
             clearPage();
             buildGestures();
@@ -998,7 +1023,8 @@ public class SettingsActivity extends Activity {
         TextView sub = new TextView(this);
         sub.setText(GestureMap.label(this, GestureMap.get(this, id)));
         sub.setTextSize(14);
-        sub.setTextColor(0xFFB0B0B0);
+        sub.setTextColor(softText(0xFFB0B0B0));
+        shade(sub);
         row.addView(sub);
         row.setOnClickListener(v -> showActionPicker(id, title));
         put(row);
@@ -1264,7 +1290,26 @@ public class SettingsActivity extends Activity {
     private android.graphics.drawable.Drawable cardBg() {
         int tint = Skin.tint(this, prefs.getInt(LPrefs.K_SET_TINT, 0xFFB8C4E0));
         int alpha = Skin.alpha(this, LPrefs.clamp(prefs.getInt(LPrefs.K_SET_ALPHA, 24), 0, 100));
-        return new GlassDrawable(tint, alpha, dp(22), false, density);
+        GlassDrawable glass = new GlassDrawable(tint, alpha, dp(22), false, density);
+        if (!see()) {
+            return glass;
+        }
+        // a soft dark base under the glass, so text stays readable over any wallpaper
+        android.graphics.drawable.GradientDrawable base = new android.graphics.drawable.GradientDrawable();
+        base.setCornerRadius(dp(22));
+        base.setColor(0x58000000);
+        return new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{base, glass});
+    }
+
+    /** The colour of small print (notes, subtitles): brighter, with a faint shadow, when the wallpaper shows through. */
+    private int softText(int normal) {
+        return see() ? 0xF2FFFFFF : normal;
+    }
+
+    private void shade(TextView t) {
+        if (see()) {
+            t.setShadowLayer(dp(3), 0, dp(1), 0x99000000);
+        }
     }
 
     /** Adds a control to the current glass card (one card per section, started by a heading). */
@@ -1334,7 +1379,9 @@ public class SettingsActivity extends Activity {
         TextView st = new TextView(this);
         st.setText(subtitle);
         st.setTextSize(14);
-        st.setTextColor(0xFFB0B0B0);
+        st.setTextColor(softText(0xFFB0B0B0));
+        shade(st);
+        shade(t);
         texts.addView(st);
         row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
         TextView chev = new TextView(this);
@@ -1356,6 +1403,7 @@ public class SettingsActivity extends Activity {
         t.setText(text);
         t.setTextSize(16);
         t.setTextColor(Skin.accent(this));
+        shade(t);
         t.setTypeface(null, android.graphics.Typeface.BOLD);
         t.setPadding(dp(6), dp(20), 0, dp(8));
         card = null;                 // the next control starts a new glass card under this heading
@@ -1366,7 +1414,8 @@ public class SettingsActivity extends Activity {
         TextView t = new TextView(this);
         t.setText(text);
         t.setTextSize(13);
-        t.setTextColor(0xFFB8C0D0);
+        t.setTextColor(softText(0xFFB8C0D0));
+        shade(t);
         t.setPadding(0, dp(4), 0, dp(6));
         put(t);
     }

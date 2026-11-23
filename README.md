@@ -294,3 +294,10 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - The wallpaper chooser (edit tray > Wallpaper) is now a glass panel in the launcher's style, over a see-through dim, listing the
   apps that can set the wallpaper. Android's own chooser is a dark system sheet that cannot be restyled; it is still used as a
   fallback if no app is found.
+
+## 0.17.4
+- One look for every settings page: a page that was already open (the main page, say) now redraws itself when you change the settings
+  background, glass, dark mode or accent on another page, instead of keeping the old background (which is why the main page
+  could look different from Look & feel).
+- With "See the wallpaper through the settings" on, cards get a soft dark base under the glass, and headings, notes and subtitles are
+  brighter with a faint shadow, so text stays readable over any wallpaper (the main page's subtitles were hard to read).
