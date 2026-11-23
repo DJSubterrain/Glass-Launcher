@@ -225,6 +225,10 @@ final class Icons {
         p.setShader(new android.graphics.RadialGradient(s * 0.28f, s * 0.18f, s * 0.80f,
                 new int[]{0x3CFFFFFF, 0x0CFFFFFF, 0x00FFFFFF}, new float[]{0f, 0.5f, 1f}, android.graphics.Shader.TileMode.CLAMP));
         cv.drawRect(0, 0, s, s, p);
+        // smoky: a little darker towards the bottom, so the tile reads on light and dark wallpapers
+        p.setShader(new android.graphics.LinearGradient(0, s * 0.35f, 0, s,
+                new int[]{0x00000000, 0x24101820}, null, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(0, 0, s, s, p);
         p.setShader(null);
         // light gathering just inside the edge, as on a thick pane of clear glass
         Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -364,7 +368,7 @@ final class Icons {
                 Paint gp = new Paint(Paint.ANTI_ALIAS_FLAG);
                 gp.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
                 gp.setShader(new android.graphics.LinearGradient(0, px * 0.2f, 0, px * 0.9f,
-                        0xFFFFFFFF, clear ? 0xFFE4EEF7 : 0xFFD3E0EC, android.graphics.Shader.TileMode.CLAMP));
+                        0xFFFFFFFF, clear ? 0xFFDCE3EA : 0xFFD3E0EC, android.graphics.Shader.TileMode.CLAMP));
                 lc.drawRect(0, 0, px, px, gp);
                 Paint lp = null;
                 if (clear) {

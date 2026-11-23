@@ -280,3 +280,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
   Based on iOS 26's Clear look: the tile is much more see-through than the frosted "Glass icons (themed)" ones, the wallpaper shows
   through, the edge is one crisp bright line that fades round the tile, light gathers just inside it, and the symbol is white with a
   little transparency. It uses the same single-colour icons, the same fallback choice for apps without one, and the same tint option.
+
+## 0.17.1
+- iOS Clear: tiles are slightly smoky towards the bottom so they read on both light and dark wallpapers, the symbol fades to a
+  cooler grey, and folders use the same clear tile (with the small icons inside it) when the iOS Clear icon set is chosen.

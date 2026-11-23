@@ -17,7 +17,7 @@ final class FolderUi {
 
     static Bitmap icon(Context c, List<String> apps, int px, int shape, String pack) {
         final boolean dark = Skin.dark(c);
-        final boolean ios = Skin.ios(c);
+        final boolean ios = Skin.ios(c) || Skin.CLEAR_PACK.equals(pack);
         Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(bmp);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -41,9 +41,18 @@ final class FolderUi {
                 p.setColor(0x70101620);
                 cv.drawRect(0, 0, px, px, p);
             }
-            Icons.frost(cv, px, tile);
+            boolean clear = Skin.CLEAR_PACK.equals(pack);
+            if (clear) {
+                Icons.frostClear(cv, px, tile);
+            } else {
+                Icons.frost(cv, px, tile);
+            }
             cv.restore();
-            Icons.drawRims(cv, tile, px);
+            if (clear) {
+                Icons.drawRimsClear(cv, tile, px);
+            } else {
+                Icons.drawRims(cv, tile, px);
+            }
             drawMinis(c, cv, apps, px, shape, pack);
             return bmp;
         }
