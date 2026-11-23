@@ -233,6 +233,7 @@ public class SettingsActivity extends Activity {
 
     // ---------------------------------------------------------------- pages
 
+    private static final int REQ_ROLE = 73;
     private static final int REQ_TREE = 71;
     private static final int REQ_IMPORT = 70;
     private static final int REQ_SHORTCUT = 72;
@@ -361,13 +362,28 @@ public class SettingsActivity extends Activity {
         entry("Backup & restore", "Export, import, automatic backups, move from Nova, reset", "backup");
         entry("About", "Version and information", "about");
         if (!isDefaultHome()) {
-            button("Make Glass Launcher my home app", v -> {
-                try {
-                    startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));
-                } catch (RuntimeException e) {
-                    startActivity(new Intent(Settings.ACTION_SETTINGS));
+            button("Make Glass Launcher my home app", v -> requestHomeRole());
+        }
+    }
+
+    /** Asks Android's own "make this your home app" question; falls back to the Home app settings screen. */
+    private void requestHomeRole() {
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                android.app.role.RoleManager rm = (android.app.role.RoleManager) getSystemService(Context.ROLE_SERVICE);
+                if (rm != null && rm.isRoleAvailable(android.app.role.RoleManager.ROLE_HOME)
+                        && !rm.isRoleHeld(android.app.role.RoleManager.ROLE_HOME)) {
+                    startActivityForResult(rm.createRequestRoleIntent(android.app.role.RoleManager.ROLE_HOME), REQ_ROLE);
+                    return;
                 }
-            });
+            }
+        } catch (RuntimeException ignored) {
+            // use the settings screen below
+        }
+        try {
+            startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));
+        } catch (RuntimeException e) {
+            startActivity(new Intent(Settings.ACTION_SETTINGS));
         }
     }
 

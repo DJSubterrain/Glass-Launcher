@@ -264,3 +264,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
   layer is measured with one drawing instead of two or three.
 - Faster start-up and settings changes: app names are remembered between reloads of the app list (only re-read when an app is
   installed, updated or removed), so changing a setting no longer re-reads every app's name from its package.
+
+## 0.16.1
+- "Make Glass Launcher my home app" (shown on the main settings page until it is the default) now opens Android's own
+  "make this your home app" question, so it takes one tap and a confirm. It falls back to the Home app settings screen if
+  Android does not offer that question.
