@@ -7,5 +7,11 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
+    <!-- laid over the home theme when a widget is made: widgets that draw their corners from the theme follow it -->
+    <style name="WidgetRadius0" parent=""><item name="android:dialogCornerRadius">0dp</item></style>
+    <style name="WidgetRadius6" parent=""><item name="android:dialogCornerRadius">6dp</item></style>
+    <style name="WidgetRadius12" parent=""><item name="android:dialogCornerRadius">12dp</item></style>
+    <style name="WidgetRadius20" parent=""><item name="android:dialogCornerRadius">20dp</item></style>
+    <style name="WidgetRadius28" parent=""><item name="android:dialogCornerRadius">28dp</item></style>
     <style name="SettingsTheme" parent="@android:style/Theme.Material" />
 </resources>

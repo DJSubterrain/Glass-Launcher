@@ -733,7 +733,11 @@ public class HomeActivity extends Activity {
             if (info == null) {
                 return null;
             }
-            AppWidgetHostView hv = host.createView(this, it.widgetId, info);
+            int[] styles = {0, R.style.WidgetRadius0, R.style.WidgetRadius6, R.style.WidgetRadius12,
+                    R.style.WidgetRadius20, R.style.WidgetRadius28};
+            int sel = LPrefs.clamp(LPrefs.get(this).getInt(LPrefs.K_WIDGET_RADIUS, 2), 0, styles.length - 1);
+            Context wctx = sel == 0 ? this : new android.view.ContextThemeWrapper(this, styles[sel]);
+            AppWidgetHostView hv = host.createView(wctx, it.widgetId, info);
             hv.setTag(it);
             float cw = getResources().getDisplayMetrics().widthPixels / (float) look.cols / density;
             float ch = (ws.getHeight() > 0 ? ws.getHeight() : getResources().getDisplayMetrics().heightPixels * 0.7f)

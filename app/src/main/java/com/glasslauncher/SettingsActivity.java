@@ -283,6 +283,10 @@ public class SettingsActivity extends Activity {
 
     private void buildHome() {
         slider("Icon size: %d%%", LPrefs.K_ICON, 40, 200, 100);
+        heading("Widget corners");
+        spinner(new String[]{"Leave as Android gives them", "Square", "Slightly rounded", "Rounded", "More rounded", "Very rounded"},
+                LPrefs.K_WIDGET_RADIUS, 2);
+        note("For widgets that take their corner shape from the launcher. Widgets that draw their own corners stay as they are.");
         slider("Hold time to pick up a widget: %d ms", LPrefs.K_WIDGET_HOLD, 300, 2000, 800);
         note("A longer hold stops a slow swipe between pages from picking a widget up. The finger must also stay still.");
         slider("Rows: %d", LPrefs.K_ROWS, 3, 14, 6);

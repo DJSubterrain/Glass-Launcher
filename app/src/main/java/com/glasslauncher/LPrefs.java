@@ -42,6 +42,7 @@ final class LPrefs {
     static final String K_TAB_STYLE = "tab_style";
     static final String K_TAB_SP = "tab_sp";
     static final String K_PINNED = "pinned_row";
+    static final String K_WIDGET_RADIUS = "widget_radius";
     static final String K_DOCK_PAGES = "dock_pages";
     static final String K_DOCK_DOTS = "dock_dots";
     static final String K_DOCK_LOOP = "dock_loop";

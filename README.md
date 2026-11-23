@@ -66,3 +66,6 @@ Gesture options, backup and restore, widget resizing, landscape, restoring widge
 - Empty icon-pack tiles are replaced by the app's own icon.
 - Drawer folders grow out of their icon and fold back into it.
 - Dock pages: 1-5, swipe between them, optional dots, Infinite swipe or fixed pages. Nova dock pages are imported.
+
+## 0.6.1
+- Settings > Home screen > Widget corners: sets the corner radius the launcher offers to widgets (default: slightly rounded).
