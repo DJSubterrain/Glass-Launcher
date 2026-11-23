@@ -135,3 +135,11 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
   movement, before the two-finger gesture was recognised. Now, the moment a second finger lands, the one-finger swipe is cancelled
   and the touch belongs to the two-finger gestures (swipe up/down, pinch, rotate). If no two-finger gesture is set, two fingers
   pass through to widgets as before.
+
+## 0.10.0
+- Hidden apps section: an eye icon at the top right of the app drawer (beside Search and Play Store) opens the apps you have hidden, in
+  a list or icon grid like the search results. It asks for your fingerprint, face or screen lock every time, and the panel blocks
+  screenshots. Hold an app in it and choose "Show in drawer" to bring it back.
+- Settings > Search & hidden apps > "Enable hidden apps": when off, the eye icon and the "Hide from drawer" option disappear
+  (apps already hidden stay hidden). The "Choose apps to hide" list in settings also asks for the unlock now.
+- A screen lock must be set on the phone, otherwise hidden apps cannot be opened (a message says so).

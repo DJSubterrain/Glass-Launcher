@@ -116,6 +116,9 @@ public class SettingsActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (Lock.onResult(req, res)) {
+            return;
+        }
         if (req == REQ_SHORTCUT) {
             if (res == RESULT_OK && data != null && pendingGesture != null) {
                 Intent target = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT);
@@ -406,9 +409,13 @@ public class SettingsActivity extends Activity {
         check("Show search results as icons with names (instead of a list)", LPrefs.K_SEARCH_GRID, false);
         note("You can also switch between the two with the button inside the search box.");
         heading("Hidden apps");
-        button("Choose apps to hide\u2026", v -> showHiddenApps());
+        check("Enable hidden apps", LPrefs.K_HIDDEN_ON, true);
+        note("Shows an eye icon at the top right of the app drawer. It opens your hidden apps after your fingerprint, face or "
+                + "screen lock. Turn this off to remove the eye icon and the Hide from drawer option; apps that are already "
+                + "hidden stay hidden.");
+        button("Choose apps to hide\u2026", v -> Lock.require(this, this::showHiddenApps));
         note("Hide an app from the drawer (hold it and let go, then Hide from drawer). Hidden apps stay installed and keep "
-                + "working on the desktop.");
+                + "working on the desktop. This list asks for your fingerprint or screen lock too.");
     }
 
     private void showHiddenApps() {

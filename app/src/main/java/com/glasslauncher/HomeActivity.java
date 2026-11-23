@@ -1292,8 +1292,17 @@ public class HomeActivity extends Activity {
         acts.add(() -> renameApp(app));
         labels.add("Change icon");
         acts.add(() -> changeIcon(app));
-        labels.add("Hide from drawer");
-        acts.add(() -> hideApp(app));
+        if (Tweaks.isHidden(Tweaks.hidden(this), app.cn)) {
+            labels.add("Show in drawer");
+            acts.add(() -> {
+                Tweaks.setHidden(this, app.cn, false);
+                drawer.setApps(visibleApps(), look);
+                Toast.makeText(this, app.label + " is back in the drawer.", Toast.LENGTH_SHORT).show();
+            });
+        } else if (LPrefs.get(this).getBoolean(LPrefs.K_HIDDEN_ON, true)) {
+            labels.add("Hide from drawer");
+            acts.add(() -> hideApp(app));
+        }
         labels.add("Share app");
         acts.add(() -> shareApp(app));
         labels.add("App info");
@@ -1399,7 +1408,7 @@ public class HomeActivity extends Activity {
     private void hideApp(AppInfo app) {
         Tweaks.setHidden(this, app.cn, true);
         drawer.setApps(visibleApps(), look);
-        Toast.makeText(this, app.label + " is hidden. Settings > App drawer > Hidden apps brings it back.",
+        Toast.makeText(this, app.label + " is hidden. Tap the eye icon in the drawer (it asks for your fingerprint or screen lock) to see it.",
                 Toast.LENGTH_LONG).show();
     }
 
@@ -1842,6 +1851,9 @@ public class HomeActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int result, Intent data) {
         super.onActivityResult(req, result, data);
+        if (Lock.onResult(req, result)) {
+            return;
+        }
         if (req == REQ_ICON_PIC) {
             AppInfo app = pendingIconApp;
             pendingIconApp = null;

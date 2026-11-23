@@ -58,6 +58,7 @@ final class LPrefs {
     static final String K_SEARCH_GRID = "search_grid";
     static final String K_DOCK_OFFSET = "dock_offset_dp";
     static final String K_BUTTON_STYLE = "button_style";
+    static final String K_HIDDEN_ON = "hidden_apps_enabled";
 
     static final String[] DOCK_STYLES = {"No background", "Glass bar", "Glass sheet rising from the bottom"};
     static final String[] TAB_STYLES = {"Text only", "Tabs (glass chips)", "Folded (tabs to the right tucked behind)"};

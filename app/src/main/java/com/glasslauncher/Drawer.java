@@ -113,6 +113,9 @@ final class Drawer extends LinearLayout {
         });
         header.addView(toggle, new LayoutParams(Math.round(40 * d), ViewGroup.LayoutParams.MATCH_PARENT));
 
+        eye = iconButton(R.drawable.ic_eye, "Hidden apps", v -> Lock.require(activity(), this::showHidden));
+        eye.setVisibility(LPrefs.get(c).getBoolean(LPrefs.K_HIDDEN_ON, true) ? VISIBLE : GONE);
+        header.addView(eye, new LayoutParams(Math.round(48 * d), Math.round(48 * d)));
         header.addView(iconButton(R.drawable.ic_search, "Search", v -> showSearch()),
                 new LayoutParams(Math.round(48 * d), Math.round(48 * d)));
         header.addView(iconButton(R.drawable.ic_store, "Play Store", v -> listener.onPlay()),
@@ -145,6 +148,19 @@ final class Drawer extends LinearLayout {
         addView(dots, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.round(20 * d)));
     }
 
+    private ImageView eye;
+
+    private android.app.Activity activity() {
+        Context c = getContext();
+        while (c instanceof android.content.ContextWrapper) {
+            if (c instanceof android.app.Activity) {
+                return (android.app.Activity) c;
+            }
+            c = ((android.content.ContextWrapper) c).getBaseContext();
+        }
+        return null;
+    }
+
     private ImageView iconButton(int res, String description, OnClickListener l) {
         ImageView v = new ImageView(getContext());
         v.setImageResource(res);
@@ -156,6 +172,9 @@ final class Drawer extends LinearLayout {
 
     void setApps(List<AppInfo> apps, LPrefs.Look look) {
         this.look = look;
+        if (eye != null) {
+            eye.setVisibility(LPrefs.get(getContext()).getBoolean(LPrefs.K_HIDDEN_ON, true) ? VISIBLE : GONE);
+        }
         all.clear();
         all.addAll(apps);
         cats = Cats.load(getContext());
@@ -804,6 +823,117 @@ final class Drawer extends LinearLayout {
                 imm.showSoftInput(input, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
             }
         }, 150);
+    }
+
+    /** The apps hidden from the drawer, in a panel like the search results. Only reached after unlocking. */
+    private void showHidden() {
+        final Context c = getContext();
+        final android.content.SharedPreferences pr = LPrefs.get(c);
+        final int pad = Math.round(16 * d);
+        final android.app.Dialog dlg = new android.app.Dialog(c, android.R.style.Theme_Material_NoActionBar);
+        android.view.Window win = dlg.getWindow();
+        win.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x99000000));
+        win.setStatusBarColor(0);
+        win.addFlags(WindowManager.LayoutParams.FLAG_SECURE);      // no screenshots or recents preview of hidden apps
+        FrameLayout root = new FrameLayout(c);
+        root.setOnClickListener(v -> dlg.dismiss());
+        final LinearLayout panel = new LinearLayout(c);
+        panel.setOrientation(VERTICAL);
+        panel.setBackground(new GlassDrawable(0xFF12141A, 92, 28 * d, false, d));
+        panel.setPadding(pad, pad, pad, pad / 2);
+        panel.setClickable(true);
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(-1, -1);
+        plp.setMargins(Math.round(12 * d), Math.round(16 * d), Math.round(12 * d), Math.round(12 * d));
+        root.addView(panel, plp);
+
+        LinearLayout top = new LinearLayout(c);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView icon = new ImageView(c);
+        icon.setImageResource(R.drawable.ic_eye);
+        icon.setColorFilter(0xFFFFFFFF);
+        top.addView(icon, new LinearLayout.LayoutParams(Math.round(24 * d), Math.round(24 * d)));
+        TextView title = new TextView(c);
+        title.setText("Hidden apps");
+        title.setTextColor(0xFFFFFFFF);
+        title.setTextSize(20);
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        title.setPadding(Math.round(12 * d), 0, 0, 0);
+        top.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        final TextView mode = glyph(c, "");
+        top.addView(mode, new LinearLayout.LayoutParams(Math.round(44 * d), Math.round(44 * d)));
+        TextView close = glyph(c, "\u2715");
+        close.setOnClickListener(v -> dlg.dismiss());
+        top.addView(close, new LinearLayout.LayoutParams(Math.round(44 * d), Math.round(44 * d)));
+        panel.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.round(52 * d)));
+
+        final List<AppInfo> shown = new ArrayList<>();
+        java.util.Set<String> hid = Tweaks.hidden(c);
+        for (AppInfo a : Catalog.load(c)) {
+            if (hid.contains(a.cn.flattenToString())) {
+                shown.add(a);
+            }
+        }
+        final String[] query = {""};
+        TextView caption = new TextView(c);
+        caption.setTextSize(13);
+        caption.setTextColor(0x99FFFFFF);
+        caption.setPadding(Math.round(6 * d), Math.round(10 * d), 0, Math.round(6 * d));
+        caption.setText(shown.isEmpty() ? "No apps are hidden. Hold an app in the drawer, let go, then choose Hide from drawer."
+                : shown.size() + (shown.size() == 1 ? " hidden app. Hold one to show it in the drawer again."
+                : " hidden apps. Hold one to show it in the drawer again."));
+        panel.addView(caption);
+
+        final SearchAdapter listAd = new SearchAdapter(shown, query, false);
+        final SearchAdapter gridAd = new SearchAdapter(shown, query, true);
+        FrameLayout body = new FrameLayout(c);
+        final ListView list = new ListView(c);
+        list.setDivider(null);
+        list.setSelector(new android.graphics.drawable.ColorDrawable(0));
+        list.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        list.setVerticalScrollBarEnabled(false);
+        list.setAdapter(listAd);
+        final android.widget.GridView grid = new android.widget.GridView(c);
+        grid.setNumColumns(Math.max(3, Math.min(5, look.drawerCols)));
+        grid.setVerticalSpacing(Math.round(4 * d));
+        grid.setSelector(new android.graphics.drawable.ColorDrawable(0));
+        grid.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        grid.setVerticalScrollBarEnabled(false);
+        grid.setAdapter(gridAd);
+        body.addView(list, new FrameLayout.LayoutParams(-1, -1));
+        body.addView(grid, new FrameLayout.LayoutParams(-1, -1));
+        panel.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        final boolean[] asGrid = {pr.getBoolean(LPrefs.K_SEARCH_GRID, false)};
+        final Runnable refresh = () -> {
+            mode.setText(asGrid[0] ? "\u2630" : "\u25A6");
+            list.setVisibility(asGrid[0] ? View.GONE : View.VISIBLE);
+            grid.setVisibility(asGrid[0] ? View.VISIBLE : View.GONE);
+        };
+        mode.setOnClickListener(v -> {
+            asGrid[0] = !asGrid[0];
+            pr.edit().putBoolean(LPrefs.K_SEARCH_GRID, asGrid[0]).apply();
+            refresh.run();
+        });
+        android.widget.AdapterView.OnItemClickListener open = (p, v, pos, id) -> {
+            dlg.dismiss();
+            listener.onLaunch(shown.get(pos), Drawer.this);
+        };
+        android.widget.AdapterView.OnItemLongClickListener menu = (p, v, pos, id) -> {
+            AppInfo a = shown.get(pos);
+            dlg.dismiss();
+            listener.onMenu(a);
+            return true;
+        };
+        list.setOnItemClickListener(open);
+        grid.setOnItemClickListener(open);
+        list.setOnItemLongClickListener(menu);
+        grid.setOnItemLongClickListener(menu);
+        refresh.run();
+        dlg.setContentView(root);
+        dlg.show();
+        panel.setAlpha(0f);
+        panel.setTranslationY(-12 * d);
+        panel.animate().alpha(1f).translationY(0f).setDuration(180).start();
     }
 
     private TextView glyph(Context c, String text) {
