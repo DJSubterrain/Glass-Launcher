@@ -306,11 +306,13 @@ public class SettingsActivity extends Activity {
         note("When on, holding a widget never drags it. It opens the menu (Resize, Edit, Remove) instead. "
                 + "Turn this off to move widgets to another spot or page.");
         heading("Widget corners");
-        spinner(new String[]{"Leave as Android gives them", "Square", "Slightly rounded", "Rounded", "More rounded", "Very rounded"},
-                LPrefs.K_WIDGET_RADIUS, 2);
-        note("For widgets that take their corner shape from the launcher. Widgets that draw their own corners stay as they are.");
-        slider("Hold time to pick up a widget: %d ms", LPrefs.K_WIDGET_HOLD, 300, 2000, 800);
-        note("A longer hold stops a slow swipe between pages from picking a widget up. The finger must also stay still.");
+        slider("Corner radius: %d dp", LPrefs.K_WIDGET_ROUND, 0, 40, 16);
+        note("Cuts every widget to this corner radius, which rounds widgets that draw square corners (Nova's is about 16). "
+                + "0 leaves each widget as it draws itself. A widget that already draws bigger rounded corners of its own "
+                + "can only be changed in its own settings.");
+        slider("Hold time to pick up a widget: %d ms", LPrefs.K_WIDGET_HOLD, 1000, 3000, 1000);
+        note("A widget is only picked up after the finger has stayed still on it for this long (never under 1 second), "
+                + "so swipes between pages are ignored.");
         slider("Rows: %d", LPrefs.K_ROWS, 3, 14, 6);
         slider("Columns: %d", LPrefs.K_COLS, 3, 10, 5);
         slider("Default page: %d", LPrefs.K_DEFAULT_PAGE, 1, 10, 1);
@@ -349,6 +351,10 @@ public class SettingsActivity extends Activity {
         check("Show the name under each icon", LPrefs.K_LABELS_DRAWER, true);
         slider("Name size: %d sp", LPrefs.K_LABEL_SP_DRAWER, 8, 18, 12);
         check("Bold names", LPrefs.K_BOLD_DRAWER, false);
+        heading("Hidden apps");
+        button("Choose apps to hide\u2026", v -> showHiddenApps());
+        note("Hide an app from the drawer (hold it and let go, then Hide from drawer). Hidden apps stay installed and keep "
+                + "working on the desktop.");
         heading("Category tabs");
         note("Hold an app in the drawer and let go without moving it to choose its category. "
                 + "Hold a tab to rename or delete it, and tap + to make a new one.");
@@ -357,6 +363,31 @@ public class SettingsActivity extends Activity {
         heading("Background");
         slider("Glass opacity: %d%%", LPrefs.K_DRAWER_ALPHA, 0, 100, 12);
         check("Blur the wallpaper behind the drawer (Android 12 and later)", LPrefs.K_BLUR, true);
+    }
+
+    private void showHiddenApps() {
+        final List<AppInfo> list = Catalog.load(this);
+        final java.util.Set<String> hid = Tweaks.hidden(this);
+        String[] names = new String[list.size()];
+        final boolean[] on = new boolean[list.size()];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = list.get(i).label;
+            on[i] = Tweaks.isHidden(hid, list.get(i).cn);
+        }
+        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Hidden apps")
+                .setMultiChoiceItems(names, on, (d, i, checked) -> on[i] = checked)
+                .setPositiveButton("Save", (d, w) -> {
+                    java.util.Set<String> now = new java.util.HashSet<>();
+                    for (int i = 0; i < on.length; i++) {
+                        if (on[i]) {
+                            now.add(list.get(i).cn.flattenToString());
+                        }
+                    }
+                    Tweaks.setHiddenAll(this, now);
+                    LPrefs.bump(this);
+                })
+                .setNegativeButton("Cancel", null).show();
     }
 
     private void buildLook() {

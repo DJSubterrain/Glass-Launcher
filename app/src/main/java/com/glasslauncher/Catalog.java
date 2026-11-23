@@ -22,7 +22,8 @@ final class Catalog {
         for (ResolveInfo r : pm.queryIntentActivities(main, 0)) {
             ComponentName cn = new ComponentName(r.activityInfo.packageName, r.activityInfo.name);
             CharSequence label = r.loadLabel(pm);
-            out.add(new AppInfo(label == null ? cn.getPackageName() : label.toString(), cn));
+            String custom = Tweaks.name(c, cn);
+            out.add(new AppInfo(custom != null ? custom : label == null ? cn.getPackageName() : label.toString(), cn));
         }
         Collections.sort(out, (a, b) -> a.label.toLowerCase(Locale.getDefault())
                 .compareTo(b.label.toLowerCase(Locale.getDefault())));
@@ -54,6 +55,15 @@ final class Catalog {
     }
 
     static String labelOf(Context c, String pkg, String cls) {
+        String custom = Tweaks.name(c, new ComponentName(pkg, cls));
+        if (custom != null) {
+            return custom;
+        }
+        return originalLabel(c, pkg, cls);
+    }
+
+    /** The name the app gives itself, ignoring any rename. */
+    static String originalLabel(Context c, String pkg, String cls) {
         try {
             PackageManager pm = c.getPackageManager();
             return pm.getActivityInfo(new ComponentName(pkg, cls), 0).loadLabel(pm).toString();

@@ -88,3 +88,13 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
 ## 0.7.1
 - App menu in the drawer (hold an app and let go without moving) and in drawer search (hold a result): Pin to desktop,
   Pin to dock (first free dock slot on any dock page; "Unable to pin, dock is full" if there is none), Categories, App info, Uninstall.
+
+## 0.8.0
+- App menu (hold an app in the drawer or in search, let go without moving): app shortcuts at the top (e.g. Camera > Selfie),
+  Pin to desktop, Pin to dock, Unpin from desktop / dock (only when pinned), Add to folder or tab (one tap; More options opens the
+  full category dialog), Rename, Change icon (normal / the app's own / pick from an icon pack with search / pick a picture),
+  Hide from drawer, Share app, App info, Uninstall.
+- Settings > App drawer > Hidden apps: choose which apps are hidden, and bring them back.
+- Widgets are never picked up in under 1 second (hold time setting is now 1-3 seconds, default 1); a light buzz tells you it picked up.
+- Widget corner radius is now a slider (0-40 dp, default 16 like Nova) that cuts every widget to that radius.
+  It replaces the old "Widget corners" choice, which did nothing for widgets that draw their own corners.

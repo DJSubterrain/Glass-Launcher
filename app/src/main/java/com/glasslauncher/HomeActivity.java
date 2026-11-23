@@ -46,6 +46,8 @@ public class HomeActivity extends Activity {
     private static final int REQ_RECONFIGURE = 43;
     private static final int REQ_FIRST_IMPORT = 51;
     private static final int REQ_FIRST_NOVA = 52;
+    private static final int REQ_ICON_PIC = 61;
+    private AppInfo pendingIconApp;
     private android.app.Dialog firstRun;
     private ResizeOverlay resizer;
     private Item resizing;
@@ -546,7 +548,7 @@ public class HomeActivity extends Activity {
             dockPanel.setBackground(new GlassDrawable(look.tint, look.dockAlpha, 30 * density, true, density));
         }
         drawer.setBackground(new GlassDrawable(look.tint, look.drawerAlpha, 0, false, density));
-        drawer.setApps(apps, look);
+        drawer.setApps(visibleApps(), look);
         applyInsets();
 
         ws.removeAllViews();
@@ -770,11 +772,7 @@ public class HomeActivity extends Activity {
             if (info == null) {
                 return null;
             }
-            int[] styles = {0, R.style.WidgetRadius0, R.style.WidgetRadius6, R.style.WidgetRadius12,
-                    R.style.WidgetRadius20, R.style.WidgetRadius28};
-            int sel = LPrefs.clamp(LPrefs.get(this).getInt(LPrefs.K_WIDGET_RADIUS, 2), 0, styles.length - 1);
-            Context wctx = sel == 0 ? this : new android.view.ContextThemeWrapper(this, styles[sel]);
-            AppWidgetHostView hv = host.createView(wctx, it.widgetId, info);
+            AppWidgetHostView hv = host.createView(this, it.widgetId, info);
             hv.setTag(it);
             float cw = getResources().getDisplayMetrics().widthPixels / (float) look.cols / density;
             float ch = (ws.getHeight() > 0 ? ws.getHeight() : getResources().getDisplayMetrics().heightPixels * 0.7f)
@@ -1181,26 +1179,297 @@ public class HomeActivity extends Activity {
     }
 
     private void showAppMenu(final AppInfo app) {
+        final List<String> labels = new ArrayList<>();
+        final List<Runnable> acts = new ArrayList<>();
+        addShortcutRows(app, labels, acts);
+        labels.add("Pin to desktop");
+        acts.add(() -> putOnHome(app));
+        labels.add("Pin to dock");
+        acts.add(() -> putOnDock(app));
+        if (isPlaced(app, Item.HOME)) {
+            labels.add("Unpin from desktop");
+            acts.add(() -> unpin(app, Item.HOME));
+        }
+        if (isPlaced(app, Item.DOCK)) {
+            labels.add("Unpin from dock");
+            acts.add(() -> unpin(app, Item.DOCK));
+        }
+        labels.add("Add to folder or tab");
+        acts.add(() -> drawer.quickCategory(app));
+        labels.add("Rename");
+        acts.add(() -> renameApp(app));
+        labels.add("Change icon");
+        acts.add(() -> changeIcon(app));
+        labels.add("Hide from drawer");
+        acts.add(() -> hideApp(app));
+        labels.add("Share app");
+        acts.add(() -> shareApp(app));
+        labels.add("App info");
+        acts.add(() -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.parse("package:" + app.cn.getPackageName()))));
+        labels.add("Uninstall");
+        acts.add(() -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + app.cn.getPackageName())));
+            } catch (RuntimeException e) {
+                Toast.makeText(this, "That app cannot be uninstalled here.", Toast.LENGTH_SHORT).show();
+            }
+        });
         new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
                 .setTitle(app.label)
-                .setItems(new String[]{"Pin to desktop", "Pin to dock", "Categories", "App info", "Uninstall"}, (dd, which) -> {
+                .setItems(labels.toArray(new String[0]), (dd, which) -> acts.get(which).run()).show();
+    }
+
+    /** The app's own quick actions (like Camera > Selfie), shown at the top of the menu. */
+    private void addShortcutRows(final AppInfo app, List<String> labels, List<Runnable> acts) {
+        if (Build.VERSION.SDK_INT < 25) {
+            return;
+        }
+        try {
+            final android.content.pm.LauncherApps la = getSystemService(android.content.pm.LauncherApps.class);
+            if (la == null || !la.hasShortcutHostPermission()) {
+                return;
+            }
+            android.content.pm.LauncherApps.ShortcutQuery q = new android.content.pm.LauncherApps.ShortcutQuery()
+                    .setPackage(app.cn.getPackageName())
+                    .setQueryFlags(android.content.pm.LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC
+                            | android.content.pm.LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST);
+            List<android.content.pm.ShortcutInfo> found = la.getShortcuts(q, android.os.Process.myUserHandle());
+            if (found == null) {
+                return;
+            }
+            java.util.Collections.sort(found, (x, y) -> x.getRank() - y.getRank());
+            int n = 0;
+            for (final android.content.pm.ShortcutInfo sc : found) {
+                if (!sc.isEnabled() || sc.getShortLabel() == null || n >= 4) {
+                    continue;
+                }
+                n++;
+                CharSequence l = sc.getLongLabel() != null ? sc.getLongLabel() : sc.getShortLabel();
+                labels.add("\u25B8 " + l);
+                acts.add(() -> {
+                    try {
+                        la.startShortcut(sc, null, null);
+                    } catch (RuntimeException e) {
+                        Toast.makeText(this, "That shortcut would not open.", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+        } catch (RuntimeException ignored) {
+            // no shortcut access: the menu simply has none
+        }
+    }
+
+    private boolean isPlaced(AppInfo app, int container) {
+        for (Item it : items) {
+            if (it.isApp() && it.container == container && app.cn.getPackageName().equals(it.pkg)
+                    && app.cn.getClassName().equals(it.cls)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void unpin(AppInfo app, int container) {
+        for (int i = items.size() - 1; i >= 0; i--) {
+            Item it = items.get(i);
+            if (it.isApp() && it.container == container && app.cn.getPackageName().equals(it.pkg)
+                    && app.cn.getClassName().equals(it.cls)) {
+                items.remove(i);
+            }
+        }
+        Store.save(this, items);
+        trimEmptyTrailingPages();
+        rebuild();
+        Toast.makeText(this, app.label + (container == Item.DOCK ? " removed from the dock" : " removed from the desktop"),
+                Toast.LENGTH_SHORT).show();
+    }
+
+    private List<AppInfo> visibleApps() {
+        java.util.Set<String> hid = Tweaks.hidden(this);
+        if (hid.isEmpty()) {
+            return apps;
+        }
+        List<AppInfo> out = new ArrayList<>();
+        for (AppInfo a : apps) {
+            if (!Tweaks.isHidden(hid, a.cn)) {
+                out.add(a);
+            }
+        }
+        return out;
+    }
+
+    private void refreshApps() {
+        reloadApps();
+        rebuild();
+    }
+
+    private void hideApp(AppInfo app) {
+        Tweaks.setHidden(this, app.cn, true);
+        drawer.setApps(visibleApps(), look);
+        Toast.makeText(this, app.label + " is hidden. Settings > App drawer > Hidden apps brings it back.",
+                Toast.LENGTH_LONG).show();
+    }
+
+    private void shareApp(AppInfo app) {
+        Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_SUBJECT, app.label)
+                .putExtra(Intent.EXTRA_TEXT, app.label + "\nhttps://play.google.com/store/apps/details?id="
+                        + app.cn.getPackageName());
+        startActivity(Intent.createChooser(send, "Share " + app.label));
+    }
+
+    private void renameApp(final AppInfo app) {
+        final android.widget.EditText in = new android.widget.EditText(this);
+        in.setSingleLine(true);
+        in.setText(app.label);
+        in.setSelection(in.getText().length());
+        LinearLayout box = new LinearLayout(this);
+        int pad = Math.round(20 * density);
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(in, new LinearLayout.LayoutParams(-1, -2));
+        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Rename")
+                .setView(box)
+                .setPositiveButton("Save", (d, w) -> {
+                    Tweaks.setName(this, app.cn, in.getText().toString());
+                    refreshApps();
+                })
+                .setNeutralButton("Original name", (d, w) -> {
+                    Tweaks.setName(this, app.cn, null);
+                    refreshApps();
+                })
+                .setNegativeButton("Cancel", null).show();
+    }
+
+    private void changeIcon(final AppInfo app) {
+        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Icon for " + app.label)
+                .setItems(new String[]{"Normal icon (icon pack, or the app's own)", "The app's own icon",
+                        "Pick from an icon pack", "Pick a picture"}, (d, which) -> {
                     if (which == 0) {
-                        putOnHome(app);
+                        Tweaks.setIcon(this, app.cn, null);
+                        refreshApps();
                     } else if (which == 1) {
-                        putOnDock(app);
+                        Tweaks.setIcon(this, app.cn, "app");
+                        refreshApps();
                     } else if (which == 2) {
-                        drawer.showCategoryDialog(app);
-                    } else if (which == 3) {
-                        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                Uri.parse("package:" + app.cn.getPackageName())));
+                        choosePack(app);
                     } else {
+                        pendingIconApp = app;
                         try {
-                            startActivity(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + app.cn.getPackageName())));
+                            startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                                    .addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), REQ_ICON_PIC);
                         } catch (RuntimeException e) {
-                            Toast.makeText(this, "That app cannot be uninstalled here.", Toast.LENGTH_SHORT).show();
+                            pendingIconApp = null;
+                            Toast.makeText(this, "No picture picker found.", Toast.LENGTH_SHORT).show();
                         }
                     }
                 }).show();
+    }
+
+    private void choosePack(final AppInfo app) {
+        final List<String> pkgs = new ArrayList<>();
+        final List<String> names = new ArrayList<>();
+        for (java.util.Map.Entry<String, String> e : IconPack.list(this).entrySet()) {
+            pkgs.add(e.getKey());
+            names.add(e.getValue());
+        }
+        if (pkgs.isEmpty()) {
+            Toast.makeText(this, "No icon packs are installed.", Toast.LENGTH_SHORT).show();
+        } else if (pkgs.size() == 1) {
+            pickPackIcon(app, pkgs.get(0));
+        } else {
+            new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                    .setTitle("Which icon pack?")
+                    .setItems(names.toArray(new String[0]), (d, which) -> pickPackIcon(app, pkgs.get(which)))
+                    .show();
+        }
+    }
+
+    /** A searchable grid of every icon in a pack. */
+    private void pickPackIcon(final AppInfo app, final String packPkg) {
+        final IconPack ip = IconPack.get(this, packPkg);
+        if (ip == null) {
+            Toast.makeText(this, "That icon pack could not be read.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        final List<String> all = ip.names();
+        final List<String> shown = new ArrayList<>(all);
+        final int px = Math.round(48 * density);
+        final android.util.LruCache<String, Bitmap> cache = new android.util.LruCache<>(300);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = Math.round(12 * density);
+        box.setPadding(pad, pad, pad, 0);
+        final android.widget.EditText search = new android.widget.EditText(this);
+        search.setHint("Search icons (e.g. mail)");
+        search.setSingleLine(true);
+        box.addView(search);
+        final android.widget.GridView grid = new android.widget.GridView(this);
+        grid.setNumColumns(4);
+        final android.widget.BaseAdapter ad = new android.widget.BaseAdapter() {
+            @Override
+            public int getCount() {
+                return shown.size();
+            }
+
+            @Override
+            public Object getItem(int i) {
+                return shown.get(i);
+            }
+
+            @Override
+            public long getItemId(int i) {
+                return i;
+            }
+
+            @Override
+            public View getView(int i, View convert, ViewGroup parent) {
+                ImageView iv = convert instanceof ImageView ? (ImageView) convert : new ImageView(HomeActivity.this);
+                iv.setPadding(pad / 2, pad / 2, pad / 2, pad / 2);
+                iv.setLayoutParams(new android.widget.AbsListView.LayoutParams(-1, px + pad * 2));
+                String n = shown.get(i);
+                Bitmap b = cache.get(n);
+                if (b == null) {
+                    b = ip.named(n, px);
+                    if (b != null) {
+                        cache.put(n, b);
+                    }
+                }
+                iv.setImageBitmap(b);
+                return iv;
+            }
+        };
+        grid.setAdapter(ad);
+        box.addView(grid, new LinearLayout.LayoutParams(-1, Math.round(380 * density)));
+        final AlertDialog dlg = new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Icon for " + app.label).setView(box).setNegativeButton("Cancel", null).create();
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+
+            @Override
+            public void onTextChanged(CharSequence s, int a, int b, int c) { }
+
+            @Override
+            public void afterTextChanged(android.text.Editable e) {
+                String q = e.toString().trim().toLowerCase();
+                shown.clear();
+                for (String n : all) {
+                    if (q.isEmpty() || n.toLowerCase().contains(q)) {
+                        shown.add(n);
+                    }
+                }
+                ad.notifyDataSetChanged();
+            }
+        });
+        grid.setOnItemClickListener((p, v, pos, id) -> {
+            Tweaks.setIcon(this, app.cn, "pack:" + packPkg + "|" + shown.get(pos));
+            dlg.dismiss();
+            refreshApps();
+        });
+        dlg.show();
     }
 
     /** Puts the app in the first free dock slot (looking through every dock page), or says the dock is full. */
@@ -1456,6 +1725,20 @@ public class HomeActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int result, Intent data) {
         super.onActivityResult(req, result, data);
+        if (req == REQ_ICON_PIC) {
+            AppInfo app = pendingIconApp;
+            pendingIconApp = null;
+            if (result == RESULT_OK && data != null && data.getData() != null && app != null) {
+                String name = Tweaks.savePicture(this, data.getData());
+                if (name == null) {
+                    Toast.makeText(this, "That picture could not be read.", Toast.LENGTH_LONG).show();
+                } else {
+                    Tweaks.setIcon(this, app.cn, "file:" + name);
+                    refreshApps();
+                }
+            }
+            return;
+        }
         if (req == REQ_RECONFIGURE) {
             rebuild();
             return;
@@ -1590,6 +1873,7 @@ public class HomeActivity extends Activity {
         }
         Bitmap snap = Bitmap.createBitmap(Math.max(1, v.getWidth()), Math.max(1, v.getHeight()), Bitmap.Config.ARGB_8888);
         v.draw(new Canvas(snap));
+        v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
         startDrag((Item) tag, false, snap, false);
     }
 

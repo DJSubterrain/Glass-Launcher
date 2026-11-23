@@ -161,6 +161,25 @@ final class IconPack {
         return b;
     }
 
+    /** Every icon the pack draws for an app, by drawable name (for choosing one by hand). */
+    List<String> names() {
+        java.util.TreeSet<String> set = new java.util.TreeSet<>(map.values());
+        return new ArrayList<>(set);
+    }
+
+    /** One icon of the pack by its drawable name, or null. */
+    Bitmap named(String name, int px) {
+        Drawable d = drawable(name);
+        if (d == null) {
+            return null;
+        }
+        try {
+            return draw(d, px);
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
     /** The pack's own icon for this app, or null if the pack has none. */
     Bitmap icon(ComponentName cn, int px) {
         String name = map.get(cn.flattenToString());

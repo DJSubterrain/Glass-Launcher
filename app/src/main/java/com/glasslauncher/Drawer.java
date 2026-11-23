@@ -751,6 +751,37 @@ final class Drawer extends LinearLayout {
     }
 
     /** Lets the user pick a category for an app, and whether it also stays in the main list. */
+    /** One tap to file an app under a tab or folder (the full dialog is behind "More options"). */
+    void quickCategory(final AppInfo app) {
+        final Context c = getContext();
+        final Cats.Assign cur = cats.of(app.cn);
+        final List<String> labels = new ArrayList<>();
+        final List<String> values = new ArrayList<>();     // null = none, "" = more options
+        for (String n : cats.names) {
+            boolean here = cur != null && cur.cat.equals(n);
+            labels.add(n + (cats.isFolder(n) ? "  (folder)" : "  (tab)") + (here ? "   \u2713" : ""));
+            values.add(n);
+        }
+        if (cur != null) {
+            labels.add("Take out of its folder or tab");
+            values.add(null);
+        }
+        labels.add("More options\u2026");
+        values.add("");
+        dialog().setTitle("Add " + app.label + " to").setItems(labels.toArray(new String[0]), (dd, which) -> {
+            String v = values.get(which);
+            if ("".equals(v)) {
+                showCategoryDialog(app);
+                return;
+            }
+            // an app in a folder leaves the main list (as in Nova); an app in a tab stays in it
+            cats.set(app.cn, v, v != null && cats.isFolder(v));
+            cats.save(c);
+            buildTabs();
+            buildPages();
+        }).setNegativeButton("Cancel", null).show();
+    }
+
     void showCategoryDialog(final AppInfo app) {
         final Context c = getContext();
         final Cats.Assign cur = cats.of(app.cn);

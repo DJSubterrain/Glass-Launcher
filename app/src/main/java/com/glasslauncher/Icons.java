@@ -24,10 +24,18 @@ final class Icons {
     }
 
     static Bitmap get(Context c, ComponentName cn, int px, int shape, String pack) {
-        String key = cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack;
+        String ov = Tweaks.icon(c, cn);
+        String key = cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack + "|" + (ov == null ? "" : ov);
         Bitmap b = CACHE.get(key);
         if (b != null) {
             return b;
+        }
+        if (ov != null) {
+            b = override(c, ov, cn, px, shape);
+            if (b != null) {
+                CACHE.put(key, b);
+                return b;
+            }
         }
         Drawable d;
         try {
@@ -57,6 +65,27 @@ final class Icons {
         }
         CACHE.put(key, b);
         return b;
+    }
+
+    /** An icon the person chose by hand, or null if it can no longer be loaded (the normal icon is used then). */
+    private static Bitmap override(Context c, String ov, ComponentName cn, int px, int shape) {
+        try {
+            if ("app".equals(ov)) {
+                return render(c.getPackageManager().getActivityIcon(cn), px, shape);
+            }
+            if (ov.startsWith("pack:")) {
+                int bar = ov.indexOf('|');
+                IconPack ip = bar > 5 ? IconPack.get(c, ov.substring(5, bar)) : null;
+                return ip == null ? null : ip.named(ov.substring(bar + 1), px);
+            }
+            if (ov.startsWith("file:")) {
+                Bitmap pic = Tweaks.picture(c, ov.substring(5));
+                return pic == null ? null : render(new android.graphics.drawable.BitmapDrawable(c.getResources(), pic), px, shape);
+            }
+        } catch (Exception e) {
+            // fall through to the normal icon
+        }
+        return null;
     }
 
     /**
