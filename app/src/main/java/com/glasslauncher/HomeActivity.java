@@ -1188,6 +1188,9 @@ public class HomeActivity extends Activity {
         cx = Math.max(0, Math.min(layout.cols - sx, cx));
         cy = Math.max(0, Math.min(layout.rows - sy, cy));
         int container = dock ? Item.DOCK : Item.HOME;
+        if (dock) {
+            return new int[]{Item.DOCK, 0, cx, 0};   // the slot under the finger; occupants swap
+        }
         int[] f = Store.nearestFree(items, container, page, cx, cy, sx, sy, layout.cols, layout.rows, it);
         if (f == null) {
             return null;
@@ -1264,6 +1267,28 @@ public class HomeActivity extends Activity {
             }
             rebuild();
             return;
+        }
+        if (spot[0] == Item.DOCK) {
+            Item occupant = null;
+            for (Item o : items) {
+                if (o != it && o.container == Item.DOCK && o.x == spot[2]) {
+                    occupant = o;
+                    break;
+                }
+            }
+            if (occupant != null) {
+                if (!d.isNew && it.container == Item.DOCK) {
+                    occupant.x = it.x;              // swap places
+                } else {
+                    int[] f = Store.nearestFree(items, Item.DOCK, 0, spot[2], 0, 1, 1, look.dock, 1, it);
+                    if (f == null) {
+                        Toast.makeText(this, "The dock is full.", Toast.LENGTH_SHORT).show();
+                        rebuild();
+                        return;
+                    }
+                    occupant.x = f[0];
+                }
+            }
         }
         it.container = spot[0];
         it.page = spot[0] == Item.DOCK ? 0 : spot[1];

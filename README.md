@@ -23,3 +23,6 @@ Folders, gesture options, backup and restore, widget resizing, landscape.
 - Desktop is hidden while the drawer is open (wallpaper only)
 - Gestures page explains "Allow restricted settings" for sideloaded apps
 - Dragging an app out of the drawer starts after 12dp and closes the drawer; errors show a message
+
+## 0.2.2
+- Dock: drop onto any slot; dropping on an occupied slot swaps the icons
