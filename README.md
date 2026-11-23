@@ -104,3 +104,9 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
   the matching letters highlighted, matches at the start of a name first, and a count. With nothing typed it shows your most used apps.
   If nothing matches it offers "Search the Play Store". A button in the field (or Settings > App drawer > Search) switches the results
   between a list and a grid of icons with names. Tap outside the panel to close it.
+
+## 0.8.2
+- Fixed widgets being picked up in the middle of a page swipe. The hold timer sat inside the widget, and a widget that does not
+  use touches (like the 1x1 light buttons) never gets told when the home screen takes a swipe over, so the timer ran on and
+  picked the widget up about a second later. The timer now lives in the home screen, which sees every touch, and stops the moment
+  the finger moves.

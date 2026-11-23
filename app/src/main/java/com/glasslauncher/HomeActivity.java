@@ -85,6 +85,20 @@ public class HomeActivity extends Activity {
     private boolean twoFingerDone;
     private float pinchStart;
     private float twoStartY;
+    private LauncherWidgetHostView holdView;
+    private float holdX;
+    private float holdY;
+    private boolean holdFired;
+    private boolean holdCancelSent;
+    private final Runnable holdFire = () -> {
+        LauncherWidgetHostView v = holdView;
+        holdView = null;
+        if (v != null && v.isAttachedToWindow() && this.drag == null && !this.drawerOpen && !this.editMode && this.resizing == null) {
+            holdFired = true;
+            holdCancelSent = false;
+            pickUpWidget(v);
+        }
+    };
     private float twoStartAngle;
     private boolean stopped;
     private boolean dockOff;
@@ -128,9 +142,7 @@ public class HomeActivity extends Activity {
         host = new AppWidgetHost(this, HOST_ID) {
             @Override
             protected AppWidgetHostView onCreateView(Context c, int appWidgetId, AppWidgetProviderInfo info) {
-                LauncherWidgetHostView v = new LauncherWidgetHostView(c);
-                v.setOnLong(w -> pickUpWidget(w));
-                return v;
+                return new LauncherWidgetHostView(c);
             }
         };
 
@@ -1945,6 +1957,18 @@ public class HomeActivity extends Activity {
             cancelDrag();     // a drag that never got its finger-up must not trap the screen
         }
         if (drag == null) {
+            widgetHold(ev);
+            if (holdFired) {
+                // a hold was recognised (and opened the widget menu instead of a drag): the rest of this touch is spent
+                if (!holdCancelSent) {
+                    holdCancelSent = true;
+                    MotionEvent c = MotionEvent.obtain(ev);
+                    c.setAction(MotionEvent.ACTION_CANCEL);
+                    super.dispatchTouchEvent(c);
+                    c.recycle();
+                }
+                return true;
+            }
             if (!drawerOpen && !editMode && twoFingers(ev)) {
                 return true;
             }
@@ -1994,6 +2018,54 @@ public class HomeActivity extends Activity {
                 break;
             default:
                 break;
+        }
+    }
+
+    /**
+     * Times how long a finger rests on a widget. This watches every touch here, not inside the widget: a widget that
+     * does not use touches never gets the move or cancel events once the home screen starts a page swipe, so its own
+     * timer could not be stopped and the widget was picked up in the middle of a swipe.
+     */
+    private void widgetHold(MotionEvent ev) {
+        int action = ev.getActionMasked();
+        if (action == MotionEvent.ACTION_DOWN) {
+            holdFired = false;
+            holdView = null;
+            root.removeCallbacks(holdFire);
+            if (drawerOpen || editMode || resizing != null || ws == null || ws.getPageCount() == 0) {
+                return;
+            }
+            View page = ws.pageView(ws.nearestPage());
+            if (page instanceof ViewGroup) {
+                ViewGroup g = (ViewGroup) page;
+                for (int i = 0; i < g.getChildCount(); i++) {
+                    View v = g.getChildAt(i);
+                    if (v instanceof LauncherWidgetHostView && over(v, ev.getRawX(), ev.getRawY())) {
+                        holdView = (LauncherWidgetHostView) v;
+                        break;
+                    }
+                }
+            }
+            if (holdView != null) {
+                holdX = ev.getRawX();
+                holdY = ev.getRawY();
+                int ms = LPrefs.clamp(LPrefs.get(this).getInt(LPrefs.K_WIDGET_HOLD, 1000), 1000, 3000);
+                root.postDelayed(holdFire, ms);
+            }
+        } else if (action == MotionEvent.ACTION_MOVE) {
+            // a finger that drifts even a little is a swipe, not a hold
+            float slop = Math.min(android.view.ViewConfiguration.get(this).getScaledTouchSlop(), 4 * density);
+            if (holdView != null && (Math.abs(ev.getRawX() - holdX) > slop || Math.abs(ev.getRawY() - holdY) > slop)) {
+                root.removeCallbacks(holdFire);
+                holdView = null;
+            }
+        } else if (action == MotionEvent.ACTION_POINTER_DOWN || action == MotionEvent.ACTION_UP
+                || action == MotionEvent.ACTION_CANCEL) {
+            root.removeCallbacks(holdFire);
+            holdView = null;
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                holdFired = false;
+            }
         }
     }
 
