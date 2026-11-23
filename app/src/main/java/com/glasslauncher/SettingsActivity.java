@@ -576,6 +576,14 @@ public class SettingsActivity extends Activity {
         colourRow("Background colour", LPrefs.K_SET_BG, 0xFF10182C);
         colourRow("Card tint", LPrefs.K_SET_TINT, 0xFFB8C4E0);
         slider("Glass opacity: %d%%", LPrefs.K_SET_ALPHA, 0, 100, 24);
+        check("See the wallpaper through the settings", LPrefs.K_SET_SEE, false);
+        slider("Background strength: %d%%", LPrefs.K_SET_VEIL, 10, 100, 55);
+        if (Build.VERSION.SDK_INT >= 31) {
+            slider("Wallpaper blur: %d%%", LPrefs.K_SET_BLUR, 0, 100, 50);
+        }
+        note("With this on, the background colour above lets your wallpaper show through (never the home screen). "
+                + "A lower strength shows more of the wallpaper; keep it high enough to read the text. "
+                + "The blur needs Android 12 or newer and is switched off by battery saver.");
     }
 
     private void darkModeControls() {
@@ -1228,15 +1236,29 @@ public class SettingsActivity extends Activity {
         if (Skin.dark(this)) {
             bg = Skin.mix(bg, 0xFF000000, 0.55f);
         }
+        // how much of the wallpaper shows through: opaque unless the person asked to see it
+        boolean see = prefs.getBoolean(LPrefs.K_SET_SEE, false);
+        int a = see ? Math.round(LPrefs.clamp(prefs.getInt(LPrefs.K_SET_VEIL, 55), 10, 100) * 2.55f) : 255;
+        int top = veil(Skin.mix(bg, 0xFFFFFFFF, 0.16f), a);
+        int mid = veil(bg, a);
+        int low = veil(Skin.mix(bg, 0xFF000000, 0.40f), a);
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(
-                android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
-                new int[]{Skin.mix(bg, 0xFFFFFFFF, 0.16f), bg, Skin.mix(bg, 0xFF000000, 0.40f)});
+                android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{top, mid, low});
         getWindow().setBackgroundDrawable(g);
-        getWindow().setStatusBarColor(Skin.mix(bg, 0xFFFFFFFF, 0.10f));
-        getWindow().setNavigationBarColor(Skin.mix(bg, 0xFF000000, 0.40f));
+        getWindow().setStatusBarColor(veil(Skin.mix(bg, 0xFFFFFFFF, 0.10f), a));
+        getWindow().setNavigationBarColor(low);
         if (getActionBar() != null) {
-            getActionBar().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Skin.mix(bg, 0xFFFFFFFF, 0.10f)));
+            getActionBar().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(veil(Skin.mix(bg, 0xFFFFFFFF, 0.10f), a)));
         }
+        if (Build.VERSION.SDK_INT >= 31) {
+            // blur what is behind the window: only the wallpaper, as the window is not see-through to the home screen
+            int blur = see ? Math.round(LPrefs.clamp(prefs.getInt(LPrefs.K_SET_BLUR, 50), 0, 100) / 100f * dp(60)) : 0;
+            getWindow().setBackgroundBlurRadius(blur);
+        }
+    }
+
+    private static int veil(int colour, int alpha) {
+        return (alpha << 24) | (colour & 0xFFFFFF);
     }
 
     private android.graphics.drawable.Drawable cardBg() {
@@ -1279,6 +1301,7 @@ public class SettingsActivity extends Activity {
     /** Settings that change the look of this screen itself: redraw it. */
     private void restyleIf(String key) {
         if (LPrefs.K_SET_BG.equals(key) || LPrefs.K_SET_TINT.equals(key) || LPrefs.K_SET_ALPHA.equals(key)
+                || LPrefs.K_SET_SEE.equals(key) || LPrefs.K_SET_VEIL.equals(key) || LPrefs.K_SET_BLUR.equals(key)
                 || LPrefs.K_DARK.equals(key) || LPrefs.K_DARK_MODE.equals(key) || LPrefs.K_ACCENT.equals(key)
                 || LPrefs.K_ACCENT_WALL.equals(key) || LPrefs.K_BUTTON_STYLE.equals(key)) {
             recreate();

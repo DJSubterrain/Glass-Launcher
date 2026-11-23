@@ -13,5 +13,11 @@
     <style name="WidgetRadius12" parent=""><item name="android:dialogCornerRadius">12dp</item></style>
     <style name="WidgetRadius20" parent=""><item name="android:dialogCornerRadius">20dp</item></style>
     <style name="WidgetRadius28" parent=""><item name="android:dialogCornerRadius">28dp</item></style>
-    <style name="SettingsTheme" parent="@android:style/Theme.Material.NoActionBar" />
+    <!-- a normal (not see-through) window that lets the wallpaper show behind it, so the settings can be made see-through
+         to the wallpaper without showing the desktop behind them -->
+    <style name="SettingsTheme" parent="@android:style/Theme.Material.Wallpaper.NoTitleBar">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowShowWallpaper">true</item>
+    </style>
 </resources>

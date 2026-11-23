@@ -284,3 +284,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.17.1
 - iOS Clear: tiles are slightly smoky towards the bottom so they read on both light and dark wallpapers, the symbol fades to a
   cooler grey, and folders use the same clear tile (with the small icons inside it) when the iOS Clear icon set is chosen.
+
+## 0.17.2
+- Look & feel > Settings screen: "See the wallpaper through the settings" lets your wallpaper show behind the settings (never the
+  home screen, which stays hidden). "Background strength" sets how much of the background colour covers it (lower shows more of
+  the wallpaper), and "Wallpaper blur" blurs it (Android 12 or newer; battery saver switches blur off).

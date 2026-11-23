@@ -70,6 +70,9 @@ final class LPrefs {
     static final String K_SET_BG = "settings_bg";
     static final String K_SET_TINT = "settings_tint";
     static final String K_SET_ALPHA = "settings_alpha";
+    static final String K_SET_SEE = "settings_see";
+    static final String K_SET_VEIL = "settings_veil";
+    static final String K_SET_BLUR = "settings_blur";
     static final String K_DARK_MODE = "dark_mode_type";     // 0 off, 1 on, 2 follow the system, 3 schedule
     static final String K_DARK_FROM = "dark_from_min";
     static final String K_DARK_TO = "dark_to_min";
