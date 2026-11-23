@@ -183,3 +183,18 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
 - Smaller things: sorting the app list no longer lowercases every label on every comparison; checking that desktop apps still
   exist uses the loaded app list instead of asking Android about each one; widget corner clipping no longer searches the
   widget's views on every update.
+
+## 0.13.0
+All of the additions are optional and off by default unless noted.
+- Settings layout: opening a section puts its name at the top, its settings scroll beneath it, and a glass Back button (using your
+  button style) stays at the bottom of the screen.
+- Dark mode is now Off / On / Follow the system / Schedule (pick the start and end times). The Themes page and Look & feel both
+  have it.
+- Accent colour can follow your wallpaper (Android 8.1+).
+- Themed glass icons (Android 13+): apps that provide a single-colour icon are drawn as a clear frosted glass tile with a light rim
+  and the symbol on it (symbol colour selectable). Apps without one keep their normal icon.
+- Themes page: each theme shows a small preview of a home screen, and there is a Personal style section (dark mode, accent, icons)
+  so a theme can be tweaked straight away.
+- Home: "Dim the wallpaper" slider. App drawer: "Blur strength" slider.
+- About > Support: the launcher can record its own crashes and errors to a short log on the phone; copy, share or clear it. It is
+  never sent anywhere on its own.

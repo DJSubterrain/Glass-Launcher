@@ -52,14 +52,32 @@ public class SettingsActivity extends Activity {
         section = getIntent().getStringExtra(EXTRA_PAGE);
 
         applyWindow();
+        main = section == null;
+        // the section's name sits at the top, its settings scroll under it, and a glass Back button stays at the bottom
+        LinearLayout frame = new LinearLayout(this);
+        frame.setOrientation(LinearLayout.VERTICAL);
+        final TextView head = new TextView(this);
+        head.setTextSize(main ? 30 : 28);
+        head.setTextColor(0xFFFFFFFF);
+        head.setTypeface(null, android.graphics.Typeface.BOLD);
+        head.setPadding(dp(22), dp(22), dp(22), dp(6));
+        frame.addView(head, new LinearLayout.LayoutParams(-1, -2));
         ScrollView sv = new ScrollView(this);
         sv.setVerticalScrollBarEnabled(false);
         rootPage = new LinearLayout(this);
         rootPage.setOrientation(LinearLayout.VERTICAL);
-        rootPage.setPadding(dp(16), dp(8), dp(16), dp(40));
+        rootPage.setPadding(dp(16), dp(8), dp(16), dp(24));
         sv.addView(rootPage);
-        setContentView(sv);
-        main = section == null;
+        frame.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
+        if (!main) {
+            LinearLayout bar = new LinearLayout(this);
+            bar.setPadding(dp(16), dp(10), dp(16), dp(16));
+            TextView back = GlassButton.text(this, "\u2039   Back", v -> finish());
+            back.setTextSize(17);
+            bar.addView(back, new LinearLayout.LayoutParams(-1, dp(54)));
+            frame.addView(bar, new LinearLayout.LayoutParams(-1, -2));
+        }
+        setContentView(frame);
 
         if (section == null) {
             setTitle("Glass Launcher");
@@ -111,6 +129,16 @@ public class SettingsActivity extends Activity {
                     break;
             }
         }
+        head.setText(getTitle());
+        head.setAlpha(0f);
+        head.setTranslationY(dp(18));
+        head.animate().alpha(1f).translationY(0f).setDuration(260).start();
+    }
+
+    @Override
+    public void finish() {
+        super.finish();
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 
     @Override
@@ -351,6 +379,8 @@ public class SettingsActivity extends Activity {
         slider("Rows: %d", LPrefs.K_ROWS, 3, 14, 6);
         slider("Columns: %d", LPrefs.K_COLS, 3, 10, 5);
         slider("Default page: %d", LPrefs.K_DEFAULT_PAGE, 1, 10, 1);
+        slider("Dim the wallpaper: %d%%", LPrefs.K_DIM, 0, 70, 0);
+        note("Darkens the wallpaper behind your icons so names stay easy to read. 0 leaves it as it is.");
         note("The page the Home button returns to, and the \"Default page\" gesture action.");
         heading("Edit tray");
         colourRow("Tray tint", LPrefs.K_TRAY_TINT, 0xFF0A0C11);
@@ -417,6 +447,7 @@ public class SettingsActivity extends Activity {
         colourRow("Drawer tint", LPrefs.K_DRAWER_TINT, prefs.getInt(LPrefs.K_TINT, 0xFF8E939C));
         slider("Glass opacity: %d%%", LPrefs.K_DRAWER_ALPHA, 0, 100, 12);
         check("Blur the wallpaper behind the drawer (Android 12 and later)", LPrefs.K_BLUR, true);
+        slider("Blur strength: %d dp", LPrefs.K_BLUR_DP, 0, 100, 32);
     }
 
     private void buildSearch() {
@@ -460,15 +491,11 @@ public class SettingsActivity extends Activity {
 
     private void buildLook() {
         heading("Dark mode");
-        check("Dark mode", LPrefs.K_DARK, false);
-        note("A deeper, darker glass for folders, buttons, panels, the dock, the app drawer, the tray and these settings.");
+        darkModeControls();
         heading("Accent colour");
-        accentRow();
-        note("Used for headings, switches, sliders and highlights.");
+        accentControls();
         heading("Icons");
-        shapeRow();
-        check("Glass finish on icons", LPrefs.K_ICON_GLASS, false);
-        note("Adds a light sheen and a bright rim to icons. It needs a shape chosen above; Original leaves icons as the app drew them.");
+        iconControls();
         heading("Icon packs");
         packRow("Desktop and dock icons", LPrefs.K_PACK_HOME);
         packRow("App drawer icons", LPrefs.K_PACK_DRAWER);
@@ -484,6 +511,69 @@ public class SettingsActivity extends Activity {
         slider("Glass opacity: %d%%", LPrefs.K_SET_ALPHA, 0, 100, 24);
     }
 
+    private void darkModeControls() {
+        spinner(LPrefs.DARK_MODES, LPrefs.K_DARK_MODE, Skin.darkMode(this));
+        if (Skin.darkMode(this) == 3) {
+            timeRow("Dark from", LPrefs.K_DARK_FROM, 20 * 60);
+            timeRow("Light again at", LPrefs.K_DARK_TO, 7 * 60);
+        }
+        note("A deeper, darker glass for folders, buttons, panels, the dock, the app drawer, the tray and these settings. "
+                + "\"Follow the system\" uses Android's own dark theme setting.");
+    }
+
+    private void accentControls() {
+        accentRow();
+        if (Build.VERSION.SDK_INT >= 27) {
+            check("Match the accent colour to my wallpaper", LPrefs.K_ACCENT_WALL, false);
+        }
+        note("Used for headings, switches, sliders and highlights.");
+    }
+
+    private void iconControls() {
+        shapeRow();
+        check("Glass finish on icons", LPrefs.K_ICON_GLASS, false);
+        note("Adds a light sheen and a bright rim to icons. It needs a shape chosen above; Original leaves icons as the app drew them.");
+        if (Build.VERSION.SDK_INT >= 33) {
+            check("Themed glass icons", LPrefs.K_ICON_THEMED, false);
+            spinner(LPrefs.GLYPH_COLOURS, LPrefs.K_ICON_GLYPH, 0);
+            note("Draws apps that have a single-colour icon as a clear glass tile with a light rim and the symbol on it. "
+                    + "The symbol colour is chosen above. Apps without a single-colour icon keep their normal icon.");
+        } else {
+            note("Themed glass icons need Android 13 or later.");
+        }
+    }
+
+    private Button glassButton(String text) {
+        Button b = new Button(this);
+        b.setText(text);
+        b.setAllCaps(false);
+        b.setTextColor(0xFFFFFFFF);
+        b.setStateListAnimator(null);
+        GlassButton.apply(b);
+        return b;
+    }
+
+    private void timeRow(final String title, final String key, final int def) {
+        final Button b = glassButton("");
+        final Runnable paint = () -> {
+            int m = prefs.getInt(key, def);
+            b.setText(String.format(java.util.Locale.getDefault(), "%s   %02d:%02d", title, m / 60, m % 60));
+        };
+        paint.run();
+        b.setOnClickListener(v -> {
+            int m = prefs.getInt(key, def);
+            new android.app.TimePickerDialog(this, (tp, h, mi) -> {
+                prefs.edit().putInt(key, h * 60 + mi).apply();
+                paint.run();
+                changed();
+                recreate();
+            }, m / 60, m % 60, true).show();
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(52));
+        lp.topMargin = dp(8);
+        put(b, lp);
+    }
+
     private void buildThemes() {
         main = true;       // each theme is its own glass card
         note("Pick a look. A theme sets the glass colours and opacity, dark mode, accent colour, button style, icon shape and "
@@ -495,13 +585,7 @@ public class SettingsActivity extends Activity {
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(12), dp(12), dp(14), dp(12));
             row.setBackground(sel ? new GlassDrawable(Skin.accent(this), 38, dp(22), false, density) : cardBg());
-            View tile = new View(this);
-            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(
-                    android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{t.previewA, t.previewB});
-            g.setCornerRadius(dp(16));
-            g.setStroke(Math.max(1, dp(1.5f)), 0xAAFFFFFF);
-            tile.setBackground(g);
-            row.addView(tile, new LinearLayout.LayoutParams(dp(64), dp(64)));
+            row.addView(new ThemePreview(this, t, density), new LinearLayout.LayoutParams(dp(66), dp(88)));
             LinearLayout texts = new LinearLayout(this);
             texts.setOrientation(LinearLayout.VERTICAL);
             texts.setPadding(dp(16), 0, dp(8), 0);
@@ -533,6 +617,73 @@ public class SettingsActivity extends Activity {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
             lp.bottomMargin = dp(10);
             rootPage.addView(row, lp);
+        }
+        // a few of the personal choices, so a theme can be adjusted straight away
+        main = false;
+        card = null;
+        heading("Personal style");
+        darkModeControls();
+        heading("Accent colour");
+        accentControls();
+        heading("Icons");
+        iconControls();
+    }
+
+    /** A little home screen drawn in a theme's colours: icons on a wallpaper and a glass dock. */
+    private static final class ThemePreview extends View {
+        private final Themes.Theme t;
+        private final float d;
+
+        ThemePreview(Context c, Themes.Theme t, float density) {
+            super(c);
+            this.t = t;
+            this.d = density;
+        }
+
+        @Override
+        protected void onDraw(android.graphics.Canvas cv) {
+            float w = getWidth();
+            float h = getHeight();
+            android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            android.graphics.RectF r = new android.graphics.RectF(0, 0, w, h);
+            p.setShader(new android.graphics.LinearGradient(0, 0, w, h, t.previewA, t.previewB,
+                    android.graphics.Shader.TileMode.CLAMP));
+            cv.drawRoundRect(r, 14 * d, 14 * d, p);
+            p.setShader(null);
+            float s = w * 0.26f;
+            float gap = w * 0.09f;
+            float x0 = (w - 2 * s - gap) / 2f;
+            float y0 = h * 0.14f;
+            for (int i = 0; i < 4; i++) {
+                cv.save();
+                cv.translate(x0 + (i % 2) * (s + gap), y0 + (i / 2) * (s + gap));
+                android.graphics.Path path = Icons.shapePath(t.shape == 0 ? 3 : t.shape, s);
+                p.setStyle(android.graphics.Paint.Style.FILL);
+                p.setColor(t.glassIcons ? 0x66FFFFFF : 0xDDFFFFFF);
+                cv.drawPath(path, p);
+                if (t.glassIcons) {
+                    p.setStyle(android.graphics.Paint.Style.STROKE);
+                    p.setStrokeWidth(Math.max(1f, d));
+                    p.setColor(0xE6FFFFFF);
+                    cv.drawPath(path, p);
+                }
+                cv.restore();
+            }
+            android.graphics.RectF dock = new android.graphics.RectF(w * 0.1f, h * 0.74f, w * 0.9f, h * 0.92f);
+            p.setStyle(android.graphics.Paint.Style.FILL);
+            p.setColor((t.tint & 0xFFFFFF) | (Math.round(Math.max(40, t.dockAlpha) * 2.55f) << 24));
+            cv.drawRoundRect(dock, 8 * d, 8 * d, p);
+            p.setStyle(android.graphics.Paint.Style.STROKE);
+            p.setStrokeWidth(Math.max(1f, d));
+            p.setColor(0x99FFFFFF);
+            cv.drawRoundRect(dock, 8 * d, 8 * d, p);
+            p.setStyle(android.graphics.Paint.Style.FILL);
+            p.setColor(t.accent | 0xFF000000);
+            cv.drawCircle(w * 0.5f, h * 0.83f, w * 0.045f, p);
+            p.setStyle(android.graphics.Paint.Style.STROKE);
+            p.setStrokeWidth(Math.max(1.5f, 1.5f * d));
+            p.setColor(0xB0FFFFFF);
+            cv.drawRoundRect(r, 14 * d, 14 * d, p);
         }
     }
 
@@ -900,6 +1051,30 @@ public class SettingsActivity extends Activity {
             // leave blank
         }
         note("Glass Launcher " + ver + "\nNo ads, no accounts and no network access.");
+        heading("Support");
+        check("Record crashes and errors", LPrefs.K_LOG, true);
+        note("The launcher keeps a short log of its own crashes and errors on this phone. It is never sent anywhere unless you "
+                + "choose to copy or share it.");
+        button("Copy the debug log", v -> {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null) {
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("Glass Launcher debug log", DebugLog.read(this)));
+                Toast.makeText(this, "Debug log copied", Toast.LENGTH_SHORT).show();
+            }
+        });
+        button("Share the debug log", v -> {
+            String log = DebugLog.read(this);
+            if (log.length() > 60000) {
+                log = log.substring(log.length() - 60000);
+            }
+            startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
+                    .putExtra(Intent.EXTRA_SUBJECT, "Glass Launcher debug log").putExtra(Intent.EXTRA_TEXT, log),
+                    "Share the debug log"));
+        });
+        button("Clear the debug log", v -> {
+            DebugLog.clear(this);
+            Toast.makeText(this, "Debug log cleared", Toast.LENGTH_SHORT).show();
+        });
     }
 
     // ---------------------------------------------------------------- building blocks
@@ -961,7 +1136,8 @@ public class SettingsActivity extends Activity {
     /** Settings that change the look of this screen itself: redraw it. */
     private void restyleIf(String key) {
         if (LPrefs.K_SET_BG.equals(key) || LPrefs.K_SET_TINT.equals(key) || LPrefs.K_SET_ALPHA.equals(key)
-                || LPrefs.K_DARK.equals(key) || LPrefs.K_ACCENT.equals(key) || LPrefs.K_BUTTON_STYLE.equals(key)) {
+                || LPrefs.K_DARK.equals(key) || LPrefs.K_DARK_MODE.equals(key) || LPrefs.K_ACCENT.equals(key)
+                || LPrefs.K_ACCENT_WALL.equals(key) || LPrefs.K_BUTTON_STYLE.equals(key)) {
             recreate();
         }
     }
@@ -1000,7 +1176,10 @@ public class SettingsActivity extends Activity {
         chev.setTextSize(28);
         chev.setTextColor(0x99FFFFFF);
         row.addView(chev);
-        row.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class).putExtra(EXTRA_PAGE, target)));
+        row.setOnClickListener(v -> {
+            startActivity(new Intent(this, SettingsActivity.class).putExtra(EXTRA_PAGE, target));
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+        });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.bottomMargin = dp(10);
         rootPage.addView(row, lp);

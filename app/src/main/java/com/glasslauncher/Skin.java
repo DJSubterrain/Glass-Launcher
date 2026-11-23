@@ -1,7 +1,12 @@
 package com.glasslauncher;
 
+import android.app.WallpaperManager;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.graphics.Color;
+import android.os.Build;
+import java.util.Calendar;
 
 /** The look shared by everything drawn in glass: dark mode, the accent colour and the icon finish. */
 final class Skin {
@@ -17,12 +22,109 @@ final class Skin {
         return LPrefs.get(c);
     }
 
+    /** 0 off, 1 on, 2 follow the system, 3 on a schedule. Older versions only had an on/off switch. */
+    static int darkMode(Context c) {
+        SharedPreferences p = p(c);
+        return p.getInt(LPrefs.K_DARK_MODE, p.getBoolean(LPrefs.K_DARK, false) ? 1 : 0);
+    }
+
     static boolean dark(Context c) {
-        return p(c).getBoolean(LPrefs.K_DARK, false);
+        SharedPreferences p = p(c);
+        switch (darkMode(c)) {
+            case 1:
+                return true;
+            case 2:
+                return (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                        == Configuration.UI_MODE_NIGHT_YES;
+            case 3: {
+                int from = p.getInt(LPrefs.K_DARK_FROM, 20 * 60);
+                int to = p.getInt(LPrefs.K_DARK_TO, 7 * 60);
+                Calendar now = Calendar.getInstance();
+                int m = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
+                return from == to ? false : from < to ? (m >= from && m < to) : (m >= from || m < to);
+            }
+            default:
+                return false;
+        }
+    }
+
+    /** Milliseconds until the schedule next changes between light and dark, or 0 if it does not apply. */
+    static long millisToSwitch(Context c) {
+        if (darkMode(c) != 3) {
+            return 0;
+        }
+        SharedPreferences p = p(c);
+        int from = p.getInt(LPrefs.K_DARK_FROM, 20 * 60);
+        int to = p.getInt(LPrefs.K_DARK_TO, 7 * 60);
+        if (from == to) {
+            return 0;
+        }
+        Calendar now = Calendar.getInstance();
+        long nowMin = now.get(Calendar.HOUR_OF_DAY) * 60L + now.get(Calendar.MINUTE);
+        long best = Long.MAX_VALUE;
+        for (int t : new int[]{from, to}) {
+            long d = ((t - nowMin) % 1440 + 1440) % 1440;
+            if (d == 0) {
+                d = 1440;
+            }
+            best = Math.min(best, d);
+        }
+        return best * 60000L - now.get(Calendar.SECOND) * 1000L + 1000L;
+    }
+
+    // ---- accent colour, optionally taken from the wallpaper
+
+    private static int wallCache;
+    private static boolean wallKnown;
+
+    /** The wallpaper changed: pick its colours again next time they are asked for. */
+    static synchronized void wallpaperChanged() {
+        wallKnown = false;
+    }
+
+    private static synchronized int wallAccent(Context c) {
+        if (!wallKnown) {
+            wallCache = 0;
+            try {
+                android.app.WallpaperColors wc = WallpaperManager.getInstance(c.getApplicationContext())
+                        .getWallpaperColors(WallpaperManager.FLAG_SYSTEM);
+                if (wc != null) {
+                    float[] hsv = new float[3];
+                    Color.colorToHSV(wc.getPrimaryColor().toArgb(), hsv);
+                    hsv[1] = Math.max(hsv[1], 0.40f);      // keep it lively and readable on glass
+                    hsv[2] = Math.max(hsv[2], 0.75f);
+                    wallCache = Color.HSVToColor(hsv);
+                }
+            } catch (RuntimeException ignored) {
+                wallCache = 0;
+            }
+            wallKnown = true;
+        }
+        return wallCache;
     }
 
     static int accent(Context c) {
-        return p(c).getInt(LPrefs.K_ACCENT, DEFAULT_ACCENT) | 0xFF000000;
+        SharedPreferences p = p(c);
+        if (Build.VERSION.SDK_INT >= 27 && p.getBoolean(LPrefs.K_ACCENT_WALL, false)) {
+            int w = wallAccent(c);
+            if (w != 0) {
+                return w | 0xFF000000;
+            }
+        }
+        return p.getInt(LPrefs.K_ACCENT, DEFAULT_ACCENT) | 0xFF000000;
+    }
+
+    static boolean themedIcons(Context c) {
+        return Build.VERSION.SDK_INT >= 33 && p(c).getBoolean(LPrefs.K_ICON_THEMED, false);
+    }
+
+    /** Part of an icon's cache key: anything here that changes makes icons be drawn again. */
+    static String iconKey(Context c) {
+        if (!themedIcons(c)) {
+            return "";
+        }
+        int g = p(c).getInt(LPrefs.K_ICON_GLYPH, 0);
+        return "|t" + g + (g == 1 ? Integer.toHexString(accent(c)) : "");
     }
 
     static boolean glassIcons(Context c) {

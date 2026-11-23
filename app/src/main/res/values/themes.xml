@@ -13,5 +13,5 @@
     <style name="WidgetRadius12" parent=""><item name="android:dialogCornerRadius">12dp</item></style>
     <style name="WidgetRadius20" parent=""><item name="android:dialogCornerRadius">20dp</item></style>
     <style name="WidgetRadius28" parent=""><item name="android:dialogCornerRadius">28dp</item></style>
-    <style name="SettingsTheme" parent="@android:style/Theme.Material" />
+    <style name="SettingsTheme" parent="@android:style/Theme.Material.NoActionBar" />
 </resources>

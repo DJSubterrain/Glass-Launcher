@@ -70,6 +70,17 @@ final class LPrefs {
     static final String K_SET_BG = "settings_bg";
     static final String K_SET_TINT = "settings_tint";
     static final String K_SET_ALPHA = "settings_alpha";
+    static final String K_DARK_MODE = "dark_mode_type";     // 0 off, 1 on, 2 follow the system, 3 schedule
+    static final String K_DARK_FROM = "dark_from_min";
+    static final String K_DARK_TO = "dark_to_min";
+    static final String K_ACCENT_WALL = "accent_wallpaper";
+    static final String K_ICON_THEMED = "icon_themed";
+    static final String K_ICON_GLYPH = "icon_glyph";        // 0 white, 1 accent, 2 dark
+    static final String K_BLUR_DP = "blur_dp";
+    static final String K_DIM = "wallpaper_dim";
+    static final String K_LOG = "debug_log_on";
+    static final String[] DARK_MODES = {"Off", "On", "Follow the system", "On a schedule"};
+    static final String[] GLYPH_COLOURS = {"White", "Accent colour", "Dark"};
 
     static final String[] DOCK_STYLES = {"No background", "Glass bar", "Glass sheet rising from the bottom"};
     static final String[] TAB_STYLES = {"Text only", "Tabs (glass chips)", "Folded (tabs to the right tucked behind)"};

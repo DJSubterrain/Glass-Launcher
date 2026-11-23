@@ -127,6 +127,38 @@ public class HomeActivity extends Activity {
     private int lastRev = -1;
     private final java.util.Map<Integer, AppWidgetHostView> widgetViews = new java.util.HashMap<>();
     private int widgetRev = -1;
+    private View dimView;
+    private boolean lastDark;
+    private android.app.WallpaperManager.OnColorsChangedListener wallListener;
+
+    /** Switches between light and dark glass at the scheduled times. */
+    private final Runnable darkTick = new Runnable() {
+        @Override
+        public void run() {
+            if (look != null && Skin.dark(HomeActivity.this) != lastDark) {
+                LPrefs.bump(HomeActivity.this);
+                rebuild();
+            }
+            scheduleDarkTick();
+        }
+    };
+
+    private void scheduleDarkTick() {
+        handler.removeCallbacks(darkTick);
+        long ms = Skin.millisToSwitch(this);
+        if (ms > 0 && !stopped) {
+            handler.postDelayed(darkTick, ms);
+        }
+    }
+
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration cfg) {
+        super.onConfigurationChanged(cfg);
+        if (look != null && Skin.dark(this) != lastDark) {      // "follow the system" dark mode
+            LPrefs.bump(this);
+            rebuild();
+        }
+    }
     private int restorePage = 0;
 
     private final BroadcastReceiver packages = new BroadcastReceiver() {
@@ -175,6 +207,9 @@ public class HomeActivity extends Activity {
 
         root = new FrameLayout(this);
         setContentView(root);
+        dimView = new View(this);                  // darkens the wallpaper behind the icons (Settings > Home screen)
+        dimView.setVisibility(View.GONE);
+        root.addView(dimView, new FrameLayout.LayoutParams(-1, -1));
 
         ws = new Workspace(this);
         ws.setListener(new Workspace.Listener() {
@@ -347,6 +382,23 @@ public class HomeActivity extends Activity {
             return ins;
         });
 
+        if (Build.VERSION.SDK_INT >= 27) {
+            wallListener = (colors, which) -> {
+                Skin.wallpaperChanged();
+                if (LPrefs.get(this).getBoolean(LPrefs.K_ACCENT_WALL, false)) {
+                    handler.post(() -> {
+                        Icons.clear();
+                        LPrefs.bump(this);
+                        rebuild();
+                    });
+                }
+            };
+            try {
+                android.app.WallpaperManager.getInstance(this).addOnColorsChangedListener(wallListener, handler);
+            } catch (RuntimeException ignored) {
+                wallListener = null;
+            }
+        }
         IntentFilter f = new IntentFilter();
         f.addAction(Intent.ACTION_PACKAGE_ADDED);
         f.addAction(Intent.ACTION_PACKAGE_REMOVED);
@@ -452,6 +504,10 @@ public class HomeActivity extends Activity {
     protected void onDestroy() {
         try {
             handler.removeCallbacks(packagesChanged);
+            handler.removeCallbacks(darkTick);
+            if (wallListener != null) {
+                android.app.WallpaperManager.getInstance(this).removeOnColorsChangedListener(wallListener);
+            }
             unregisterReceiver(packages);
         } catch (RuntimeException ignored) {
             // already gone
@@ -473,6 +529,7 @@ public class HomeActivity extends Activity {
     @Override
     protected void onStop() {
         stopped = true;
+        handler.removeCallbacks(darkTick);
         if (drag != null) {
             cancelDrag();
         }
@@ -487,6 +544,10 @@ public class HomeActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (look != null && Skin.dark(this) != lastDark) {
+            LPrefs.bump(this);                      // the schedule or the system theme changed while we were away
+        }
+        scheduleDarkTick();
         LPrefs.Look now = LPrefs.Look.load(this);
         if (now.rev != lastRev) {
             reloadApps();
@@ -653,6 +714,10 @@ public class HomeActivity extends Activity {
     private void rebuild() {
         look = LPrefs.Look.load(this);
         lastRev = look.rev;
+        lastDark = Skin.dark(this);
+        int dim = LPrefs.clamp(LPrefs.get(this).getInt(LPrefs.K_DIM, 0), 0, 70);
+        dimView.setBackgroundColor(android.graphics.Color.argb(Math.round(dim * 2.55f), 0, 0, 0));
+        dimView.setVisibility(dim == 0 ? View.GONE : View.VISIBLE);
         if (look.rev != widgetRev) {
             widgetViews.clear();       // settings changed (e.g. the corner radius): widgets are made again
             widgetRev = look.rev;
@@ -1858,7 +1923,8 @@ public class HomeActivity extends Activity {
             return;
         }
         try {
-            getWindow().setBackgroundBlurRadius(on ? Math.round(32 * density) : 0);
+            int dp = LPrefs.clamp(LPrefs.get(this).getInt(LPrefs.K_BLUR_DP, 32), 0, 100);
+            getWindow().setBackgroundBlurRadius(on ? Math.round(dp * density) : 0);
         } catch (RuntimeException ignored) {
             // blur is a bonus; some devices do not support it
         }

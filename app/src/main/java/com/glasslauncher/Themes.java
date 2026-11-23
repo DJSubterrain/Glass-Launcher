@@ -89,6 +89,8 @@ final class Themes {
         SharedPreferences.Editor e = LPrefs.get(c).edit();
         e.putString(LPrefs.K_THEME, t.id);
         e.putBoolean(LPrefs.K_DARK, t.dark);
+        e.putInt(LPrefs.K_DARK_MODE, t.dark ? 1 : 0);
+        e.putBoolean(LPrefs.K_ACCENT_WALL, false);
         e.putInt(LPrefs.K_ACCENT, t.accent);
         e.putInt(LPrefs.K_TINT, t.tint);
         e.putInt(LPrefs.K_DOCK_STYLE, 1);

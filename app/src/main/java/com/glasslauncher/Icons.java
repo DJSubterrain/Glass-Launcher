@@ -44,6 +44,77 @@ final class Icons {
         return b;
     }
 
+    /**
+     * The "themed" look: a clear, frosted glass tile with a double light rim, and the app's single-colour (monochrome)
+     * icon on it. Returns null for an app that has no monochrome icon.
+     */
+    private static Bitmap themed(Context c, Drawable d, int px, int shape) {
+        if (android.os.Build.VERSION.SDK_INT < 33 || !(d instanceof AdaptiveIconDrawable)) {
+            return null;
+        }
+        Drawable mono = ((AdaptiveIconDrawable) d).getMonochrome();
+        if (mono == null) {
+            return null;
+        }
+        mono = mono.mutate();
+        int sh = shape == 0 ? 3 : shape;
+        Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(bmp);
+        Path path = shapePath(sh, px);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // the body: frosted, a little lighter at the top
+        cv.save();
+        cv.clipPath(path);
+        p.setShader(new android.graphics.LinearGradient(0, 0, 0, px,
+                new int[]{0x5CFFFFFF, 0x30FFFFFF}, null, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(0, 0, px, px, p);
+        p.setShader(new android.graphics.LinearGradient(0, 0, px, px,
+                new int[]{0x44FFFFFF, 0x00FFFFFF, 0x00FFFFFF, 0x38FFFFFF}, new float[]{0f, 0.42f, 0.68f, 1f},
+                android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(0, 0, px, px, p);
+        // a soft glow just inside the edge
+        Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
+        glow.setStyle(Paint.Style.STROKE);
+        glow.setStrokeWidth(px * 0.14f);
+        glow.setColor(0x1CFFFFFF);
+        cv.drawPath(path, glow);
+        cv.restore();
+        // the rim: bright at opposite corners, then a fainter line just inside it
+        float w = Math.max(1.5f, px * 0.028f);
+        android.graphics.Matrix m = new android.graphics.Matrix();
+        m.setScale((px - w) / px, (px - w) / px, px / 2f, px / 2f);
+        Path outer = new Path();
+        path.transform(m, outer);
+        Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rim.setStyle(Paint.Style.STROKE);
+        rim.setStrokeWidth(w);
+        rim.setShader(new android.graphics.LinearGradient(0, 0, px, px,
+                new int[]{0xF2FFFFFF, 0x40FFFFFF, 0x40FFFFFF, 0xE0FFFFFF}, new float[]{0f, 0.35f, 0.65f, 1f},
+                android.graphics.Shader.TileMode.CLAMP));
+        cv.drawPath(outer, rim);
+        float k = 1f - 0.11f;
+        android.graphics.Matrix m2 = new android.graphics.Matrix();
+        m2.setScale(k, k, px / 2f, px / 2f);
+        Path inner = new Path();
+        outer.transform(m2, inner);
+        rim.setStrokeWidth(Math.max(1f, w * 0.6f));
+        rim.setShader(new android.graphics.LinearGradient(0, 0, px, px,
+                new int[]{0x70FFFFFF, 0x10FFFFFF, 0x10FFFFFF, 0x60FFFFFF}, new float[]{0f, 0.35f, 0.65f, 1f},
+                android.graphics.Shader.TileMode.CLAMP));
+        cv.drawPath(inner, rim);
+        // the glyph, with a faint shadow under it
+        int o = Math.round(px * 0.25f);
+        int mode = LPrefs.get(c).getInt(LPrefs.K_ICON_GLYPH, 0);
+        int colour = mode == 1 ? Skin.accent(c) : mode == 2 ? 0xFF1B1E26 : 0xFFFFFFFF;
+        mono.setBounds(-o, -o + Math.round(px * 0.012f), px + o, px + o + Math.round(px * 0.012f));
+        mono.setTint(0x33000000);
+        mono.draw(cv);
+        mono.setBounds(-o, -o, px + o, px + o);
+        mono.setTint(colour);
+        mono.draw(cv);
+        return bmp;
+    }
+
     /** A light diagonal sheen over the icon and a rim that catches the light at opposite corners. */
     private static Bitmap glassFinish(Bitmap src, int shape) {
         Bitmap b = src.copy(Bitmap.Config.ARGB_8888, true);
@@ -76,7 +147,8 @@ final class Icons {
 
     private static Bitmap plain(Context c, ComponentName cn, int px, int shape, String pack) {
         String ov = Tweaks.icon(c, cn);
-        String key = cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack + "|" + (ov == null ? "" : ov);
+        String key = cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack + "|" + (ov == null ? "" : ov)
+                + Skin.iconKey(c);
         Bitmap b = CACHE.get(key);
         if (b != null) {
             return b;
@@ -107,6 +179,9 @@ final class Icons {
             if (b != null && (blank(b) || featureless(b))) {
                 b = null;     // the pack gave an empty tile: use the app's own icon
             }
+        }
+        if (b == null && Skin.themedIcons(c)) {
+            b = themed(c, d, px, shape);      // null when the app has no monochrome icon: it keeps its own
         }
         if (b == null) {
             b = render(d, px, shape);
