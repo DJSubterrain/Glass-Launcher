@@ -17,7 +17,14 @@ import android.util.LruCache;
 final class Icons {
     private Icons() { }
 
-    private static final LruCache<String, Bitmap> CACHE = new LruCache<>(700);
+    /** Limited by memory used (not by count): big icons on a dense screen add up quickly. */
+    private static final LruCache<String, Bitmap> CACHE = new LruCache<String, Bitmap>(
+            (int) Math.min(48L * 1024 * 1024, Runtime.getRuntime().maxMemory() / 8)) {
+        @Override
+        protected int sizeOf(String key, Bitmap b) {
+            return b.getByteCount();
+        }
+    };
 
     static void clear() {
         CACHE.evictAll();

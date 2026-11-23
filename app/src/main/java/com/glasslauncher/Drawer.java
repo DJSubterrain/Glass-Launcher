@@ -170,8 +170,31 @@ final class Drawer extends LinearLayout {
         return v;
     }
 
+    private String builtSignature = "";
+
+    /** Everything the drawer's pages are made from, so an unchanged drawer is not built again. */
+    private String signature(List<AppInfo> apps, LPrefs.Look look) {
+        StringBuilder sb = new StringBuilder(apps.size() * 24 + 256);
+        sb.append(look.rev).append('|');
+        for (AppInfo a : apps) {
+            sb.append(a.cn.flattenToShortString()).append(':').append(a.label).append(';');
+        }
+        for (java.util.Map.Entry<String, ?> e : LPrefs.get(getContext()).getAll().entrySet()) {
+            String k = e.getKey();
+            if (k.startsWith("icon_") || k.startsWith("name_") || k.equals(LPrefs.K_USAGE) || k.equals(LPrefs.K_CATS)) {
+                sb.append(k).append('=').append(e.getValue()).append(';');
+            }
+        }
+        return sb.toString();
+    }
+
     void setApps(List<AppInfo> apps, LPrefs.Look look) {
         this.look = look;
+        String sig = signature(apps, look);
+        if (sig.equals(builtSignature) && pager.getChildCount() > 0) {
+            return;                     // nothing the drawer shows has changed
+        }
+        builtSignature = sig;
         if (eye != null) {
             eye.setVisibility(LPrefs.get(getContext()).getBoolean(LPrefs.K_HIDDEN_ON, true) ? VISIBLE : GONE);
         }

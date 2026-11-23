@@ -68,6 +68,10 @@ final class LauncherWidgetHostView extends AppWidgetHostView {
         if (radius <= 0 || getWidth() == 0 || getHeight() == 0) {
             return;
         }
+        if (clipped != null && clipped.isAttachedToWindow()) {
+            clipped.invalidateOutline();      // the same background view is still there: no need to search again
+            return;
+        }
         View bg = findBackground(this);
         if (bg == clipped) {
             if (bg != null) {

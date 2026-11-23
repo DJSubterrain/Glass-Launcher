@@ -170,3 +170,16 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
 ## 0.12.1
 - App drawer: icons and names are now centred in their cell instead of sitting at its top, so the pinned (most used) row is no longer
   tight against the line under the tabs, and the spacing above the first row, between rows and around the divider is even.
+
+## 0.12.2 (performance)
+- Widgets keep their view between redraws instead of being made again each time (no blank flash, less work, less battery from
+  re-binding).
+- The app drawer is only rebuilt when something it shows has changed (apps, names, icons, categories, usage, settings).
+- App installs / updates / removals are batched (one reload after a burst) and the app list is read off the main thread.
+- Icon cache is limited by memory (about 48 MB at most) instead of a count of 700 icons, which could use far more.
+- The accessibility service no longer subscribes to window-change events, so it is not woken every time any app changes window
+  (global actions such as lock screen and notifications do not need events).
+- Drawer and desktop fade/slide animations run on a hardware layer.
+- Smaller things: sorting the app list no longer lowercases every label on every comparison; checking that desktop apps still
+  exist uses the loaded app list instead of asking Android about each one; widget corner clipping no longer searches the
+  widget's views on every update.

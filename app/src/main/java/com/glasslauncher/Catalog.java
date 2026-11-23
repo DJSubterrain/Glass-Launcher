@@ -25,8 +25,7 @@ final class Catalog {
             String custom = Tweaks.name(c, cn);
             out.add(new AppInfo(custom != null ? custom : label == null ? cn.getPackageName() : label.toString(), cn));
         }
-        Collections.sort(out, (a, b) -> a.label.toLowerCase(Locale.getDefault())
-                .compareTo(b.label.toLowerCase(Locale.getDefault())));
+        Collections.sort(out, (a, b) -> a.lower.compareTo(b.lower));
         return out;
     }
 

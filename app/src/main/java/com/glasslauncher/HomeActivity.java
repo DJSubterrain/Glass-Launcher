@@ -125,15 +125,33 @@ public class HomeActivity extends Activity {
     private Drag drag;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private int lastRev = -1;
+    private final java.util.Map<Integer, AppWidgetHostView> widgetViews = new java.util.HashMap<>();
+    private int widgetRev = -1;
     private int restorePage = 0;
 
     private final BroadcastReceiver packages = new BroadcastReceiver() {
         @Override
         public void onReceive(Context c, Intent i) {
-            reloadApps();
-            purgeMissing();
-            rebuild();
+            // updates arrive in bursts (one per app); wait for the burst to end, then reload once
+            handler.removeCallbacks(packagesChanged);
+            handler.postDelayed(packagesChanged, 600);
         }
+    };
+
+    /** Reads the app list on a background thread, then redraws once on the main thread. */
+    private final Runnable packagesChanged = () -> {
+        final Context app = getApplicationContext();
+        new Thread(() -> {
+            final List<AppInfo> fresh = Catalog.load(app);
+            handler.post(() -> {
+                if (isDestroyed() || isFinishing()) {
+                    return;
+                }
+                applyApps(fresh);
+                purgeMissing();
+                rebuild();
+            });
+        }, "apps-load").start();
     };
 
     @Override
@@ -433,6 +451,7 @@ public class HomeActivity extends Activity {
     @Override
     protected void onDestroy() {
         try {
+            handler.removeCallbacks(packagesChanged);
             unregisterReceiver(packages);
         } catch (RuntimeException ignored) {
             // already gone
@@ -582,7 +601,11 @@ public class HomeActivity extends Activity {
     private final java.util.Map<String, String> labels = new java.util.HashMap<>();
 
     private void reloadApps() {
-        apps = Catalog.load(this);
+        applyApps(Catalog.load(this));
+    }
+
+    private void applyApps(List<AppInfo> fresh) {
+        apps = fresh;
         labels.clear();
         for (AppInfo a : apps) {
             labels.put(a.cn.flattenToString(), a.label);
@@ -596,15 +619,20 @@ public class HomeActivity extends Activity {
 
     private void purgeMissing() {
         boolean changed = false;
+        // the app list already says what is installed; only ask Android about the few it does not list
+        final java.util.Set<String> known = new java.util.HashSet<>();
+        for (AppInfo a : apps) {
+            known.add(a.cn.flattenToString());
+        }
         for (int i = items.size() - 1; i >= 0; i--) {
             Item it = items.get(i);
-            if (it.isApp() && !Catalog.exists(this, it.pkg, it.cls)) {
+            if (it.isApp() && !known.contains(it.pkg + "/" + it.cls) && !Catalog.exists(this, it.pkg, it.cls)) {
                 items.remove(i);
                 changed = true;
             } else if (it.isFolder()) {
                 for (int k = it.apps.size() - 1; k >= 0; k--) {
                     String[] pc = splitApp(it.apps.get(k));
-                    if (pc == null || !Catalog.exists(this, pc[0], pc[1])) {
+                    if (pc == null || (!known.contains(it.apps.get(k)) && !Catalog.exists(this, pc[0], pc[1]))) {
                         it.apps.remove(k);
                         changed = true;
                     }
@@ -625,6 +653,10 @@ public class HomeActivity extends Activity {
     private void rebuild() {
         look = LPrefs.Look.load(this);
         lastRev = look.rev;
+        if (look.rev != widgetRev) {
+            widgetViews.clear();       // settings changed (e.g. the corner radius): widgets are made again
+            widgetRev = look.rev;
+        }
         int keepPage = ws.getChildCount() > 0 ? ws.getCurrentPage() : restorePage;
         normalise();
 
@@ -722,6 +754,13 @@ public class HomeActivity extends Activity {
         updateDots();
         dockWs.setPageNow(Math.min(dockPage, dockPages - 1));
         updateDockDots();
+        java.util.Set<Integer> live = new java.util.HashSet<>();
+        for (Item it : items) {
+            if (it.isWidget()) {
+                live.add(it.widgetId);
+            }
+        }
+        widgetViews.keySet().retainAll(live);     // forget the views of widgets that were removed
     }
 
     private void updateDockDots() {
@@ -867,7 +906,14 @@ public class HomeActivity extends Activity {
             if (info == null) {
                 return null;
             }
-            AppWidgetHostView hv = host.createView(this, it.widgetId, info);
+            // a widget keeps its view between redraws, so it does not flash blank and rebuild itself each time
+            AppWidgetHostView hv = widgetViews.get(it.widgetId);
+            if (hv == null) {
+                hv = host.createView(this, it.widgetId, info);
+                widgetViews.put(it.widgetId, hv);
+            } else if (hv.getParent() instanceof ViewGroup) {
+                ((ViewGroup) hv.getParent()).removeView(hv);
+            }
             hv.setTag(it);
             float cw = getResources().getDisplayMetrics().widthPixels / (float) look.cols / density;
             float ch = (ws.getHeight() > 0 ? ws.getHeight() : getResources().getDisplayMetrics().heightPixels * 0.7f)
@@ -1761,7 +1807,7 @@ public class HomeActivity extends Activity {
         drawerOpen = true;
         drawer.setVisibility(View.VISIBLE);
         drawer.setTranslationY(root.getHeight());
-        drawer.animate().translationY(0).setDuration(240).start();
+        drawer.animate().translationY(0).setDuration(240).withLayer().start();
         homeVisible(false, true);
         setBlur(true);
     }
@@ -1785,7 +1831,7 @@ public class HomeActivity extends Activity {
             drawer.setVisibility(View.GONE);
             return;
         }
-        drawer.animate().translationY(root.getHeight()).setDuration(220)
+        drawer.animate().translationY(root.getHeight()).setDuration(220).withLayer()
                 .withEndAction(() -> {
                     if (!drawerOpen) {
                         drawer.setVisibility(View.GONE);
@@ -1800,7 +1846,7 @@ public class HomeActivity extends Activity {
         for (View v : parts) {
             v.animate().cancel();
             if (animate) {
-                v.animate().alpha(a).setDuration(200).start();
+                v.animate().alpha(a).setDuration(200).withLayer().start();
             } else {
                 v.setAlpha(a);
             }
