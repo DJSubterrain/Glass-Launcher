@@ -3,6 +3,7 @@ package com.glasslauncher;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.net.Uri;
 import android.graphics.drawable.BitmapDrawable;
 import android.text.Editable;
 import android.text.InputType;
@@ -607,38 +608,152 @@ final class Drawer extends LinearLayout {
 
     private void showSearch() {
         final Context c = getContext();
-        LinearLayout box = new LinearLayout(c);
-        box.setOrientation(VERTICAL);
-        int pad = Math.round(16 * d);
-        box.setPadding(pad, pad / 2, pad, 0);
+        final android.content.SharedPreferences pr = LPrefs.get(c);
+        final int pad = Math.round(16 * d);
+        final android.app.Dialog dlg = new android.app.Dialog(c, android.R.style.Theme_Material_NoActionBar);
+        android.view.Window win = dlg.getWindow();
+        win.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x99000000));
+        win.setStatusBarColor(0);
+        win.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
+                | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+
+        // a tap on the dimmed area closes the search; taps inside the panel do not
+        FrameLayout root = new FrameLayout(c);
+        root.setOnClickListener(v -> dlg.dismiss());
+        final LinearLayout panel = new LinearLayout(c);
+        panel.setOrientation(VERTICAL);
+        panel.setBackground(new GlassDrawable(0xFF12141A, 92, 28 * d, false, d));
+        panel.setPadding(pad, pad, pad, pad / 2);
+        panel.setClickable(true);
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(-1, -1);
+        plp.setMargins(Math.round(12 * d), Math.round(16 * d), Math.round(12 * d), Math.round(12 * d));
+        root.addView(panel, plp);
+
+        // the rounded search field
+        LinearLayout field = new LinearLayout(c);
+        field.setGravity(Gravity.CENTER_VERTICAL);
+        android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
+        pill.setCornerRadius(32 * d);
+        pill.setColor(0x26FFFFFF);
+        pill.setStroke(Math.max(1, Math.round(d)), 0x40FFFFFF);
+        field.setBackground(pill);
+        field.setPadding(Math.round(18 * d), 0, Math.round(6 * d), 0);
+        ImageView mag = new ImageView(c);
+        mag.setImageResource(R.drawable.ic_search);
+        mag.setColorFilter(0xCCFFFFFF);
+        field.addView(mag, new LinearLayout.LayoutParams(Math.round(22 * d), Math.round(22 * d)));
         final EditText input = new EditText(c);
+        input.setBackground(null);
         input.setHint("Search apps");
+        input.setHintTextColor(0x99FFFFFF);
+        input.setTextColor(0xFFFFFFFF);
+        input.setTextSize(18);
         input.setSingleLine(true);
-        box.addView(input);
-        final List<AppInfo> shown = new ArrayList<>(all);
-        final ArrayAdapter<AppInfo> ad = new ArrayAdapter<AppInfo>(c, 0, shown) {
-            @Override
-            public View getView(int i, View convert, ViewGroup parent) {
-                AppInfo a = shown.get(i);
-                TextView t = new TextView(c);
-                t.setText(a.label);
-                t.setTextSize(16);
-                t.setGravity(Gravity.CENTER_VERTICAL);
-                t.setPadding(0, Math.round(8 * d), 0, Math.round(8 * d));
-                int px = Math.round(40 * d);
-                BitmapDrawable bd = new BitmapDrawable(c.getResources(),
-                        Icons.get(c, a.cn, px, look.shape, look.packDrawer));
-                bd.setBounds(0, 0, px, px);
-                t.setCompoundDrawables(bd, null, null, null);
-                t.setCompoundDrawablePadding(Math.round(14 * d));
-                return t;
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO);
+        input.setPadding(Math.round(12 * d), 0, Math.round(8 * d), 0);
+        field.addView(input, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        final TextView clear = glyph(c, "\u2715");
+        clear.setVisibility(View.GONE);
+        field.addView(clear, new LinearLayout.LayoutParams(Math.round(40 * d), Math.round(40 * d)));
+        final TextView mode = glyph(c, "");
+        field.addView(mode, new LinearLayout.LayoutParams(Math.round(40 * d), Math.round(40 * d)));
+        panel.addView(field, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.round(60 * d)));
+
+        final TextView caption = new TextView(c);
+        caption.setTextSize(13);
+        caption.setTextColor(0x99FFFFFF);
+        caption.setPadding(Math.round(6 * d), Math.round(16 * d), 0, Math.round(6 * d));
+        panel.addView(caption);
+
+        // results: a list or a grid of icons with names (the person's choice), and a message when nothing matches
+        final List<AppInfo> shown = new ArrayList<>();
+        final String[] query = {""};
+        final SearchAdapter listAd = new SearchAdapter(shown, query, false);
+        final SearchAdapter gridAd = new SearchAdapter(shown, query, true);
+        FrameLayout body = new FrameLayout(c);
+        final ListView list = new ListView(c);
+        list.setDivider(null);
+        list.setSelector(new android.graphics.drawable.ColorDrawable(0));
+        list.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        list.setVerticalScrollBarEnabled(false);
+        list.setAdapter(listAd);
+        final android.widget.GridView grid = new android.widget.GridView(c);
+        grid.setNumColumns(Math.max(3, Math.min(5, look.drawerCols)));
+        grid.setVerticalSpacing(Math.round(4 * d));
+        grid.setSelector(new android.graphics.drawable.ColorDrawable(0));
+        grid.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        grid.setVerticalScrollBarEnabled(false);
+        grid.setAdapter(gridAd);
+        body.addView(list, new FrameLayout.LayoutParams(-1, -1));
+        body.addView(grid, new FrameLayout.LayoutParams(-1, -1));
+        final LinearLayout empty = new LinearLayout(c);
+        empty.setOrientation(VERTICAL);
+        empty.setGravity(Gravity.CENTER_HORIZONTAL);
+        empty.setPadding(0, Math.round(40 * d), 0, 0);
+        final TextView none = new TextView(c);
+        none.setTextSize(16);
+        none.setTextColor(0xCCFFFFFF);
+        none.setGravity(Gravity.CENTER);
+        empty.addView(none);
+        final TextView store = new TextView(c);
+        store.setTextSize(15);
+        store.setTextColor(0xFF8AB4F8);
+        store.setGravity(Gravity.CENTER);
+        store.setPadding(Math.round(20 * d), Math.round(14 * d), Math.round(20 * d), Math.round(14 * d));
+        store.setBackground(ripple(24));
+        empty.addView(store);
+        empty.setVisibility(View.GONE);
+        body.addView(empty, new FrameLayout.LayoutParams(-1, -2));
+        panel.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        final boolean[] asGrid = {pr.getBoolean(LPrefs.K_SEARCH_GRID, false)};
+        final Runnable refresh = () -> {
+            String q = query[0];
+            shown.clear();
+            if (q.isEmpty()) {
+                shown.addAll(Usage.top(c, all, 8));
+            } else {
+                List<AppInfo> rest = new ArrayList<>();
+                for (AppInfo a : all) {
+                    if (a.lower.startsWith(q) || a.lower.contains(" " + q)) {
+                        shown.add(a);
+                    } else if (a.lower.contains(q)) {
+                        rest.add(a);
+                    }
+                }
+                shown.addAll(rest);
             }
+            caption.setText(q.isEmpty() ? (shown.isEmpty() ? "Type to search your apps" : "Suggested")
+                    : shown.size() + (shown.size() == 1 ? " app" : " apps"));
+            mode.setText(asGrid[0] ? "\u2630" : "\u25A6");
+            listAd.notifyDataSetChanged();
+            gridAd.notifyDataSetChanged();
+            boolean noMatch = !q.isEmpty() && shown.isEmpty();
+            list.setVisibility(!asGrid[0] && !noMatch ? View.VISIBLE : View.GONE);
+            grid.setVisibility(asGrid[0] && !noMatch ? View.VISIBLE : View.GONE);
+            empty.setVisibility(noMatch ? View.VISIBLE : View.GONE);
+            none.setText("No apps match \u201C" + q + "\u201D");
+            store.setText("Search the Play Store for \u201C" + q + "\u201D");
         };
-        ListView list = new ListView(c);
-        list.setAdapter(ad);
-        box.addView(list, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.round(300 * d)));
-        final AlertDialog dlg = new AlertDialog.Builder(c, android.R.style.Theme_Material_Dialog_Alert)
-                .setView(box).create();
+        mode.setOnClickListener(v -> {
+            asGrid[0] = !asGrid[0];
+            pr.edit().putBoolean(LPrefs.K_SEARCH_GRID, asGrid[0]).apply();
+            refresh.run();
+        });
+        clear.setOnClickListener(v -> input.setText(""));
+        store.setOnClickListener(v -> {
+            String q = Uri.encode(query[0]);
+            dlg.dismiss();
+            try {
+                c.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                        Uri.parse("market://search?q=" + q + "&c=apps")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (RuntimeException e) {
+                c.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                        Uri.parse("https://play.google.com/store/search?q=" + q + "&c=apps"))
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+            }
+        });
         input.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int a, int b, int c2) { }
@@ -648,36 +763,39 @@ final class Drawer extends LinearLayout {
 
             @Override
             public void afterTextChanged(Editable s) {
-                String q = s.toString().trim().toLowerCase();
-                shown.clear();
-                for (AppInfo a : all) {
-                    if (q.isEmpty() || a.lower.contains(q)) {
-                        shown.add(a);
-                    }
-                }
-                ad.notifyDataSetChanged();
+                query[0] = s.toString().trim().toLowerCase();
+                clear.setVisibility(s.length() == 0 ? View.GONE : View.VISIBLE);
+                refresh.run();
             }
         });
-        list.setOnItemClickListener((p, v, pos, id) -> {
+        android.widget.AdapterView.OnItemClickListener open = (p, v, pos, id) -> {
             dlg.dismiss();
             listener.onLaunch(shown.get(pos), Drawer.this);
-        });
-        list.setOnItemLongClickListener((p, v, pos, id) -> {
+        };
+        android.widget.AdapterView.OnItemLongClickListener menu = (p, v, pos, id) -> {
             AppInfo a = shown.get(pos);
             dlg.dismiss();
             listener.onMenu(a);
             return true;
-        });
+        };
+        list.setOnItemClickListener(open);
+        grid.setOnItemClickListener(open);
+        list.setOnItemLongClickListener(menu);
+        grid.setOnItemLongClickListener(menu);
         input.setOnEditorActionListener((v, actionId, ev) -> {
-            if (!shown.isEmpty()) {
+            if (!query[0].isEmpty() && !shown.isEmpty()) {
                 dlg.dismiss();
                 listener.onLaunch(shown.get(0), Drawer.this);
             }
             return true;
         });
-        dlg.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
-                | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        refresh.run();
+
+        dlg.setContentView(root);
         dlg.show();
+        panel.setAlpha(0f);
+        panel.setTranslationY(-12 * d);
+        panel.animate().alpha(1f).translationY(0f).setDuration(180).start();
         input.requestFocus();
         input.postDelayed(() -> {
             android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager)
@@ -686,6 +804,100 @@ final class Drawer extends LinearLayout {
                 imm.showSoftInput(input, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
             }
         }, 150);
+    }
+
+    private TextView glyph(Context c, String text) {
+        TextView t = new TextView(c);
+        t.setText(text);
+        t.setTextSize(18);
+        t.setTextColor(0xCCFFFFFF);
+        t.setGravity(Gravity.CENTER);
+        t.setBackground(ripple(20));
+        return t;
+    }
+
+    private android.graphics.drawable.Drawable ripple(float radiusDp) {
+        android.graphics.drawable.GradientDrawable mask = new android.graphics.drawable.GradientDrawable();
+        mask.setColor(0xFFFFFFFF);
+        mask.setCornerRadius(radiusDp * d);
+        return new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x33FFFFFF), null, mask);
+    }
+
+    /** The results of the search box, as a list of rows or a grid of icons with names. */
+    private final class SearchAdapter extends android.widget.BaseAdapter {
+        private final List<AppInfo> shown;
+        private final String[] query;
+        private final boolean grid;
+
+        SearchAdapter(List<AppInfo> shown, String[] query, boolean grid) {
+            this.shown = shown;
+            this.query = query;
+            this.grid = grid;
+        }
+
+        @Override
+        public int getCount() {
+            return shown.size();
+        }
+
+        @Override
+        public Object getItem(int i) {
+            return shown.get(i);
+        }
+
+        @Override
+        public long getItemId(int i) {
+            return i;
+        }
+
+        private CharSequence marked(String label) {
+            android.text.SpannableString sp = new android.text.SpannableString(label);
+            String q = query[0];
+            int at = q.isEmpty() ? -1 : label.toLowerCase().indexOf(q);
+            if (at >= 0) {
+                sp.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), at, at + q.length(), 0);
+                sp.setSpan(new android.text.style.ForegroundColorSpan(0xFF8AB4F8), at, at + q.length(), 0);
+            }
+            return sp;
+        }
+
+        @Override
+        public View getView(int i, View convert, ViewGroup parent) {
+            Context c = parent.getContext();
+            AppInfo a = shown.get(i);
+            int px = Math.round((grid ? 52 : 46) * d);
+            LinearLayout row = new LinearLayout(c);
+            ImageView icon = new ImageView(c);
+            icon.setImageBitmap(Icons.get(c, a.cn, px, look.shape, look.packDrawer));
+            TextView t = new TextView(c);
+            t.setText(marked(a.label));
+            t.setTextColor(0xFFFFFFFF);
+            if (grid) {
+                row.setOrientation(VERTICAL);
+                row.setGravity(Gravity.CENTER_HORIZONTAL);
+                row.setPadding(Math.round(4 * d), Math.round(10 * d), Math.round(4 * d), Math.round(8 * d));
+                row.addView(icon, new LinearLayout.LayoutParams(px, px));
+                t.setTextSize(12);
+                t.setGravity(Gravity.CENTER);
+                t.setMaxLines(2);
+                t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                t.setPadding(0, Math.round(6 * d), 0, 0);
+                row.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT));
+                row.setBackground(ripple(16));
+            } else {
+                row.setOrientation(HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(Math.round(10 * d), Math.round(8 * d), Math.round(10 * d), Math.round(8 * d));
+                row.addView(icon, new LinearLayout.LayoutParams(px, px));
+                t.setTextSize(17);
+                t.setPadding(Math.round(16 * d), 0, 0, 0);
+                row.addView(t);
+                row.setBackground(ripple(18));
+            }
+            return row;
+        }
     }
 
     // ---------------------------------------------------------------- categories

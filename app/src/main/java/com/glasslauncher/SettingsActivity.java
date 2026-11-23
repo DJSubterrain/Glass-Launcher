@@ -351,6 +351,9 @@ public class SettingsActivity extends Activity {
         check("Show the name under each icon", LPrefs.K_LABELS_DRAWER, true);
         slider("Name size: %d sp", LPrefs.K_LABEL_SP_DRAWER, 8, 18, 12);
         check("Bold names", LPrefs.K_BOLD_DRAWER, false);
+        heading("Search");
+        check("Show search results as icons with names (instead of a list)", LPrefs.K_SEARCH_GRID, false);
+        note("You can also switch between the two with the button inside the search box.");
         heading("Hidden apps");
         button("Choose apps to hide\u2026", v -> showHiddenApps());
         note("Hide an app from the drawer (hold it and let go, then Hide from drawer). Hidden apps stay installed and keep "

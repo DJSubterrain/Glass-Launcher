@@ -98,3 +98,9 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
 - Widgets are never picked up in under 1 second (hold time setting is now 1-3 seconds, default 1); a light buzz tells you it picked up.
 - Widget corner radius is now a slider (0-40 dp, default 16 like Nova) that cuts every widget to that radius.
   It replaces the old "Widget corners" choice, which did nothing for widgets that draw their own corners.
+
+## 0.8.1
+- New drawer search: a tall, rounded glass panel with a pill-shaped search field (clear button, fade-in), bigger icons, ripple on touch,
+  the matching letters highlighted, matches at the start of a name first, and a count. With nothing typed it shows your most used apps.
+  If nothing matches it offers "Search the Play Store". A button in the field (or Settings > App drawer > Search) switches the results
+  between a list and a grid of icons with names. Tap outside the panel to close it.
