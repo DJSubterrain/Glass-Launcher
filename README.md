@@ -301,3 +301,9 @@ Every addition is optional and off (or unchanged) until you turn it on.
   could look different from Look & feel).
 - With "See the wallpaper through the settings" on, cards get a soft dark base under the glass, and headings, notes and subtitles are
   brighter with a faint shadow, so text stays readable over any wallpaper (the main page's subtitles were hard to read).
+
+## 0.17.5
+- Faster start after a reboot: drawn icons are now also kept as small pictures in the app's cache, so a cold start reads them back
+  instead of drawing every home screen, dock and drawer icon again. A picture is used only while the app (or icon pack) has not been
+  updated and the icon settings are the same; they are written in the background, old versions' pictures are removed, and the
+  folder is kept under about 30 MB. Android may empty a cache folder at any time; the icons are then simply drawn again.

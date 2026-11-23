@@ -30,6 +30,143 @@ final class Icons {
         CACHE.evictAll();
     }
 
+    // ---------------------------------------------------------------- icons kept on storage between runs
+
+    /** Drawn icons are also saved as small pictures, so a cold start (after a reboot) reads them instead of drawing them all again. */
+    private static java.io.File diskDir;
+    private static java.util.Map<String, Long> stamps;
+    private static final java.util.concurrent.ExecutorService WRITER = java.util.concurrent.Executors.newSingleThreadExecutor();
+
+    private static synchronized java.io.File dir(Context c) {
+        if (diskDir == null) {
+            long ver = 0;
+            try {
+                ver = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).getLongVersionCode();
+            } catch (Exception ignored) {
+                // an unversioned folder is still fine
+            }
+            java.io.File root = c.getApplicationContext().getCacheDir();
+            diskDir = new java.io.File(root, "icons-" + ver);
+            //noinspection ResultOfMethodCallIgnored
+            diskDir.mkdirs();
+            final java.io.File keep = diskDir;
+            WRITER.execute(() -> prune(root, keep));
+        }
+        return diskDir;
+    }
+
+    /** Removes the pictures of older versions and, if the folder has grown large, the oldest of the rest. */
+    private static void prune(java.io.File root, java.io.File keep) {
+        try {
+            java.io.File[] all = root.listFiles();
+            if (all != null) {
+                for (java.io.File f : all) {
+                    if (f.isDirectory() && f.getName().startsWith("icons-") && !f.equals(keep)) {
+                        java.io.File[] in = f.listFiles();
+                        if (in != null) {
+                            for (java.io.File x : in) {
+                                //noinspection ResultOfMethodCallIgnored
+                                x.delete();
+                            }
+                        }
+                        //noinspection ResultOfMethodCallIgnored
+                        f.delete();
+                    }
+                }
+            }
+            java.io.File[] mine = keep.listFiles();
+            if (mine == null) {
+                return;
+            }
+            long total = 0;
+            for (java.io.File f : mine) {
+                total += f.length();
+            }
+            if (total > 30L * 1024 * 1024) {
+                java.util.Arrays.sort(mine, (a, b) -> Long.compare(a.lastModified(), b.lastModified()));
+                for (java.io.File f : mine) {
+                    if (total <= 20L * 1024 * 1024) {
+                        break;
+                    }
+                    total -= f.length();
+                    //noinspection ResultOfMethodCallIgnored
+                    f.delete();
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // the folder is only a speed-up
+        }
+    }
+
+    /** When each package was last installed or updated, so an updated app's icon is drawn again. */
+    private static synchronized long stamp(Context c, String pkg) {
+        if (pkg == null || pkg.isEmpty() || Skin.ownPack(pkg)) {
+            return 0;
+        }
+        if (stamps == null) {
+            java.util.Map<String, Long> m = new java.util.HashMap<>();
+            try {
+                for (android.content.pm.PackageInfo i : c.getPackageManager().getInstalledPackages(0)) {
+                    m.put(i.packageName, i.lastUpdateTime);
+                }
+            } catch (RuntimeException ignored) {
+                // no stamps: the pictures are then never trusted across an app update, only within a run
+            }
+            stamps = m;
+        }
+        Long t = stamps.get(pkg);
+        return t == null ? 0 : t;
+    }
+
+    /** Forget when packages changed (call when an app is installed, updated or removed). */
+    static synchronized void forgetStamps() {
+        stamps = null;
+    }
+
+    private static java.io.File diskFile(Context c, String key, ComponentName cn, String pack) {
+        String full = key + "|u" + stamp(c, cn.getPackageName()) + "|p" + stamp(c, pack);
+        return new java.io.File(dir(c), Integer.toHexString(full.hashCode()) + Integer.toHexString(full.length()) + ".png");
+    }
+
+    private static Bitmap diskGet(Context c, String key, ComponentName cn, String pack) {
+        try {
+            java.io.File f = diskFile(c, key, cn, pack);
+            if (!f.exists()) {
+                return null;
+            }
+            android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
+            o.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            Bitmap b = android.graphics.BitmapFactory.decodeFile(f.getPath(), o);
+            if (b != null) {
+                //noinspection ResultOfMethodCallIgnored
+                f.setLastModified(System.currentTimeMillis());
+            }
+            return b;
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    private static void diskPut(final Context c, String key, ComponentName cn, String pack, final Bitmap b) {
+        final java.io.File f = diskFile(c, key, cn, pack);
+        WRITER.execute(() -> {
+            java.io.File tmp = new java.io.File(f.getPath() + ".tmp");
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(tmp)) {
+                if (b.compress(Bitmap.CompressFormat.PNG, 100, out)) {
+                    out.flush();
+                    //noinspection ResultOfMethodCallIgnored
+                    tmp.renameTo(f);
+                } else {
+                    //noinspection ResultOfMethodCallIgnored
+                    tmp.delete();
+                }
+            } catch (java.io.IOException | RuntimeException e) {
+                //noinspection ResultOfMethodCallIgnored
+                tmp.delete();
+            }
+        });
+    }
+
     static Bitmap get(Context c, ComponentName cn, int px, int shape, String pack) {
         if (shape == 0 || !Skin.glassIcons(c)) {
             return plain(c, cn, px, shape, pack);
@@ -38,7 +175,12 @@ final class Icons {
         String key = "glass|" + cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack + "|" + (ov == null ? "" : ov);
         Bitmap b = CACHE.get(key);
         if (b == null) {
-            b = glassFinish(plain(c, cn, px, shape, pack), shape);
+            String dk = key + Skin.iconKey(c, pack);
+            b = diskGet(c, dk, cn, pack);
+            if (b == null) {
+                b = glassFinish(plain(c, cn, px, shape, pack), shape);
+                diskPut(c, dk, cn, pack, b);
+            }
             CACHE.put(key, b);
         }
         return b;
@@ -433,6 +575,14 @@ final class Icons {
         if (b != null) {
             return b;
         }
+        boolean fileOverride = ov != null && ov.startsWith("file:");
+        if (!fileOverride) {
+            b = diskGet(c, key, cn, pack);
+            if (b != null) {
+                CACHE.put(key, b);
+                return b;
+            }
+        }
         if (ov != null) {
             b = override(c, ov, cn, px, shape);
             if (b != null) {
@@ -473,6 +623,9 @@ final class Icons {
             }
         }
         CACHE.put(key, b);
+        if (!fileOverride) {
+            diskPut(c, key, cn, pack, b);
+        }
         return b;
     }
 

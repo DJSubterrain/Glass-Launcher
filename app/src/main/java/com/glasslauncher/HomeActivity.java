@@ -174,6 +174,7 @@ public class HomeActivity extends Activity {
     private final Runnable packagesChanged = () -> {
         final Context app = getApplicationContext();
         Catalog.invalidate();
+        Icons.forgetStamps();
         new Thread(() -> {
             final List<AppInfo> fresh = Catalog.load(app);
             handler.post(() -> {
