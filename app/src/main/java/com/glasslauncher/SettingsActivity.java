@@ -8,6 +8,9 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.Gravity;
+import android.net.Uri;
+import android.os.Build;
+import android.widget.Toast;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
@@ -79,6 +82,10 @@ public class SettingsActivity extends Activity {
                     setTitle("Gestures");
                     buildGestures();
                     break;
+                case "backup":
+                    setTitle("Backup & restore");
+                    buildBackup();
+                    break;
                 default:
                     setTitle("About");
                     buildAbout();
@@ -99,7 +106,36 @@ public class SettingsActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
-        if (req != 77 || res != RESULT_OK || data == null || data.getData() == null) {
+        if (res != RESULT_OK || data == null || data.getData() == null) {
+            return;
+        }
+        if (req == REQ_TREE) {
+            Uri tree = data.getData();
+            try {
+                getContentResolver().takePersistableUriPermission(tree,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            } catch (RuntimeException e) {
+                Toast.makeText(this, "That location did not allow permanent access.", Toast.LENGTH_LONG).show();
+                return;
+            }
+            Backup.setLocation(this, tree);
+            Backup.schedule(this);
+            recreate();
+            return;
+        }
+        if (req == REQ_IMPORT) {
+            String msg;
+            try (java.io.InputStream in = getContentResolver().openInputStream(data.getData())) {
+                Backup.restore(this, in);
+                msg = "Your setup has been restored.";
+            } catch (Exception e) {
+                msg = "The import failed: " + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+            }
+            new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                    .setTitle("Import").setMessage(msg).setPositiveButton("OK", null).show();
+            return;
+        }
+        if (req != 77) {
             return;
         }
         String msg;
@@ -126,6 +162,108 @@ public class SettingsActivity extends Activity {
 
     // ---------------------------------------------------------------- pages
 
+    private static final int REQ_TREE = 71;
+    private static final int REQ_IMPORT = 70;
+
+    private void buildBackup() {
+        heading("Backup location");
+        LinearLayout line = new LinearLayout(this);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        TextView where = new TextView(this);
+        where.setText("Backup location: " + Backup.locationLabel(this));
+        where.setTextColor(0xFFFFFFFF);
+        where.setSingleLine(true);
+        where.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        line.addView(where, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        Button browse = new Button(this);
+        browse.setText("Browse");
+        browse.setAllCaps(false);
+        browse.setOnClickListener(v -> {
+            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
+                    | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+            if (Backup.location(this) != null && Build.VERSION.SDK_INT >= 26) {
+                i.putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, Backup.location(this));
+            }
+            startActivityForResult(i, REQ_TREE);
+        });
+        line.addView(browse);
+        page.addView(line);
+        note("Opens your phone's file picker, where you can also make a new folder. Choose a folder in Google Drive, "
+                + "Dropbox or OneDrive (if their apps are installed) to back up to the cloud. The place you choose is "
+                + "remembered. Files are named Glass_Launcher_Backup_ followed by the date and time.");
+        String status = prefs.getString(LPrefs.K_BACKUP_STATUS, null);
+        if (status != null) {
+            note(status);
+        }
+
+        heading("Glass Launcher setup");
+        button("Export now", v -> {
+            try {
+                String name = Backup.exportNow(this);
+                Toast.makeText(this, "Saved " + name, Toast.LENGTH_LONG).show();
+                recreate();
+            } catch (Exception e) {
+                new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                        .setTitle("Could not export")
+                        .setMessage(e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage())
+                        .setPositiveButton("OK", null).show();
+            }
+        });
+        button("Import a Glass Launcher backup", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Replace your setup?")
+                .setMessage("Your current layout and settings will be replaced by the ones in the backup.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Choose file", (d, w) -> {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                    if (Backup.location(this) != null && Build.VERSION.SDK_INT >= 26) {
+                        try {
+                            Uri t = Backup.location(this);
+                            i.putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI,
+                                    android.provider.DocumentsContract.buildDocumentUriUsingTree(t,
+                                            android.provider.DocumentsContract.getTreeDocumentId(t)));
+                        } catch (RuntimeException ignored) {
+                            // the picker simply opens where it likes
+                        }
+                    }
+                    startActivityForResult(i, REQ_IMPORT);
+                }).show());
+        note("Widgets are saved as markers (Android cannot restore a widget itself); tap a marker to choose the widget again.");
+
+        heading("Automatic backup");
+        spinner(new String[]{"Off", "Every day", "Every week"}, LPrefs.K_BACKUP_AUTO, 0);
+        note("Saved to the backup location above. Choose a location first.");
+
+        heading("Move from Nova Launcher");
+        note("Choose a .novabackup file made in Nova (Nova Settings > Backup & import settings). This replaces your current "
+                + "home screen, dock, drawer tabs and grid settings.");
+        button("Import from Nova Launcher backup", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Replace your layout?")
+                .setMessage("Your current home screen, dock and drawer tabs will be replaced by the ones in the backup.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Choose file", (d, w) -> {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                    startActivityForResult(i, 77);
+                }).show());
+
+        heading("Reset");
+        button("Reset to default setup", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Are you sure?")
+                .setMessage("Your layout, drawer tabs and settings will go back to how they were when Glass Launcher was new. "
+                        + "Export a backup first if you might want them again.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Reset", (d, w) -> {
+                    Backup.reset(this);
+                    Toast.makeText(this, "Back to the default setup.", Toast.LENGTH_LONG).show();
+                }).show());
+    }
+
+    @Override
+    protected void onPause() {
+        Backup.schedule(this);     // picks up a changed automatic backup setting
+        super.onPause();
+    }
+
     private void buildMain() {
         button("Make Glass Launcher my home app", v -> {
             try {
@@ -140,25 +278,15 @@ public class SettingsActivity extends Activity {
         entry("Look & feel", "Icon size, shape, icon packs and glass tint", "look");
         entry("Gestures", "Swipes, double tap and pinch on the desktop", "gestures");
         entry("About", "Version and information", "about");
-        heading("Move from Nova Launcher");
-        note("Choose a .novabackup file made in Nova (Nova Settings > Backup & import settings). This replaces your current "
-                + "home screen, dock, drawer tabs and grid settings.");
-        button("Import a Nova backup", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle("Replace your layout?")
-                .setMessage("Your current home screen, dock and drawer tabs will be replaced by the ones in the backup.")
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Choose file", (d, w) -> {
-                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
-                    startActivityForResult(i, 77);
-                }).show());
+        entry("Backup & restore", "Export, import, automatic backups, move from Nova, reset", "backup");
     }
 
     private void buildHome() {
         slider("Icon size: %d%%", LPrefs.K_ICON, 40, 200, 100);
         slider("Hold time to pick up a widget: %d ms", LPrefs.K_WIDGET_HOLD, 300, 2000, 800);
         note("A longer hold stops a slow swipe between pages from picking a widget up. The finger must also stay still.");
-        slider("Rows: %d", LPrefs.K_ROWS, 3, 9, 6);
-        slider("Columns: %d", LPrefs.K_COLS, 3, 6, 5);
+        slider("Rows: %d", LPrefs.K_ROWS, 3, 14, 6);
+        slider("Columns: %d", LPrefs.K_COLS, 3, 10, 5);
         heading("Names under icons");
         check("Show the name under each icon", LPrefs.K_LABELS, true);
         slider("Name size: %d sp", LPrefs.K_LABEL_SP, 8, 16, 11);
@@ -172,6 +300,13 @@ public class SettingsActivity extends Activity {
         spinner(LPrefs.DOCK_STYLES, LPrefs.K_DOCK_STYLE, 0);
         slider("Icon size: %d%%", LPrefs.K_ICON_DOCK, 40, 200, 100);
         slider("Icons in the dock: %d", LPrefs.K_DOCK, 3, 6, 5);
+        heading("Dock pages");
+        slider("Pages: %d", LPrefs.K_DOCK_PAGES, 1, 5, 1);
+        note("With more than one page, swipe left and right on the dock to move between them.");
+        check("Show page dots on the dock", LPrefs.K_DOCK_DOTS, true);
+        check("Infinite swipe (after the last page, swiping on goes back to the first)", LPrefs.K_DOCK_LOOP, false);
+        note("Leave Infinite swipe off for fixed pages: at the last page swiping on does nothing, and swiping back returns.");
+        heading("Glass");
         slider("Glass opacity: %d%%", LPrefs.K_DOCK_ALPHA, 0, 100, 40);
     }
 

@@ -55,3 +55,14 @@ Gesture options, backup and restore, widget resizing, landscape, restoring widge
 
 ## 0.5.1
 - Widgets are picked up after a longer hold (default 800 ms, setting under Home screen) and only if the finger stays still.
+
+## 0.6.0
+- Backup & restore (Settings): backup location with Browse (phone's file picker; cloud folders work if the app is installed),
+  Export now, Import a Glass Launcher backup, automatic backup (daily/weekly), Nova import, Reset (asks "Are you sure?").
+  Files are named Glass_Launcher_Backup_<date>_<time>.json. First run offers Import Previous Backup / New setup / Nova import.
+- Desktop grid up to 10 columns x 14 rows.
+- Drawer search opens the keyboard straight away.
+- Widget resize shows the new size live; tap outside the frame to save.
+- Empty icon-pack tiles are replaced by the app's own icon.
+- Drawer folders grow out of their icon and fold back into it.
+- Dock pages: 1-5, swipe between them, optional dots, Infinite swipe or fixed pages. Nova dock pages are imported.

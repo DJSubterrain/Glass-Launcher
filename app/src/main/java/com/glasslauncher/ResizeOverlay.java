@@ -13,6 +13,8 @@ final class ResizeOverlay extends View {
         boolean fits(int x, int y, int sx, int sy);
 
         void done(int x, int y, int sx, int sy);
+
+        void preview(int x, int y, int sx, int sy);
     }
 
     private final CellLayout layout;
@@ -149,6 +151,7 @@ final class ResizeOverlay extends View {
             y = ny;
             sx = nsx;
             sy = nsy;
+            host.preview(x, y, sx, sy);
             invalidate();
         }
     }

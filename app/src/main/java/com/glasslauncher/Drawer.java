@@ -14,6 +14,7 @@ import android.view.WindowManager;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -459,8 +460,15 @@ final class Drawer extends LinearLayout {
         return v;
     }
 
-    /** Opens a folder as a dark panel under (or over) its tile, like Nova's. */
+    private FrameLayout folderLayer;
+    private View folderPanel;
+    private View folderTile;
+
+    /** Opens a folder as a dark panel that grows out of its tile, like Nova's. */
     private void showFolder(String name, View tile) {
+        if (folderLayer != null) {
+            return;
+        }
         final Context c = getContext();
         final List<AppInfo> apps = membersOf(name);
         int sw = getResources().getDisplayMetrics().widthPixels;
@@ -472,7 +480,6 @@ final class Drawer extends LinearLayout {
         int pad = Math.round(10 * d);
         grid.setPadding(pad, pad, pad, pad);
         LinearLayout row = null;
-        final PopupWindowHolder holder = new PopupWindowHolder();
         for (int i = 0; i < apps.size(); i++) {
             if (i % cols == 0) {
                 row = new LinearLayout(c);
@@ -482,11 +489,11 @@ final class Drawer extends LinearLayout {
             final Bitmap bmp = Icons.get(c, a.cn, px, look.shape, look.packDrawer);
             final IconView v = new IconView(c, true, 11, false, 0xFFFFFFFF, a.label, bmp, px);
             v.setOnClickListener(x -> {
-                holder.pw.dismiss();
+                closeFolder(false);
                 listener.onLaunch(a, v);
             });
             v.setOnLongClickListener(x -> {
-                holder.pw.dismiss();
+                closeFolder(false);
                 listener.onPickUp(a, bmp);
                 return true;
             });
@@ -499,20 +506,82 @@ final class Drawer extends LinearLayout {
         int maxH = Math.round(sh * 0.5f);
         sv.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.UNSPECIFIED);
         int height = Math.min(sv.getMeasuredHeight(), maxH);
-        holder.pw = new android.widget.PopupWindow(sv, width, height, true);
-        holder.pw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
-        holder.pw.setOutsideTouchable(true);
+
         int[] loc = new int[2];
         tile.getLocationOnScreen(loc);
-        int y = loc[1] + tile.getHeight() + Math.round(6 * d);
-        if (y + height > sh - Math.round(24 * d)) {
-            y = Math.max(Math.round(48 * d), loc[1] - height - Math.round(6 * d));
+        final FrameLayout layer = new FrameLayout(c);
+        layer.setClickable(true);
+        layer.setOnClickListener(x -> closeFolder(true));
+        FrameLayout content = (FrameLayout) ((android.app.Activity) c).findViewById(android.R.id.content);
+        int[] cl = new int[2];
+        content.getLocationOnScreen(cl);
+        int top = loc[1] + tile.getHeight() + Math.round(6 * d);
+        if (top + height > sh - Math.round(24 * d)) {
+            top = Math.max(Math.round(48 * d), loc[1] - height - Math.round(6 * d));
         }
-        holder.pw.showAtLocation(this, Gravity.TOP | Gravity.START, (sw - width) / 2, y);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(width, height);
+        lp.leftMargin = (sw - width) / 2 - cl[0];
+        lp.topMargin = top - cl[1];
+        sv.setClickable(true);
+        layer.addView(sv, lp);
+        content.addView(layer, new FrameLayout.LayoutParams(-1, -1));
+        folderLayer = layer;
+        folderPanel = sv;
+        folderTile = tile;
+        // start exactly over the tile and grow to the panel
+        float tcx = loc[0] + tile.getWidth() / 2f;
+        float tcy = loc[1] + tile.getHeight() / 2f;
+        float pcx = lp.leftMargin + cl[0] + width / 2f;
+        float pcy = lp.topMargin + cl[1] + height / 2f;
+        sv.setPivotX(width / 2f);
+        sv.setPivotY(height / 2f);
+        sv.setScaleX(Math.max(0.05f, tile.getWidth() / (float) width));
+        sv.setScaleY(Math.max(0.05f, tile.getHeight() / (float) height));
+        sv.setTranslationX(tcx - pcx);
+        sv.setTranslationY(tcy - pcy);
+        sv.setAlpha(0f);
+        tile.animate().alpha(0f).setDuration(120).start();
+        sv.animate().scaleX(1f).scaleY(1f).translationX(0f).translationY(0f).alpha(1f)
+                .setDuration(240).setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f)).start();
     }
 
-    private static final class PopupWindowHolder {
-        android.widget.PopupWindow pw;
+    /** Folds the open folder back into its tile. Returns true if one was open. */
+    boolean closeFolder(boolean animate) {
+        final FrameLayout layer = folderLayer;
+        if (layer == null) {
+            return false;
+        }
+        folderLayer = null;
+        final View tile = folderTile;
+        final View panel = folderPanel;
+        folderTile = null;
+        folderPanel = null;
+        final Runnable gone = () -> {
+            if (layer.getParent() instanceof ViewGroup) {
+                ((ViewGroup) layer.getParent()).removeView(layer);
+            }
+            if (tile != null) {
+                tile.setAlpha(1f);
+            }
+        };
+        if (!animate || panel == null || tile == null || !tile.isAttachedToWindow()) {
+            gone.run();
+            return true;
+        }
+        int[] loc = new int[2];
+        tile.getLocationOnScreen(loc);
+        int[] pl = new int[2];
+        panel.getLocationOnScreen(pl);
+        float dx = (loc[0] + tile.getWidth() / 2f) - (pl[0] + panel.getWidth() / 2f);
+        float dy = (loc[1] + tile.getHeight() / 2f) - (pl[1] + panel.getHeight() / 2f);
+        layer.setClickable(false);
+        tile.animate().alpha(1f).setDuration(200).start();
+        panel.animate().scaleX(Math.max(0.05f, tile.getWidth() / (float) panel.getWidth()))
+                .scaleY(Math.max(0.05f, tile.getHeight() / (float) panel.getHeight()))
+                .translationX(dx).translationY(dy).alpha(0f)
+                .setDuration(200).setInterpolator(new android.view.animation.AccelerateInterpolator(1.4f))
+                .withEndAction(gone).start();
+        return true;
     }
 
     private View iconFor(final AppInfo a, int px) {
@@ -593,8 +662,17 @@ final class Drawer extends LinearLayout {
             }
             return true;
         });
-        dlg.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        dlg.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
+                | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         dlg.show();
+        input.requestFocus();
+        input.postDelayed(() -> {
+            android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager)
+                    c.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.showSoftInput(input, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
+            }
+        }, 150);
     }
 
     // ---------------------------------------------------------------- categories

@@ -42,6 +42,13 @@ final class LPrefs {
     static final String K_TAB_STYLE = "tab_style";
     static final String K_TAB_SP = "tab_sp";
     static final String K_PINNED = "pinned_row";
+    static final String K_DOCK_PAGES = "dock_pages";
+    static final String K_DOCK_DOTS = "dock_dots";
+    static final String K_DOCK_LOOP = "dock_loop";
+    static final String K_BACKUP_URI = "backup_tree";
+    static final String K_BACKUP_AUTO = "backup_auto";
+    static final String K_BACKUP_STATUS = "backup_status";
+    static final String K_FIRST_ASKED = "first_run_asked";
     static final String K_WIDGET_HOLD = "widget_hold_ms";
     static final String K_PENDING_WIDGETS = "pending_widgets";
 
@@ -81,6 +88,9 @@ final class LPrefs {
         boolean blur;
         int dockStyle;
         boolean dockShow;
+        int dockPages;
+        boolean dockDots;
+        boolean dockLoop;
         boolean labelsDrawer;
         int labelSpDrawer;
         boolean bold;
@@ -97,8 +107,8 @@ final class LPrefs {
         static Look load(Context c) {
             SharedPreferences p = get(c);
             Look l = new Look();
-            l.rows = clamp(p.getInt(K_ROWS, 6), 3, 9);
-            l.cols = clamp(p.getInt(K_COLS, 5), 3, 6);
+            l.rows = clamp(p.getInt(K_ROWS, 6), 3, 14);
+            l.cols = clamp(p.getInt(K_COLS, 5), 3, 10);
             l.dock = clamp(p.getInt(K_DOCK, 5), 3, 6);
             l.iconPct = clamp(p.getInt(K_ICON, 100), 40, 200);
             l.iconPctDock = clamp(p.getInt(K_ICON_DOCK, l.iconPct), 40, 200);
@@ -113,6 +123,9 @@ final class LPrefs {
             l.blur = p.getBoolean(K_BLUR, true);
             l.dockStyle = clamp(p.getInt(K_DOCK_STYLE, 0), 0, 2);
             l.dockShow = p.getBoolean(K_DOCK_SHOW, true);
+            l.dockPages = clamp(p.getInt(K_DOCK_PAGES, 1), 1, 5);
+            l.dockDots = p.getBoolean(K_DOCK_DOTS, true);
+            l.dockLoop = p.getBoolean(K_DOCK_LOOP, false);
             l.labelsDrawer = p.getBoolean(K_LABELS_DRAWER, true);
             l.labelSpDrawer = clamp(p.getInt(K_LABEL_SP_DRAWER, 12), 8, 18);
             l.bold = p.getBoolean(K_BOLD, false);

@@ -39,14 +39,14 @@ final class Icons {
         if (ip != null) {
             try {
                 b = ip.icon(cn, px);
-                if (b == null || blank(b)) {
+                if (b == null || blank(b) || featureless(b)) {
                     b = ip.fallback(d, px);
                 }
             } catch (RuntimeException e) {
                 b = null;
             }
-            if (b != null && blank(b)) {
-                b = null;     // the pack gave nothing visible: use the app's own icon
+            if (b != null && (blank(b) || featureless(b))) {
+                b = null;     // the pack gave an empty tile: use the app's own icon
             }
         }
         if (b == null) {
@@ -57,6 +57,42 @@ final class Icons {
         }
         CACHE.put(key, b);
         return b;
+    }
+
+    /**
+     * True for an empty tile: nothing in the middle of the bitmap stands out from its surroundings
+     * (a smooth gradient or a flat colour), so there is no drawing on it.
+     */
+    static boolean featureless(Bitmap b) {
+        int w = b.getWidth();
+        int h = b.getHeight();
+        int n = 20;
+        int[] prev = null;
+        int maxJump = 0;
+        int[][] grid = new int[n][n];
+        for (int j = 0; j < n; j++) {
+            for (int i = 0; i < n; i++) {
+                int x = Math.round(w * (0.2f + 0.6f * i / (n - 1)));
+                int y = Math.round(h * (0.2f + 0.6f * j / (n - 1)));
+                grid[j][i] = b.getPixel(Math.min(w - 1, x), Math.min(h - 1, y));
+            }
+        }
+        for (int j = 0; j < n; j++) {
+            for (int i = 0; i < n; i++) {
+                if (i + 1 < n) {
+                    maxJump = Math.max(maxJump, diff(grid[j][i], grid[j][i + 1]));
+                }
+                if (j + 1 < n) {
+                    maxJump = Math.max(maxJump, diff(grid[j][i], grid[j + 1][i]));
+                }
+            }
+        }
+        return maxJump < 40;
+    }
+
+    private static int diff(int a, int b) {
+        return Math.abs((a >>> 24) - (b >>> 24)) + Math.abs(((a >> 16) & 255) - ((b >> 16) & 255))
+                + Math.abs(((a >> 8) & 255) - ((b >> 8) & 255)) + Math.abs((a & 255) - (b & 255));
     }
 
     /** True if almost nothing in the bitmap can be seen (fully see-through). */

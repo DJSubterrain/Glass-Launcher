@@ -80,8 +80,8 @@ final class NovaImport {
         final int dock;
 
         Look(Map<String, String> pr) {
-            cols = LPrefs.clamp(num(pr.get("desktop_grid_cols"), 5), 3, 6);
-            rows = LPrefs.clamp(num(pr.get("desktop_grid_rows"), 6), 3, 9);
+            cols = LPrefs.clamp(num(pr.get("desktop_grid_cols"), 5), 3, 10);
+            rows = LPrefs.clamp(num(pr.get("desktop_grid_rows"), 6), 3, 14);
             dock = LPrefs.clamp(num(pr.get("dock_grid_cols"), 5), 3, 6);
         }
     }
@@ -139,7 +139,7 @@ final class NovaImport {
         int pages = 1;
         int apps = 0;
         int missing = 0;
-        int skippedDock = 0;
+        int dockPages = 1;
         List<String> widgets = new ArrayList<>();
         long id = LPrefs.get(c).getLong(LPrefs.K_NEXT_ID, 1);
         Cursor q = db.rawQuery("select title,intent,container,screen,cellX,cellY,spanX,spanY,itemType,appWidgetProvider "
@@ -187,11 +187,9 @@ final class NovaImport {
                 it.pkg = cn.getPackageName();
                 it.cls = cn.getClassName();
                 if (container == DOCK) {
-                    if (screen != 0) {
-                        skippedDock++;
-                        continue;
-                    }
                     it.container = Item.DOCK;
+                    it.page = LPrefs.clamp(screen, 0, 4);
+                    dockPages = Math.max(dockPages, it.page + 1);
                     it.x = LPrefs.clamp((int) Math.round(q.getDouble(4)), 0, look.dock - 1);
                     it.y = 0;
                 } else {
@@ -221,13 +219,14 @@ final class NovaImport {
         }
         ed.putLong(LPrefs.K_NEXT_ID, id);
         ed.putInt(LPrefs.K_PAGES, pages);
+        ed.putInt(LPrefs.K_DOCK_PAGES, dockPages);
         Store.save(c, placed);
         rep.append("Home screen: ").append(apps).append(" apps on ").append(pages).append(" pages (plus the dock)\n");
         if (missing > 0) {
             rep.append(missing).append(" apps from Nova are not installed here and were skipped.\n");
         }
-        if (skippedDock > 0) {
-            rep.append(skippedDock).append(" apps on Nova's second dock page were left out.\n");
+        if (dockPages > 1) {
+            rep.append("The dock has ").append(dockPages).append(" pages, like in Nova.\n");
         }
         if (!widgets.isEmpty()) {
             rep.append(widgets.size()).append(" widgets are marked where they were: tap a marker to choose the widget "
@@ -327,7 +326,7 @@ final class NovaImport {
     }
 
     /** A readable name for a widget provider, even when it is not installed here. */
-    private static String widgetName(Context c, ComponentName cn) {
+    static String widgetName(Context c, ComponentName cn) {
         android.content.pm.PackageManager pm = c.getPackageManager();
         try {
             CharSequence l = pm.getReceiverInfo(cn, 0).loadLabel(pm);

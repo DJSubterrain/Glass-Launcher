@@ -44,6 +44,39 @@ final class Workspace extends ViewGroup {
     private int page;
     private boolean editMode;
     private long lastTap;
+    private boolean wrap;
+
+    /** With this on, swiping past the last page carries on round to the first (and the other way). */
+    void setWrap(boolean on) {
+        wrap = on;
+    }
+
+    private boolean wraps() {
+        return wrap && getChildCount() > 1;
+    }
+
+    /** While scrolled past either end, shows the page from the other end beside it. */
+    private void updateWrapLayout() {
+        int n = getChildCount();
+        if (!wraps() || getWidth() == 0) {
+            return;
+        }
+        int w = getWidth();
+        int h = getHeight();
+        int sx = getScrollX();
+        View first = getChildAt(0);
+        View last = getChildAt(n - 1);
+        if (sx > (n - 1) * w) {
+            first.layout(n * w, 0, (n + 1) * w, h);
+        } else {
+            first.layout(0, 0, w, h);
+        }
+        if (sx < 0) {
+            last.layout(-w, 0, 0, h);
+        } else {
+            last.layout((n - 1) * w, 0, n * w, h);
+        }
+    }
 
     private final Runnable longPress = () -> {
         if (state == IDLE) {
@@ -93,7 +126,9 @@ final class Workspace extends ViewGroup {
     }
 
     void snapTo(int p) {
-        page = Math.max(0, Math.min(Math.max(0, getChildCount() - 1), p));
+        int lo = wraps() ? -1 : 0;
+        int hi = wraps() ? getChildCount() : Math.max(0, getChildCount() - 1);
+        page = Math.max(lo, Math.min(hi, p));
         int dx = page * getWidth() - getScrollX();
         scroller.startScroll(getScrollX(), 0, dx, 0, 280);
         postInvalidateOnAnimation();
@@ -117,13 +152,15 @@ final class Workspace extends ViewGroup {
             getChildAt(i).layout(i * w, 0, (i + 1) * w, b - t);
         }
         if (changed) {
-            scrollTo(page * w, 0);
+            scrollTo(Math.max(0, Math.min(getChildCount() - 1, page)) * w, 0);
         }
+        updateWrapLayout();
     }
 
     @Override
     protected void onScrollChanged(int l, int t, int oldl, int oldt) {
         super.onScrollChanged(l, t, oldl, oldt);
+        updateWrapLayout();
         if (listener != null) {
             listener.onScrolled();
         }
@@ -134,6 +171,11 @@ final class Workspace extends ViewGroup {
         if (scroller.computeScrollOffset()) {
             scrollTo(scroller.getCurrX(), 0);
             postInvalidateOnAnimation();
+        } else if (page < 0 || page >= getChildCount()) {
+            // arrived on the copy of a page shown past the end: jump to the real one
+            int n = Math.max(1, getChildCount());
+            page = ((page % n) + n) % n;
+            scrollTo(page * getWidth(), 0);
         }
     }
 
@@ -239,7 +281,9 @@ final class Workspace extends ViewGroup {
                     float dx = lastX - e.getX();
                     lastX = e.getX();
                     int max = Math.max(0, (getChildCount() - 1) * getWidth());
-                    int target = Math.max(0, Math.min(max, Math.round(getScrollX() + dx)));
+                    int lo = wraps() ? -getWidth() : 0;
+                    int hi = wraps() ? max + getWidth() : max;
+                    int target = Math.max(lo, Math.min(hi, Math.round(getScrollX() + dx)));
                     scrollTo(target, 0);
                 }
                 return true;
@@ -268,11 +312,14 @@ final class Workspace extends ViewGroup {
                     int w = Math.max(1, getWidth());
                     tracker.computeCurrentVelocity(1000);
                     float vx = tracker.getXVelocity();
-                    int target = nearestPage();
+                    int lo = wraps() ? -1 : 0;
+                    int hi = wraps() ? getChildCount() : getChildCount() - 1;
+                    int target = Math.max(lo, Math.min(hi, Math.round(getScrollX() / (float) w)));
                     if (Math.abs(vx) > minFling) {
                         int base = Math.round(getScrollX() / (float) w - Math.signum(vx) * 0.35f);
                         target = vx < 0 ? Math.max(base, (int) Math.floor(getScrollX() / (double) w) + 1)
                                 : Math.min(base, (int) Math.ceil(getScrollX() / (double) w) - 1);
+                        target = Math.max(lo, Math.min(hi, target));
                     }
                     snapTo(target);
                 }

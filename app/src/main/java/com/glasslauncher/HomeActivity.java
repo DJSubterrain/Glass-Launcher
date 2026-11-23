@@ -44,6 +44,9 @@ public class HomeActivity extends Activity {
     private static final int REQ_BIND = 41;
     private static final int REQ_CONFIGURE = 42;
     private static final int REQ_RECONFIGURE = 43;
+    private static final int REQ_FIRST_IMPORT = 51;
+    private static final int REQ_FIRST_NOVA = 52;
+    private android.app.Dialog firstRun;
     private ResizeOverlay resizer;
     private Item resizing;
     private static final int HOST_ID = 2026;
@@ -70,7 +73,9 @@ public class HomeActivity extends Activity {
     private Workspace ws;
     private DotsView dots;
     private FrameLayout dockPanel;
-    private CellLayout dockCells;
+    private Workspace dockWs;
+    private DotsView dockDots;
+    private int dockPage;
     private Drawer drawer;
     private LinearLayout editBar;
     private TextView editLabel;
@@ -274,7 +279,11 @@ public class HomeActivity extends Activity {
         reloadApps();
         items = Store.load(this);
         if (!LPrefs.get(this).getBoolean(LPrefs.K_SEEDED, false)) {
-            seedDefaults();
+            if (LPrefs.get(this).getBoolean(LPrefs.K_FIRST_ASKED, false)) {
+                seedDefaults();
+            } else {
+                showFirstRun();
+            }
         }
         purgeMissing();
         rebuild();
@@ -347,7 +356,7 @@ public class HomeActivity extends Activity {
         if (now.rev != lastRev) {
             reloadApps();
             items = Store.load(this);
-            if (!LPrefs.get(this).getBoolean(LPrefs.K_SEEDED, false)) {
+            if (!LPrefs.get(this).getBoolean(LPrefs.K_SEEDED, false) && firstRun == null) {
                 seedDefaults();
             }
             purgeMissing();
@@ -369,6 +378,9 @@ public class HomeActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (drawerOpen && drawer.closeFolder(true)) {
+            return;
+        }
         if (resizer != null) {
             int[] c = resizer.current();
             finishResize(c[0], c[1], c[2], c[3]);
@@ -509,11 +521,51 @@ public class HomeActivity extends Activity {
             ws.addView(cells[p], new ViewGroup.LayoutParams(-1, -1));
         }
         dockPanel.removeAllViews();
-        dockCells = new CellLayout(this, look.dock, 1);
+        final int dockPages = look.dockPages;
+        dockWs = new Workspace(this);
+        dockWs.setWrap(look.dockLoop);
+        dockWs.setListener(new Workspace.Listener() {
+            @Override
+            public void onSwipeUp() {
+                openDrawer();
+            }
+
+            @Override
+            public void onSwipeDown() {
+                Gestures.notifications(HomeActivity.this);
+            }
+
+            @Override
+            public void onDoubleTap() {
+                Gestures.lockScreen(HomeActivity.this);
+            }
+
+            @Override
+            public void onLongPressEmpty() {
+                enterEditMode();
+            }
+
+            @Override
+            public void onScrolled() {
+                updateDockDots();
+            }
+        });
+        CellLayout[] dcells = new CellLayout[dockPages];
+        for (int p = 0; p < dockPages; p++) {
+            dcells[p] = new CellLayout(this, look.dock, 1);
+            dockWs.addView(dcells[p], new ViewGroup.LayoutParams(-1, -1));
+        }
         FrameLayout.LayoutParams dlp = new FrameLayout.LayoutParams(-1, -1);
         int pad = Math.round(8 * density);
         dlp.setMargins(pad, pad, pad, pad);
-        dockPanel.addView(dockCells, dlp);
+        dockPanel.addView(dockWs, dlp);
+        dockDots = null;
+        if (look.dockDots && dockPages > 1) {
+            dockDots = new DotsView(this);
+            FrameLayout.LayoutParams dd = new FrameLayout.LayoutParams(-1, Math.round(10 * density), Gravity.TOP);
+            dd.topMargin = Math.round(2 * density);
+            dockPanel.addView(dockDots, dd);
+        }
 
         for (Item it : items) {
             if (drag != null && drag.item == it) {
@@ -525,13 +577,46 @@ public class HomeActivity extends Activity {
             }
             CellLayout.LP lp = new CellLayout.LP(it.x, it.y, it.spanX, it.spanY);
             if (it.container == Item.DOCK) {
-                dockCells.addView(v, lp);
+                if (it.page < dockPages) {
+                    dcells[it.page].addView(v, lp);
+                }
             } else if (it.page < pages) {
                 cells[it.page].addView(v, lp);
             }
         }
         ws.setPageNow(Math.min(keepPage, pages - 1));
         updateDots();
+        dockWs.setPageNow(Math.min(dockPage, dockPages - 1));
+        updateDockDots();
+    }
+
+    private void updateDockDots() {
+        if (dockWs == null) {
+            return;
+        }
+        int n = Math.max(1, dockWs.getPageCount());
+        if (dockWs.getWidth() > 0) {
+            float pos = dockWs.getScrollX() / (float) dockWs.getWidth();
+            if (pos < 0 || pos > n - 1) {
+                pos = ((pos % n) + n) % n;        // past an end of an endless dock: the dots go round too
+            }
+            dockPage = Math.max(0, Math.min(n - 1, Math.round(pos)));
+            if (dockDots != null) {
+                dockDots.set(n, pos);
+            }
+        } else if (dockDots != null) {
+            dockDots.set(n, 0);
+        }
+    }
+
+    private CellLayout dockLayout(int p) {
+        return (CellLayout) dockWs.pageView(p);
+    }
+
+    private void clearDockHighlights() {
+        for (int i = 0; i < dockWs.getPageCount(); i++) {
+            dockLayout(i).clearHighlight();
+        }
     }
 
     private int maxPage() {
@@ -584,6 +669,10 @@ public class HomeActivity extends Activity {
                     changed = true;
                 }
             }
+            if (it.container == Item.DOCK && it.page >= look.dockPages) {
+                it.page = look.dockPages - 1;     // the dock lost pages: its icons move to the last one
+                changed = true;
+            }
             int cols = it.container == Item.DOCK ? look.dock : look.cols;
             int rows = it.container == Item.DOCK ? 1 : look.rows;
             if (it.spanX > cols) {
@@ -601,12 +690,18 @@ public class HomeActivity extends Activity {
             changed = true;
             boolean done = false;
             if (it.container == Item.DOCK) {
-                int[] f = Store.nearestFree(placed, Item.DOCK, 0, it.x, 0, 1, 1, cols, 1, null);
-                if (f != null) {
-                    it.x = f[0];
-                    placed.add(it);
-                    done = true;
-                } else {
+                for (int p = 0; p < look.dockPages && !done; p++) {
+                    int from = Math.min(it.page, look.dockPages - 1);
+                    int pg = (from + p) % look.dockPages;
+                    int[] f = Store.nearestFree(placed, Item.DOCK, pg, it.x, 0, 1, 1, cols, 1, null);
+                    if (f != null) {
+                        it.page = pg;
+                        it.x = f[0];
+                        placed.add(it);
+                        done = true;
+                    }
+                }
+                if (!done) {
                     it.container = Item.HOME;   // the dock shrank: the icon moves to the home screen
                     it.page = 0;
                 }
@@ -685,6 +780,55 @@ public class HomeActivity extends Activity {
         dots.set(ws.getPageCount(), ws.getScrollX() / (float) ws.getWidth());
     }
 
+    /** The first time the launcher runs with nothing set up: offer a backup, or a clean start. */
+    private void showFirstRun() {
+        final int pad = Math.round(20 * density);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(pad, pad, pad, pad / 2);
+        TextView title = new TextView(this);
+        title.setText("Welcome to Glass Launcher");
+        title.setTextSize(20);
+        title.setTextColor(0xFFFFFFFF);
+        box.addView(title);
+        TextView msg = new TextView(this);
+        msg.setText("Start from a backup you made before, or set everything up from scratch.");
+        msg.setTextColor(0xFFC8C8C8);
+        msg.setPadding(0, pad / 2, 0, pad / 2);
+        box.addView(msg);
+        LinearLayout row = new LinearLayout(this);
+        android.widget.Button imp = new android.widget.Button(this);
+        imp.setText("Import Previous Backup");
+        imp.setAllCaps(false);
+        android.widget.Button fresh = new android.widget.Button(this);
+        fresh.setText("New setup");
+        fresh.setAllCaps(false);
+        row.addView(imp, new LinearLayout.LayoutParams(0, -2, 1f));
+        row.addView(fresh, new LinearLayout.LayoutParams(0, -2, 1f));
+        box.addView(row);
+        android.widget.Button nova = new android.widget.Button(this);
+        nova.setText("Import from Nova Launcher backup");
+        nova.setAllCaps(false);
+        box.addView(nova, new LinearLayout.LayoutParams(-1, -2));
+
+        firstRun = new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setView(box).setCancelable(false).create();
+        imp.setOnClickListener(v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), REQ_FIRST_IMPORT));
+        nova.setOnClickListener(v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), REQ_FIRST_NOVA));
+        fresh.setOnClickListener(v -> {
+            LPrefs.get(this).edit().putBoolean(LPrefs.K_FIRST_ASKED, true).commit();
+            firstRun.dismiss();
+            firstRun = null;
+            seedDefaults();
+            purgeMissing();
+            rebuild();
+            startActivity(new Intent(this, SettingsActivity.class));
+        });
+        firstRun.show();
+    }
+
     private void showWidgetMenu(final Item it) {
         final List<String> labels = new ArrayList<>();
         labels.add("Resize");
@@ -728,9 +872,31 @@ public class HomeActivity extends Activity {
             public void done(int x, int y, int sx, int sy) {
                 finishResize(x, y, sx, sy);
             }
+
+            @Override
+            public void preview(int x, int y, int sx, int sy) {
+                // the widget itself follows each step, so the result can be judged before finishing
+                for (int i = 0; i < layout.getChildCount(); i++) {
+                    View v = layout.getChildAt(i);
+                    if (v.getTag() == it) {
+                        CellLayout.LP lp = (CellLayout.LP) v.getLayoutParams();
+                        lp.x = x;
+                        lp.y = y;
+                        lp.spanX = sx;
+                        lp.spanY = sy;
+                        v.setLayoutParams(lp);
+                        if (v instanceof AppWidgetHostView) {
+                            float wdp = layout.cellW() * sx / density;
+                            float hdp = layout.cellH() * sy / density;
+                            ((AppWidgetHostView) v).updateAppWidgetSize(null, Math.round(wdp), Math.round(hdp),
+                                    Math.round(wdp), Math.round(hdp));
+                        }
+                    }
+                }
+            }
         });
         root.addView(resizer, new FrameLayout.LayoutParams(-1, -1));
-        Toast.makeText(this, "Drag the dots to resize. Tap outside to finish.", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Drag the dots to resize. Tap outside the frame to save.", Toast.LENGTH_SHORT).show();
     }
 
     private void finishResize(int x, int y, int sx, int sy) {
@@ -1134,6 +1300,7 @@ public class HomeActivity extends Activity {
             return;
         }
         drawerOpen = false;
+        drawer.closeFolder(false);
         android.view.inputmethod.InputMethodManager imm =
                 (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
         if (imm != null) {
@@ -1219,6 +1386,37 @@ public class HomeActivity extends Activity {
         super.onActivityResult(req, result, data);
         if (req == REQ_RECONFIGURE) {
             rebuild();
+            return;
+        }
+        if (req == REQ_FIRST_IMPORT || req == REQ_FIRST_NOVA) {
+            if (result == RESULT_OK && data != null && data.getData() != null) {
+                String msg = null;
+                try {
+                    if (req == REQ_FIRST_IMPORT) {
+                        try (java.io.InputStream in = getContentResolver().openInputStream(data.getData())) {
+                            Backup.restore(this, in);
+                        }
+                    } else {
+                        msg = NovaImport.run(this, data.getData());
+                        LPrefs.get(this).edit().putBoolean(LPrefs.K_FIRST_ASKED, true).commit();
+                    }
+                    if (firstRun != null) {
+                        firstRun.dismiss();
+                        firstRun = null;
+                    }
+                    reloadApps();
+                    items = Store.load(this);
+                    purgeMissing();
+                    rebuild();
+                    if (msg != null) {
+                        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                                .setTitle("Nova import").setMessage(msg).setPositiveButton("OK", null).show();
+                    }
+                } catch (Exception e) {
+                    Toast.makeText(this, "That did not work: " + (e.getMessage() == null
+                            ? e.getClass().getSimpleName() : e.getMessage()), Toast.LENGTH_LONG).show();
+                }
+            }
             return;
         }
         if (req == REQ_BIND || req == REQ_CONFIGURE) {
@@ -1498,7 +1696,7 @@ public class HomeActivity extends Activity {
         for (int i = 0; i < ws.getPageCount(); i++) {
             ((CellLayout) ws.pageView(i)).clearHighlight();
         }
-        dockCells.clearHighlight();
+        clearDockHighlights();
 
         // holding the icon at a side edge turns the page
         int w = getResources().getDisplayMetrics().widthPixels;
@@ -1509,6 +1707,15 @@ public class HomeActivity extends Activity {
             drag.hoverSince = now;
         } else if (dir != 0 && now - drag.hoverSince > 650) {
             drag.hoverSince = now;
+            if (drag.item.isApp() && over(dockPanel, rawX, rawY)) {
+                int dc = dockWs.nearestPage();
+                if (dir < 0 && dc > 0) {
+                    dockWs.snapTo(dc - 1);
+                } else if (dir > 0 && dc < dockWs.getPageCount() - 1) {
+                    dockWs.snapTo(dc + 1);
+                }
+                return;
+            }
             int cur = ws.nearestPage();
             if (dir < 0 && cur > 0) {
                 ws.snapTo(cur - 1);
@@ -1525,7 +1732,7 @@ public class HomeActivity extends Activity {
         }
         int[] spot = targetSpot();
         if (spot != null) {
-            CellLayout layout = spot[0] == Item.DOCK ? dockCells : (CellLayout) ws.pageView(spot[1]);
+            CellLayout layout = spot[0] == Item.DOCK ? dockLayout(spot[1]) : (CellLayout) ws.pageView(spot[1]);
             layout.setHighlight(spot[2], spot[3], drag.item.spanX, drag.item.spanY);
         }
     }
@@ -1537,7 +1744,8 @@ public class HomeActivity extends Activity {
         CellLayout layout;
         int page = ws.nearestPage();
         if (dock) {
-            layout = dockCells;
+            page = dockWs.nearestPage();
+            layout = dockLayout(page);
         } else {
             if (page < 0 || page >= ws.getPageCount()) {
                 return null;
@@ -1571,7 +1779,7 @@ public class HomeActivity extends Activity {
             }
         }
         if (dock) {
-            return new int[]{Item.DOCK, 0, cx, 0};   // the slot under the finger; occupants swap
+            return new int[]{Item.DOCK, page, cx, 0};   // the slot under the finger; occupants swap
         }
         int[] f = Store.nearestFree(items, container, page, cx, cy, sx, sy, layout.cols, layout.rows, it);
         if (f == null) {
@@ -1594,7 +1802,7 @@ public class HomeActivity extends Activity {
         for (int i = 0; i < ws.getPageCount(); i++) {
             ((CellLayout) ws.pageView(i)).clearHighlight();
         }
-        dockCells.clearHighlight();
+        clearDockHighlights();
     }
 
     private void cancelDrag() {
@@ -1674,7 +1882,7 @@ public class HomeActivity extends Activity {
         if (spot[0] == Item.DOCK) {
             Item occupant = null;
             for (Item o : items) {
-                if (o != it && o.container == Item.DOCK && o.x == spot[2]) {
+                if (o != it && o.container == Item.DOCK && o.page == spot[1] && o.x == spot[2]) {
                     occupant = o;
                     break;
                 }
@@ -1682,8 +1890,9 @@ public class HomeActivity extends Activity {
             if (occupant != null) {
                 if (!d.isNew && it.container == Item.DOCK) {
                     occupant.x = it.x;              // swap places
+                    occupant.page = it.page;
                 } else {
-                    int[] f = Store.nearestFree(items, Item.DOCK, 0, spot[2], 0, 1, 1, look.dock, 1, it);
+                    int[] f = Store.nearestFree(items, Item.DOCK, spot[1], spot[2], 0, 1, 1, look.dock, 1, it);
                     if (f == null) {
                         Toast.makeText(this, "The dock is full.", Toast.LENGTH_SHORT).show();
                         rebuild();
@@ -1694,7 +1903,7 @@ public class HomeActivity extends Activity {
             }
         }
         it.container = spot[0];
-        it.page = spot[0] == Item.DOCK ? 0 : spot[1];
+        it.page = spot[1];
         it.x = spot[2];
         it.y = spot[3];
         if (d.isNew) {
