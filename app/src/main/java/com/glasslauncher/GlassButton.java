@@ -56,6 +56,23 @@ final class GlassButton extends Drawable {
         return new GlassButton(style(c) == STYLE_PILL ? -1f : 14f * d, d);
     }
 
+    /** A ready-made glass button with centred white text. */
+    static android.widget.TextView text(Context c, String label, View.OnClickListener l) {
+        android.widget.TextView t = new android.widget.TextView(c);
+        t.setText(label);
+        t.setTextColor(0xFFFFFFFF);
+        t.setTextSize(15);
+        t.setTypeface(null, android.graphics.Typeface.BOLD);
+        t.setGravity(android.view.Gravity.CENTER);
+        float d = c.getResources().getDisplayMetrics().density;
+        t.setPadding(Math.round(16 * d), 0, Math.round(16 * d), 0);
+        t.setMinHeight(Math.round(46 * d));
+        apply(t);
+        t.setElevation(4 * d);
+        t.setOnClickListener(l);
+        return t;
+    }
+
     /** Gives a view the glass background, the matching outline for its shadow, and a press response. */
     static void apply(View v) {
         Context c = v.getContext();

@@ -83,7 +83,59 @@ final class Backup {
         root.put("version", 1);
         root.put("created", new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date()));
         root.put("prefs", prefs);
+        root.put("icons", iconPictures(c));
         return root.toString(1).getBytes("UTF-8");
+    }
+
+    /** Pictures chosen as app icons (small PNG files), so a restore brings them back as well. */
+    private static JSONObject iconPictures(Context c) throws Exception {
+        JSONObject out = new JSONObject();
+        java.io.File[] files = new java.io.File(c.getFilesDir(), "icons").listFiles();
+        if (files != null) {
+            for (java.io.File f : files) {
+                if (f.isFile() && f.length() < 2L * 1024 * 1024) {
+                    java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+                    try (java.io.FileInputStream in = new java.io.FileInputStream(f)) {
+                        byte[] chunk = new byte[16 * 1024];
+                        int n;
+                        while ((n = in.read(chunk)) > 0) {
+                            b.write(chunk, 0, n);
+                        }
+                    }
+                    out.put(f.getName(), android.util.Base64.encodeToString(b.toByteArray(), android.util.Base64.NO_WRAP));
+                }
+            }
+        }
+        return out;
+    }
+
+    private static void restorePictures(Context c, JSONObject icons) {
+        java.io.File dir = new java.io.File(c.getFilesDir(), "icons");
+        java.io.File[] old = dir.listFiles();
+        if (old != null) {
+            for (java.io.File f : old) {
+                f.delete();
+            }
+        }
+        if (icons == null || icons.length() == 0) {
+            return;
+        }
+        dir.mkdirs();
+        JSONArray names = icons.names();
+        for (int i = 0; names != null && i < names.length(); i++) {
+            try {
+                String name = names.getString(i);
+                if (name.contains("/") || name.contains("\\") || name.startsWith(".")) {
+                    continue;
+                }
+                byte[] data = android.util.Base64.decode(icons.getString(name), android.util.Base64.DEFAULT);
+                try (java.io.FileOutputStream out = new java.io.FileOutputStream(new java.io.File(dir, name))) {
+                    out.write(data);
+                }
+            } catch (Exception ignored) {
+                // one bad picture does not stop the restore
+            }
+        }
     }
 
     /** The layout with each widget turned into a marker: a widget's id means nothing on another phone. */
@@ -196,6 +248,7 @@ final class Backup {
         }
         ed.putBoolean(LPrefs.K_SEEDED, true).putBoolean(LPrefs.K_FIRST_ASKED, true);
         ed.commit();
+        restorePictures(c, root.optJSONObject("icons"));
         refresh(c);
     }
 

@@ -342,6 +342,10 @@ public class SettingsActivity extends Activity {
         slider("Columns: %d", LPrefs.K_COLS, 3, 10, 5);
         slider("Default page: %d", LPrefs.K_DEFAULT_PAGE, 1, 10, 1);
         note("The page the Home button returns to, and the \"Default page\" gesture action.");
+        heading("Edit tray");
+        colourRow("Tray tint", LPrefs.K_TRAY_TINT, 0xFF0A0C11);
+        slider("Tray opacity: %d%%", LPrefs.K_TRAY_ALPHA, 0, 100, 94);
+        note("The panel that slides up when you hold the home screen. A lower opacity shows more of the wallpaper behind it.");
         heading("Names under icons");
         check("Show the name under each icon", LPrefs.K_LABELS, true);
         slider("Name size: %d sp", LPrefs.K_LABEL_SP, 8, 16, 11);
@@ -400,6 +404,7 @@ public class SettingsActivity extends Activity {
         spinner(LPrefs.TAB_STYLES, LPrefs.K_TAB_STYLE, 0);
         slider("Tab text size: %d sp", LPrefs.K_TAB_SP, 10, 20, 14);
         heading("Background");
+        colourRow("Drawer tint", LPrefs.K_DRAWER_TINT, prefs.getInt(LPrefs.K_TINT, 0xFF8E939C));
         slider("Glass opacity: %d%%", LPrefs.K_DRAWER_ALPHA, 0, 100, 12);
         check("Blur the wallpaper behind the drawer (Android 12 and later)", LPrefs.K_BLUR, true);
     }
@@ -909,7 +914,11 @@ public class SettingsActivity extends Activity {
     private void colourRow(String title, String key, int def) {
         final Button b = new Button(this);
         b.setAllCaps(false);
+        b.setTextColor(0xFFFFFFFF);
+        b.setStateListAnimator(null);
+        GlassButton.apply(b);
         b.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        b.setPadding(dp(16), 0, dp(16), 0);
         final Runnable paintIt = () -> {
             int col = prefs.getInt(key, def) | 0xFF000000;
             GradientDrawable sw = new GradientDrawable();
@@ -927,6 +936,9 @@ public class SettingsActivity extends Activity {
             paintIt.run();
             changed();
         }));
-        page.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56));
+        lp.topMargin = dp(10);
+        lp.bottomMargin = dp(4);
+        page.addView(b, lp);
     }
 }

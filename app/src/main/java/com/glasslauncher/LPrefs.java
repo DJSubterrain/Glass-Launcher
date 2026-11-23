@@ -59,6 +59,10 @@ final class LPrefs {
     static final String K_DOCK_OFFSET = "dock_offset_dp";
     static final String K_BUTTON_STYLE = "button_style";
     static final String K_HIDDEN_ON = "hidden_apps_enabled";
+    static final String K_TRAY_TINT = "tray_tint";
+    static final String K_TRAY_ALPHA = "tray_alpha";
+    static final String K_DRAWER_TINT = "drawer_tint";
+    static final String K_RECENT_WIDGETS = "recent_widgets";
 
     static final String[] DOCK_STYLES = {"No background", "Glass bar", "Glass sheet rising from the bottom"};
     static final String[] TAB_STYLES = {"Text only", "Tabs (glass chips)", "Folded (tabs to the right tucked behind)"};
@@ -94,6 +98,9 @@ final class LPrefs {
         int tint;
         int dockAlpha;
         int drawerAlpha;
+        int drawerTint;
+        int trayTint;
+        int trayAlpha;
         boolean blur;
         int dockStyle;
         boolean dockShow;
@@ -129,6 +136,9 @@ final class LPrefs {
             l.tint = p.getInt(K_TINT, 0xFF8E939C) | 0xFF000000;
             l.dockAlpha = clamp(p.getInt(K_DOCK_ALPHA, 40), 0, 100);
             l.drawerAlpha = clamp(p.getInt(K_DRAWER_ALPHA, 12), 0, 100);
+            l.drawerTint = p.contains(K_DRAWER_TINT) ? p.getInt(K_DRAWER_TINT, 0) | 0xFF000000 : l.tint;
+            l.trayTint = p.getInt(K_TRAY_TINT, 0xFF0A0C11) | 0xFF000000;
+            l.trayAlpha = clamp(p.getInt(K_TRAY_ALPHA, 94), 0, 100);
             l.blur = p.getBoolean(K_BLUR, true);
             l.dockStyle = clamp(p.getInt(K_DOCK_STYLE, 0), 0, 2);
             l.dockShow = p.getBoolean(K_DOCK_SHOW, true);

@@ -143,3 +143,14 @@ Landscape, and restoring widgets beyond tap-to-choose markers.
 - Settings > Search & hidden apps > "Enable hidden apps": when off, the eye icon and the "Hide from drawer" option disappear
   (apps already hidden stay hidden). The "Choose apps to hide" list in settings also asks for the unlock now.
 - A screen lock must be set on the phone, otherwise hidden apps cannot be opened (a message says so).
+
+## 0.11.0
+- Add a widget: now a glass panel with a search box at the top (matches app and widget names). With the box empty, the widgets you
+  added most recently are listed first under "Recently added". Each row shows the widget's icon and its size in cells.
+- Edit tray (the panel that slides up when you hold the home screen): Settings > Home screen > Edit tray has its own tint colour and
+  opacity. The app drawer has its own tint colour too (Settings > App drawer > Background); until you pick one it keeps using the
+  Glass tint from Look & feel.
+- New colour chooser: a colour wheel (angle = hue, distance from the centre = saturation), saturation and brightness sliders,
+  the hex code in a box, and glass Copy / Paste buttons. Paste accepts #RRGGBB, RRGGBB, #RGB and #AARRGGBB.
+- Backups include every setting, including the new ones, the recent widget list, hidden apps, renamed apps and icon choices, and now
+  also pictures chosen as app icons (stored inside the backup file).

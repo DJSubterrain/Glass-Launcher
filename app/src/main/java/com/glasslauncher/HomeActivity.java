@@ -635,7 +635,10 @@ public class HomeActivity extends Activity {
         } else {
             dockPanel.setBackground(new GlassDrawable(look.tint, look.dockAlpha, 30 * density, true, density));
         }
-        drawer.setBackground(new GlassDrawable(look.tint, look.drawerAlpha, 0, false, density));
+        drawer.setBackground(new GlassDrawable(look.drawerTint, look.drawerAlpha, 0, false, density));
+        if (editBar != null) {
+            editBar.setBackground(new GlassDrawable(look.trayTint, look.trayAlpha, 30 * density, true, density));
+        }
         if (minusBtn != null) {
             GlassButton.apply(minusBtn);
             GlassButton.apply(plusBtn);
