@@ -57,7 +57,8 @@ final class BatteryRing extends View {
     private float startDeg;        // where the ring starts: 0 = straight above the camera, positive moves it clockwise
     private float pulseSpeed = 1f; // ripple speed, 1 = normal
     private int rippleStyle;       // 0 water, 1 plain rings
-    private float crackle;         // 0..1, how often small sparks flicker along the ripples
+    private float crackle;         // 0..1, how often a discharge runs along the ripples
+    private float crackleVis = 0.35f; // 0..1, how strong (opaque) it is
     private final Random rnd = new Random();
     private final ArrayList<Spark> sparks = new ArrayList<>();
     private final Path sparkPath = new Path();
@@ -67,16 +68,21 @@ final class BatteryRing extends View {
     private LinearGradient lightShade;
     private long lastFrame;
 
-    /** A short, faint, jagged flicker of energy riding on one of the ripples. */
+    /** A faint electric discharge that runs along one of the ripples: a bright head with a fading tail that crawls round the wave. */
     private static final class Spark {
         int wave;
         float phaseAtBirth;
-        float a0;
-        float span;
-        float[] jit = new float[7];
+        float dir;          // +1 or -1 round the wave
+        float a0;           // where it starts, degrees
+        float speed;        // degrees per millisecond
+        float len;          // length of the tail, degrees
+        float[] jit = new float[48];
+        long jitTime;
         long born;
         long life;
-        float flicker;
+        float branchAt;     // 0..1 along the tail, or -1 for none
+        float branchAng;    // degrees off the wave
+        float branchLen;    // dp
     }
     private ValueAnimator pulser;
     private SweepGradient shader;
@@ -160,6 +166,7 @@ final class BatteryRing extends View {
         startDeg = LPrefs.clamp(p.getInt(LPrefs.K_RING_START, 0), -180, 180);
         rippleStyle = LPrefs.clamp(p.getInt(LPrefs.K_RING_RIPPLE_STYLE, 0), 0, 1);
         crackle = LPrefs.clamp(p.getInt(LPrefs.K_RING_CRACKLE, 35), 0, 100) / 100f;
+        crackleVis = LPrefs.clamp(p.getInt(LPrefs.K_RING_CRACKLE_VIS, 35), 0, 100) / 100f;
         reach = LPrefs.clamp(p.getInt(LPrefs.K_RING_PULSE_REACH, (int) RIPPLE_DP), 8, 90) * d;
         pulseSpeed = LPrefs.clamp(p.getInt(LPrefs.K_RING_PULSE_SPEED, 100), 25, 300) / 100f;
         if (pulser != null) {
@@ -446,31 +453,37 @@ final class BatteryRing extends View {
         c.drawCircle(cx, cy, rr + w * 0.55f, water);
     }
 
-    /** Now and then a short jagged flicker of energy rides along one of the waves; faint, quick and random. */
+    /** Now and then a thin, faint discharge crawls along one of the waves, following its circle, with a few forks. */
     private void drawSparks(Canvas c, float cx, float cy, int head) {
         long now = SystemClock.uptimeMillis();
         float dt = lastFrame == 0 ? 16f : Math.min(100f, now - lastFrame);
         lastFrame = now;
-        // roughly one spark a second at the default setting
-        if (sparks.size() < 3 && rnd.nextFloat() < (2.8f * crackle) * dt / 1000f) {
+        if (crackleVis <= 0f) {
+            sparks.clear();
+            return;
+        }
+        // about one every second or so at the default setting
+        if (sparks.size() < 3 && rnd.nextFloat() < (2.4f * crackle) * dt / 1000f) {
             Spark s = new Spark();
             s.wave = rnd.nextInt(3);
             s.phaseAtBirth = (t + s.wave / 3f) % 1f;
-            if (s.phaseAtBirth > 0.08f && s.phaseAtBirth < 0.7f) {
+            if (s.phaseAtBirth > 0.05f && s.phaseAtBirth < 0.65f) {
+                s.dir = rnd.nextBoolean() ? 1f : -1f;
                 s.a0 = rnd.nextFloat() * 360f;
-                s.span = 12f + rnd.nextFloat() * 16f;
-                for (int i = 0; i < s.jit.length; i++) {
-                    s.jit[i] = (i % 2 == 0 ? 1f : -1f) * (0.8f + rnd.nextFloat() * 2.2f);
-                }
+                s.speed = 0.16f + rnd.nextFloat() * 0.22f;
+                s.len = 45f + rnd.nextFloat() * 70f;
                 s.born = now;
-                s.life = 150 + rnd.nextInt(130);
-                s.flicker = 0.7f + rnd.nextFloat() * 0.3f;
+                s.life = 380 + rnd.nextInt(380);
+                s.branchAt = rnd.nextFloat() < 0.6f ? 0.25f + rnd.nextFloat() * 0.6f : -1f;
+                s.branchAng = (rnd.nextBoolean() ? 1f : -1f) * (25f + rnd.nextFloat() * 25f);
+                s.branchLen = 3f + rnd.nextFloat() * 5f;
                 sparks.add(s);
             }
         }
         sparkPaint.setStyle(Paint.Style.STROKE);
         sparkPaint.setStrokeJoin(Paint.Join.ROUND);
         sparkPaint.setStrokeCap(Paint.Cap.ROUND);
+        int whiteish = Color.rgb((Color.red(head) + 765) / 4, (Color.green(head) + 765) / 4, (Color.blue(head) + 765) / 4);
         for (int i = sparks.size() - 1; i >= 0; i--) {
             Spark s = sparks.get(i);
             float age = (now - s.born) / (float) s.life;
@@ -479,31 +492,65 @@ final class BatteryRing extends View {
                 sparks.remove(i);
                 continue;
             }
-            float env = (float) Math.sin(Math.PI * age) * s.flicker * (1f - p) * (rnd.nextFloat() < 0.2f ? 0.5f : 1f);
+            // the shape re-rolls every few frames, so the line shimmers like a real discharge
+            if (now - s.jitTime > 45) {
+                s.jitTime = now;
+                for (int j = 0; j < s.jit.length; j++) {
+                    s.jit[j] = (rnd.nextFloat() * 2f - 1f) * 1.7f;
+                }
+            }
+            float env = (float) Math.sin(Math.PI * Math.min(1f, age)) * (1f - p) * crackleVis;
             float rr = radius + thick / 2f + p * reach;
+            float headA = s.a0 + s.dir * s.speed * (now - s.born);
+            int n = Math.min(s.jit.length, Math.max(6, Math.round(s.len / 2.5f)));
+            float step = s.len / (n - 1f);
+            // the glow under the whole length
             sparkPath.reset();
-            int n = s.jit.length;
+            float[] xs = new float[n];
+            float[] ys = new float[n];
             for (int j = 0; j < n; j++) {
-                double a = Math.toRadians(s.a0 + s.span * j / (n - 1f));
-                float r2 = rr + s.jit[j] * d;
-                float x = cx + (float) Math.cos(a) * r2;
-                float y = cy + (float) Math.sin(a) * r2;
+                double a = Math.toRadians(headA - s.dir * step * j);
+                float amp = (j == 0 || j == n - 1) ? 0.3f : 1f;
+                float r2 = rr + s.jit[j] * amp * d * 0.6f;
+                xs[j] = cx + (float) Math.cos(a) * r2;
+                ys[j] = cy + (float) Math.sin(a) * r2;
                 if (j == 0) {
-                    sparkPath.moveTo(x, y);
+                    sparkPath.moveTo(xs[j], ys[j]);
                 } else {
-                    sparkPath.lineTo(x, y);
+                    sparkPath.lineTo(xs[j], ys[j]);
                 }
             }
             sparkPaint.setMaskFilter(tightBlur);
             sparkPaint.setColor(head);
-            sparkPaint.setAlpha(Math.round(120 * env));
-            sparkPaint.setStrokeWidth(2.6f * d);
+            sparkPaint.setAlpha(Math.round(70 * env));
+            sparkPaint.setStrokeWidth(2.4f * d);
             c.drawPath(sparkPath, sparkPaint);
+            // the thin bright line, strongest at the head and fading away behind it
             sparkPaint.setMaskFilter(null);
-            sparkPaint.setColor(0xFFFFFFFF);
-            sparkPaint.setAlpha(Math.round(170 * env));
-            sparkPaint.setStrokeWidth(Math.max(1f, 0.9f * d));
-            c.drawPath(sparkPath, sparkPaint);
+            sparkPaint.setColor(whiteish);
+            sparkPaint.setStrokeWidth(Math.max(0.8f, 0.8f * d));
+            for (int j = 0; j < n - 1; j++) {
+                float f = 1f - j / (n - 1f);
+                sparkPaint.setAlpha(Math.round(255 * env * f * f));
+                c.drawLine(xs[j], ys[j], xs[j + 1], ys[j + 1], sparkPaint);
+            }
+            // a small fork off the tail, now and then
+            if (s.branchAt >= 0f) {
+                int bj = Math.min(n - 2, Math.round(s.branchAt * (n - 1)));
+                double a = Math.toRadians(headA - s.dir * step * bj + s.branchAng * 0.0);
+                float bx = xs[bj];
+                float by = ys[bj];
+                double out = Math.atan2(by - cy, bx - cx) + Math.toRadians(s.branchAng);
+                float f = 1f - bj / (n - 1f);
+                float mx = bx + (float) Math.cos(out) * s.branchLen * d * 0.5f;
+                float my = by + (float) Math.sin(out) * s.branchLen * d * 0.5f;
+                float ex = mx + (float) Math.cos(out + 0.7) * s.branchLen * d * 0.5f;
+                float ey = my + (float) Math.sin(out + 0.7) * s.branchLen * d * 0.5f;
+                sparkPaint.setAlpha(Math.round(200 * env * f));
+                sparkPaint.setStrokeWidth(Math.max(0.7f, 0.65f * d));
+                c.drawLine(bx, by, mx, my, sparkPaint);
+                c.drawLine(mx, my, ex, ey, sparkPaint);
+            }
         }
     }
 }

@@ -380,3 +380,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
   it does not bend what is behind it.
 - "Energy crackle on the ripples" (0-100%, 35 by default, 0 = off): now and then a short, faint, jagged spark flickers along one of the
   waves at a random spot, about one a second at the default. Works with either look.
+
+## 0.20.1
+- Battery ring: the crackle is now an electric discharge. A thin, faint line with a bright head and a fading tail crawls along the ripple
+  lines, following the wave's circle, shimmering as it goes, with a small fork here and there. New "how visible" slider (0-100%, 35 by
+  default) makes it more transparent; "how often" is the old slider.

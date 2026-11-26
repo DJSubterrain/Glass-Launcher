@@ -657,7 +657,10 @@ public class SettingsActivity extends Activity {
         spinner(LPrefs.RIPPLE_STYLES, LPrefs.K_RING_RIPPLE_STYLE, 0);
         note("\u201CWater\u201D draws each ripple with a lit crest and a shaded trough so it looks like a wave spreading over water. "
                 + "It is drawn on top, so it does not bend what is behind it.");
-        slider("Energy crackle on the ripples: %d%% (0 = off)", LPrefs.K_RING_CRACKLE, 0, 100, 35);
+        slider("Electric discharge on the ripples: how often %d%% (0 = off)", LPrefs.K_RING_CRACKLE, 0, 100, 35);
+        slider("Electric discharge: how visible %d%%", LPrefs.K_RING_CRACKLE_VIS, 0, 100, 35);
+        note("A thin, faint discharge crawls along the ripple lines now and then, with a fork here and there. Lower the visibility "
+                + "to make it more transparent.");
         slider("Ripple speed: %d%%", LPrefs.K_RING_PULSE_SPEED, 25, 300, 100);
         slider("How far the ripples reach: %d dp", LPrefs.K_RING_PULSE_REACH, 8, 90, 26);
     }
