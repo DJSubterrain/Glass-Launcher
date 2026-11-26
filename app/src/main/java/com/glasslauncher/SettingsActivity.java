@@ -120,6 +120,10 @@ public class SettingsActivity extends Activity {
                     setTitle("Battery ring");
                     buildRing();
                     break;
+                case "recents":
+                    setTitle("Recent apps (beta)");
+                    buildRecents();
+                    break;
                 case "drawer":
                     setTitle("App drawer");
                     buildDrawer();
@@ -443,10 +447,46 @@ public class SettingsActivity extends Activity {
         }
     }
 
+    private void buildRecents() {
+        check("Use Glass Launcher's recent apps", LPrefs.K_REC_ON, false);
+        note("Beta. Off by default. Turn it off and everything goes back to how it was: the Glass gesture and menu row just say it is off, "
+                + "and your \"Recent apps (Android's own)\" gesture keeps working. If this version misbehaves you can also install the "
+                + "0.23.2 rollback build over it.");
+        heading("How to open it");
+        note("Give it to any gesture under Gestures (choose \"Recent apps (Glass, beta)\"), or hold an empty part of the desktop and tap "
+                + "\"Recent apps\". It cannot be opened from the app drawer.");
+        heading("Look");
+        spinner(LPrefs.REC_VIEWS, LPrefs.K_REC_VIEW, 1);
+        slider("Apps shown: %d", LPrefs.K_REC_MAX, 4, 12, 8);
+        note("Cards show the app's icon and name, not a picture of the app: Android does not let a launcher take those.");
+        heading("Closing an app");
+        spinner(LPrefs.REC_CLOSE, LPrefs.K_REC_CLOSE, 0);
+        note("Swipe up works on whichever card is in front or under your finger. With the red X option, drag the card up onto the circle "
+                + "at the top and let go.");
+        heading("Where the close button goes");
+        spinner(LPrefs.REC_XPOS, LPrefs.K_REC_XPOS, 0);
+        note("Only used when closing with a button on the card.");
+        heading("Permission");
+        boolean ok = RecentApps.hasAccess(this);
+        note(ok ? "Usage access is allowed, so the launcher can tell which apps you have used lately."
+                : "Needed to know which apps you have used lately. On Android 13 and later, if the switch is greyed out, open Glass "
+                + "Launcher's App info, tap the three dots and choose Allow restricted settings.");
+        button(ok ? "Usage access settings" : "Allow usage access", v -> {
+            try {
+                startActivity(new Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS));
+            } catch (RuntimeException e) {
+                Toast.makeText(this, "Could not open that settings page.", Toast.LENGTH_LONG).show();
+            }
+        });
+        note("Closing uses Android's \"kill background process\". It stops an app that is idle in the background; it cannot stop one "
+                + "that is showing a notification or playing music, and it does not clear Android's own recents list.");
+    }
+
     private void buildHome() {
         entry("Dock", "Show or hide it, its background and pages", "dock");
         entry("Favourites tray", "A hold-to-open tray of favourite apps and shortcuts", "favs");
         entry("Battery ring", "A glowing battery gauge round the front camera", "ring");
+        entry("Recent apps (beta)", "The launcher's own recent apps, with a grid, carousel or tube", "recents");
         heading("Grid and pages");
         slider("Icon size: %d%%", LPrefs.K_ICON, 40, 200, 100);
         slider("Rows: %d", LPrefs.K_ROWS, 3, 14, 6);

@@ -1,0 +1,159 @@
+package com.glasslauncher;
+
+import android.app.ActivityManager;
+import android.app.AppOpsManager;
+import android.app.usage.UsageEvents;
+import android.app.usage.UsageStatsManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.os.Process;
+
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The apps used lately, newest first. Android keeps the real recents list to itself, so this is built from the usage log
+ * (which needs the "usage access" switch in Settings) and is closed with killBackgroundProcesses, which any app may call.
+ */
+final class RecentApps {
+    private RecentApps() { }
+
+    static final class Entry {
+        final String pkg;
+        final ComponentName cn;
+        final String label;
+        final long last;
+
+        Entry(String pkg, ComponentName cn, String label, long last) {
+            this.pkg = pkg;
+            this.cn = cn;
+            this.label = label;
+            this.last = last;
+        }
+    }
+
+    static boolean hasAccess(Context c) {
+        try {
+            AppOpsManager ops = (AppOpsManager) c.getSystemService(Context.APP_OPS_SERVICE);
+            int mode = ops.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), c.getPackageName());
+            return mode == AppOpsManager.MODE_ALLOWED;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** What the list was last closed at, per package: an app is shown again only once it has been used after that. */
+    private static Map<String, Long> closedAt(Context c) {
+        Map<String, Long> out = new HashMap<>();
+        try {
+            JSONObject o = new JSONObject(LPrefs.get(c).getString(LPrefs.K_REC_CLOSED, "{}"));
+            java.util.Iterator<String> it = o.keys();
+            while (it.hasNext()) {
+                String k = it.next();
+                out.put(k, o.optLong(k, 0L));
+            }
+        } catch (Exception ignored) {
+            // an unreadable record just means nothing is hidden
+        }
+        return out;
+    }
+
+    private static void saveClosed(Context c, Map<String, Long> m) {
+        try {
+            JSONObject o = new JSONObject();
+            long keep = System.currentTimeMillis() - 2L * 24 * 3600 * 1000;
+            for (Map.Entry<String, Long> e : m.entrySet()) {
+                if (e.getValue() > keep) {
+                    o.put(e.getKey(), e.getValue());
+                }
+            }
+            LPrefs.get(c).edit().putString(LPrefs.K_REC_CLOSED, o.toString()).apply();
+        } catch (Exception ignored) {
+            // forgetting one closed app is harmless
+        }
+    }
+
+    /** The recent apps, newest first, at most {@code max}. Empty if there is no usage access or nothing recent. */
+    static List<Entry> load(Context c, int max) {
+        List<Entry> out = new ArrayList<>();
+        if (!hasAccess(c)) {
+            return out;
+        }
+        try {
+            UsageStatsManager usm = (UsageStatsManager) c.getSystemService(Context.USAGE_STATS_SERVICE);
+            long now = System.currentTimeMillis();
+            UsageEvents ev = usm.queryEvents(now - 24L * 3600 * 1000, now);
+            Map<String, Long> last = new HashMap<>();
+            UsageEvents.Event e = new UsageEvents.Event();
+            while (ev != null && ev.hasNextEvent()) {
+                ev.getNextEvent(e);
+                if (e.getEventType() == UsageEvents.Event.ACTIVITY_RESUMED) {
+                    Long old = last.get(e.getPackageName());
+                    if (old == null || e.getTimeStamp() > old) {
+                        last.put(e.getPackageName(), e.getTimeStamp());
+                    }
+                }
+            }
+            Map<String, Long> closed = closedAt(c);
+            PackageManager pm = c.getPackageManager();
+            List<Map.Entry<String, Long>> order = new ArrayList<>(last.entrySet());
+            Collections.sort(order, (a, b) -> Long.compare(b.getValue(), a.getValue()));
+            for (Map.Entry<String, Long> en : order) {
+                String pkg = en.getKey();
+                if (out.size() >= max) {
+                    break;
+                }
+                if (pkg.equals(c.getPackageName()) || pkg.equals("com.android.systemui")) {
+                    continue;
+                }
+                Long closedTime = closed.get(pkg);
+                if (closedTime != null && en.getValue() <= closedTime) {
+                    continue;
+                }
+                Intent probe = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(pkg);
+                List<ResolveInfo> ri = pm.queryIntentActivities(probe, 0);
+                if (ri == null || ri.isEmpty()) {
+                    continue;                       // not something with an icon in a launcher (a service, a keyboard...)
+                }
+                ComponentName cn = new ComponentName(pkg, ri.get(0).activityInfo.name);
+                out.add(new Entry(pkg, cn, String.valueOf(ri.get(0).loadLabel(pm)), en.getValue()));
+            }
+        } catch (RuntimeException ex) {
+            DebugLog.add(c, "RecentApps.load", ex);
+        }
+        return out;
+    }
+
+    /** Stops the app's background processes and hides it from the list until it is used again. */
+    static void close(Context c, String pkg) {
+        try {
+            ActivityManager am = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+            am.killBackgroundProcesses(pkg);
+        } catch (RuntimeException ex) {
+            DebugLog.add(c, "RecentApps.close " + pkg, ex);
+        }
+        Map<String, Long> m = closedAt(c);
+        m.put(pkg, System.currentTimeMillis());
+        saveClosed(c, m);
+    }
+
+    static String ago(long then) {
+        long mins = Math.max(0, (System.currentTimeMillis() - then) / 60000L);
+        if (mins < 1) {
+            return "Just now";
+        }
+        if (mins < 60) {
+            return mins + " min ago";
+        }
+        long hrs = mins / 60;
+        return hrs + (hrs == 1 ? " hr ago" : " hrs ago");
+    }
+}

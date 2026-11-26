@@ -422,3 +422,16 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.23.2
 - Tilt page effect: the page you are leaving now fades out completely by the halfway point of the swipe, and only then does the next page
   fade in, so the two are never on screen together.
+
+## 0.24.0 (beta)
+- New, optional **Recent apps** screen of the launcher's own, off by default (Settings > Home screen > Recent apps (beta)). Open it with
+  the new "Recent apps (Glass, beta)" gesture action or the "Recent apps" row in the menu that opens when you hold the desktop. It
+  cannot be opened from the app drawer. The desktop shrinks and fades away while the recent apps grow and fade in.
+- Three views: a grid, a 3D carousel and a tube. Cards show the app's icon and name (Android does not let a launcher take pictures of
+  other apps).
+- Close an app with a button on its card (top right, middle of the right edge or bottom), by swiping its card up until it fades out,
+  or by swiping it up onto a red X at the top. "Close all" clears the lot. Closing uses Android's kill-background-process, so apps
+  that are playing music or showing a notification can carry on.
+- Needs "usage access" (the settings page has a button) to know which apps were used lately.
+- Rolling back: turn the switch off, or install the 0.23.2 rollback build over this one (Android will not install a lower version
+  number over a higher one, so the rollback is the same code with a higher number).
