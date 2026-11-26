@@ -121,33 +121,53 @@ final class FavPicker {
             }
 
             @Override
+            public int getViewTypeCount() {
+                return 2;
+            }
+
+            @Override
+            public int getItemViewType(int i) {
+                return rows.get(i).key == null ? 0 : 1;
+            }
+
+            @Override
             public View getView(int i, View convert, ViewGroup parent) {
                 Row r = rows.get(i);
                 if (r.key == null) {
-                    TextView h = new TextView(c);
+                    TextView h = convert instanceof TextView ? (TextView) convert : new TextView(c);
                     h.setText(r.label);
                     h.setTextSize(13);
                     h.setTextColor(0x99FFFFFF);
                     h.setPadding(Math.round(6 * d), Math.round(16 * d), 0, Math.round(6 * d));
                     return h;
                 }
+                // the rows are reused as the list scrolls; only the icon and the name change
                 int px = Math.round(44 * d);
-                LinearLayout row = new LinearLayout(c);
-                row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setPadding(Math.round(10 * d), Math.round(7 * d), Math.round(10 * d), Math.round(7 * d));
-                GradientDrawable mask = new GradientDrawable();
-                mask.setColor(0xFFFFFFFF);
-                mask.setCornerRadius(18 * d);
-                row.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33FFFFFF), null, mask));
-                ImageView icon = new ImageView(c);
+                LinearLayout row;
+                ImageView icon;
+                TextView t;
+                if (convert instanceof LinearLayout) {
+                    row = (LinearLayout) convert;
+                    icon = (ImageView) row.getChildAt(0);
+                    t = (TextView) row.getChildAt(1);
+                } else {
+                    row = new LinearLayout(c);
+                    row.setGravity(Gravity.CENTER_VERTICAL);
+                    row.setPadding(Math.round(10 * d), Math.round(7 * d), Math.round(10 * d), Math.round(7 * d));
+                    GradientDrawable mask = new GradientDrawable();
+                    mask.setColor(0xFFFFFFFF);
+                    mask.setCornerRadius(18 * d);
+                    row.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33FFFFFF), null, mask));
+                    icon = new ImageView(c);
+                    row.addView(icon, new LinearLayout.LayoutParams(px, px));
+                    t = new TextView(c);
+                    t.setTextColor(0xFFFFFFFF);
+                    t.setTextSize(17);
+                    t.setPadding(Math.round(16 * d), 0, 0, 0);
+                    row.addView(t);
+                }
                 icon.setImageBitmap(Favourites.icon(c, r.key, px, lk));
-                row.addView(icon, new LinearLayout.LayoutParams(px, px));
-                TextView t = new TextView(c);
                 t.setText(marked(r.label, query[0], c));
-                t.setTextColor(0xFFFFFFFF);
-                t.setTextSize(17);
-                t.setPadding(Math.round(16 * d), 0, 0, 0);
-                row.addView(t);
                 return row;
             }
         };

@@ -21,6 +21,9 @@ final class RingOverlay implements SharedPreferences.OnSharedPreferenceChangeLis
     private final Handler handler = new Handler(Looper.getMainLooper());
     private BatteryRing ring;
     private final Runnable apply = this::update;
+    private int lastX = Integer.MIN_VALUE;
+    private int lastY;
+    private int lastSize;
 
     RingOverlay(Context accessibilityContext) {
         ctx = accessibilityContext;
@@ -63,6 +66,7 @@ final class RingOverlay implements SharedPreferences.OnSharedPreferenceChangeLis
                 // already gone
             }
             ring = null;
+            lastX = Integer.MIN_VALUE;
         }
     }
 
@@ -110,9 +114,12 @@ final class RingOverlay implements SharedPreferences.OnSharedPreferenceChangeLis
             lp.setTitle("Glass Launcher battery ring");
             if (ring.getParent() == null) {
                 wm.addView(ring, lp);
-            } else {
-                wm.updateViewLayout(ring, lp);
+            } else if (lp.x != lastX || lp.y != lastY || size != lastSize) {
+                wm.updateViewLayout(ring, lp);      // only when it actually moved or changed size
             }
+            lastX = lp.x;
+            lastY = lp.y;
+            lastSize = size;
         } catch (RuntimeException e) {
             remove();
         }

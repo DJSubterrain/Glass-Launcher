@@ -148,7 +148,20 @@ final class Favourites {
         return disc(c, s == null ? "?" : s[2], px);
     }
 
+    private static final android.util.LruCache<String, Bitmap> DISCS = new android.util.LruCache<>(48);
+
+    /** The round glass icon for a shortcut that is not an app; drawn once and kept, as the lists ask for it over and over. */
     static Bitmap disc(Context c, String glyph, int px) {
+        String k = glyph + "|" + px + "|" + Skin.accent(c);
+        Bitmap hit = DISCS.get(k);
+        if (hit == null) {
+            hit = drawDisc(c, glyph, px);
+            DISCS.put(k, hit);
+        }
+        return hit;
+    }
+
+    private static Bitmap drawDisc(Context c, String glyph, int px) {
         Bitmap b = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);
         int accent = Skin.accent(c) | 0xFF000000;

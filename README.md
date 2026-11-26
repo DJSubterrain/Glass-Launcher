@@ -413,3 +413,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
   off the ring and fade, each time from a new random spot). A sixth choice picks one of the five at random each time the phone starts
   charging. Speed, reach and glow settings apply to all of them; the ripple look, electric discharge and lightning belong to the ripples.
   The old "Ripples while charging" switch is now "Animate while charging" and turns all of them off.
+
+## 0.23.1
+- Lighter on the CPU and battery: the favourites picker reuses its rows as you scroll instead of building new ones each time, and the
+  round icons for shortcuts (Wi-Fi, Settings and so on) are drawn once and kept. The battery ring over other apps only asks Android to
+  move or resize its window when it has actually changed.
