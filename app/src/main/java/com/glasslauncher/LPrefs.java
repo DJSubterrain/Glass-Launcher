@@ -120,11 +120,13 @@ final class LPrefs {
     static final String K_RING_RIPPLE_STYLE = "ring_ripple_style";
     static final String K_RING_CRACKLE = "ring_crackle";
     static final String K_RING_CRACKLE_VIS = "ring_crackle_vis";
+    static final String K_RING_ANIM = "ring_anim";
     static final String K_RING_BOLT = "ring_bolt";
     static final String K_RING_BOLT_VIS = "ring_bolt_vis";
     static final String K_DESK_DOTS = "desktop_dots";
     static final String K_FAV_SIZE = "fav_size_pct";
     static final String K_FAV_MINROWS = "fav_min_rows";
+    static final String[] RING_ANIMS = {"Water ripples", "Comets", "Breathing glow", "Energy flow", "Embers", "A different one each time it starts charging"};
     static final String[] RIPPLE_STYLES = {"Water", "Plain rings"};
     static final String[] RING_STYLES = {"Red to green along the ring", "One colour that follows the charge"};
     static final String[] DARK_MODES = {"Off", "On", "Follow the system", "On a schedule"};

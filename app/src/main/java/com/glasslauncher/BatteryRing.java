@@ -69,6 +69,14 @@ final class BatteryRing extends View {
     private LinearGradient lightShade;
     private long lastFrame;
     private long lastInval;
+    private final Paint fx = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final float[] pt = new float[2];
+    private float fromNow;               // where the filled arc starts and how long it is, in ring degrees
+    private float sweepNow;
+    private int anim;                    // the chosen animation: 0 ripples ... 4 embers, 5 = a different one each charge
+    private int activeAnim;              // the one actually showing
+    private boolean wasConfigured;
+    private int cycle;                   // how many times the animation clock has wrapped round
     private Bitmap cache;
     private Canvas cacheCanvas;
     private int cacheW;
@@ -206,6 +214,9 @@ final class BatteryRing extends View {
         rippleStyle = LPrefs.clamp(p.getInt(LPrefs.K_RING_RIPPLE_STYLE, 0), 0, 1);
         crackle = LPrefs.clamp(p.getInt(LPrefs.K_RING_CRACKLE, 35), 0, 100) / 100f;
         configGen++;
+        anim = LPrefs.clamp(p.getInt(LPrefs.K_RING_ANIM, 0), 0, 5);
+        activeAnim = anim < 5 ? anim : (wasConfigured ? activeAnim : rnd.nextInt(5));
+        wasConfigured = true;
         lensPx = lens;
         boltChance = LPrefs.clamp(p.getInt(LPrefs.K_RING_BOLT, 25), 0, 100) / 100f;
         boltVis = LPrefs.clamp(p.getInt(LPrefs.K_RING_BOLT_VIS, 60), 0, 100) / 100f;
@@ -229,6 +240,9 @@ final class BatteryRing extends View {
     void setDemo(int lv, boolean isCharging) {
         demo = true;
         level = Math.max(0, Math.min(100, lv));
+        if (isCharging && !charging && anim == 5) {
+            activeAnim = rnd.nextInt(5);
+        }
         charging = isCharging;
         updatePulser();
         invalidate();
@@ -245,8 +259,12 @@ final class BatteryRing extends View {
         if (lv >= 0 && sc > 0) {
             level = Math.max(0, Math.min(100, Math.round(lv * 100f / sc)));
         }
+        boolean was = charging;
         charging = status == BatteryManager.BATTERY_STATUS_CHARGING
                 || (plug != 0 && status != BatteryManager.BATTERY_STATUS_FULL && level < 100);
+        if (charging && !was && anim == 5) {
+            activeAnim = rnd.nextInt(5);        // a different animation each time it starts charging
+        }
         updatePulser();
         invalidate();
     }
@@ -302,7 +320,11 @@ final class BatteryRing extends View {
                 pulser.setRepeatCount(ValueAnimator.INFINITE);
                 pulser.setInterpolator(new android.view.animation.LinearInterpolator());
                 pulser.addUpdateListener(a -> {
-                    t = (float) a.getAnimatedValue();
+                    float nv = (float) a.getAnimatedValue();
+                    if (nv < t) {
+                        cycle++;
+                    }
+                    t = nv;
                     // about 30 frames a second is plenty for slow ripples and halves the work on a 120 Hz screen
                     long now = SystemClock.uptimeMillis();
                     if (now - lastInval >= 30) {
@@ -408,6 +430,8 @@ final class BatteryRing extends View {
 
     /** The track, the glow and the line of the ring (everything that does not move). */
     private void drawStatic(Canvas c, float cx, float cy) {
+        fromNow = 0f;
+        sweepNow = 0f;
         box.set(cx - radius, cy - radius, cx + radius, cy + radius);
 
         if (showTrack) {
@@ -433,6 +457,8 @@ final class BatteryRing extends View {
                 from = capDeg;
                 sweep = Math.max(0.1f, sweep - 2f * capDeg);
             }
+            fromNow = from;
+            sweepNow = sweep;
             c.save();
             c.scale(-1f, 1f, cx, cy);                 // counter-clockwise
             c.rotate(-90f - startDeg, cx, cy);        // starting at the top (or where the setting says)
@@ -492,8 +518,27 @@ final class BatteryRing extends View {
         c.drawBitmap(cache, 0f, 0f, null);
         float cx = w / 2f;
         float cy = h / 2f;
+        box.set(cx - radius, cy - radius, cx + radius, cy + radius);
 
-        if (charging && pulse) {
+        if (charging && pulse && activeAnim != 0) {
+            int head = colourAt(level / 100f);
+            switch (activeAnim) {
+                case 1:
+                    drawComet(c, cx, cy, head);
+                    break;
+                case 2:
+                    drawBreath(c, cx, cy, head);
+                    break;
+                case 3:
+                    drawFlow(c, cx, cy, head);
+                    break;
+                default:
+                    drawEmbers(c, cx, cy, head);
+                    break;
+            }
+            sparks.clear();
+            bolts.clear();
+        } else if (charging && pulse) {
             int head = colourAt(level / 100f);
             if (rippleStyle == 0 && lightShade == null) {
                 // light from the top left, shade at the bottom right: scaled onto each wave
@@ -798,5 +843,164 @@ final class BatteryRing extends View {
                 c.drawLine(mx, my, ex, ey, sparkPaint);
             }
         }
+    }
+
+    // ------------------------------------------------------------------ the other charging animations
+
+    /** A point on the ring path: ringDeg runs from the start of the ring, counter-clockwise. */
+    private float[] ringPoint(float cx, float cy, float r, float ringDeg) {
+        double a = Math.toRadians(270f - ringDeg + startDeg);
+        pt[0] = cx + (float) Math.cos(a) * r;
+        pt[1] = cy + (float) Math.sin(a) * r;
+        return pt;
+    }
+
+    /** Draws an arc along the ring, with angles measured like the ring itself (from its start, counter-clockwise). */
+    private void ringArc(Canvas c, float cx, float cy, Paint p, float fromDeg, float sweepDeg) {
+        c.save();
+        c.scale(-1f, 1f, cx, cy);
+        c.rotate(-90f - startDeg, cx, cy);
+        c.drawArc(box, fromDeg, sweepDeg, false, p);
+        c.restore();
+    }
+
+    private static int mix(int a, int b, float k) {
+        k = Math.max(0f, Math.min(1f, k));
+        return Color.rgb(Math.round(Color.red(a) + (Color.red(b) - Color.red(a)) * k),
+                Math.round(Color.green(a) + (Color.green(b) - Color.green(a)) * k),
+                Math.round(Color.blue(a) + (Color.blue(b) - Color.blue(a)) * k));
+    }
+
+    private static float rand01(int a, int b) {
+        int h = a * 0x9E3779B1 ^ (b * 0x85EBCA6B + 0x27D4EB2F);
+        h ^= h >>> 15;
+        h *= 0x2C1B3C6D;
+        h ^= h >>> 12;
+        h *= 0x297A2D39;
+        h ^= h >>> 15;
+        return (h & 0xFFFFFF) / 16777216f;
+    }
+
+    /** Two comets chase each other round the ring, each with a long fading tail. */
+    private void drawComet(Canvas c, float cx, float cy, int head) {
+        fx.setStyle(Paint.Style.STROKE);
+        fx.setStrokeCap(Paint.Cap.ROUND);
+        fx.setShader(null);
+        fx.setMaskFilter(null);
+        final int segs = 14;
+        final float tail = 120f;
+        for (int m = 0; m < 2; m++) {
+            float hd = (t * 360f + m * 180f) % 360f;
+            for (int i = segs - 1; i >= 0; i--) {
+                float f = i / (float) segs;
+                float a0 = hd - (i + 1) * tail / segs;
+                float k = (1f - f) * (1f - f);
+                fx.setColor(mix(head, 0xFFFFFFFF, 0.75f * (1f - f)));
+                fx.setAlpha(Math.round(235 * k));
+                fx.setStrokeWidth(thick * (0.55f + 0.85f * (1f - f)));
+                ringArc(c, cx, cy, fx, a0, tail / segs + 0.8f);
+            }
+            float[] h = ringPoint(cx, cy, radius, hd);
+            fx.setStyle(Paint.Style.FILL);
+            fx.setMaskFilter(tightBlur);
+            fx.setColor(head);
+            fx.setAlpha(Math.round(170 * (0.5f + 0.5f * glowAmt)));
+            c.drawCircle(h[0], h[1], thick * 1.9f, fx);
+            fx.setMaskFilter(null);
+            fx.setColor(0xFFFFFFFF);
+            fx.setAlpha(240);
+            c.drawCircle(h[0], h[1], thick * 0.62f, fx);
+            fx.setStyle(Paint.Style.STROKE);
+        }
+    }
+
+    /** The whole ring swells and fades like a slow breath, with a halo that grows round it. */
+    private void drawBreath(Canvas c, float cx, float cy, int head) {
+        float s = 0.5f - 0.5f * (float) Math.cos(2 * Math.PI * t);
+        fx.setStyle(Paint.Style.STROKE);
+        fx.setStrokeCap(Paint.Cap.ROUND);
+        fx.setShader(null);
+        fx.setMaskFilter(wideBlur);
+        fx.setColor(head);
+        fx.setAlpha(Math.round((30 + 120 * s) * (0.5f + 0.5f * glowAmt)));
+        fx.setStrokeWidth(thick * (2.2f + 3.2f * s));
+        c.drawCircle(cx, cy, radius + thick * 0.4f, fx);
+        fx.setMaskFilter(null);
+        if (sweepNow > 0f) {
+            fx.setColor(0xFFFFFFFF);
+            fx.setAlpha(Math.round(110 * s));
+            fx.setStrokeWidth(thick * 0.8f);
+            ringArc(c, cx, cy, fx, fromNow, sweepNow);
+        }
+    }
+
+    /** Energy flowing along the filled part of the ring into its tip, where it pulses. */
+    private void drawFlow(Canvas c, float cx, float cy, int head) {
+        if (sweepNow <= 0f) {
+            return;
+        }
+        fx.setStyle(Paint.Style.STROKE);
+        fx.setStrokeCap(Paint.Cap.ROUND);
+        fx.setShader(null);
+        fx.setMaskFilter(null);
+        float half = Math.min(sweepNow * 0.5f, 38f);
+        for (int b = 0; b < 2; b++) {
+            float u = (t * 1f + b * 0.5f) % 1f;
+            float centre = fromNow + u * sweepNow;
+            final int segs = 9;
+            for (int i = 0; i < segs; i++) {
+                float a0 = centre - half + (2f * half) * i / segs;
+                float a1 = a0 + (2f * half) / segs;
+                float lo = Math.max(a0, fromNow);
+                float hi = Math.min(a1, fromNow + sweepNow);
+                if (hi <= lo) {
+                    continue;
+                }
+                float k = 1f - Math.abs((i + 0.5f) / segs * 2f - 1f);
+                fx.setColor(mix(head, 0xFFFFFFFF, 0.8f));
+                fx.setAlpha(Math.round(250 * k * k));
+                fx.setStrokeWidth(thick * 1.0f);
+                ringArc(c, cx, cy, fx, lo, hi - lo + 0.4f);
+            }
+        }
+        // the tip of the charge pulses
+        float pulseK = 0.5f + 0.5f * (float) Math.sin(2 * Math.PI * t * 2f);
+        float[] tip = ringPoint(cx, cy, radius, fromNow + sweepNow);
+        fx.setStyle(Paint.Style.FILL);
+        fx.setMaskFilter(tightBlur);
+        fx.setColor(head);
+        fx.setAlpha(Math.round(190 * pulseK));
+        c.drawCircle(tip[0], tip[1], thick * (1.3f + 1.0f * pulseK), fx);
+        fx.setMaskFilter(null);
+        fx.setColor(0xFFFFFFFF);
+        fx.setAlpha(Math.round(120 + 110 * pulseK));
+        c.drawCircle(tip[0], tip[1], thick * (0.45f + 0.2f * pulseK), fx);
+        fx.setStyle(Paint.Style.STROKE);
+    }
+
+    /** Glowing specks drift off the ring and fade, each one rising from a new random spot every time. */
+    private void drawEmbers(Canvas c, float cx, float cy, int head) {
+        fx.setStyle(Paint.Style.FILL);
+        fx.setShader(null);
+        fx.setMaskFilter(null);
+        final int n = 11;
+        for (int i = 0; i < n; i++) {
+            float q = (t + i / (float) n) % 1f;
+            // the spot it leaves from is picked again each time it is reborn
+            int life = cycle + (t + i / (float) n >= 1f ? 1 : 0);
+            float deg = rand01(i * 31 + 7, life) * 360f + (float) Math.sin(q * 5f + i) * 5f;
+            float dist = radius + thick * 0.5f + q * reach * (0.6f + 0.4f * rand01(i + 3, life));
+            double a = Math.toRadians(deg);
+            float x = cx + (float) Math.cos(a) * dist;
+            float y = cy + (float) Math.sin(a) * dist;
+            float fade = (1f - q) * (1f - q);
+            float sz = (1.5f + 1.6f * rand01(i + 11, life)) * d * (1f - 0.55f * q);
+            fx.setColor(mix(head, 0xFFFFFFFF, 0.5f));
+            fx.setAlpha(Math.round(60 * fade));
+            c.drawCircle(x, y, sz * 2.1f, fx);
+            fx.setAlpha(Math.round(230 * fade));
+            c.drawCircle(x, y, sz, fx);
+        }
+        fx.setStyle(Paint.Style.STROKE);
     }
 }

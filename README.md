@@ -405,3 +405,11 @@ Every addition is optional and off (or unchanged) until you turn it on.
   instead of redrawing the blurred glow every frame. The ripples run at about 30 frames a second (half the work on a 120 Hz screen),
   stop the moment the screen turns off, and stand still in battery saver. The lightning and discharge no longer allocate memory on every
   frame. When the phone is not charging there is no animation at all, so the ring costs nothing but the one-off draw.
+
+## 0.23.0
+- Battery ring: four more charging animations besides the water ripples, chosen under "Charging animation" in the Battery ring settings:
+  Comets (two comets with long tails chase each other round the ring), Breathing glow (the ring and a halo swell and fade like a slow
+  breath), Energy flow (bright bands run along the filled part of the ring into its tip, which pulses) and Embers (glowing specks drift
+  off the ring and fade, each time from a new random spot). A sixth choice picks one of the five at random each time the phone starts
+  charging. Speed, reach and glow settings apply to all of them; the ripple look, electric discharge and lightning belong to the ripples.
+  The old "Ripples while charging" switch is now "Animate while charging" and turns all of them off.

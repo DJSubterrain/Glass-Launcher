@@ -653,7 +653,12 @@ public class SettingsActivity extends Activity {
                 + "shows the charge. \u201COne colour\u201D paints the whole glow in the colour of the current charge instead.");
         slider("Glow strength: %d%%", LPrefs.K_RING_GLOW, 0, 100, 60);
         check("Faint track for the empty part of the ring", LPrefs.K_RING_TRACK, true);
-        check("Ripples while charging", LPrefs.K_RING_PULSE, true);
+        check("Animate while charging", LPrefs.K_RING_PULSE, true);
+        spinner(LPrefs.RING_ANIMS, LPrefs.K_RING_ANIM, 0);
+        note("Water ripples spread outward from the ring. Comets chase each other round it. Breathing glow swells and fades. Energy flow "
+                + "runs along the filled part into its tip. Embers drift off and fade. With the last choice, each time the phone starts charging "
+                + "it picks one at random. Turn on \u201CPreview it charging\u201D above to see each one. The speed, reach and glow settings apply "
+                + "to all of them; the ripple look, electric discharge and lightning belong to the water ripples.");
         spinner(LPrefs.RIPPLE_STYLES, LPrefs.K_RING_RIPPLE_STYLE, 0);
         note("\u201CWater\u201D draws each ripple with a lit crest and a shaded trough so it looks like a wave spreading over water. "
                 + "It is drawn on top, so it does not bend what is behind it.");
