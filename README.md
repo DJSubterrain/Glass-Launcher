@@ -465,3 +465,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.26.2 (beta)
 - Reads the task list in the layout Android 17 uses (the app's own name comes from the task's main screen, tasks with nothing open are
   skipped), and "Check what my phone reports" now lists the apps it found and, if there are none, shows the start of what Android sent back.
+
+## 0.26.3 (beta)
+- Fixed the desktop pages sitting too high, under the status bar: the pages now always start below the status bar's real height, unless you
+  have hidden the status bar yourself with the "Toggle status bar" gesture.

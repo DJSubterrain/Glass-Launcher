@@ -447,7 +447,13 @@ public class HomeActivity extends Activity {
         root.addView(ring, new FrameLayout.LayoutParams(1, 1, Gravity.TOP | Gravity.LEFT));
 
         root.setOnApplyWindowInsetsListener((v, ins) -> {
-            topInset = ins.getSystemWindowInsetTop();
+            int top = ins.getSystemWindowInsetTop();
+            if (Build.VERSION.SDK_INT >= 30 && !barHidden) {
+                // the pages must sit below the status bar even while Android reports no inset for it (a bar that is only
+                // shown for a moment, or one that came back after being hidden): use the bar's real height
+                top = Math.max(top, ins.getInsetsIgnoringVisibility(android.view.WindowInsets.Type.statusBars()).top);
+            }
+            topInset = top;
             bottomInset = ins.getSystemWindowInsetBottom();
             if (Build.VERSION.SDK_INT >= 28) {
                 cutout = ins.getDisplayCutout();
