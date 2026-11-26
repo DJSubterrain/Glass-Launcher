@@ -499,8 +499,10 @@ public class SettingsActivity extends Activity {
         });
         button("Check what my phone reports", v -> new android.app.AlertDialog.Builder(this)
                 .setTitle("Usage log").setMessage(RecentApps.diagnose(this)).setPositiveButton("OK", null).show());
-        note("Android does not tell a launcher which apps are running. The launcher follows the usage log instead, and this shows whether your "
-                + "phone reports when screens are closed. If it does not, the list shows apps used in the last 12 hours.");
+        note("To show exactly what Android's own recents shows, give the launcher one extra permission from a computer with adb: "
+                + "adb shell pm grant com.glasslauncher android.permission.DUMP. It survives restarts. Without it the launcher follows "
+                + "the usage log, which cannot tell closed apps from open ones on some phones, so it shows apps used in the last 12 hours. "
+                + "\"Check what my phone reports\" shows which one you are getting.");
         note("Closing uses Android's \"kill background process\". It stops an app that is idle in the background; it cannot stop one "
                 + "that is showing a notification or playing music, and it does not clear Android's own recents list.");
     }

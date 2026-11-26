@@ -83,6 +83,92 @@ final class RecentApps {
         }
     }
 
+    /** Android's own recent-task list, read with "dumpsys" once the DUMP permission has been granted over adb. Null if it cannot be read. */
+    static String rawDump(Context c) {
+        if (c.checkSelfPermission("android.permission.DUMP") != PackageManager.PERMISSION_GRANTED) {
+            return null;
+        }
+        Process pr = null;
+        try {
+            ProcessBuilder pb = new ProcessBuilder("dumpsys", "activity", "recents");
+            pb.redirectErrorStream(true);
+            pr = pb.start();
+            StringBuilder sb = new StringBuilder();
+            try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(pr.getInputStream()))) {
+                char[] buf = new char[8192];
+                int n;
+                while ((n = r.read(buf)) > 0 && sb.length() < 600000) {
+                    sb.append(buf, 0, n);
+                }
+            }
+            return sb.toString();
+        } catch (Exception e) {
+            return null;
+        } finally {
+            if (pr != null) {
+                pr.destroy();
+            }
+        }
+    }
+
+    private static final java.util.regex.Pattern P_PKG = java.util.regex.Pattern.compile("\\bA=\\d+:([A-Za-z0-9_.]+)");
+    private static final java.util.regex.Pattern P_REAL = java.util.regex.Pattern.compile("realActivity=([A-Za-z0-9_.]+)/");
+    private static final java.util.regex.Pattern P_CMP = java.util.regex.Pattern.compile("cmp=([A-Za-z0-9_.]+)/");
+    private static final java.util.regex.Pattern P_USER = java.util.regex.Pattern.compile("\\bU=(\\d+)");
+    private static final java.util.regex.Pattern P_TYPE = java.util.regex.Pattern.compile("\\btype=(\\w+)");
+    private static final java.util.regex.Pattern P_IDLE = java.util.regex.Pattern.compile("inactive for (\\d+)s");
+
+    /** The tasks in the system's recents, newest first, as {package, time}; null if the list could not be read at all. */
+    private static List<Map.Entry<String, Long>> systemTasks(Context c, Map<String, Long> logTimes) {
+        String out = rawDump(c);
+        if (out == null || !out.contains("Recent #")) {
+            return out != null && out.contains("RECENT TASKS") && !out.contains("Permission Denial")
+                    ? new ArrayList<Map.Entry<String, Long>>() : null;
+        }
+        long now = System.currentTimeMillis();
+        List<Map.Entry<String, Long>> res = new ArrayList<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        String[] blocks = out.split("Recent #");
+        for (int i = 1; i < blocks.length; i++) {
+            String b = blocks[i];
+            int nl = b.indexOf('\n');
+            String head = nl > 0 ? b.substring(0, nl) : b;
+            java.util.regex.Matcher t = P_TYPE.matcher(head);
+            if (t.find() && !"standard".equals(t.group(1))) {
+                continue;                           // the home screen and the system's own recents screen
+            }
+            java.util.regex.Matcher u = P_USER.matcher(head);
+            if (u.find() && !"0".equals(u.group(1))) {
+                continue;                           // another profile
+            }
+            String pkg = null;
+            java.util.regex.Matcher m = P_PKG.matcher(head);
+            if (m.find()) {
+                pkg = m.group(1);
+            } else if ((m = P_REAL.matcher(b)).find()) {
+                pkg = m.group(1);
+            } else if ((m = P_CMP.matcher(b)).find()) {
+                pkg = m.group(1);
+            }
+            if (pkg == null || !seen.add(pkg)) {
+                continue;
+            }
+            long ts;
+            java.util.regex.Matcher idle = P_IDLE.matcher(b);
+            if (idle.find()) {
+                ts = now - Long.parseLong(idle.group(1)) * 1000L;
+            } else {
+                Long l = logTimes.get(pkg);
+                ts = l == null ? 0L : l;
+            }
+            res.add(new java.util.AbstractMap.SimpleEntry<>(pkg, ts));
+        }
+        return res;
+    }
+
+    /** True when the last list came from Android's own recents rather than the usage log. */
+    static volatile boolean fromSystem;
+
     /** True when the last read of the usage log included "activity destroyed" events, so the list could drop apps that were closed. */
     static volatile boolean exact;
 
@@ -141,7 +227,9 @@ final class RecentApps {
                     open.remove(key);
                 }
             }
-            exact = sawDestroyed;
+            List<Map.Entry<String, Long>> sys = systemTasks(c, last);
+            fromSystem = sys != null;
+            exact = sawDestroyed || sys != null;
             java.util.Set<String> alive = new java.util.HashSet<>();
             for (String k : open) {
                 alive.add(k.substring(0, k.indexOf('/')));
@@ -153,6 +241,9 @@ final class RecentApps {
             PackageManager pm = c.getPackageManager();
             List<Map.Entry<String, Long>> order = new ArrayList<>(last.entrySet());
             Collections.sort(order, (a, b) -> Long.compare(b.getValue(), a.getValue()));
+            if (sys != null) {
+                order = sys;                        // Android's own list, already newest first
+            }
             for (Map.Entry<String, Long> en : order) {
                 String pkg = en.getKey();
                 if (out.size() >= max) {
@@ -161,7 +252,7 @@ final class RecentApps {
                 if (pkg.equals(c.getPackageName()) || pkg.equals("com.android.systemui")) {
                     continue;
                 }
-                if (!alive.contains(pkg) || en.getValue() < cutoff) {
+                if (sys == null && (!alive.contains(pkg) || en.getValue() < cutoff)) {
                     continue;
                 }
                 Long closedTime = closed.get(pkg);
@@ -246,7 +337,17 @@ final class RecentApps {
                     destroyed++;
                 }
             }
-            return "Last 24 hours: " + total + " events, " + res + " screens opened, " + stop + " stopped, " + destroyed
+            String sysInfo;
+            if (c.checkSelfPermission("android.permission.DUMP") != PackageManager.PERMISSION_GRANTED) {
+                sysInfo = "DUMP permission: not granted, so Android's own recents list is not used.\n\n";
+            } else {
+                String raw = rawDump(c);
+                List<Map.Entry<String, Long>> st = systemTasks(c, new HashMap<String, Long>());
+                sysInfo = "DUMP permission: granted. Android's recents list: "
+                        + (st == null ? "could not be read" : st.size() + " apps") + ".\n"
+                        + (st == null && raw != null ? raw.substring(0, Math.min(raw.length(), 300)) : "") + "\n\n";
+            }
+            return sysInfo + "Last 24 hours: " + total + " events, " + res + " screens opened, " + stop + " stopped, " + destroyed
                     + " destroyed. " + (destroyed > 0 ? "Closed apps can be told apart from open ones."
                     : "Your phone does not report closed screens to the launcher, so the list shows recently used apps.");
         } catch (RuntimeException ex) {

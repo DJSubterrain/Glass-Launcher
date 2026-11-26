@@ -452,3 +452,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Previews: a picture is now only saved after the usage log confirms that app is in front and has finished opening, so Phone, Camera and
   other apps no longer end up with a picture of the home screen. Pictures saved by 0.25.0 are cleared once, on first opening Recent apps.
 - Preview cards are now shaped to match the saved picture, so the top of the picture is no longer cut off.
+
+## 0.26.0 (beta)
+- Recent apps can now read Android's own recent-task list, so it shows exactly the apps the system's recents shows (and drops the ones you
+  swipe away there). This needs one permission, granted once from a computer: `adb shell pm grant com.glasslauncher android.permission.DUMP`
+  (it survives restarts). Without it the launcher keeps using the usage log as before. "Check what my phone reports" says which one is in use.
