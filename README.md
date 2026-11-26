@@ -350,3 +350,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
   "Most rows".
 - Adding a shortcut: the tray tucks away while the picker (the same size and look as the app drawer search) is open and comes back
   afterwards with the new shortcut in place.
+
+## 0.19.1
+- The page dots on the desktop are gone by default and the favourites handle (the arrow) now sits where they were, just above the dock.
+  Home settings has a "Show page dots on the desktop" switch to bring them back (the handle then moves back above them).

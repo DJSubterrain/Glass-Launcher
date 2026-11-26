@@ -714,7 +714,11 @@ public class HomeActivity extends Activity {
         // the favourites handle sits just above the page dots, in the middle
         android.content.SharedPreferences pr = LPrefs.get(this);
         FrameLayout.LayoutParams hl = (FrameLayout.LayoutParams) favHandle.getLayoutParams();
-        hl.bottomMargin = stackTop + dotsH + Math.round(LPrefs.clamp(pr.getInt(LPrefs.K_FAV_OFF, 0), -20, 60) * density);
+        boolean showDots = pr.getBoolean(LPrefs.K_DESK_DOTS, false);
+        dots.setVisibility(showDots ? View.VISIBLE : View.GONE);
+        // with the page dots hidden, the handle takes the place they had
+        int handleBase = showDots ? stackTop + dotsH : stackTop - Math.round(6 * density);
+        hl.bottomMargin = handleBase + Math.round(LPrefs.clamp(pr.getInt(LPrefs.K_FAV_OFF, 0), -20, 60) * density);
         favHandle.setLayoutParams(hl);
         favHandle.setHoldMs(LPrefs.clamp(pr.getInt(LPrefs.K_FAV_HOLD, 600), 300, 1500));
         favHandle.setVisibility(pr.getBoolean(LPrefs.K_FAV_ON, true) ? View.VISIBLE : View.GONE);

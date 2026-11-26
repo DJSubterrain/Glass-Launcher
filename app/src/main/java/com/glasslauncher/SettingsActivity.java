@@ -447,6 +447,8 @@ public class SettingsActivity extends Activity {
         slider("Columns: %d", LPrefs.K_COLS, 3, 10, 5);
         slider("Default page: %d", LPrefs.K_DEFAULT_PAGE, 1, 10, 1);
         note("The page the Home button returns to, and the \"Default page\" gesture action.");
+        check("Show page dots on the desktop", LPrefs.K_DESK_DOTS, false);
+        note("The dots above the dock that show which page you are on. Off by default; the favourites handle sits where they were.");
         slider("Dim the wallpaper: %d%%", LPrefs.K_DIM, 0, 70, 0);
         note("Darkens the wallpaper behind your icons so names stay easy to read. 0 leaves it as it is.");
         heading("Moving between pages");
@@ -519,7 +521,7 @@ public class SettingsActivity extends Activity {
 
     private void buildFavs() {
         check("Show the handle above the dock", LPrefs.K_FAV_ON, true);
-        note("A small chevron sits just above the page dots, in the middle of the screen. Touch and hold it to open the "
+        note("A small chevron sits just above the dock, in the middle of the screen (above the page dots if you turn them on). Touch and hold it to open the "
                 + "tray, so an ordinary swipe up for the app drawer never opens it by accident. You can also open the tray "
                 + "with a gesture: choose Favourites tray under Gestures.");
         slider("Hold time to open: %d ms", LPrefs.K_FAV_HOLD, 300, 1500, 600);

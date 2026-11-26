@@ -116,6 +116,7 @@ final class LPrefs {
     static final String K_RING_STYLE = "ring_style";
     static final String K_RING_START = "ring_start_deg";
     static final String K_RING_PULSE_SPEED = "ring_pulse_speed";
+    static final String K_DESK_DOTS = "desktop_dots";
     static final String K_FAV_SIZE = "fav_size_pct";
     static final String K_FAV_MINROWS = "fav_min_rows";
     static final String[] RING_STYLES = {"Red to green along the ring", "One colour that follows the charge"};
