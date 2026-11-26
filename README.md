@@ -389,3 +389,10 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.20.2
 - Electric discharge: it has its own glow now (a soft halo in the ring's colour round the thin line), starts at a random spot and runs in a
   random direction, and only happens on the middle ripple. The "how often" slider is now "chance of one" (0 = never).
+
+## 0.21.0
+- Battery ring: lightning spikes. Now and then a thin bolt, white-hot at the camera and pale blue further out with a slight glow, leaps
+  from the camera hole to a random distance in a random direction and fades as it reaches out. The ripples act like slightly conductive
+  rings: each one it crosses kicks it sideways, a little differently every time, sometimes forking it, and the kinks slide along the bolt
+  as the ripples move out. Two settings: "chance of one" (25% by default, 0 = never) and "how visible" (60%). They only appear while the
+  ripples are showing.

@@ -67,6 +67,25 @@ final class BatteryRing extends View {
     private final Matrix unit = new Matrix();
     private LinearGradient lightShade;
     private long lastFrame;
+    private float lensPx;                // the camera hole's radius, px
+    private float boltChance = 0.25f;    // 0..1
+    private float boltVis = 0.6f;        // 0..1
+    private final ArrayList<Bolt> bolts = new ArrayList<>();
+    private final Path boltPath = new Path();
+
+    /** A thin bolt of lightning from the camera hole out through the ripples, bent by each one it crosses. */
+    private static final class Bolt {
+        float theta;                     // direction, radians
+        float distDp;                    // how far past the ring it reaches, dp
+        float[] walk = new float[48];    // the way it wanders sideways, dp
+        float[] flick = new float[48];
+        long jitTime;
+        long born;
+        long life;
+        float[] kSign = new float[3];    // how each ripple bends it
+        float[] kAmp = new float[3];
+        float[] kBranch = new float[3];  // a fork at the crossing: angle in radians, 0 for none
+    }
 
     /** A faint electric discharge that runs along one of the ripples: a bright head with a fading tail that crawls round the wave. */
     private static final class Spark {
@@ -166,6 +185,9 @@ final class BatteryRing extends View {
         startDeg = LPrefs.clamp(p.getInt(LPrefs.K_RING_START, 0), -180, 180);
         rippleStyle = LPrefs.clamp(p.getInt(LPrefs.K_RING_RIPPLE_STYLE, 0), 0, 1);
         crackle = LPrefs.clamp(p.getInt(LPrefs.K_RING_CRACKLE, 35), 0, 100) / 100f;
+        lensPx = lens;
+        boltChance = LPrefs.clamp(p.getInt(LPrefs.K_RING_BOLT, 25), 0, 100) / 100f;
+        boltVis = LPrefs.clamp(p.getInt(LPrefs.K_RING_BOLT_VIS, 60), 0, 100) / 100f;
         crackleVis = LPrefs.clamp(p.getInt(LPrefs.K_RING_CRACKLE_VIS, 35), 0, 100) / 100f;
         reach = LPrefs.clamp(p.getInt(LPrefs.K_RING_PULSE_REACH, (int) RIPPLE_DP), 8, 90) * d;
         pulseSpeed = LPrefs.clamp(p.getInt(LPrefs.K_RING_PULSE_SPEED, 100), 25, 300) / 100f;
@@ -263,6 +285,7 @@ final class BatteryRing extends View {
         }
         t = 0f;
         sparks.clear();
+        bolts.clear();
     }
 
     // ------------------------------------------------------------------ drawing
@@ -421,8 +444,14 @@ final class BatteryRing extends View {
             if (crackle > 0f) {
                 drawSparks(c, cx, cy, head);
             }
-        } else if (!sparks.isEmpty()) {
+            if (boltChance > 0f && boltVis > 0f) {
+                drawBolts(c, cx, cy);
+            } else {
+                bolts.clear();
+            }
+        } else if (!sparks.isEmpty() || !bolts.isEmpty()) {
             sparks.clear();
+            bolts.clear();
         }
     }
 
@@ -563,6 +592,135 @@ final class BatteryRing extends View {
                 sparkPaint.setAlpha(Math.round(200 * env * f));
                 sparkPaint.setStrokeWidth(Math.max(0.7f, 0.65f * d));
                 c.drawLine(bx, by, mx, my, sparkPaint);
+                c.drawLine(mx, my, ex, ey, sparkPaint);
+            }
+        }
+    }
+
+    /**
+     * Now and then a thin bolt of lightning leaps from the camera hole to a random distance. The ripples act like slightly
+     * conductive rings: each one it crosses kicks it sideways (and sometimes forks it), and because the ripples keep moving out,
+     * the kinks slide along the bolt while it lasts. It fades away towards its tip: white-hot at the camera, pale blue further out.
+     */
+    private void drawBolts(Canvas c, float cx, float cy) {
+        long now = SystemClock.uptimeMillis();
+        float dt = lastFrame == 0 ? 16f : Math.min(100f, now - lastFrame);
+        if (crackle <= 0f) {
+            lastFrame = now;       // the discharge code keeps this up to date otherwise
+        }
+        if (bolts.size() < 2 && rnd.nextFloat() < (2.4f * boltChance) * dt / 1000f) {
+            Bolt b = new Bolt();
+            b.theta = rnd.nextFloat() * (float) (2 * Math.PI);
+            // anywhere from just beyond the ring to the full reach of the ripples
+            b.distDp = (0.25f + 0.75f * rnd.nextFloat()) * (reach / d);
+            float w = 0f;
+            for (int j = 0; j < b.walk.length; j++) {
+                w = w * 0.72f + (rnd.nextFloat() * 2f - 1f) * 1.1f;
+                b.walk[j] = w;
+            }
+            for (int k = 0; k < 3; k++) {
+                b.kSign[k] = rnd.nextBoolean() ? 1f : -1f;
+                b.kAmp[k] = 2f + rnd.nextFloat() * 4.5f;
+                b.kBranch[k] = rnd.nextFloat() < 0.45f ? (rnd.nextBoolean() ? 1f : -1f) * (0.5f + rnd.nextFloat() * 0.5f) : 0f;
+            }
+            b.born = now;
+            b.life = 140 + rnd.nextInt(180);
+            bolts.add(b);
+        }
+        sparkPaint.setStyle(Paint.Style.STROKE);
+        sparkPaint.setStrokeJoin(Paint.Join.ROUND);
+        sparkPaint.setStrokeCap(Paint.Cap.ROUND);
+        float outer = radius + thick / 2f;
+        for (int i = bolts.size() - 1; i >= 0; i--) {
+            Bolt b = bolts.get(i);
+            float age = (now - b.born) / (float) b.life;
+            if (age >= 1f) {
+                bolts.remove(i);
+                continue;
+            }
+            if (now - b.jitTime > 40) {
+                b.jitTime = now;
+                for (int j = 0; j < b.flick.length; j++) {
+                    b.flick[j] = (rnd.nextFloat() * 2f - 1f) * 0.8f;
+                }
+            }
+            // a quick flash with a flicker, like the real thing
+            float env = (float) Math.sin(Math.PI * age) * (rnd.nextFloat() < 0.18f ? 0.55f : 1f) * boltVis;
+            float r0 = Math.max(lensPx * 0.96f, 2f * d);
+            float r1 = outer + b.distDp * d;
+            int n = Math.min(b.walk.length, Math.max(8, Math.round((r1 - r0) / (2.4f * d)) + 1));
+            float ux = (float) Math.cos(b.theta);
+            float uy = (float) Math.sin(b.theta);
+            float vx = -uy;
+            float vy = ux;
+            float[] wr = new float[3];
+            for (int k = 0; k < 3; k++) {
+                wr[k] = outer + ((t + k / 3f) % 1f) * reach;
+            }
+            float[] xs = new float[n];
+            float[] ys = new float[n];
+            float[] node = new float[n];
+            for (int j = 0; j < n; j++) {
+                float r = r0 + (r1 - r0) * j / (n - 1f);
+                float lat = (b.walk[j] * 0.8f + b.flick[j] * 0.5f) * d;
+                for (int k = 0; k < 3; k++) {
+                    float x = (r - wr[k]) / (5.5f * d);
+                    float g = (float) Math.exp(-x * x);
+                    lat += b.kSign[k] * b.kAmp[k] * d * g;
+                    node[j] = Math.max(node[j], g);
+                }
+                lat *= Math.min(1f, j / 3f);           // it leaves the camera cleanly
+                xs[j] = cx + ux * r + vx * lat;
+                ys[j] = cy + uy * r + vy * lat;
+            }
+            int blue = 0xFF8FD0FF;
+            float core = Math.max(1f, 0.7f * d);
+            // the glow, in chunks so it also dies away with distance
+            int chunk = 5;
+            for (int j0 = 0; j0 < n - 1; j0 += chunk) {
+                int j1 = Math.min(n - 1, j0 + chunk);
+                boltPath.reset();
+                boltPath.moveTo(xs[j0], ys[j0]);
+                for (int j = j0 + 1; j <= j1; j++) {
+                    boltPath.lineTo(xs[j], ys[j]);
+                }
+                float f = 1f - ((j0 + j1) / 2f) / (n - 1f);
+                sparkPaint.setColor(blue);
+                sparkPaint.setMaskFilter(tightBlur);
+                sparkPaint.setAlpha(Math.round(130 * env * f));
+                sparkPaint.setStrokeWidth(2.6f * d);
+                c.drawPath(boltPath, sparkPaint);
+            }
+            // the thin line itself, fading to nothing at the tip
+            sparkPaint.setMaskFilter(null);
+            sparkPaint.setStrokeWidth(core);
+            for (int j = 0; j < n - 1; j++) {
+                float f = 1f - j / (n - 1f);
+                float mix = 1f - f;                       // 0 = white at the root, 1 = blue at the tip
+                int col = Color.rgb(Math.round(255 + (Color.red(blue) - 255) * mix),
+                        Math.round(255 + (Color.green(blue) - 255) * mix),
+                        Math.round(255 + (Color.blue(blue) - 255) * mix));
+                sparkPaint.setColor(col);
+                sparkPaint.setAlpha(Math.min(255, Math.round(255 * env * (float) Math.pow(f, 1.15) * (0.85f + 0.4f * node[j]))));
+                c.drawLine(xs[j], ys[j], xs[j + 1], ys[j + 1], sparkPaint);
+            }
+            // forks where it crosses a ripple
+            for (int k = 0; k < 3; k++) {
+                if (b.kBranch[k] == 0f || wr[k] > r1 - 2 * d || wr[k] < r0 + 2 * d) {
+                    continue;
+                }
+                int j = Math.max(1, Math.min(n - 2, Math.round((wr[k] - r0) / (r1 - r0) * (n - 1))));
+                float f = 1f - j / (n - 1f);
+                double ang = b.theta + b.kBranch[k];
+                float len = (3.5f + 4f * b.kAmp[k] / 6.5f) * d;
+                float mx = xs[j] + (float) Math.cos(ang) * len * 0.55f;
+                float my = ys[j] + (float) Math.sin(ang) * len * 0.55f;
+                float ex = mx + (float) Math.cos(ang + b.kBranch[k] * 0.5f) * len * 0.5f;
+                float ey = my + (float) Math.sin(ang + b.kBranch[k] * 0.5f) * len * 0.5f;
+                sparkPaint.setColor(0xFFD8EEFF);
+                sparkPaint.setAlpha(Math.round(200 * env * f));
+                sparkPaint.setStrokeWidth(Math.max(1f, 0.55f * d));
+                c.drawLine(xs[j], ys[j], mx, my, sparkPaint);
                 c.drawLine(mx, my, ex, ey, sparkPaint);
             }
         }

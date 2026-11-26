@@ -659,6 +659,10 @@ public class SettingsActivity extends Activity {
                 + "It is drawn on top, so it does not bend what is behind it.");
         slider("Electric discharge: chance of one %d%% (0 = never)", LPrefs.K_RING_CRACKLE, 0, 100, 35);
         slider("Electric discharge: how visible %d%%", LPrefs.K_RING_CRACKLE_VIS, 0, 100, 35);
+        slider("Lightning spikes: chance of one %d%% (0 = never)", LPrefs.K_RING_BOLT, 0, 100, 25);
+        slider("Lightning spikes: how visible %d%%", LPrefs.K_RING_BOLT_VIS, 0, 100, 60);
+        note("Now and then a thin bolt of lightning leaps out from the camera to a random distance. The ripples bend it as it crosses "
+                + "them, a little differently every time, and it fades as it reaches out. They only appear while the ripples are showing.");
         note("A thin, faint discharge with its own glow crawls along the middle ripple at a random spot now and then, with a fork here and there. A higher chance means more often. Lower the visibility "
                 + "to make it more transparent.");
         slider("Ripple speed: %d%%", LPrefs.K_RING_PULSE_SPEED, 25, 300, 100);

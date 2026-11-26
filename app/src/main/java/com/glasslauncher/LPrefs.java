@@ -120,6 +120,8 @@ final class LPrefs {
     static final String K_RING_RIPPLE_STYLE = "ring_ripple_style";
     static final String K_RING_CRACKLE = "ring_crackle";
     static final String K_RING_CRACKLE_VIS = "ring_crackle_vis";
+    static final String K_RING_BOLT = "ring_bolt";
+    static final String K_RING_BOLT_VIS = "ring_bolt_vis";
     static final String K_DESK_DOTS = "desktop_dots";
     static final String K_FAV_SIZE = "fav_size_pct";
     static final String K_FAV_MINROWS = "fav_min_rows";
