@@ -43,6 +43,7 @@ final class BatteryRing extends View {
     private float glowAmt;         // 0..1
     private boolean pulse = true;
     private boolean showTrack = true;
+    private boolean demo;            // a preview in the settings: shows the level it is given, not the real battery
     private int style;             // 0 spectrum along the ring, 1 one colour that follows the charge
     private float t;               // ripple phase 0..1
     private ValueAnimator pulser;
@@ -132,8 +133,17 @@ final class BatteryRing extends View {
 
     // ------------------------------------------------------------------ battery
 
+    /** Shows a made-up charge instead of the real battery (the preview in the settings). */
+    void setDemo(int lv, boolean isCharging) {
+        demo = true;
+        level = Math.max(0, Math.min(100, lv));
+        charging = isCharging;
+        updatePulser();
+        invalidate();
+    }
+
     private void read(Intent i) {
-        if (i == null) {
+        if (i == null || demo) {
             return;
         }
         int lv = i.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
@@ -153,6 +163,7 @@ final class BatteryRing extends View {
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         read(getContext().registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED)));
+        updatePulser();
     }
 
     @Override

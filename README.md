@@ -329,3 +329,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.18.2
 - Favourites tray: it is only as tall as it needs to be. It starts as one row; shortcuts sit packed from the first slot, and once a row
   is full a new row appears with a + in its first slot (up to the "Most rows" setting). Removing a shortcut closes the gap.
+
+## 0.18.3
+- Battery ring settings: a preview at the top of the page that changes live while you move a slider (and for every other setting on the
+  page), with a "preview charge" slider and a "preview it charging" switch to see the colours and the ripples. The real ring on the
+  home screen still updates when you go back; if it is shown over other apps it follows the sliders as you move them.

@@ -19,6 +19,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.FrameLayout;
 import android.widget.ListView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -539,7 +540,77 @@ public class SettingsActivity extends Activity {
                 .setNegativeButton("Cancel", null).show());
     }
 
+    /** A small picture of the ring that follows every change made on this page. */
+    private void ringPreview() {
+        final FrameLayout stage = new FrameLayout(this);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setCornerRadius(dp(16));
+        bg.setColor(0xFF14161B);
+        stage.setBackground(bg);
+        final View hole = new View(this);
+        android.graphics.drawable.GradientDrawable disc = new android.graphics.drawable.GradientDrawable();
+        disc.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        disc.setColor(0xFF000000);
+        hole.setBackground(disc);
+        final BatteryRing demo = new BatteryRing(this);
+        stage.addView(hole, new FrameLayout.LayoutParams(1, 1, Gravity.CENTER));
+        stage.addView(demo, new FrameLayout.LayoutParams(1, 1, Gravity.CENTER));
+        final int[] lv = {67};
+        final boolean[] chg = {false};
+        live = () -> {
+            int own = LPrefs.clamp(prefs.getInt(LPrefs.K_RING_LENS, 20), 0, 60);
+            float lens = dp(own > 0 ? own : 20);
+            int size = BatteryRing.sizeFor(this, lens);
+            FrameLayout.LayoutParams hp = new FrameLayout.LayoutParams(Math.round(lens * 2), Math.round(lens * 2), Gravity.CENTER);
+            hole.setLayoutParams(hp);
+            FrameLayout.LayoutParams rp = new FrameLayout.LayoutParams(size, size, Gravity.CENTER);
+            demo.setLayoutParams(rp);
+            demo.configure(lens);
+            demo.setDemo(lv[0], chg[0]);
+        };
+        put(stage, new LinearLayout.LayoutParams(-1, dp(150)));
+        live.run();
+        final TextView lab = new TextView(this);
+        lab.setTextColor(0xFFFFFFFF);
+        lab.setPadding(0, dp(12), 0, 0);
+        lab.setText("Preview charge: 67%");
+        put(lab);
+        SeekBar bar = new SeekBar(this);
+        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(Skin.accent(this)));
+        bar.setThumbTintList(android.content.res.ColorStateList.valueOf(Skin.accent(this)));
+        bar.setMax(100);
+        bar.setProgress(67);
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar s, int p, boolean fromUser) {
+                lv[0] = p;
+                lab.setText("Preview charge: " + p + "%");
+                demo.setDemo(lv[0], chg[0]);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar s) { }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar s) { }
+        });
+        put(bar);
+        CheckBox c = new CheckBox(this);
+        c.setText("Preview it charging");
+        c.setTextColor(0xFFFFFFFF);
+        c.setButtonTintList(android.content.res.ColorStateList.valueOf(Skin.accent(this)));
+        c.setOnCheckedChangeListener((v, on) -> {
+            chg[0] = on;
+            demo.setDemo(lv[0], chg[0]);
+        });
+        put(c);
+        note("This is only a picture to help you set things up; it does not change anything by itself. The real ring follows these "
+                + "settings when you go back to the home screen (or straight away if it is shown over other apps).");
+    }
+
     private void buildRing() {
+        heading("Preview");
+        ringPreview();
         check("Show the battery ring round the camera", LPrefs.K_RING_ON, true);
         note("The ring starts at the top and runs counter-clockwise as the battery fills: red, then orange, yellow and "
                 + "green, so a full battery is the whole ring. While the phone charges, ripples spread outward from it.");
@@ -1414,7 +1485,13 @@ public class SettingsActivity extends Activity {
         return Math.round(v * density);
     }
 
+    /** Redraws the battery ring preview, while that page is open. */
+    private Runnable live;
+
     private void changed() {
+        if (live != null) {
+            live.run();
+        }
         Icons.clear();
         IconPack.forget();
         LPrefs.bump(this);
@@ -1568,6 +1645,11 @@ public class SettingsActivity extends Activity {
                 label.setText(String.format(format, p + min));
                 if (fromUser) {
                     box.setText(String.valueOf(p + min));
+                    if (live != null) {
+                        // the ring changes as the slider moves (the real ring too, when it is shown over other apps)
+                        prefs.edit().putInt(key, p + min).apply();
+                        live.run();
+                    }
                 }
             }
 
