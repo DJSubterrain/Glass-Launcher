@@ -418,3 +418,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Lighter on the CPU and battery: the favourites picker reuses its rows as you scroll instead of building new ones each time, and the
   round icons for shortcuts (Wi-Fi, Settings and so on) are drawn once and kept. The battery ring over other apps only asks Android to
   move or resize its window when it has actually changed.
+
+## 0.23.2
+- Tilt page effect: the page you are leaving now fades out completely by the halfway point of the swipe, and only then does the next page
+  fade in, so the two are never on screen together.

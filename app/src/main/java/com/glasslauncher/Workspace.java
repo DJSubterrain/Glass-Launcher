@@ -122,7 +122,8 @@ final class Workspace extends ViewGroup {
                     v.setPivotX(w / 2f);
                     v.setPivotY(h * 1.1f);
                     v.setRotation(-14f * t);
-                    v.setAlpha(1f - 0.5f * a);
+                    // the page leaving is completely gone by the halfway point, and only then does the next one fade in
+                    v.setAlpha(Math.max(0f, 1f - 2f * a));
                     break;
             }
         }
