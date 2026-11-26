@@ -450,7 +450,9 @@ final class RecentsView extends FrameLayout {
 
     private float screenAspect() {
         android.util.DisplayMetrics m = getResources().getDisplayMetrics();
-        float a = Math.min(m.widthPixels, m.heightPixels) / (float) Math.max(m.widthPixels, m.heightPixels);
+        int id = getResources().getIdentifier("status_bar_height", "dimen", "android");
+        int bar = id > 0 ? getResources().getDimensionPixelSize(id) : 0;   // the saved pictures have the status bar cut off
+        float a = Math.min(m.widthPixels, m.heightPixels) / (float) (Math.max(m.widthPixels, m.heightPixels) - bar);
         return Math.max(0.40f, Math.min(0.75f, a));
     }
 

@@ -447,3 +447,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Optional previews: a second accessibility switch ("Glass Launcher previews", Android 11 and later) lets the launcher keep a small picture
   of each app as you use it and show it on that app's card. Off by default, pictures stay on the phone, apps that block screenshots show
   none, and closing an app deletes its picture. The existing gesture service is unchanged.
+
+## 0.25.1 (beta)
+- Previews: a picture is now only saved after the usage log confirms that app is in front and has finished opening, so Phone, Camera and
+  other apps no longer end up with a picture of the home screen. Pictures saved by 0.25.0 are cleared once, on first opening Recent apps.
+- Preview cards are now shaped to match the saved picture, so the top of the picture is no longer cut off.

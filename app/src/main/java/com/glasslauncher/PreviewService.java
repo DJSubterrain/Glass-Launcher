@@ -24,7 +24,7 @@ import java.util.concurrent.Executors;
  * never reads text or other content from the screen: it only learns which app is in front and takes a screenshot.
  */
 public class PreviewService extends AccessibilityService {
-    private static final long FIRST_MS = 900;
+    private static final long FIRST_MS = 2000;
     private static final long EVERY_MS = 6000;
     private final Handler h = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
@@ -90,7 +90,34 @@ public class PreviewService extends AccessibilityService {
         if (km != null && km.isKeyguardLocked()) {
             return;
         }
-        final String pkg = current;
+        final String want = current;
+        // Ask the usage log what is really in front, and wait until the app has finished opening: a picture taken while it was
+        // still opening (or just after you went home) would be of the home screen
+        io.execute(() -> {
+            String[] fg = RecentApps.foreground(this);
+            if (fg == null || !fg[0].equals(want)) {
+                if (fg != null && fg[0].equals(getPackageName())) {
+                    current = null;
+                }
+                return;
+            }
+            long age;
+            try {
+                age = Long.parseLong(fg[1]);
+            } catch (NumberFormatException e) {
+                return;
+            }
+            if (age < 1500) {
+                return;                                     // the next round will get it
+            }
+            h.post(() -> shoot(want));
+        });
+    }
+
+    private void shoot(final String pkg) {
+        if (!pkg.equals(current)) {
+            return;
+        }
         try {
             takeScreenshot(Display.DEFAULT_DISPLAY, io, new TakeScreenshotCallback() {
                 @Override

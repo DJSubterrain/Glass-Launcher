@@ -104,6 +104,10 @@ final class RecentApps {
             return out;
         }
         try {
+            if (LPrefs.get(c).getInt("rec_shot_ver", 0) < 2) {
+                Previews.clear(c);                  // 0.25.0 sometimes saved a picture of the home screen under an app's name
+                LPrefs.get(c).edit().putInt("rec_shot_ver", 2).apply();
+            }
             UsageStatsManager usm = (UsageStatsManager) c.getSystemService(Context.USAGE_STATS_SERVICE);
             long now = System.currentTimeMillis();
             UsageEvents ev = usm.queryEvents(now - 3L * 24 * 3600 * 1000, now);
@@ -180,6 +184,40 @@ final class RecentApps {
             DebugLog.add(c, "RecentApps.load", ex);
         }
         return out;
+    }
+
+    /**
+     * The app in front right now according to the usage log, and when it came to the front: {package, millis}, or null if none
+     * can be told (screen off, or no usage access). Used to make sure a screenshot really is of that app.
+     */
+    static String[] foreground(Context c) {
+        if (!hasAccess(c)) {
+            return null;
+        }
+        try {
+            UsageStatsManager usm = (UsageStatsManager) c.getSystemService(Context.USAGE_STATS_SERVICE);
+            long now = System.currentTimeMillis();
+            UsageEvents ev = usm.queryEvents(now - 20000L, now);
+            String fg = null;
+            long since = 0;
+            UsageEvents.Event e = new UsageEvents.Event();
+            while (ev != null && ev.hasNextEvent()) {
+                ev.getNextEvent(e);
+                int t = e.getEventType();
+                if (t == EV_RESUMED) {
+                    fg = e.getPackageName();
+                    since = e.getTimeStamp();
+                } else if ((t == 2 || t == EV_STOPPED) && e.getPackageName() != null && e.getPackageName().equals(fg)) {
+                    fg = null;
+                }
+            }
+            if (fg == null) {
+                return null;
+            }
+            return new String[]{fg, String.valueOf(now - since)};
+        } catch (RuntimeException ex) {
+            return null;
+        }
     }
 
     /** What the usage log shows over the last day, for the settings page: how many of each kind of event the phone reports. */
