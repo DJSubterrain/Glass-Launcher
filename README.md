@@ -366,3 +366,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.19.4
 - Favourites tray: "Rows available" (was "Most rows") now goes up to 8, and "Starting rows" too. When every row is full the tray stops
   growing; raise "Rows available" and the next row appears with a + in its first slot.
+
+## 0.19.5
+- Battery ring settings: the preview (with its charge slider and "preview it charging" switch) is pinned under the title and stays in
+  view; only the settings below it scroll, so you can watch the ring change as you move the sliders.

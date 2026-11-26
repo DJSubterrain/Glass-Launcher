@@ -39,7 +39,8 @@ public class SettingsActivity extends Activity {
     private static final String EXTRA_PAGE = "page";
 
     private SharedPreferences prefs;
-    private LinearLayout rootPage;     // everything on the screen
+    private LinearLayout rootPage;
+    private LinearLayout pinned;          // sits under the title and does not scroll (the battery ring preview)     // everything on the screen
     private LinearLayout card;         // the glass card that the current section's controls go into
     private boolean main;              // the first screen puts each row on its own card
     private float density;
@@ -65,6 +66,11 @@ public class SettingsActivity extends Activity {
         head.setPadding(dp(22), dp(22), dp(22), dp(6));
         shade(head);
         frame.addView(head, new LinearLayout.LayoutParams(-1, -2));
+        pinned = new LinearLayout(this);
+        pinned.setOrientation(LinearLayout.VERTICAL);
+        pinned.setPadding(dp(16), dp(4), dp(16), dp(8));
+        pinned.setVisibility(View.GONE);
+        frame.addView(pinned, new LinearLayout.LayoutParams(-1, -2));
         ScrollView sv = new ScrollView(this);
         sv.setVerticalScrollBarEnabled(false);
         rootPage = new LinearLayout(this);
@@ -573,13 +579,14 @@ public class SettingsActivity extends Activity {
             demo.configure(lens);
             demo.setDemo(lv[0], chg[0]);
         };
-        put(stage, new LinearLayout.LayoutParams(-1, dp(150)));
+        pinned.setVisibility(View.VISIBLE);
+        pinned.addView(stage, new LinearLayout.LayoutParams(-1, dp(130)));
         live.run();
         final TextView lab = new TextView(this);
         lab.setTextColor(0xFFFFFFFF);
-        lab.setPadding(0, dp(12), 0, 0);
+        lab.setPadding(0, dp(8), 0, 0);
         lab.setText("Preview charge: 67%");
-        put(lab);
+        pinned.addView(lab);
         SeekBar bar = new SeekBar(this);
         bar.setProgressTintList(android.content.res.ColorStateList.valueOf(Skin.accent(this)));
         bar.setThumbTintList(android.content.res.ColorStateList.valueOf(Skin.accent(this)));
@@ -599,7 +606,7 @@ public class SettingsActivity extends Activity {
             @Override
             public void onStopTrackingTouch(SeekBar s) { }
         });
-        put(bar);
+        pinned.addView(bar);
         CheckBox c = new CheckBox(this);
         c.setText("Preview it charging");
         c.setTextColor(0xFFFFFFFF);
@@ -608,13 +615,12 @@ public class SettingsActivity extends Activity {
             chg[0] = on;
             demo.setDemo(lv[0], chg[0]);
         });
-        put(c);
+        pinned.addView(c);
         note("This is only a picture to help you set things up; it does not change anything by itself. The real ring follows these "
                 + "settings when you go back to the home screen (or straight away if it is shown over other apps).");
     }
 
     private void buildRing() {
-        heading("Preview");
         ringPreview();
         check("Show the battery ring round the camera", LPrefs.K_RING_ON, true);
         note("The ring starts at the top and runs counter-clockwise as the battery fills: red, then orange, yellow and "
