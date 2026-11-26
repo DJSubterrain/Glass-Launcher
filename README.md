@@ -325,3 +325,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Battery ring: sits right against the camera hole now. Android reports a box for the camera that is bigger than the hole, which
   pushed the ring about 14 dp too far out; there is a new "Camera hole size" setting (20 dp to start with, 0 = use what Android
   reports), the gap can go slightly negative, and the ring is a little thicker (4 dp).
+
+## 0.18.2
+- Favourites tray: it is only as tall as it needs to be. It starts as one row; shortcuts sit packed from the first slot, and once a row
+  is full a new row appears with a + in its first slot (up to the "Most rows" setting). Removing a shortcut closes the gap.

@@ -78,6 +78,7 @@ final class FavTray extends FrameLayout {
         remove.setOnClickListener(v -> {
             if (removeSlot >= 0) {
                 Favourites.set(getContext(), removeSlot, "");
+                Favourites.compact(getContext());
             }
             hideRemove();
             rebuild(lastLook);
@@ -119,15 +120,27 @@ final class FavTray extends FrameLayout {
         down.setTextColor(0xCCFFFFFF);
         down.setTypeface(null, android.graphics.Typeface.BOLD);
         grid.removeAllViews();
-        List<String> slots = Favourites.load(c, cols * rows);
+        // shortcuts sit packed from the first slot; the tray is only as tall as it needs to be: the rows in use,
+        // plus one more row (with a + in its first slot) once the last row is full
+        List<String> all = Favourites.compact(c);
+        int n = all.size();
+        int capacity = cols * rows;
+        int shown = Math.min(rows, n / cols + 1);
         int cell = Math.round((c.getResources().getDisplayMetrics().widthPixels - 40 * d) / cols);
         int px = Math.min(Math.round(56 * d * look.iconPct / 100f), Math.round(cell * 0.7f));
-        for (int r = 0; r < rows; r++) {
+        for (int r = 0; r < shown; r++) {
             LinearLayout row = new LinearLayout(c);
             for (int k = 0; k < cols; k++) {
                 final int slot = r * cols + k;
-                String key = slots.get(slot);
-                View v = key.isEmpty() ? plusCell(c, slot, px, labels) : shortcutCell(c, slot, key, px, labels, look);
+                View v;
+                if (slot < n) {
+                    v = shortcutCell(c, slot, all.get(slot), px, labels, look);
+                } else if (slot == n && n < capacity) {
+                    v = plusCell(c, slot, px, labels);
+                } else {
+                    v = new View(c);
+                    v.setMinimumHeight(Math.round(px + (labels ? 28 : 12) * d));
+                }
                 row.addView(v, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             }
             grid.addView(row, new LinearLayout.LayoutParams(-1, -2));

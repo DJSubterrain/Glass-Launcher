@@ -98,6 +98,21 @@ final class Favourites {
         LPrefs.get(c).edit().putString(LPrefs.K_FAVS, a.toString()).apply();
     }
 
+    /** The shortcuts packed together with no gaps (saved back when that changed anything). */
+    static List<String> compact(Context c) {
+        List<String> all = load(c, 0);
+        List<String> out = new ArrayList<>();
+        for (String s : all) {
+            if (!s.isEmpty()) {
+                out.add(s);
+            }
+        }
+        if (out.size() != all.size()) {
+            save(c, out);
+        }
+        return out;
+    }
+
     static void set(Context c, int slot, String key) {
         List<String> l = load(c, slot + 1);
         l.set(slot, key);

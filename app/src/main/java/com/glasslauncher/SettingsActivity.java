@@ -525,9 +525,9 @@ public class SettingsActivity extends Activity {
         slider("Height above the page dots: %d dp", LPrefs.K_FAV_OFF, -20, 60, 0);
         heading("The tray");
         slider("Columns: %d", LPrefs.K_FAV_COLS, 3, 5, 4);
-        slider("Rows: %d", LPrefs.K_FAV_ROWS, 1, 4, 3);
+        slider("Most rows: %d", LPrefs.K_FAV_ROWS, 1, 4, 3);
         check("Show names under the shortcuts", LPrefs.K_FAV_LABELS, true);
-        note("Tap a + in the tray to add an app or a shortcut (Wi-Fi, Bluetooth, Settings, Screenshot and more). Hold a "
+        note("The tray is only as tall as it needs to be. It starts with one row; once a row is full, a new row appears with a + in its first slot, up to the most rows set here. Tap the + to add an app or a shortcut (Wi-Fi, Bluetooth, Settings, Screenshot and more). Hold a "
                 + "shortcut to get a Remove button above the tray. The chevron at the top of the tray closes it.");
         button("Clear all favourites", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
                 .setTitle("Clear all favourites?")
