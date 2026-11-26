@@ -526,9 +526,11 @@ public class SettingsActivity extends Activity {
         slider("Height above the page dots: %d dp", LPrefs.K_FAV_OFF, -20, 60, 0);
         heading("The tray");
         slider("Columns: %d", LPrefs.K_FAV_COLS, 3, 5, 4);
+        slider("Shortcut size: %d%%", LPrefs.K_FAV_SIZE, 50, 150, 100);
+        slider("Starting rows: %d", LPrefs.K_FAV_MINROWS, 1, 4, 1);
         slider("Most rows: %d", LPrefs.K_FAV_ROWS, 1, 4, 3);
         check("Show names under the shortcuts", LPrefs.K_FAV_LABELS, true);
-        note("The tray is only as tall as it needs to be. It starts with one row; once a row is full, a new row appears with a + in its first slot, up to the most rows set here. Tap the + to add an app or a shortcut (Wi-Fi, Bluetooth, Settings, Screenshot and more). Hold a "
+        note("The tray appears just above the dock and is only as tall as it needs to be. It starts with the number of rows set here (one by default); once a row is full, a new row appears with a + in its first slot, up to the most rows set here. Tap the + to add an app or a shortcut (Wi-Fi, Bluetooth, Settings, Screenshot and more). Hold a "
                 + "shortcut to get a Remove button above the tray. The chevron at the top of the tray closes it.");
         button("Clear all favourites", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
                 .setTitle("Clear all favourites?")
@@ -625,6 +627,9 @@ public class SettingsActivity extends Activity {
         slider("Ring thickness: %d dp", LPrefs.K_RING_THICK, 1, 10, 4);
         slider("Move left or right: %d dp", LPrefs.K_RING_DX, -60, 60, 0);
         slider("Move up or down: %d dp", LPrefs.K_RING_DY, -60, 60, 0);
+        slider("Where the ring starts: %d\u00B0 (0 = straight above the camera)", LPrefs.K_RING_START, -180, 180, 0);
+        note("Turns the start of the ring round the camera. Positive numbers move it clockwise (to the right), negative ones "
+                + "counter-clockwise (to the left). The ring always runs counter-clockwise from its start.");
         heading("Look");
         spinner(LPrefs.RING_STYLES, LPrefs.K_RING_STYLE, 0);
         note("\u201CRed to green along the ring\u201D draws the whole spectrum round the ring, so the colour at the end of the glow "
@@ -632,6 +637,7 @@ public class SettingsActivity extends Activity {
         slider("Glow strength: %d%%", LPrefs.K_RING_GLOW, 0, 100, 60);
         check("Faint track for the empty part of the ring", LPrefs.K_RING_TRACK, true);
         check("Ripples while charging", LPrefs.K_RING_PULSE, true);
+        slider("Ripple speed: %d%%", LPrefs.K_RING_PULSE_SPEED, 25, 300, 100);
     }
 
     private void buildDrawer() {

@@ -47,9 +47,10 @@ final class FavPicker {
         }
     }
 
-    static void show(Activity a, List<AppInfo> apps, LPrefs.Look look, Result result) {
+    static void show(Activity a, List<AppInfo> apps, LPrefs.Look look, Result result, Runnable cancelled) {
         final Context c = a;
         final float d = c.getResources().getDisplayMetrics().density;
+        final boolean[] picked = {false};
         final Dialog dlg = new Dialog(c, android.R.style.Theme_Material_NoActionBar);
         android.view.Window win = dlg.getWindow();
         win.setBackgroundDrawable(new ColorDrawable(0x99000000));
@@ -211,6 +212,7 @@ final class FavPicker {
         list.setOnItemClickListener((p, v, pos, id) -> {
             Row r = rows.get(pos);
             if (r.key != null) {
+                picked[0] = true;
                 dlg.dismiss();
                 result.chosen(r.key);
             }
@@ -234,6 +236,7 @@ final class FavPicker {
             if (!query[0].isEmpty()) {
                 for (Row r : rows) {
                     if (r.key != null) {
+                        picked[0] = true;
                         dlg.dismiss();
                         result.chosen(r.key);
                         break;
@@ -244,6 +247,11 @@ final class FavPicker {
         });
         refresh.run();
 
+        dlg.setOnDismissListener(x -> {
+            if (!picked[0] && cancelled != null) {
+                cancelled.run();
+            }
+        });
         dlg.setContentView(root);
         dlg.show();
         panel.setAlpha(0f);

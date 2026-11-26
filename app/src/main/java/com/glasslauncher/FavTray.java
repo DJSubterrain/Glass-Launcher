@@ -43,23 +43,23 @@ final class FavTray extends FrameLayout {
         setVisibility(GONE);
 
         scrim = new View(c);
-        scrim.setBackgroundColor(0x80000000);
+        scrim.setBackgroundColor(0);               // a tap anywhere else closes the tray; nothing is dimmed
         scrim.setOnClickListener(v -> close());
         addView(scrim, new LayoutParams(-1, -1));
 
         panel = new LinearLayout(c);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setClickable(true);                    // touches on the panel stay on the panel
-        panel.setPadding(Math.round(8 * d), Math.round(2 * d), Math.round(8 * d), Math.round(12 * d));
+        panel.setPadding(Math.round(10 * d), Math.round(0 * d), Math.round(10 * d), Math.round(8 * d));
         down = new TextView(c);
         down.setGravity(Gravity.CENTER);
         down.setContentDescription("Close favourites");
         down.setOnClickListener(v -> close());
-        panel.addView(down, new LinearLayout.LayoutParams(-1, Math.round(40 * d)));
+        panel.addView(down, new LinearLayout.LayoutParams(-1, Math.round(28 * d)));
         grid = new LinearLayout(c);
         grid.setOrientation(LinearLayout.VERTICAL);
-        panel.addView(grid, new LinearLayout.LayoutParams(-1, -2));
-        addView(panel, new LayoutParams(-1, -2, Gravity.BOTTOM));
+        panel.addView(grid, new LinearLayout.LayoutParams(-2, -2));
+        addView(panel, new LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
 
         remove = new TextView(c);
         remove.setText("Remove");
@@ -89,12 +89,12 @@ final class FavTray extends FrameLayout {
 
     private LPrefs.Look lastLook;
 
-    void setInsets(int bottom) {
-        bottomInset = bottom;
-        ((LayoutParams) panel.getLayoutParams()).bottomMargin = bottom + Math.round(8 * d);
-        ((LayoutParams) panel.getLayoutParams()).leftMargin = Math.round(12 * d);
-        ((LayoutParams) panel.getLayoutParams()).rightMargin = Math.round(12 * d);
-        panel.requestLayout();
+    /** The tray sits just above this height: the top of the dock (or the bottom of the screen when there is no dock). */
+    void setInsets(int dockTop) {
+        bottomInset = dockTop;
+        LayoutParams lp = (LayoutParams) panel.getLayoutParams();
+        lp.bottomMargin = dockTop + Math.round(10 * d);
+        panel.setLayoutParams(lp);
     }
 
     boolean isOpen() {
@@ -113,21 +113,27 @@ final class FavTray extends FrameLayout {
         android.content.SharedPreferences pr = LPrefs.get(c);
         int cols = LPrefs.clamp(pr.getInt(LPrefs.K_FAV_COLS, 4), 3, 5);
         int rows = LPrefs.clamp(pr.getInt(LPrefs.K_FAV_ROWS, 3), 1, 4);
+        int minRows = Math.min(rows, LPrefs.clamp(pr.getInt(LPrefs.K_FAV_MINROWS, 1), 1, 4));
+        int sizePct = LPrefs.clamp(pr.getInt(LPrefs.K_FAV_SIZE, 100), 50, 150);
         boolean labels = pr.getBoolean(LPrefs.K_FAV_LABELS, true);
-        panel.setBackground(Skin.panel(c, d, 30 * d));
-        down.setText("˅");
-        down.setTextSize(30);
-        down.setTextColor(0xCCFFFFFF);
+        panel.setBackground(Skin.panel(c, d, 26 * d));
+        down.setText("\u02C5");
+        down.setTextSize(22);
+        down.setTextColor(0xB3FFFFFF);
         down.setTypeface(null, android.graphics.Typeface.BOLD);
         grid.removeAllViews();
         // shortcuts sit packed from the first slot; the tray is only as tall as it needs to be: the rows in use,
-        // plus one more row (with a + in its first slot) once the last row is full
+        // plus one more row (with a + in its first slot) once the last row is full, and never fewer than the
+        // "starting rows" setting
         List<String> all = Favourites.compact(c);
         int n = all.size();
         int capacity = cols * rows;
-        int shown = Math.min(rows, n / cols + 1);
-        int cell = Math.round((c.getResources().getDisplayMetrics().widthPixels - 40 * d) / cols);
-        int px = Math.min(Math.round(56 * d * look.iconPct / 100f), Math.round(cell * 0.7f));
+        int shown = Math.max(minRows, Math.min(rows, n / cols + 1));
+        int px = Math.round(48 * d * sizePct / 100f);
+        int cellW = Math.min(px + Math.round(34 * d), Math.round((c.getResources().getDisplayMetrics().widthPixels - 44 * d) / cols));
+        px = Math.min(px, Math.round(cellW * 0.86f));
+        int cellH = px + Math.round((labels ? 30 : 14) * d);
+        grid.setLayoutParams(new LinearLayout.LayoutParams(cols * cellW, -2));
         for (int r = 0; r < shown; r++) {
             LinearLayout row = new LinearLayout(c);
             for (int k = 0; k < cols; k++) {
@@ -135,15 +141,14 @@ final class FavTray extends FrameLayout {
                 View v;
                 if (slot < n) {
                     v = shortcutCell(c, slot, all.get(slot), px, labels, look);
-                } else if (slot == n && n < capacity) {
-                    v = plusCell(c, slot, px, labels);
+                } else if (slot < capacity) {
+                    v = plusCell(c, n, px, labels, slot == n);
                 } else {
                     v = new View(c);
-                    v.setMinimumHeight(Math.round(px + (labels ? 28 : 12) * d));
                 }
-                row.addView(v, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                row.addView(v, new LinearLayout.LayoutParams(cellW, cellH));
             }
-            grid.addView(row, new LinearLayout.LayoutParams(-1, -2));
+            grid.addView(row, new LinearLayout.LayoutParams(-2, cellH));
         }
     }
 
@@ -151,7 +156,6 @@ final class FavTray extends FrameLayout {
         String name = Favourites.label(c, key);
         Bitmap icon = Favourites.icon(c, key, px, look);
         final IconView v = new IconView(c, labels, look.labelSp, look.bold, look.labelCol, name, icon, px);
-        v.setMinHeight(Math.round((px + (labels ? 28 : 12) * d)));
         v.setOnClickListener(x -> {
             hideRemove();
             listener.onRun(key, v);
@@ -161,7 +165,7 @@ final class FavTray extends FrameLayout {
             removeSlot = slot;
             remove.setVisibility(VISIBLE);
             LayoutParams rp = (LayoutParams) remove.getLayoutParams();
-            rp.bottomMargin = bottomInset + Math.round(8 * d) + panel.getHeight() + Math.round(10 * d);
+            rp.bottomMargin = bottomInset + Math.round(10 * d) + panel.getHeight() + Math.round(10 * d);
             remove.setLayoutParams(rp);
             remove.setAlpha(0f);
             remove.setTranslationY(8 * d);
@@ -171,7 +175,8 @@ final class FavTray extends FrameLayout {
         return v;
     }
 
-    private View plusCell(Context c, int slot, int px, boolean labels) {
+    /** An empty slot. The first one has a + in it; any further empty slots in the starting rows are just faint outlines. */
+    private View plusCell(Context c, int slot, int px, boolean labels, boolean plus) {
         final View v = new View(c) {
             private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
             private final Path ring = new Path();
@@ -182,16 +187,19 @@ final class FavTray extends FrameLayout {
                 float cy = getPaddingTop() + px / 2f;
                 float r = px / 2f - 3 * d;
                 p.setStyle(Paint.Style.FILL);
-                p.setColor(isPressed() ? 0x40FFFFFF : 0x1AFFFFFF);
+                p.setColor(isPressed() ? 0x40FFFFFF : (plus ? 0x1AFFFFFF : 0x0DFFFFFF));
                 cv.drawCircle(cx, cy, r, p);
                 p.setStyle(Paint.Style.STROKE);
                 p.setStrokeWidth(Math.max(1.5f, 1.6f * d));
-                p.setColor(0x80FFFFFF);
+                p.setColor(plus ? 0x80FFFFFF : 0x40FFFFFF);
                 p.setPathEffect(new android.graphics.DashPathEffect(new float[]{6 * d, 5 * d}, 0));
                 ring.reset();
                 ring.addCircle(cx, cy, r, Path.Direction.CW);
                 cv.drawPath(ring, p);
                 p.setPathEffect(null);
+                if (!plus) {
+                    return;
+                }
                 p.setStrokeCap(Paint.Cap.ROUND);
                 p.setStrokeWidth(2.4f * d);
                 p.setColor(0xDDFFFFFF);
@@ -200,8 +208,7 @@ final class FavTray extends FrameLayout {
                 cv.drawLine(cx, cy - a, cx, cy + a, p);
             }
         };
-        v.setPadding(0, Math.round((labels ? 6 : 10) * d), 0, 0);
-        v.setMinimumHeight(Math.round(px + (labels ? 28 : 12) * d));
+        v.setPadding(0, Math.round((labels ? 4 : 6) * d), 0, 0);
         v.setContentDescription("Add a favourite");
         v.setClickable(true);
         v.setOnClickListener(x -> {
@@ -219,15 +226,12 @@ final class FavTray extends FrameLayout {
         rebuild(look);
         hideRemove();
         setVisibility(VISIBLE);
-        scrim.setAlpha(0f);
-        scrim.animate().alpha(1f).setDuration(200).start();
-        panel.setAlpha(1f);
-        panel.post(() -> {
-            panel.setTranslationY(panel.getHeight() + bottomInset + 20 * d);
-            panel.animate().translationY(0f).setDuration(240)
-                    .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f)).start();
-        });
-        panel.setTranslationY(2000f);
+        // it fades in as it rises out of the dock
+        panel.animate().cancel();
+        panel.setAlpha(0f);
+        panel.setTranslationY(26 * d);
+        panel.animate().alpha(1f).translationY(0f).setDuration(240)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f)).start();
     }
 
     void close() {
@@ -236,9 +240,8 @@ final class FavTray extends FrameLayout {
         }
         open = false;
         hideRemove();
-        scrim.animate().alpha(0f).setDuration(180).start();
-        panel.animate().translationY(panel.getHeight() + bottomInset + 20 * d).setDuration(200)
-                .setInterpolator(new android.view.animation.AccelerateInterpolator(1.4f))
+        panel.animate().alpha(0f).translationY(20 * d).setDuration(170)
+                .setInterpolator(new android.view.animation.AccelerateInterpolator(1.2f))
                 .withEndAction(() -> {
                     if (!open) {
                         setVisibility(GONE);
@@ -251,7 +254,6 @@ final class FavTray extends FrameLayout {
         open = false;
         hideRemove();
         panel.animate().cancel();
-        scrim.animate().cancel();
         setVisibility(GONE);
     }
 

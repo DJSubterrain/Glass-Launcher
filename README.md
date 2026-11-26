@@ -339,3 +339,14 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Battery ring: it now stops exactly at the battery level (50% = halfway round, counter-clockwise from the top). The straight line
   running up from the ring, and the green blob at its start, are gone; they came from the colour wheel wrapping round at the top.
   The colours still follow the position (low charge stays red); a full ring blends smoothly back to red at the top.
+
+## 0.19.0
+- Battery ring: new "Where the ring starts" setting (-180 to 180 degrees, 0 = straight above the camera, positive = clockwise) and a
+  "Ripple speed" setting (25% to 300%). The glow is only drawn outside the ring now, never inside it. The rounded ends of the line no
+  longer stick out past the start point and the battery level, so the ring starts dead centre above the camera.
+- Favourites tray: fixed it filling the whole screen (empty slots were being measured as full-height). It now sits just above the dock,
+  fades in as it rises, is only as wide and tall as its shortcuts, and no longer dims the screen; tap anywhere else to close it.
+  New settings: "Shortcut size" (50-150%) and "Starting rows" (1 by default); it still adds a row with a + once the last one is full, up to
+  "Most rows".
+- Adding a shortcut: the tray tucks away while the picker (the same size and look as the app drawer search) is open and comes back
+  afterwards with the new shortcut in place.

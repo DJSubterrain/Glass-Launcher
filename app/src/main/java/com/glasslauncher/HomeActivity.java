@@ -718,7 +718,7 @@ public class HomeActivity extends Activity {
         favHandle.setLayoutParams(hl);
         favHandle.setHoldMs(LPrefs.clamp(pr.getInt(LPrefs.K_FAV_HOLD, 600), 300, 1500));
         favHandle.setVisibility(pr.getBoolean(LPrefs.K_FAV_ON, true) ? View.VISIBLE : View.GONE);
-        favTray.setInsets(bottomInset);
+        favTray.setInsets(stackTop);
         placeRing();
     }
 
@@ -772,10 +772,19 @@ public class HomeActivity extends Activity {
     }
 
     private void pickFavourite(final int slot) {
+        // the picker is an overlay of its own: the tray tucks away while it is up and comes back with the new shortcut
+        final boolean wasOpen = favTray.isOpen();
+        if (wasOpen) {
+            favTray.closeNow();
+        }
         FavPicker.show(this, visibleApps(), look, key -> {
             Favourites.set(this, slot, key);
-            if (favTray.isOpen()) {
-                favTray.rebuild(look);
+            if (wasOpen) {
+                favTray.open(look);
+            }
+        }, () -> {
+            if (wasOpen) {
+                favTray.open(look);
             }
         });
     }

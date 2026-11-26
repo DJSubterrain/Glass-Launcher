@@ -46,6 +46,8 @@ final class BatteryRing extends View {
     private boolean demo;            // a preview in the settings: shows the level it is given, not the real battery
     private int style;             // 0 spectrum along the ring, 1 one colour that follows the charge
     private float t;               // ripple phase 0..1
+    private float startDeg;        // where the ring starts: 0 = straight above the camera, positive moves it clockwise
+    private float pulseSpeed = 1f; // ripple speed, 1 = normal
     private ValueAnimator pulser;
     private SweepGradient shader;
     private int shaderLevel = -1;
@@ -125,6 +127,11 @@ final class BatteryRing extends View {
         pulse = p.getBoolean(LPrefs.K_RING_PULSE, true);
         showTrack = p.getBoolean(LPrefs.K_RING_TRACK, true);
         style = LPrefs.clamp(p.getInt(LPrefs.K_RING_STYLE, 0), 0, 1);
+        startDeg = LPrefs.clamp(p.getInt(LPrefs.K_RING_START, 0), -180, 180);
+        pulseSpeed = LPrefs.clamp(p.getInt(LPrefs.K_RING_PULSE_SPEED, 100), 25, 300) / 100f;
+        if (pulser != null) {
+            pulser.setDuration(Math.round(2800 / pulseSpeed));
+        }
         radius = lens + gap + thick / 2f;
         shader = null;
         wideBlur = new BlurMaskFilter(Math.max(1f, thick * (1.2f + 2.4f * glowAmt)), BlurMaskFilter.Blur.NORMAL);
@@ -189,7 +196,7 @@ final class BatteryRing extends View {
         if (charging && pulse && isAttachedToWindow() && getVisibility() == VISIBLE && getWindowVisibility() == VISIBLE) {
             if (pulser == null) {
                 pulser = ValueAnimator.ofFloat(0f, 1f);
-                pulser.setDuration(2800);
+                pulser.setDuration(Math.round(2800 / pulseSpeed));
                 pulser.setRepeatCount(ValueAnimator.INFINITE);
                 pulser.setInterpolator(new android.view.animation.LinearInterpolator());
                 pulser.addUpdateListener(a -> {
@@ -313,26 +320,39 @@ final class BatteryRing extends View {
                 shaderLevel = level;
                 shaderStyle = style;
             }
+            // the round caps stick out half a line-width past each end of the arc, so the arc itself is shortened by that
+            // much at both ends: the glowing line then starts exactly at the start point and stops exactly at the level
+            float capDeg = (float) Math.toDegrees((thick / 2f) / radius);
             float sweep = 360f * level / 100f;
+            float from = 0f;
+            if (level < 100) {
+                from = capDeg;
+                sweep = Math.max(0.1f, sweep - 2f * capDeg);
+            }
             c.save();
             c.scale(-1f, 1f, cx, cy);                 // counter-clockwise
-            c.rotate(-90f, cx, cy);                   // starting at the top
+            c.rotate(-90f - startDeg, cx, cy);        // starting at the top (or where the setting says)
             if (glowAmt > 0f) {
-                // two wide, soft passes under the bright line make the glow
+                // two wide, soft passes under the bright line make the glow; none of it falls inside the ring
+                c.save();
+                android.graphics.Path inner = new android.graphics.Path();
+                inner.addCircle(cx, cy, Math.max(0f, radius - thick / 2f), android.graphics.Path.Direction.CW);
+                c.clipOutPath(inner);
                 glow.setShader(shader);
                 glow.setStrokeWidth(thick * 3.4f);
                 glow.setMaskFilter(wideBlur);
                 glow.setAlpha(Math.round(150 * glowAmt));
-                c.drawArc(box, 0f, sweep, false, glow);
+                c.drawArc(box, from, sweep, false, glow);
                 glow.setStrokeWidth(thick * 1.9f);
                 glow.setMaskFilter(tightBlur);
                 glow.setAlpha(Math.round(190 * glowAmt));
-                c.drawArc(box, 0f, sweep, false, glow);
+                c.drawArc(box, from, sweep, false, glow);
+                c.restore();
             }
             core.setShader(shader);
             core.setStrokeWidth(thick);
             core.setAlpha(255);
-            c.drawArc(box, 0f, sweep, false, core);
+            c.drawArc(box, from, sweep, false, core);
             c.restore();
         }
 
