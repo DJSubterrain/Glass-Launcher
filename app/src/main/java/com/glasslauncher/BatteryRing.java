@@ -48,6 +48,8 @@ final class BatteryRing extends View {
     private float t;               // ripple phase 0..1
     private ValueAnimator pulser;
     private SweepGradient shader;
+    private int shaderLevel = -1;
+    private int shaderStyle = -1;
     private BlurMaskFilter wideBlur;
     private BlurMaskFilter tightBlur;
     private int shaderCx = Integer.MIN_VALUE;
@@ -232,6 +234,62 @@ final class BatteryRing extends View {
         return COLOURS[COLOURS.length - 1];
     }
 
+    /**
+     * A sweep gradient is a full circle, so what lies either side of its seam matters: the blurred glow and
+     * the round start cap reach past the ends of the arc. Colours are therefore squeezed into the arc itself, the
+     * stretch just before the start is the start colour and the stretch just after the end is the end colour,
+     * so the ring stops cleanly at the battery level with no line or stray blob. A (nearly) full ring blends the
+     * last few degrees back to the start colour instead of leaving a hard red/green seam.
+     */
+    private static SweepGradient buildShader(float cx, float cy, float frac, int style) {
+        // the arc's own colour points, as (position, colour)
+        java.util.ArrayList<Float> pos = new java.util.ArrayList<>();
+        java.util.ArrayList<Integer> col = new java.util.ArrayList<>();
+        boolean full = frac >= 0.999f;
+        float sc = frac > 0.88f ? 0.88f : 1f;          // a full ring blends back to red over its last few degrees
+        if (style == 1) {
+            int head = colourAt(frac);
+            int deep = Color.rgb(Math.round(Color.red(head) * 0.62f), Math.round(Color.green(head) * 0.62f),
+                    Math.round(Color.blue(head) * 0.62f));
+            pos.add(0f); col.add(deep);
+            pos.add(Math.max(0.01f, Math.min(frac, 0.88f))); col.add(head);
+        } else {
+            for (int i = 0; i < STOPS.length; i++) {
+                float p = STOPS[i] * sc;
+                if (p < frac - 0.002f) {
+                    pos.add(p); col.add(COLOURS[i]);
+                }
+            }
+            if (!full) {
+                pos.add(frac); col.add(colourAt(Math.min(1f, frac / sc)));
+            } else {
+                pos.add(sc); col.add(COLOURS[COLOURS.length - 1]);
+            }
+        }
+        int startCol = col.get(0);
+        int endCol = col.get(col.size() - 1);
+        float last = pos.get(pos.size() - 1);
+        if (!full && last < frac) {                     // hold the end colour right to the end of the arc
+            pos.add(frac); col.add(endCol);
+        }
+        if (!full && frac < 0.75f) {
+            // the stretch after the end keeps the end colour, the stretch before the start keeps the start colour
+            float m = frac + (1f - frac) / 2f;
+            pos.add(m); col.add(endCol);
+            pos.add(m + 0.0005f); col.add(startCol);
+        }
+        pos.add(1f); col.add(startCol);
+        int k = pos.size();
+        int[] c2 = new int[k];
+        float[] s2 = new float[k];
+        for (int i = 0; i < k; i++) {
+            c2[i] = col.get(i);
+            s2[i] = i == k - 1 ? 1f : Math.min(0.9999f, i == 0 ? Math.max(0f, pos.get(i)) : Math.max(pos.get(i), s2[i - 1] + 0.0001f));
+        }
+        s2[0] = 0f;
+        return new SweepGradient(cx, cy, c2, s2);
+    }
+
     @Override
     protected void onDraw(Canvas c) {
         if (radius <= 0f || wideBlur == null) {
@@ -249,16 +307,11 @@ final class BatteryRing extends View {
 
         if (level > 0) {
             float frac = level / 100f;
-            if (style == 1) {
-                // one colour for the whole arc, deeper at the start and brightest at the end; it moves red to green with the charge
-                int head = colourAt(frac);
-                int deep = Color.rgb(Math.round(Color.red(head) * 0.62f), Math.round(Color.green(head) * 0.62f),
-                        Math.round(Color.blue(head) * 0.62f));
-                shader = new SweepGradient(cx, cy, new int[]{deep, head, head}, new float[]{0f, Math.max(0.02f, frac), 1f});
-                shaderCx = Integer.MIN_VALUE;
-            } else if (shader == null || shaderCx != Math.round(cx)) {
-                shader = new SweepGradient(cx, cy, COLOURS, STOPS);
+            if (shader == null || shaderCx != Math.round(cx) || shaderLevel != level || shaderStyle != style) {
+                shader = buildShader(cx, cy, frac, style);
                 shaderCx = Math.round(cx);
+                shaderLevel = level;
+                shaderStyle = style;
             }
             float sweep = 360f * level / 100f;
             c.save();

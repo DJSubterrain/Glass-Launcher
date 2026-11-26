@@ -334,3 +334,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Battery ring settings: a preview at the top of the page that changes live while you move a slider (and for every other setting on the
   page), with a "preview charge" slider and a "preview it charging" switch to see the colours and the ripples. The real ring on the
   home screen still updates when you go back; if it is shown over other apps it follows the sliders as you move them.
+
+## 0.18.4
+- Battery ring: it now stops exactly at the battery level (50% = halfway round, counter-clockwise from the top). The straight line
+  running up from the ring, and the green blob at its start, are gone; they came from the colour wheel wrapping round at the top.
+  The colours still follow the position (low charge stays red); a full ring blends smoothly back to red at the top.
