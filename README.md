@@ -385,3 +385,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Battery ring: the crackle is now an electric discharge. A thin, faint line with a bright head and a fading tail crawls along the ripple
   lines, following the wave's circle, shimmering as it goes, with a small fork here and there. New "how visible" slider (0-100%, 35 by
   default) makes it more transparent; "how often" is the old slider.
+
+## 0.20.2
+- Electric discharge: it has its own glow now (a soft halo in the ring's colour round the thin line), starts at a random spot and runs in a
+  random direction, and only happens on the middle ripple. The "how often" slider is now "chance of one" (0 = never).

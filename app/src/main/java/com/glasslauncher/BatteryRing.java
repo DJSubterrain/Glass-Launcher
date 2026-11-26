@@ -462,12 +462,21 @@ final class BatteryRing extends View {
             sparks.clear();
             return;
         }
-        // about one every second or so at the default setting
-        if (sparks.size() < 3 && rnd.nextFloat() < (2.4f * crackle) * dt / 1000f) {
-            Spark s = new Spark();
-            s.wave = rnd.nextInt(3);
-            s.phaseAtBirth = (t + s.wave / 3f) % 1f;
-            if (s.phaseAtBirth > 0.05f && s.phaseAtBirth < 0.65f) {
+        // the chance of a new one: about one every second or so at the default setting. They only start on the middle ripple (the one
+        // that is part-way out, not the new one at the ring or the faded one at the edge), at a random spot and in a random direction
+        if (sparks.size() < 3 && rnd.nextFloat() < (3.5f * crackle) * dt / 1000f) {
+            int mid = -1;
+            for (int k = 0; k < 3; k++) {
+                float pk = (t + k / 3f) % 1f;
+                if (pk >= 0.28f && pk <= 0.58f) {
+                    mid = k;
+                    break;
+                }
+            }
+            if (mid >= 0) {
+                Spark s = new Spark();
+                s.wave = mid;
+                s.phaseAtBirth = (t + mid / 3f) % 1f;
                 s.dir = rnd.nextBoolean() ? 1f : -1f;
                 s.a0 = rnd.nextFloat() * 360f;
                 s.speed = 0.16f + rnd.nextFloat() * 0.22f;
@@ -520,10 +529,15 @@ final class BatteryRing extends View {
                     sparkPath.lineTo(xs[j], ys[j]);
                 }
             }
-            sparkPaint.setMaskFilter(tightBlur);
+            // its own glow: a soft wide halo and a tighter one, in the colour of the ring
             sparkPaint.setColor(head);
-            sparkPaint.setAlpha(Math.round(70 * env));
-            sparkPaint.setStrokeWidth(2.4f * d);
+            sparkPaint.setMaskFilter(wideBlur);
+            sparkPaint.setAlpha(Math.round(110 * env));
+            sparkPaint.setStrokeWidth(4.5f * d);
+            c.drawPath(sparkPath, sparkPaint);
+            sparkPaint.setMaskFilter(tightBlur);
+            sparkPaint.setAlpha(Math.round(150 * env));
+            sparkPaint.setStrokeWidth(2.2f * d);
             c.drawPath(sparkPath, sparkPaint);
             // the thin bright line, strongest at the head and fading away behind it
             sparkPaint.setMaskFilter(null);
