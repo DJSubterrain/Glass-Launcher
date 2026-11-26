@@ -88,7 +88,7 @@ final class RecentApps {
         if (c.checkSelfPermission("android.permission.DUMP") != PackageManager.PERMISSION_GRANTED) {
             return null;
         }
-        Process pr = null;
+        java.lang.Process pr = null;
         try {
             ProcessBuilder pb = new ProcessBuilder("dumpsys", "activity", "recents");
             pb.redirectErrorStream(true);
