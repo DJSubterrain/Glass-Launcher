@@ -101,7 +101,7 @@ public class SettingsActivity extends Activity {
                     buildHome();
                     break;
                 case "themes":
-                    setTitle("Themes");
+                    setTitle("Themes & look");
                     buildThemes();
                     break;
                 case "widgets":
@@ -391,15 +391,11 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildMain() {
-        entry("Themes", "Liquid Glass, Classic, Frosted, Dark Glass and Aurora", "themes");
-        entry("Home screen", "Grid, page layout and names under icons", "home");
+        entry("Themes & look", "Liquid Glass, Classic, Frosted and more, plus icon size, shape, icon packs and glass tint", "themes");
+        entry("Home screen", "Grid and pages, dock, favourites tray and battery ring", "home");
         entry("Widgets", "Locking, corner radius and hold time", "widgets");
-        entry("Dock", "Show or hide it and choose its background", "dock");
-        entry("Favourites tray", "A hold-to-open tray of favourite apps and shortcuts", "favs");
-        entry("Battery ring", "A glowing battery gauge round the front camera", "ring");
         entry("App drawer", "Pages, grid, tabs and names under icons", "drawer");
         entry("Search & hidden apps", "How search results look and which apps are hidden", "search");
-        entry("Look & feel", "Icon size, shape, icon packs and glass tint", "look");
         entry("Gestures", "Swipes, double tap and pinch on the desktop", "gestures");
         entry("Backup & restore", "Export, import, automatic backups, move from Nova, reset", "backup");
         entry("About", "Version and information", "about");
@@ -448,6 +444,10 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildHome() {
+        entry("Dock", "Show or hide it, its background and pages", "dock");
+        entry("Favourites tray", "A hold-to-open tray of favourite apps and shortcuts", "favs");
+        entry("Battery ring", "A glowing battery gauge round the front camera", "ring");
+        heading("Grid and pages");
         slider("Icon size: %d%%", LPrefs.K_ICON, 40, 200, 100);
         slider("Rows: %d", LPrefs.K_ROWS, 3, 14, 6);
         slider("Columns: %d", LPrefs.K_COLS, 3, 10, 5);
@@ -915,6 +915,7 @@ public class SettingsActivity extends Activity {
 
     private void buildThemes() {
         main = true;       // each theme is its own glass card
+        entry("Look & feel", "Icon size, shape, icon packs and glass tint", "look");
         note("Pick a look. A theme sets the glass colours and opacity, dark mode, accent colour, button style, icon shape and "
                 + "glass finish, and the look of these settings. Your layout, icons, gestures and other settings stay as they are.");
         final String cur = Themes.current(this);

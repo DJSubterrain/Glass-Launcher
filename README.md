@@ -396,3 +396,12 @@ Every addition is optional and off (or unchanged) until you turn it on.
   rings: each one it crosses kicks it sideways, a little differently every time, sometimes forking it, and the kinks slide along the bolt
   as the ripples move out. Two settings: "chance of one" (25% by default, 0 = never) and "how visible" (60%). They only appear while the
   ripples are showing.
+
+## 0.22.0
+- Settings are grouped better: "Themes & look" now holds the themes and, behind it, Look & feel; "Home screen" holds Dock, Favourites tray
+  and Battery ring above the grid and page settings. The main menu is shorter (Themes & look, Home screen, Widgets, App drawer, Search
+  & hidden apps, Gestures, Backup & restore, About).
+- Battery use: the battery ring draws itself (track, glow and line) once into a bitmap and only copies it while the ripples animate,
+  instead of redrawing the blurred glow every frame. The ripples run at about 30 frames a second (half the work on a 120 Hz screen),
+  stop the moment the screen turns off, and stand still in battery saver. The lightning and discharge no longer allocate memory on every
+  frame. When the phone is not charging there is no animation at all, so the ring costs nothing but the one-off draw.

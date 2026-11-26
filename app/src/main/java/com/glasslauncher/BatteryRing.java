@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.Bitmap;
 import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -67,6 +68,17 @@ final class BatteryRing extends View {
     private final Matrix unit = new Matrix();
     private LinearGradient lightShade;
     private long lastFrame;
+    private long lastInval;
+    private Bitmap cache;
+    private Canvas cacheCanvas;
+    private int cacheW;
+    private int cacheH;
+    private int cacheLevel = -1;
+    private int cacheGen = -1;
+    private int configGen;
+    private final float[] bx = new float[48];
+    private final float[] by = new float[48];
+    private final float[] bnode = new float[48];
     private float lensPx;                // the camera hole's radius, px
     private float boltChance = 0.25f;    // 0..1
     private float boltVis = 0.6f;        // 0..1
@@ -110,6 +122,14 @@ final class BatteryRing extends View {
     private BlurMaskFilter wideBlur;
     private BlurMaskFilter tightBlur;
     private int shaderCx = Integer.MIN_VALUE;
+
+    // the ripples stop the moment the screen goes off (an overlay window can otherwise keep animating for nothing)
+    private final BroadcastReceiver screen = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) {
+            updatePulser();
+        }
+    };
 
     private final BroadcastReceiver battery = new BroadcastReceiver() {
         @Override
@@ -185,6 +205,7 @@ final class BatteryRing extends View {
         startDeg = LPrefs.clamp(p.getInt(LPrefs.K_RING_START, 0), -180, 180);
         rippleStyle = LPrefs.clamp(p.getInt(LPrefs.K_RING_RIPPLE_STYLE, 0), 0, 1);
         crackle = LPrefs.clamp(p.getInt(LPrefs.K_RING_CRACKLE, 35), 0, 100) / 100f;
+        configGen++;
         lensPx = lens;
         boltChance = LPrefs.clamp(p.getInt(LPrefs.K_RING_BOLT, 25), 0, 100) / 100f;
         boltVis = LPrefs.clamp(p.getInt(LPrefs.K_RING_BOLT_VIS, 60), 0, 100) / 100f;
@@ -234,6 +255,9 @@ final class BatteryRing extends View {
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         read(getContext().registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED)));
+        IntentFilter sf = new IntentFilter(Intent.ACTION_SCREEN_OFF);
+        sf.addAction(Intent.ACTION_SCREEN_ON);
+        getContext().registerReceiver(screen, sf);
         updatePulser();
     }
 
@@ -244,7 +268,17 @@ final class BatteryRing extends View {
         } catch (RuntimeException ignored) {
             // not registered
         }
+        try {
+            getContext().unregisterReceiver(screen);
+        } catch (RuntimeException ignored) {
+            // not registered
+        }
         stopPulser();
+        if (cache != null) {
+            cache.recycle();
+            cache = null;
+            cacheCanvas = null;
+        }
         super.onDetachedFromWindow();
     }
 
@@ -254,8 +288,14 @@ final class BatteryRing extends View {
         updatePulser();
     }
 
+    /** In battery saver, or with the screen off, the ripples stand still (the ring itself still shows). */
+    private boolean powerSave() {
+        android.os.PowerManager pm = (android.os.PowerManager) getContext().getSystemService(Context.POWER_SERVICE);
+        return pm != null && (pm.isPowerSaveMode() || !pm.isInteractive());
+    }
+
     private void updatePulser() {
-        if (charging && pulse && isAttachedToWindow() && getVisibility() == VISIBLE && getWindowVisibility() == VISIBLE) {
+        if (charging && pulse && !powerSave() && isAttachedToWindow() && getVisibility() == VISIBLE && getWindowVisibility() == VISIBLE) {
             if (pulser == null) {
                 pulser = ValueAnimator.ofFloat(0f, 1f);
                 pulser.setDuration(Math.round(2800 / pulseSpeed));
@@ -263,7 +303,12 @@ final class BatteryRing extends View {
                 pulser.setInterpolator(new android.view.animation.LinearInterpolator());
                 pulser.addUpdateListener(a -> {
                     t = (float) a.getAnimatedValue();
-                    invalidate();
+                    // about 30 frames a second is plenty for slow ripples and halves the work on a 120 Hz screen
+                    long now = SystemClock.uptimeMillis();
+                    if (now - lastInval >= 30) {
+                        lastInval = now;
+                        invalidate();
+                    }
                 });
                 pulser.start();
             }
@@ -361,13 +406,8 @@ final class BatteryRing extends View {
         return new SweepGradient(cx, cy, c2, s2);
     }
 
-    @Override
-    protected void onDraw(Canvas c) {
-        if (radius <= 0f || wideBlur == null) {
-            return;
-        }
-        float cx = getWidth() / 2f;
-        float cy = getHeight() / 2f;
+    /** The track, the glow and the line of the ring (everything that does not move). */
+    private void drawStatic(Canvas c, float cx, float cy) {
         box.set(cx - radius, cy - radius, cx + radius, cy + radius);
 
         if (showTrack) {
@@ -419,6 +459,39 @@ final class BatteryRing extends View {
             c.drawArc(box, from, sweep, false, core);
             c.restore();
         }
+    }
+
+    @Override
+    protected void onDraw(Canvas c) {
+        if (radius <= 0f || wideBlur == null) {
+            return;
+        }
+        int w = getWidth();
+        int h = getHeight();
+        if (w <= 0 || h <= 0) {
+            return;
+        }
+        // the ring itself (track, glow and line) only changes with the battery level or a setting, so it is drawn once into a
+        // bitmap and just copied on every frame of the ripple animation
+        if (cache == null || cacheW != w || cacheH != h || cacheLevel != level || cacheGen != configGen) {
+            if (cache == null || cache.getWidth() != w || cache.getHeight() != h) {
+                if (cache != null) {
+                    cache.recycle();
+                }
+                cache = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+                cacheCanvas = new Canvas(cache);
+            } else {
+                cache.eraseColor(0);
+            }
+            drawStatic(cacheCanvas, w / 2f, h / 2f);
+            cacheW = w;
+            cacheH = h;
+            cacheLevel = level;
+            cacheGen = configGen;
+        }
+        c.drawBitmap(cache, 0f, 0f, null);
+        float cx = w / 2f;
+        float cy = h / 2f;
 
         if (charging && pulse) {
             int head = colourAt(level / 100f);
@@ -544,8 +617,8 @@ final class BatteryRing extends View {
             float step = s.len / (n - 1f);
             // the glow under the whole length
             sparkPath.reset();
-            float[] xs = new float[n];
-            float[] ys = new float[n];
+            float[] xs = bx;
+            float[] ys = by;
             for (int j = 0; j < n; j++) {
                 double a = Math.toRadians(headA - s.dir * step * j);
                 float amp = (j == 0 || j == n - 1) ? 0.3f : 1f;
@@ -657,9 +730,10 @@ final class BatteryRing extends View {
             for (int k = 0; k < 3; k++) {
                 wr[k] = outer + ((t + k / 3f) % 1f) * reach;
             }
-            float[] xs = new float[n];
-            float[] ys = new float[n];
-            float[] node = new float[n];
+            float[] xs = bx;
+            float[] ys = by;
+            float[] node = bnode;
+            java.util.Arrays.fill(node, 0, n, 0f);
             for (int j = 0; j < n; j++) {
                 float r = r0 + (r1 - r0) * j / (n - 1f);
                 float lat = (b.walk[j] * 0.8f + b.flick[j] * 0.5f) * d;
