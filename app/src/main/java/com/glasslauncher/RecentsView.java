@@ -72,7 +72,8 @@ final class RecentsView extends FrameLayout {
     private int lastH;
     private ValueAnimator settle;
     private ValueAnimator reflow;
-
+    private int loadGen;
+    private static final java.util.concurrent.ExecutorService IO = java.util.concurrent.Executors.newSingleThreadExecutor();
     // touch state
     private float downX;
     private float downY;
@@ -245,7 +246,23 @@ final class RecentsView extends FrameLayout {
             accessBtn.setVisibility(VISIBLE);
             return;
         }
-        List<RecentApps.Entry> list = RecentApps.load(getContext(), max);
+        // reading the usage log and looking up each app can take a moment, so it happens off the main thread and the
+        // screen can start its opening animation straight away
+        final int gen = ++loadGen;
+        final Context app = getContext().getApplicationContext();
+        final int fmax = max;
+        final LPrefs.Look flook = look;
+        IO.execute(() -> {
+            final List<RecentApps.Entry> list = RecentApps.load(app, fmax);
+            post(() -> {
+                if (gen == loadGen) {
+                    populate(list, flook);
+                }
+            });
+        });
+    }
+
+    private void populate(List<RecentApps.Entry> list, LPrefs.Look look) {
         int px = Math.round(72 * d);
         for (RecentApps.Entry e : list) {
             Bitmap bmp = Icons.get(getContext(), e.cn, px, look.shape, look.packHome);
@@ -288,6 +305,7 @@ final class RecentsView extends FrameLayout {
     }
 
     void stopAnimators() {
+        loadGen++;                                  // a list still being read is no longer wanted
         if (settle != null) {
             settle.cancel();
             settle = null;

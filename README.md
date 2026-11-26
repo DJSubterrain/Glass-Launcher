@@ -435,3 +435,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Needs "usage access" (the settings page has a button) to know which apps were used lately.
 - Rolling back: turn the switch off, or install the 0.23.2 rollback build over this one (Android will not install a lower version
   number over a higher one, so the rollback is the same code with a higher number).
+
+## 0.24.1 (beta)
+- Recent apps opens faster: the list of recent apps is now read in the background, so the opening animation no longer waits for it and
+  the cards appear a moment later. (Version number is above the 0.23.2 rollback build, so this installs over either.)
