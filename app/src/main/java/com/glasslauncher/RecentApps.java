@@ -31,6 +31,8 @@ final class RecentApps {
         final ComponentName cn;
         final String label;
         final long last;
+        /** What the app last looked like, if previews are on and one has been saved. Read off the main thread. */
+        android.graphics.Bitmap shot;
 
         Entry(String pkg, ComponentName cn, String label, long last) {
             this.pkg = pkg;
@@ -81,7 +83,21 @@ final class RecentApps {
         }
     }
 
-    /** The recent apps, newest first, at most {@code max}. Empty if there is no usage access or nothing recent. */
+    /** True when the last read of the usage log included "activity destroyed" events, so the list could drop apps that were closed. */
+    static volatile boolean exact;
+
+    private static final int EV_RESUMED = 1;
+    private static final int EV_STOPPED = 23;
+    private static final int EV_DESTROYED = 24;
+    private static final int EV_SHUTDOWN = 26;
+    private static final int EV_STARTUP = 27;
+
+    /**
+     * The apps that still have a screen open somewhere in the background, newest first, at most {@code max}. Android does not tell
+     * a launcher which apps are running, so this follows the usage log: an app counts as open from the moment one of its screens is
+     * shown until its log says that screen was destroyed (swiped away in the system's own recents, or finished). A restart of the
+     * phone clears everything. Empty if there is no usage access or nothing is open.
+     */
     static List<Entry> load(Context c, int max) {
         List<Entry> out = new ArrayList<>();
         if (!hasAccess(c)) {
@@ -90,18 +106,45 @@ final class RecentApps {
         try {
             UsageStatsManager usm = (UsageStatsManager) c.getSystemService(Context.USAGE_STATS_SERVICE);
             long now = System.currentTimeMillis();
-            UsageEvents ev = usm.queryEvents(now - 24L * 3600 * 1000, now);
-            Map<String, Long> last = new HashMap<>();
+            UsageEvents ev = usm.queryEvents(now - 3L * 24 * 3600 * 1000, now);
+            Map<String, Long> last = new HashMap<>();             // package -> when one of its screens last came to the front
+            java.util.Set<String> open = new java.util.HashSet<>();   // "package/screen" of screens not yet destroyed
+            boolean sawDestroyed = false;
             UsageEvents.Event e = new UsageEvents.Event();
             while (ev != null && ev.hasNextEvent()) {
                 ev.getNextEvent(e);
-                if (e.getEventType() == UsageEvents.Event.ACTIVITY_RESUMED) {
-                    Long old = last.get(e.getPackageName());
+                int t = e.getEventType();
+                String pkg = e.getPackageName();
+                if (t == EV_STARTUP || t == EV_SHUTDOWN) {
+                    open.clear();
+                    last.clear();
+                    continue;
+                }
+                if (pkg == null) {
+                    continue;
+                }
+                String key = pkg + "/" + e.getClassName();
+                if (t == EV_RESUMED) {
+                    open.add(key);
+                    Long old = last.get(pkg);
                     if (old == null || e.getTimeStamp() > old) {
-                        last.put(e.getPackageName(), e.getTimeStamp());
+                        last.put(pkg, e.getTimeStamp());
                     }
+                } else if (t == EV_STOPPED || t == 2) {
+                    open.add(key);
+                } else if (t == EV_DESTROYED) {
+                    sawDestroyed = true;
+                    open.remove(key);
                 }
             }
+            exact = sawDestroyed;
+            java.util.Set<String> alive = new java.util.HashSet<>();
+            for (String k : open) {
+                alive.add(k.substring(0, k.indexOf('/')));
+            }
+            // without "destroyed" events nothing can be told apart from an app closed long ago, so only recent use counts
+            long cutoff = sawDestroyed ? 0L : now - 12L * 3600 * 1000;
+            boolean shots = LPrefs.get(c).getBoolean(LPrefs.K_REC_SHOT, false);
             Map<String, Long> closed = closedAt(c);
             PackageManager pm = c.getPackageManager();
             List<Map.Entry<String, Long>> order = new ArrayList<>(last.entrySet());
@@ -114,6 +157,9 @@ final class RecentApps {
                 if (pkg.equals(c.getPackageName()) || pkg.equals("com.android.systemui")) {
                     continue;
                 }
+                if (!alive.contains(pkg) || en.getValue() < cutoff) {
+                    continue;
+                }
                 Long closedTime = closed.get(pkg);
                 if (closedTime != null && en.getValue() <= closedTime) {
                     continue;
@@ -124,12 +170,50 @@ final class RecentApps {
                     continue;                       // not something with an icon in a launcher (a service, a keyboard...)
                 }
                 ComponentName cn = new ComponentName(pkg, ri.get(0).activityInfo.name);
-                out.add(new Entry(pkg, cn, String.valueOf(ri.get(0).loadLabel(pm)), en.getValue()));
+                Entry ne = new Entry(pkg, cn, String.valueOf(ri.get(0).loadLabel(pm)), en.getValue());
+                if (shots) {
+                    ne.shot = Previews.load(c, pkg);
+                }
+                out.add(ne);
             }
         } catch (RuntimeException ex) {
             DebugLog.add(c, "RecentApps.load", ex);
         }
         return out;
+    }
+
+    /** What the usage log shows over the last day, for the settings page: how many of each kind of event the phone reports. */
+    static String diagnose(Context c) {
+        if (!hasAccess(c)) {
+            return "Usage access is not allowed yet.";
+        }
+        try {
+            UsageStatsManager usm = (UsageStatsManager) c.getSystemService(Context.USAGE_STATS_SERVICE);
+            long now = System.currentTimeMillis();
+            UsageEvents ev = usm.queryEvents(now - 24L * 3600 * 1000, now);
+            int total = 0;
+            int res = 0;
+            int stop = 0;
+            int destroyed = 0;
+            UsageEvents.Event e = new UsageEvents.Event();
+            while (ev != null && ev.hasNextEvent()) {
+                ev.getNextEvent(e);
+                total++;
+                int t = e.getEventType();
+                if (t == EV_RESUMED) {
+                    res++;
+                } else if (t == EV_STOPPED) {
+                    stop++;
+                } else if (t == EV_DESTROYED) {
+                    destroyed++;
+                }
+            }
+            return "Last 24 hours: " + total + " events, " + res + " screens opened, " + stop + " stopped, " + destroyed
+                    + " destroyed. " + (destroyed > 0 ? "Closed apps can be told apart from open ones."
+                    : "Your phone does not report closed screens to the launcher, so the list shows recently used apps.");
+        } catch (RuntimeException ex) {
+            return "Could not read the usage log: " + ex.getMessage();
+        }
     }
 
     /** Stops the app's background processes and hides it from the list until it is used again. */
@@ -140,6 +224,7 @@ final class RecentApps {
         } catch (RuntimeException ex) {
             DebugLog.add(c, "RecentApps.close " + pkg, ex);
         }
+        Previews.delete(c, pkg);
         Map<String, Long> m = closedAt(c);
         m.put(pkg, System.currentTimeMillis());
         saveClosed(c, m);

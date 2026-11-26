@@ -459,6 +459,25 @@ public class SettingsActivity extends Activity {
         spinner(LPrefs.REC_VIEWS, LPrefs.K_REC_VIEW, 1);
         slider("Apps shown: %d", LPrefs.K_REC_MAX, 4, 12, 8);
         note("Cards show the app's icon and name, not a picture of the app: Android does not let a launcher take those.");
+        heading("Previews");
+        check("Show what each app last looked like", LPrefs.K_REC_SHOT, false);
+        boolean son = Previews.serviceOn(this);
+        note("Needs Android 11 or later and its own accessibility switch (\"Glass Launcher previews\"). While it is on, the launcher saves a "
+                + "small picture of the app in front every few seconds, keeps it on this phone only, and shows it on that app's card. "
+                + "It cannot see text or anything else on the screen, apps that block screenshots (banking apps and the like) show no picture, "
+                + "and a picture can be a few seconds old. Closing an app deletes its picture.");
+        note(son ? "The previews switch is on in Android's accessibility settings."
+                : "The previews switch is off. Turn on \"Glass Launcher previews\" under Accessibility > Installed apps. On Android 13 and "
+                + "later, if it is greyed out, open Glass Launcher's App info, tap the three dots and choose Allow restricted settings.");
+        button(son ? "Accessibility settings" : "Turn on the previews switch", v -> {
+            try {
+                startActivity(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS));
+            } catch (RuntimeException e) {
+                Toast.makeText(this, "Could not open that settings page.", Toast.LENGTH_LONG).show();
+            }
+        });
+        button("Delete all saved previews", v -> Toast.makeText(this, Previews.clear(this) + " previews deleted.",
+                Toast.LENGTH_SHORT).show());
         heading("Closing an app");
         spinner(LPrefs.REC_CLOSE, LPrefs.K_REC_CLOSE, 0);
         note("Swipe up works on whichever card is in front or under your finger. With the red X option, drag the card up onto the circle "
@@ -478,6 +497,10 @@ public class SettingsActivity extends Activity {
                 Toast.makeText(this, "Could not open that settings page.", Toast.LENGTH_LONG).show();
             }
         });
+        button("Check what my phone reports", v -> new android.app.AlertDialog.Builder(this)
+                .setTitle("Usage log").setMessage(RecentApps.diagnose(this)).setPositiveButton("OK", null).show());
+        note("Android does not tell a launcher which apps are running. The launcher follows the usage log instead, and this shows whether your "
+                + "phone reports when screens are closed. If it does not, the list shows apps used in the last 12 hours.");
         note("Closing uses Android's \"kill background process\". It stops an app that is idle in the background; it cannot stop one "
                 + "that is showing a notification or playing music, and it does not clear Android's own recents list.");
     }

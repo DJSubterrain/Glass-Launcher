@@ -133,6 +133,7 @@ final class LPrefs {
     static final String K_REC_XPOS = "rec_xpos";
     static final String K_REC_MAX = "rec_max";
     static final String K_REC_CLOSED = "rec_closed_at";
+    static final String K_REC_SHOT = "rec_shot";
     static final String[] REC_VIEWS = {"Grid", "3D carousel", "Tube"};
     static final String[] REC_CLOSE = {"A close button on each card", "Swipe a card up until it fades out", "Swipe a card up to a red X at the top"};
     static final String[] REC_XPOS = {"Top right", "Middle (right edge)", "Bottom"};

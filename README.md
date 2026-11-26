@@ -439,3 +439,11 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.24.1 (beta)
 - Recent apps opens faster: the list of recent apps is now read in the background, so the opening animation no longer waits for it and
   the cards appear a moment later. (Version number is above the 0.23.2 rollback build, so this installs over either.)
+
+## 0.25.0 (beta)
+- Recent apps now follows the usage log to tell which apps still have a screen open, instead of listing everything used in the last day.
+  Android does not officially tell a launcher this, so if your phone does not report closed screens the list falls back to apps used in
+  the last 12 hours and says so at the top. "Check what my phone reports" on the settings page shows which case you are in.
+- Optional previews: a second accessibility switch ("Glass Launcher previews", Android 11 and later) lets the launcher keep a small picture
+  of each app as you use it and show it on that app's card. Off by default, pictures stay on the phone, apps that block screenshots show
+  none, and closing an app deletes its picture. The existing gesture service is unchanged.

@@ -59,6 +59,7 @@ final class RecentsView extends FrameLayout {
     private final FrameLayout stage;
     private final TextView message;
     private final TextView accessBtn;
+    private final TextView caption;
     private final XView target;
     private final List<Card> cards = new ArrayList<>();
 
@@ -89,6 +90,9 @@ final class RecentsView extends FrameLayout {
         final TextView name;
         final TextView ago;
         final XView x;
+        final ShotView shot;
+        final LinearLayout bar;
+        final ImageView smallIcon;
         int w;
         int h;
         float baseTx;
@@ -128,6 +132,37 @@ final class RecentsView extends FrameLayout {
             ago.setText(RecentApps.ago(e.last));
             col.addView(ago, new LinearLayout.LayoutParams(-2, -2));
             addView(col, new FrameLayout.LayoutParams(-1, -1));
+            shot = new ShotView(c, 26 * d);
+            shot.setVisibility(GONE);
+            addView(shot, new FrameLayout.LayoutParams(-1, -1));
+            bar = new LinearLayout(c);
+            bar.setOrientation(LinearLayout.HORIZONTAL);
+            bar.setGravity(Gravity.CENTER_VERTICAL);
+            bar.setVisibility(GONE);
+            bar.setPadding(Math.round(10 * d), Math.round(8 * d), Math.round(10 * d), Math.round(8 * d));
+            GradientDrawable scrim = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x00000000, 0xB3000000});
+            scrim.setCornerRadii(new float[]{0, 0, 0, 0, 26 * d, 26 * d, 26 * d, 26 * d});
+            bar.setBackground(scrim);
+            smallIcon = new ImageView(c);
+            smallIcon.setImageBitmap(bmp);
+            bar.addView(smallIcon, new LinearLayout.LayoutParams(Math.round(26 * d), Math.round(26 * d)));
+            TextView bn = new TextView(c);
+            bn.setTextColor(0xFFFFFFFF);
+            bn.setTextSize(13);
+            bn.setTypeface(null, android.graphics.Typeface.BOLD);
+            bn.setSingleLine(true);
+            bn.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            bn.setText(e.label);
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-2, -2);
+            blp.leftMargin = Math.round(8 * d);
+            bar.addView(bn, blp);
+            addView(bar, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+            if (e.shot != null) {
+                shot.setBitmap(e.shot, mode == GRID);
+                shot.setVisibility(VISIBLE);
+                bar.setVisibility(VISIBLE);
+                col.setVisibility(GONE);
+            }
             x = new XView(c, 0xAA000000, d);
             addView(x, new FrameLayout.LayoutParams(Math.round(30 * d), Math.round(30 * d)));
         }
@@ -172,6 +207,12 @@ final class RecentsView extends FrameLayout {
         message.setVisibility(GONE);
         addView(message, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
 
+        caption = new TextView(c);
+        caption.setTextColor(0xB3FFFFFF);
+        caption.setTextSize(12);
+        caption.setVisibility(GONE);
+        addView(caption, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
+
         accessBtn = pill(c, "Allow usage access");
         accessBtn.setVisibility(GONE);
         accessBtn.setOnClickListener(v -> openAccessSettings());
@@ -206,6 +247,11 @@ final class RecentsView extends FrameLayout {
         hp.leftMargin = Math.round(24 * d);
         hp.rightMargin = Math.round(16 * d);
         header.setLayoutParams(hp);
+        FrameLayout.LayoutParams cp = (FrameLayout.LayoutParams) caption.getLayoutParams();
+        cp.topMargin = insetTop + Math.round(66 * d);
+        cp.leftMargin = Math.round(24 * d);
+        cp.rightMargin = Math.round(24 * d);
+        caption.setLayoutParams(cp);
         FrameLayout.LayoutParams sp = (FrameLayout.LayoutParams) stage.getLayoutParams();
         sp.topMargin = insetTop + Math.round(84 * d);
         sp.bottomMargin = insetBottom + Math.round(28 * d);
@@ -236,6 +282,7 @@ final class RecentsView extends FrameLayout {
         message.setVisibility(GONE);
         accessBtn.setVisibility(GONE);
         closeAllBtn.setVisibility(VISIBLE);
+        caption.setVisibility(GONE);
 
         if (!RecentApps.hasAccess(getContext())) {
             closeAllBtn.setVisibility(GONE);
@@ -273,6 +320,10 @@ final class RecentsView extends FrameLayout {
         pos = 0f;
         lastW = 0;
         lastH = 0;
+        if (!RecentApps.exact && !list.isEmpty()) {
+            caption.setText("Android does not tell the launcher which apps are still open, so this shows apps you used in the last 12 hours.");
+            caption.setVisibility(VISIBLE);
+        }
         if (cards.isEmpty()) {
             showEmpty();
         } else {
@@ -351,9 +402,18 @@ final class RecentsView extends FrameLayout {
         } else if (mode == CAROUSEL) {
             cw = Math.min(w * 0.60f, 250 * d);
             ch = Math.min(h * 0.80f, 400 * d);
+            if (hasShots()) {                       // cards shaped like the screen, so the picture is not cut
+                ch = Math.min(h * 0.82f, 520 * d);
+                cw = Math.min(w * 0.62f, ch * screenAspect());
+                ch = cw / screenAspect();
+            }
         } else {
             cw = Math.min(w * 0.32f, 150 * d);
             ch = cw * 1.35f;
+            if (hasShots()) {
+                cw = Math.min(w * 0.30f, 130 * d);
+                ch = cw / screenAspect();
+            }
         }
         for (Card c : cards) {
             c.w = Math.round(cw);
@@ -377,6 +437,21 @@ final class RecentsView extends FrameLayout {
             c.setPivotY(c.h / 2f);
             placeX(c);
         }
+    }
+
+    private boolean hasShots() {
+        for (Card c : cards) {
+            if (c.e.shot != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private float screenAspect() {
+        android.util.DisplayMetrics m = getResources().getDisplayMetrics();
+        float a = Math.min(m.widthPixels, m.heightPixels) / (float) Math.max(m.widthPixels, m.heightPixels);
+        return Math.max(0.40f, Math.min(0.75f, a));
     }
 
     private float[] xCentre(Card c) {
@@ -815,6 +890,47 @@ final class RecentsView extends FrameLayout {
     private void finishSwipeClose(Card c) {
         target.animate().alpha(0f).scaleX(1f).scaleY(1f).setDuration(160).start();
         closeCard(c, false);
+    }
+
+    /** Draws a picture with rounded corners, filling the view and cutting off what does not fit. */
+    private static final class ShotView extends View {
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        private final float radius;
+        private android.graphics.BitmapShader shader;
+        private Bitmap bmp;
+        private boolean top;
+        private final android.graphics.Matrix m = new android.graphics.Matrix();
+        private final android.graphics.RectF r = new android.graphics.RectF();
+
+        ShotView(Context c, float radius) {
+            super(c);
+            this.radius = radius;
+        }
+
+        void setBitmap(Bitmap b, boolean alignTop) {
+            bmp = b;
+            top = alignTop;
+            shader = new android.graphics.BitmapShader(b, android.graphics.Shader.TileMode.CLAMP,
+                    android.graphics.Shader.TileMode.CLAMP);
+            p.setShader(shader);
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(Canvas cv) {
+            if (bmp == null || getWidth() == 0 || getHeight() == 0) {
+                return;
+            }
+            float s = Math.max(getWidth() / (float) bmp.getWidth(), getHeight() / (float) bmp.getHeight());
+            float dx = (getWidth() - bmp.getWidth() * s) / 2f;
+            float dy = top ? 0f : (getHeight() - bmp.getHeight() * s) / 2f;
+            m.reset();
+            m.setScale(s, s);
+            m.postTranslate(dx, dy);
+            shader.setLocalMatrix(m);
+            r.set(0, 0, getWidth(), getHeight());
+            cv.drawRoundRect(r, radius, radius, p);
+        }
     }
 
     /** A circle with a cross in it: the close button on a card, and the red target at the top. */
