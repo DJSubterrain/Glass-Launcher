@@ -457,3 +457,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Recent apps can now read Android's own recent-task list, so it shows exactly the apps the system's recents shows (and drops the ones you
   swipe away there). This needs one permission, granted once from a computer: `adb shell pm grant com.glasslauncher android.permission.DUMP`
   (it survives restarts). Without it the launcher keeps using the usage log as before. "Check what my phone reports" says which one is in use.
+
+## 0.26.1 (beta)
+- The app now declares the DUMP permission, which `adb shell pm grant` needs before it will grant it. (0.26.0 left it out, so the grant was
+  refused.) After installing this version, run the grant command again.
