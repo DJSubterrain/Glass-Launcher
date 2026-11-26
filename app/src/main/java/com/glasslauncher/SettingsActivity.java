@@ -529,8 +529,9 @@ public class SettingsActivity extends Activity {
         heading("The tray");
         slider("Columns: %d", LPrefs.K_FAV_COLS, 3, 5, 4);
         slider("Shortcut size: %d%%", LPrefs.K_FAV_SIZE, 50, 150, 100);
-        slider("Starting rows: %d", LPrefs.K_FAV_MINROWS, 1, 4, 1);
-        slider("Most rows: %d", LPrefs.K_FAV_ROWS, 1, 4, 3);
+        slider("Starting rows: %d", LPrefs.K_FAV_MINROWS, 1, 8, 1);
+        slider("Rows available: %d (the most the tray can grow to)", LPrefs.K_FAV_ROWS, 1, 8, 3);
+        note("Once every row is full the tray stops growing. If yours is full and you want room for more shortcuts, raise this: the next row appears with a + in its first slot.");
         check("Show names under the shortcuts", LPrefs.K_FAV_LABELS, true);
         note("The tray appears just above the dock and is only as tall as it needs to be. It starts with the number of rows set here (one by default); once a row is full, a new row appears with a + in its first slot, up to the most rows set here. Tap the + to add an app or a shortcut (Wi-Fi, Bluetooth, Settings, Screenshot and more). Hold a "
                 + "shortcut to get a Remove button above the tray. The chevron at the top of the tray closes it.");

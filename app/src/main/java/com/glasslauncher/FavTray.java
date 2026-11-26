@@ -122,8 +122,8 @@ final class FavTray extends FrameLayout {
         Context c = getContext();
         android.content.SharedPreferences pr = LPrefs.get(c);
         int cols = LPrefs.clamp(pr.getInt(LPrefs.K_FAV_COLS, 4), 3, 5);
-        int rows = LPrefs.clamp(pr.getInt(LPrefs.K_FAV_ROWS, 3), 1, 4);
-        int minRows = Math.min(rows, LPrefs.clamp(pr.getInt(LPrefs.K_FAV_MINROWS, 1), 1, 4));
+        int rows = LPrefs.clamp(pr.getInt(LPrefs.K_FAV_ROWS, 3), 1, 8);
+        int minRows = Math.min(rows, LPrefs.clamp(pr.getInt(LPrefs.K_FAV_MINROWS, 1), 1, 8));
         int sizePct = LPrefs.clamp(pr.getInt(LPrefs.K_FAV_SIZE, 100), 50, 150);
         boolean labels = pr.getBoolean(LPrefs.K_FAV_LABELS, true);
         panel.setBackground(Skin.trayPanel(c, d, 26 * d));

@@ -362,3 +362,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.19.3
 - Favourites tray: the up arrow that opens the tray hides while the tray is open and comes back when it closes. The tray is much denser
   now, so the icons and names on the desktop behind it no longer show through, and it sits clear above the handle's spot.
+
+## 0.19.4
+- Favourites tray: "Rows available" (was "Most rows") now goes up to 8, and "Starting rows" too. When every row is full the tray stops
+  growing; raise "Rows available" and the next row appears with a + in its first slot.
