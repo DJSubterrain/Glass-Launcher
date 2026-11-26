@@ -45,6 +45,7 @@ final class GestureMap {
             {"settings", "Glass Launcher settings", "\u2699"},
             {"power", "Power menu", "\u23FB"},
             {"screenshot", "Take screenshot", "\uD83D\uDCF7"},
+            {"favs", "Favourites tray", "\u2605"},
     };
 
     static String key(String id) {

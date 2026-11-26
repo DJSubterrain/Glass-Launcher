@@ -105,6 +105,14 @@ public class SettingsActivity extends Activity {
                     setTitle("Dock");
                     buildDock();
                     break;
+                case "favs":
+                    setTitle("Favourites tray");
+                    buildFavs();
+                    break;
+                case "ring":
+                    setTitle("Battery ring");
+                    buildRing();
+                    break;
                 case "drawer":
                     setTitle("App drawer");
                     buildDrawer();
@@ -380,6 +388,8 @@ public class SettingsActivity extends Activity {
         entry("Home screen", "Grid, page layout and names under icons", "home");
         entry("Widgets", "Locking, corner radius and hold time", "widgets");
         entry("Dock", "Show or hide it and choose its background", "dock");
+        entry("Favourites tray", "A hold-to-open tray of favourite apps and shortcuts", "favs");
+        entry("Battery ring", "A glowing battery gauge round the front camera", "ring");
         entry("App drawer", "Pages, grid, tabs and names under icons", "drawer");
         entry("Search & hidden apps", "How search results look and which apps are hidden", "search");
         entry("Look & feel", "Icon size, shape, icon packs and glass tint", "look");
@@ -504,6 +514,51 @@ public class SettingsActivity extends Activity {
         note("Leave Infinite swipe off for fixed pages: at the last page swiping on does nothing, and swiping back returns.");
         heading("Glass");
         slider("Glass opacity: %d%%", LPrefs.K_DOCK_ALPHA, 0, 100, 40);
+    }
+
+    private void buildFavs() {
+        check("Show the handle above the dock", LPrefs.K_FAV_ON, true);
+        note("A small chevron sits just above the page dots, in the middle of the screen. Touch and hold it to open the "
+                + "tray, so an ordinary swipe up for the app drawer never opens it by accident. You can also open the tray "
+                + "with a gesture: choose Favourites tray under Gestures.");
+        slider("Hold time to open: %d ms", LPrefs.K_FAV_HOLD, 300, 1500, 600);
+        slider("Height above the page dots: %d dp", LPrefs.K_FAV_OFF, -20, 60, 0);
+        heading("The tray");
+        slider("Columns: %d", LPrefs.K_FAV_COLS, 3, 5, 4);
+        slider("Rows: %d", LPrefs.K_FAV_ROWS, 1, 4, 3);
+        check("Show names under the shortcuts", LPrefs.K_FAV_LABELS, true);
+        note("Tap a + in the tray to add an app or a shortcut (Wi-Fi, Bluetooth, Settings, Screenshot and more). Hold a "
+                + "shortcut to get a Remove button above the tray. The chevron at the top of the tray closes it.");
+        button("Clear all favourites", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Clear all favourites?")
+                .setMessage("Every shortcut in the tray will be removed.")
+                .setPositiveButton("Clear", (dd, w) -> {
+                    Favourites.save(this, new ArrayList<>());
+                    Toast.makeText(this, "Favourites cleared.", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Cancel", null).show());
+    }
+
+    private void buildRing() {
+        check("Show the battery ring round the camera", LPrefs.K_RING_ON, true);
+        note("The ring starts at the top and runs counter-clockwise as the battery fills: red, then orange, yellow and "
+                + "green, so a full battery is the whole ring. While the phone charges, ripples spread outward from it.");
+        check("Also show it over other apps", LPrefs.K_RING_ALL, false);
+        note("Normally the ring shows on the home screen and in the app drawer. This also draws it over every app, "
+                + "using the Glass Launcher accessibility switch (see Gestures). It never reads your screen.");
+        heading("Position and size");
+        slider("Gap between the camera and the ring: %d dp", LPrefs.K_RING_GAP, 0, 40, 6);
+        note("The ring is placed round the camera automatically. Keep a gap so it stays clear of the lens.");
+        slider("Ring thickness: %d dp", LPrefs.K_RING_THICK, 1, 10, 3);
+        slider("Move left or right: %d dp", LPrefs.K_RING_DX, -60, 60, 0);
+        slider("Move up or down: %d dp", LPrefs.K_RING_DY, -60, 60, 0);
+        heading("Look");
+        spinner(LPrefs.RING_STYLES, LPrefs.K_RING_STYLE, 0);
+        note("\u201CRed to green along the ring\u201D draws the whole spectrum round the ring, so the colour at the end of the glow "
+                + "shows the charge. \u201COne colour\u201D paints the whole glow in the colour of the current charge instead.");
+        slider("Glow strength: %d%%", LPrefs.K_RING_GLOW, 0, 100, 60);
+        check("Faint track for the empty part of the ring", LPrefs.K_RING_TRACK, true);
+        check("Ripples while charging", LPrefs.K_RING_PULSE, true);
     }
 
     private void buildDrawer() {

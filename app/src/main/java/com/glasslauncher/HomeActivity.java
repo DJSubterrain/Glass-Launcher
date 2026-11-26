@@ -74,6 +74,10 @@ public class HomeActivity extends Activity {
     private FrameLayout root;
     private Workspace ws;
     private DotsView dots;
+    private FavHandle favHandle;
+    private FavTray favTray;
+    private BatteryRing ring;
+    private android.view.DisplayCutout cutout;
     private FrameLayout dockPanel;
     private Workspace dockWs;
     private DotsView dockDots;
@@ -292,6 +296,12 @@ public class HomeActivity extends Activity {
         dockPanel = new FrameLayout(this);
         root.addView(dockPanel, new FrameLayout.LayoutParams(-1, Math.round(100 * density), Gravity.BOTTOM));
 
+        // the chevron above the dock: hold it to open the favourites tray
+        favHandle = new FavHandle(this);
+        favHandle.setListener(this::openFavs);
+        root.addView(favHandle, new FrameLayout.LayoutParams(Math.round(52 * density), Math.round(36 * density),
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
+
         dropBar = new LinearLayout(this);
         dropBar.setOrientation(LinearLayout.HORIZONTAL);
         dropBar.setVisibility(View.GONE);
@@ -393,9 +403,29 @@ public class HomeActivity extends Activity {
         drawer.setVisibility(View.GONE);
         root.addView(drawer, new FrameLayout.LayoutParams(-1, -1));
 
+        favTray = new FavTray(this, new FavTray.Listener() {
+            @Override
+            public void onRun(String key, View from) {
+                runFavourite(key, from);
+            }
+
+            @Override
+            public void onPick(int slot) {
+                pickFavourite(slot);
+            }
+        });
+        root.addView(favTray, new FrameLayout.LayoutParams(-1, -1));
+
+        ring = new BatteryRing(this);
+        ring.setVisibility(View.GONE);
+        root.addView(ring, new FrameLayout.LayoutParams(1, 1, Gravity.TOP | Gravity.LEFT));
+
         root.setOnApplyWindowInsetsListener((v, ins) -> {
             topInset = ins.getSystemWindowInsetTop();
             bottomInset = ins.getSystemWindowInsetBottom();
+            if (Build.VERSION.SDK_INT >= 28) {
+                cutout = ins.getDisplayCutout();
+            }
             applyInsets();
             return ins;
         });
@@ -554,6 +584,7 @@ public class HomeActivity extends Activity {
     @Override
     protected void onStop() {
         stopped = true;
+        favTray.closeNow();
         handler.removeCallbacks(darkTick);
         if (drag != null) {
             cancelDrag();
@@ -573,6 +604,7 @@ public class HomeActivity extends Activity {
             LPrefs.bump(this);                      // the schedule or the system theme changed while we were away
         }
         scheduleDarkTick();
+        placeRing();                       // the accessibility switch may have been turned on or off while away
         LPrefs.Look now = LPrefs.Look.load(this);
         if (now.rev != lastRev) {
             reloadApps();
@@ -588,7 +620,9 @@ public class HomeActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (editMode) {
+        if (favTray != null && favTray.isOpen()) {
+            favTray.close();
+        } else if (editMode) {
             exitEditMode();
         } else if (drawerOpen) {
             closeDrawer(true);
@@ -606,6 +640,10 @@ public class HomeActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (drawerOpen && drawer.closeFolder(true)) {
+            return;
+        }
+        if (favTray != null && favTray.isOpen()) {
+            favTray.close();
             return;
         }
         if (resizer != null) {
@@ -672,6 +710,74 @@ public class HomeActivity extends Activity {
                 bottomInset + Math.round(12 * density));
 
         drawer.setInsets(topInset, bottomInset);
+
+        // the favourites handle sits just above the page dots, in the middle
+        android.content.SharedPreferences pr = LPrefs.get(this);
+        FrameLayout.LayoutParams hl = (FrameLayout.LayoutParams) favHandle.getLayoutParams();
+        hl.bottomMargin = stackTop + dotsH + Math.round(LPrefs.clamp(pr.getInt(LPrefs.K_FAV_OFF, 0), -20, 60) * density);
+        favHandle.setLayoutParams(hl);
+        favHandle.setHoldMs(LPrefs.clamp(pr.getInt(LPrefs.K_FAV_HOLD, 600), 300, 1500));
+        favHandle.setVisibility(pr.getBoolean(LPrefs.K_FAV_ON, true) ? View.VISIBLE : View.GONE);
+        favTray.setInsets(bottomInset);
+        placeRing();
+    }
+
+    /** Puts the battery ring round the camera hole (or hides it when the all-apps ring is doing the job). */
+    private void placeRing() {
+        if (ring == null) {
+            return;
+        }
+        android.content.SharedPreferences p = LPrefs.get(this);
+        boolean on = p.getBoolean(LPrefs.K_RING_ON, true)
+                && !(p.getBoolean(LPrefs.K_RING_ALL, false) && Gestures.enabled());
+        ring.setVisibility(on ? View.VISIBLE : View.GONE);
+        if (!on) {
+            return;
+        }
+        int w = root.getWidth() > 0 ? root.getWidth() : getResources().getDisplayMetrics().widthPixels;
+        float[] s = BatteryRing.locate(this, cutout, w, topInset);
+        int size = BatteryRing.sizeFor(this, s[2]);
+        ring.configure(s[2]);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(size, size, Gravity.TOP | Gravity.LEFT);
+        lp.leftMargin = Math.round(s[0] - size / 2f);
+        lp.topMargin = Math.round(s[1] - size / 2f);
+        ring.setLayoutParams(lp);
+    }
+
+    // ---------------------------------------------------------------- favourites
+
+    private void openFavs() {
+        if (favTray == null || look == null || drawerOpen || editMode || drag != null || favTray.isOpen()) {
+            return;
+        }
+        favTray.open(look);
+    }
+
+    private void runFavourite(String key, View from) {
+        favTray.close();
+        if (Favourites.isApp(key)) {
+            ComponentName cn = Favourites.component(key);
+            if (cn != null) {
+                launch(cn, from);
+            }
+        } else if (key.startsWith("sys:")) {
+            try {
+                startActivity(new Intent(key.substring(4)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (RuntimeException e) {
+                Toast.makeText(this, "Could not open that.", Toast.LENGTH_SHORT).show();
+            }
+        } else if (key.startsWith("nova:")) {
+            perform(key);
+        }
+    }
+
+    private void pickFavourite(final int slot) {
+        FavPicker.show(this, visibleApps(), look, key -> {
+            Favourites.set(this, slot, key);
+            if (favTray.isOpen()) {
+                favTray.rebuild(look);
+            }
+        });
     }
 
     private int iconPx() {
@@ -1801,6 +1907,8 @@ public class HomeActivity extends Activity {
             return;
         }
         editMode = true;
+        favTray.closeNow();
+        favHandle.animate().alpha(0f).setDuration(150).start();
         ws.setEditMode(true);
         ws.setPivotX(ws.getWidth() / 2f);
         ws.setPivotY(ws.getHeight() / 2f);
@@ -1815,6 +1923,7 @@ public class HomeActivity extends Activity {
             return;
         }
         editMode = false;
+        favHandle.animate().alpha(1f).setDuration(200).start();
         ws.setEditMode(false);
         ws.animate().scaleX(1f).scaleY(1f).translationY(0f).setDuration(200).start();
         dockPanel.animate().alpha(1f).setDuration(200).start();
@@ -1922,6 +2031,7 @@ public class HomeActivity extends Activity {
         if (drawerOpen || drag != null) {
             return;
         }
+        favTray.closeNow();
         drawerOpen = true;
         drawer.setVisibility(View.VISIBLE);
         drawer.setTranslationY(root.getHeight());
@@ -1960,7 +2070,7 @@ public class HomeActivity extends Activity {
     /** The desktop fades out under the drawer, so only the wallpaper shows behind it. */
     private void homeVisible(boolean show, boolean animate) {
         float a = show ? 1f : 0f;
-        View[] parts = {ws, dots, dockPanel};
+        View[] parts = {ws, dots, dockPanel, favHandle};
         for (View v : parts) {
             v.animate().cancel();
             if (animate) {
@@ -2562,6 +2672,11 @@ public class HomeActivity extends Activity {
                 break;
             case "screenshot":
                 Gestures.screenshot(this);
+                break;
+            case "favs":
+                if (!editMode) {
+                    openFavs();
+                }
                 break;
             default:
                 break;

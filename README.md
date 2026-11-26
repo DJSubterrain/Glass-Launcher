@@ -307,3 +307,16 @@ Every addition is optional and off (or unchanged) until you turn it on.
   instead of drawing every home screen, dock and drawer icon again. A picture is used only while the app (or icon pack) has not been
   updated and the icon settings are the same; they are written in the background, old versions' pictures are removed, and the
   folder is kept under about 30 MB. Android may empty a cache folder at any time; the icons are then simply drawn again.
+
+## 0.18.0
+- **Favourites tray.** A small chevron sits just above the page dots in the middle of the screen. Touch and hold it (about 0.6 s, with a
+  ring filling round it) and a glass tray rises with a grid of shortcuts; an ordinary swipe up for the drawer never opens it.
+  Empty slots show a +; tapping one opens a search like the drawer's (most used apps first), with Settings, Wi-Fi, Bluetooth,
+  Screenshot, Lock screen and other shortcuts alongside the apps. Hold a shortcut and a Remove button appears above the tray; the
+  chevron at the top of the tray closes it. Settings > Favourites tray sets the hold time, columns, rows and names, and Gestures
+  can open the tray too.
+- **Battery ring.** A glowing ring round the front camera, found from the screen's cut-out, starting at the top and running
+  counter-clockwise: red, orange, yellow, green, with a full battery as the whole ring. While charging, ripples spread outward from it.
+  Settings > Battery ring has the gap from the lens, thickness, glow, nudge left/right/up/down, a one-colour style, and "Also show it
+  over other apps" (draws it from the accessibility service, which never reads the screen).
+- Both are new and have not been tried on a real phone yet.

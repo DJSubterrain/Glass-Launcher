@@ -9,11 +9,22 @@ import android.view.accessibility.AccessibilityEvent;
  */
 public class GestureService extends AccessibilityService {
     static volatile GestureService instance;
+    private RingOverlay ring;
 
     @Override
     protected void onServiceConnected() {
         super.onServiceConnected();
         instance = this;
+        ring = new RingOverlay(this);
+        ring.start();
+    }
+
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration cfg) {
+        super.onConfigurationChanged(cfg);
+        if (ring != null) {
+            ring.configurationChanged();
+        }
     }
 
     @Override
@@ -25,6 +36,10 @@ public class GestureService extends AccessibilityService {
     @Override
     public boolean onUnbind(android.content.Intent intent) {
         instance = null;
+        if (ring != null) {
+            ring.stop();
+            ring = null;
+        }
         return super.onUnbind(intent);
     }
 }
