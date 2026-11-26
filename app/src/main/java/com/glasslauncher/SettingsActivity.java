@@ -578,6 +578,14 @@ public class SettingsActivity extends Activity {
             demo.setLayoutParams(rp);
             demo.configure(lens);
             demo.setDemo(lv[0], chg[0]);
+            // the picture grows to leave room for long ripples
+            int reach = LPrefs.clamp(prefs.getInt(LPrefs.K_RING_PULSE_REACH, 26), 8, 90);
+            int want = Math.max(dp(130), Math.min(dp(230), Math.round(2 * (lens + dp(reach + 14)))));
+            ViewGroup.LayoutParams sp = stage.getLayoutParams();
+            if (sp != null && sp.height != want) {
+                sp.height = want;
+                stage.setLayoutParams(sp);
+            }
         };
         pinned.setVisibility(View.VISIBLE);
         pinned.addView(stage, new LinearLayout.LayoutParams(-1, dp(130)));
@@ -647,6 +655,7 @@ public class SettingsActivity extends Activity {
         check("Faint track for the empty part of the ring", LPrefs.K_RING_TRACK, true);
         check("Ripples while charging", LPrefs.K_RING_PULSE, true);
         slider("Ripple speed: %d%%", LPrefs.K_RING_PULSE_SPEED, 25, 300, 100);
+        slider("How far the ripples reach: %d dp", LPrefs.K_RING_PULSE_REACH, 8, 90, 26);
     }
 
     private void buildDrawer() {

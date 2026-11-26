@@ -28,7 +28,8 @@ final class BatteryRing extends View {
     private static final int[] COLOURS = {0xFFFF3B30, 0xFFFF9500, 0xFFFFD60A, 0xFF30D158};
     private static final float[] STOPS = {0f, 0.34f, 0.67f, 1f};
     /** How far the charging ripples travel beyond the ring, in dp. */
-    private static final float RIPPLE_DP = 26f;
+    private static final float RIPPLE_DP = 26f;   // how far a ripple reaches by default
+    private float reach = RIPPLE_DP;               // px, from the setting
 
     private final float d;
     private final Paint core = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -115,7 +116,7 @@ final class BatteryRing extends View {
         float gap = LPrefs.clamp(p.getInt(LPrefs.K_RING_GAP, 0), -10, 40) * d;
         float th = LPrefs.clamp(p.getInt(LPrefs.K_RING_THICK, 4), 1, 10) * d;
         float r = lens + gap + th / 2f;
-        return Math.round(2 * (r + th * 3.2f + RIPPLE_DP * d + 6 * d));
+        return Math.round(2 * (r + th * 3.2f + LPrefs.clamp(p.getInt(LPrefs.K_RING_PULSE_REACH, (int) RIPPLE_DP), 8, 90) * d + 6 * d));
     }
 
     /** Reads the settings and the size of the camera hole. */
@@ -128,6 +129,7 @@ final class BatteryRing extends View {
         showTrack = p.getBoolean(LPrefs.K_RING_TRACK, true);
         style = LPrefs.clamp(p.getInt(LPrefs.K_RING_STYLE, 0), 0, 1);
         startDeg = LPrefs.clamp(p.getInt(LPrefs.K_RING_START, 0), -180, 180);
+        reach = LPrefs.clamp(p.getInt(LPrefs.K_RING_PULSE_REACH, (int) RIPPLE_DP), 8, 90) * d;
         pulseSpeed = LPrefs.clamp(p.getInt(LPrefs.K_RING_PULSE_SPEED, 100), 25, 300) / 100f;
         if (pulser != null) {
             pulser.setDuration(Math.round(2800 / pulseSpeed));
@@ -360,7 +362,7 @@ final class BatteryRing extends View {
             int head = colourAt(level / 100f);
             for (int k = 0; k < 3; k++) {
                 float p = (t + k / 3f) % 1f;
-                float grow = p * RIPPLE_DP * d;
+                float grow = p * reach;
                 float fade = (1f - p) * (1f - p);
                 wave.setColor(head);
                 wave.setAlpha(Math.round(170 * fade * (0.55f + 0.45f * glowAmt)));

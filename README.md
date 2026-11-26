@@ -370,3 +370,6 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.19.5
 - Battery ring settings: the preview (with its charge slider and "preview it charging" switch) is pinned under the title and stays in
   view; only the settings below it scroll, so you can watch the ring change as you move the sliders.
+
+## 0.19.6
+- Battery ring: "How far the ripples reach" setting (8 to 90 dp, 26 by default). The preview grows to leave room for long ripples.
