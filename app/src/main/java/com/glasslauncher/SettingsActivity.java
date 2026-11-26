@@ -547,9 +547,11 @@ public class SettingsActivity extends Activity {
         note("Normally the ring shows on the home screen and in the app drawer. This also draws it over every app, "
                 + "using the Glass Launcher accessibility switch (see Gestures). It never reads your screen.");
         heading("Position and size");
-        slider("Gap between the camera and the ring: %d dp", LPrefs.K_RING_GAP, 0, 40, 6);
-        note("The ring is placed round the camera automatically. Keep a gap so it stays clear of the lens.");
-        slider("Ring thickness: %d dp", LPrefs.K_RING_THICK, 1, 10, 3);
+        slider("Camera hole size: %d dp (0 = as Android reports it)", LPrefs.K_RING_LENS, 0, 60, 20);
+        note("The ring is centred on the camera. Android often reports a box bigger than the hole itself, which pushes the ring "
+                + "too far out. Make this smaller to bring the ring in, or larger to move it out.");
+        slider("Gap between the camera and the ring: %d dp", LPrefs.K_RING_GAP, -10, 40, 0);
+        slider("Ring thickness: %d dp", LPrefs.K_RING_THICK, 1, 10, 4);
         slider("Move left or right: %d dp", LPrefs.K_RING_DX, -60, 60, 0);
         slider("Move up or down: %d dp", LPrefs.K_RING_DY, -60, 60, 0);
         heading("Look");

@@ -94,6 +94,10 @@ final class BatteryRing extends View {
                 lens = Math.max(best.width(), best.height()) / 2f;
             }
         }
+        int own = LPrefs.clamp(p.getInt(LPrefs.K_RING_LENS, 20), 0, 60);     // Android's cut-out box is usually bigger than the hole
+        if (own > 0) {
+            lens = own * d;
+        }
         cx += LPrefs.clamp(p.getInt(LPrefs.K_RING_DX, 0), -60, 60) * d;
         cy += LPrefs.clamp(p.getInt(LPrefs.K_RING_DY, 0), -60, 60) * d;
         return new float[]{cx, cy, lens};
@@ -103,8 +107,8 @@ final class BatteryRing extends View {
     static int sizeFor(Context c, float lens) {
         float d = c.getResources().getDisplayMetrics().density;
         android.content.SharedPreferences p = LPrefs.get(c);
-        float gap = LPrefs.clamp(p.getInt(LPrefs.K_RING_GAP, 6), 0, 40) * d;
-        float th = LPrefs.clamp(p.getInt(LPrefs.K_RING_THICK, 3), 1, 10) * d;
+        float gap = LPrefs.clamp(p.getInt(LPrefs.K_RING_GAP, 0), -10, 40) * d;
+        float th = LPrefs.clamp(p.getInt(LPrefs.K_RING_THICK, 4), 1, 10) * d;
         float r = lens + gap + th / 2f;
         return Math.round(2 * (r + th * 3.2f + RIPPLE_DP * d + 6 * d));
     }
@@ -112,8 +116,8 @@ final class BatteryRing extends View {
     /** Reads the settings and the size of the camera hole. */
     void configure(float lens) {
         android.content.SharedPreferences p = LPrefs.get(getContext());
-        float gap = LPrefs.clamp(p.getInt(LPrefs.K_RING_GAP, 6), 0, 40) * d;
-        thick = LPrefs.clamp(p.getInt(LPrefs.K_RING_THICK, 3), 1, 10) * d;
+        float gap = LPrefs.clamp(p.getInt(LPrefs.K_RING_GAP, 0), -10, 40) * d;
+        thick = LPrefs.clamp(p.getInt(LPrefs.K_RING_THICK, 4), 1, 10) * d;
         glowAmt = LPrefs.clamp(p.getInt(LPrefs.K_RING_GLOW, 60), 0, 100) / 100f;
         pulse = p.getBoolean(LPrefs.K_RING_PULSE, true);
         showTrack = p.getBoolean(LPrefs.K_RING_TRACK, true);

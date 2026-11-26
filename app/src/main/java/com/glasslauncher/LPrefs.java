@@ -112,6 +112,7 @@ final class LPrefs {
     static final String K_RING_DY = "ring_dy_dp";
     static final String K_RING_PULSE = "ring_pulse";
     static final String K_RING_TRACK = "ring_track";
+    static final String K_RING_LENS = "ring_lens_dp";
     static final String K_RING_STYLE = "ring_style";
     static final String[] RING_STYLES = {"Red to green along the ring", "One colour that follows the charge"};
     static final String[] DARK_MODES = {"Off", "On", "Follow the system", "On a schedule"};

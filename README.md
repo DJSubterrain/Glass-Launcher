@@ -320,3 +320,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
   Settings > Battery ring has the gap from the lens, thickness, glow, nudge left/right/up/down, a one-colour style, and "Also show it
   over other apps" (draws it from the accessibility service, which never reads the screen).
 - Both are new and have not been tried on a real phone yet.
+
+## 0.18.1
+- Battery ring: sits right against the camera hole now. Android reports a box for the camera that is bigger than the hole, which
+  pushed the ring about 14 dp too far out; there is a new "Camera hole size" setting (20 dp to start with, 0 = use what Android
+  reports), the gap can go slightly negative, and the ring is a little thicker (4 dp).
