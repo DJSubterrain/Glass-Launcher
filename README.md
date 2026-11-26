@@ -373,3 +373,10 @@ Every addition is optional and off (or unchanged) until you turn it on.
 
 ## 0.19.6
 - Battery ring: "How far the ripples reach" setting (8 to 90 dp, 26 by default). The preview grows to leave room for long ripples.
+
+## 0.20.0
+- Battery ring: a new "Water" look for the charging ripples (now the default): each wave has a tinted body, a crest lit from the top
+  left and a shaded trough, so it reads like a ripple spreading over water. "Plain rings" brings back the old look. It is drawn on top,
+  it does not bend what is behind it.
+- "Energy crackle on the ripples" (0-100%, 35 by default, 0 = off): now and then a short, faint, jagged spark flickers along one of the
+  waves at a random spot, about one a second at the default. Works with either look.

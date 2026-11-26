@@ -117,9 +117,12 @@ final class LPrefs {
     static final String K_RING_START = "ring_start_deg";
     static final String K_RING_PULSE_SPEED = "ring_pulse_speed";
     static final String K_RING_PULSE_REACH = "ring_pulse_reach_dp";
+    static final String K_RING_RIPPLE_STYLE = "ring_ripple_style";
+    static final String K_RING_CRACKLE = "ring_crackle";
     static final String K_DESK_DOTS = "desktop_dots";
     static final String K_FAV_SIZE = "fav_size_pct";
     static final String K_FAV_MINROWS = "fav_min_rows";
+    static final String[] RIPPLE_STYLES = {"Water", "Plain rings"};
     static final String[] RING_STYLES = {"Red to green along the ring", "One colour that follows the charge"};
     static final String[] DARK_MODES = {"Off", "On", "Follow the system", "On a schedule"};
     static final String[] PAGE_FX = {"Slide (plain)", "Fade", "Zoom out", "Cube", "Tilt"};
