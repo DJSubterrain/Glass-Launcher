@@ -358,3 +358,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.19.2
 - Favourites tray: the close arrow is now a round tab on the top edge of the panel, the same size and look as the arrow that opens the
   tray (pointing down), instead of a strip above the shortcuts. The panel is a little slimmer for it.
+
+## 0.19.3
+- Favourites tray: the up arrow that opens the tray hides while the tray is open and comes back when it closes. The tray is much denser
+  now, so the icons and names on the desktop behind it no longer show through, and it sits clear above the handle's spot.

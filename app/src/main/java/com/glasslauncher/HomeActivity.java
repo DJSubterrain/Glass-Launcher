@@ -413,6 +413,11 @@ public class HomeActivity extends Activity {
             public void onPick(int slot) {
                 pickFavourite(slot);
             }
+
+            @Override
+            public void onOpenChanged(boolean open) {
+                updateHandle();
+            }
         });
         root.addView(favTray, new FrameLayout.LayoutParams(-1, -1));
 
@@ -721,8 +726,8 @@ public class HomeActivity extends Activity {
         hl.bottomMargin = handleBase + Math.round(LPrefs.clamp(pr.getInt(LPrefs.K_FAV_OFF, 0), -20, 60) * density);
         favHandle.setLayoutParams(hl);
         favHandle.setHoldMs(LPrefs.clamp(pr.getInt(LPrefs.K_FAV_HOLD, 600), 300, 1500));
-        favHandle.setVisibility(pr.getBoolean(LPrefs.K_FAV_ON, true) ? View.VISIBLE : View.GONE);
-        favTray.setInsets(stackTop);
+        updateHandle();
+        favTray.setInsets(hl.bottomMargin + Math.round(30 * density));   // clear of the handle, which stays in view below it
         placeRing();
     }
 
@@ -749,6 +754,16 @@ public class HomeActivity extends Activity {
     }
 
     // ---------------------------------------------------------------- favourites
+
+    /** The handle shows when the tray is turned on and closed; it steps out of the way while the tray is open. */
+    private void updateHandle() {
+        if (favHandle == null) {
+            return;
+        }
+        boolean on = LPrefs.get(this).getBoolean(LPrefs.K_FAV_ON, true);
+        boolean open = favTray != null && favTray.isOpen();
+        favHandle.setVisibility(!on ? View.GONE : (open ? View.INVISIBLE : View.VISIBLE));
+    }
 
     private void openFavs() {
         if (favTray == null || look == null || drawerOpen || editMode || drag != null || favTray.isOpen()) {

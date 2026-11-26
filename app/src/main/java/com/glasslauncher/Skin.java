@@ -196,6 +196,16 @@ final class Skin {
                 : new GlassDrawable(0xFF12141A, 92, radiusPx, false, density);
     }
 
+    /** The favourites tray: the panel look, but dense enough that icons and names on the desktop behind it do not show through. */
+    static GlassDrawable trayPanel(Context c, float density, float radiusPx) {
+        if (ios(c)) {
+            return dark(c) ? new GlassDrawable(0xFF1C2430, 90, radiusPx, false, density)
+                    : new GlassDrawable(0xFF5E7389, 86, radiusPx, false, density);
+        }
+        return dark(c) ? new GlassDrawable(0xFF06070B, 96, radiusPx, false, density)
+                : new GlassDrawable(0xFF12141A, 94, radiusPx, false, density);
+    }
+
     /** The panel an open folder sits on. */
     static GlassDrawable folderPanel(Context c, float density, float radiusPx) {
         if (ios(c)) {

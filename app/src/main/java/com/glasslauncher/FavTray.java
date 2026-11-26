@@ -23,6 +23,9 @@ final class FavTray extends FrameLayout {
         void onRun(String key, View from);
 
         void onPick(int slot);
+
+        /** The tray opened or started to close; the handle that opens it hides while it is up. */
+        void onOpenChanged(boolean open);
     }
 
     private final float d;
@@ -123,7 +126,7 @@ final class FavTray extends FrameLayout {
         int minRows = Math.min(rows, LPrefs.clamp(pr.getInt(LPrefs.K_FAV_MINROWS, 1), 1, 4));
         int sizePct = LPrefs.clamp(pr.getInt(LPrefs.K_FAV_SIZE, 100), 50, 150);
         boolean labels = pr.getBoolean(LPrefs.K_FAV_LABELS, true);
-        panel.setBackground(Skin.panel(c, d, 26 * d));
+        panel.setBackground(Skin.trayPanel(c, d, 26 * d));
         grid.removeAllViews();
         // shortcuts sit packed from the first slot; the tray is only as tall as it needs to be: the rows in use,
         // plus one more row (with a + in its first slot) once the last row is full, and never fewer than the
@@ -226,6 +229,7 @@ final class FavTray extends FrameLayout {
             return;
         }
         open = true;
+        listener.onOpenChanged(true);
         rebuild(look);
         hideRemove();
         setVisibility(VISIBLE);
@@ -242,6 +246,7 @@ final class FavTray extends FrameLayout {
             return;
         }
         open = false;
+        listener.onOpenChanged(false);
         hideRemove();
         holder.animate().alpha(0f).translationY(20 * d).setDuration(170)
                 .setInterpolator(new android.view.animation.AccelerateInterpolator(1.2f))
@@ -254,7 +259,11 @@ final class FavTray extends FrameLayout {
 
     /** Closes at once (used when the screen is left). */
     void closeNow() {
+        boolean was = open;
         open = false;
+        if (was) {
+            listener.onOpenChanged(false);
+        }
         hideRemove();
         holder.animate().cancel();
         setVisibility(GONE);
