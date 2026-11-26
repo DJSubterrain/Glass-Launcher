@@ -354,3 +354,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.19.1
 - The page dots on the desktop are gone by default and the favourites handle (the arrow) now sits where they were, just above the dock.
   Home settings has a "Show page dots on the desktop" switch to bring them back (the handle then moves back above them).
+
+## 0.19.2
+- Favourites tray: the close arrow is now a round tab on the top edge of the panel, the same size and look as the arrow that opens the
+  tray (pointing down), instead of a strip above the shortcuts. The panel is a little slimmer for it.

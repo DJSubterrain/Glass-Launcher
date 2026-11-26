@@ -28,10 +28,11 @@ final class FavTray extends FrameLayout {
     private final float d;
     private final Listener listener;
     private final View scrim;
+    private final FrameLayout holder;        // the panel plus the close tab that straddles its top edge
     private final LinearLayout panel;
     private final LinearLayout grid;
     private final TextView remove;
-    private TextView down;
+    private final View down;
     private int bottomInset;
     private int removeSlot = -1;
     private boolean open;
@@ -47,19 +48,25 @@ final class FavTray extends FrameLayout {
         scrim.setOnClickListener(v -> close());
         addView(scrim, new LayoutParams(-1, -1));
 
+        holder = new FrameLayout(c);
+        holder.setClipChildren(false);
         panel = new LinearLayout(c);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setClickable(true);                    // touches on the panel stay on the panel
-        panel.setPadding(Math.round(10 * d), Math.round(0 * d), Math.round(10 * d), Math.round(8 * d));
-        down = new TextView(c);
-        down.setGravity(Gravity.CENTER);
-        down.setContentDescription("Close favourites");
-        down.setOnClickListener(v -> close());
-        panel.addView(down, new LinearLayout.LayoutParams(-1, Math.round(28 * d)));
+        panel.setPadding(Math.round(10 * d), Math.round(20 * d), Math.round(10 * d), Math.round(8 * d));
         grid = new LinearLayout(c);
         grid.setOrientation(LinearLayout.VERTICAL);
         panel.addView(grid, new LinearLayout.LayoutParams(-2, -2));
-        addView(panel, new LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
+        // the panel starts half a tab below the top of the holder, so the tab sits half on its edge
+        FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        pp.topMargin = Math.round(18 * d);
+        holder.addView(panel, pp);
+        down = new CloseTab(c);
+        down.setContentDescription("Close favourites");
+        down.setOnClickListener(v -> close());
+        holder.addView(down, new FrameLayout.LayoutParams(Math.round(52 * d), Math.round(36 * d),
+                Gravity.TOP | Gravity.CENTER_HORIZONTAL));
+        addView(holder, new LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
 
         remove = new TextView(c);
         remove.setText("Remove");
@@ -92,9 +99,9 @@ final class FavTray extends FrameLayout {
     /** The tray sits just above this height: the top of the dock (or the bottom of the screen when there is no dock). */
     void setInsets(int dockTop) {
         bottomInset = dockTop;
-        LayoutParams lp = (LayoutParams) panel.getLayoutParams();
+        LayoutParams lp = (LayoutParams) holder.getLayoutParams();
         lp.bottomMargin = dockTop + Math.round(10 * d);
-        panel.setLayoutParams(lp);
+        holder.setLayoutParams(lp);
     }
 
     boolean isOpen() {
@@ -117,10 +124,6 @@ final class FavTray extends FrameLayout {
         int sizePct = LPrefs.clamp(pr.getInt(LPrefs.K_FAV_SIZE, 100), 50, 150);
         boolean labels = pr.getBoolean(LPrefs.K_FAV_LABELS, true);
         panel.setBackground(Skin.panel(c, d, 26 * d));
-        down.setText("\u02C5");
-        down.setTextSize(22);
-        down.setTextColor(0xB3FFFFFF);
-        down.setTypeface(null, android.graphics.Typeface.BOLD);
         grid.removeAllViews();
         // shortcuts sit packed from the first slot; the tray is only as tall as it needs to be: the rows in use,
         // plus one more row (with a + in its first slot) once the last row is full, and never fewer than the
@@ -165,7 +168,7 @@ final class FavTray extends FrameLayout {
             removeSlot = slot;
             remove.setVisibility(VISIBLE);
             LayoutParams rp = (LayoutParams) remove.getLayoutParams();
-            rp.bottomMargin = bottomInset + Math.round(10 * d) + panel.getHeight() + Math.round(10 * d);
+            rp.bottomMargin = bottomInset + Math.round(10 * d) + holder.getHeight() + Math.round(8 * d);
             remove.setLayoutParams(rp);
             remove.setAlpha(0f);
             remove.setTranslationY(8 * d);
@@ -227,10 +230,10 @@ final class FavTray extends FrameLayout {
         hideRemove();
         setVisibility(VISIBLE);
         // it fades in as it rises out of the dock
-        panel.animate().cancel();
-        panel.setAlpha(0f);
-        panel.setTranslationY(26 * d);
-        panel.animate().alpha(1f).translationY(0f).setDuration(240)
+        holder.animate().cancel();
+        holder.setAlpha(0f);
+        holder.setTranslationY(26 * d);
+        holder.animate().alpha(1f).translationY(0f).setDuration(240)
                 .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f)).start();
     }
 
@@ -240,7 +243,7 @@ final class FavTray extends FrameLayout {
         }
         open = false;
         hideRemove();
-        panel.animate().alpha(0f).translationY(20 * d).setDuration(170)
+        holder.animate().alpha(0f).translationY(20 * d).setDuration(170)
                 .setInterpolator(new android.view.animation.AccelerateInterpolator(1.2f))
                 .withEndAction(() -> {
                     if (!open) {
@@ -253,8 +256,49 @@ final class FavTray extends FrameLayout {
     void closeNow() {
         open = false;
         hideRemove();
-        panel.animate().cancel();
+        holder.animate().cancel();
         setVisibility(GONE);
     }
 
+
+    /** The round tab on the top edge of the panel that closes it: the same size and look as the handle, pointing down. */
+    private static final class CloseTab extends View {
+        private final float d;
+        private final Paint disc = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint edge = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint chev = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path path = new Path();
+
+        CloseTab(Context c) {
+            super(c);
+            d = c.getResources().getDisplayMetrics().density;
+            disc.setStyle(Paint.Style.FILL);
+            edge.setStyle(Paint.Style.STROKE);
+            edge.setStrokeWidth(Math.max(1f, d));
+            edge.setColor(0x40FFFFFF);
+            chev.setStyle(Paint.Style.STROKE);
+            chev.setStrokeCap(Paint.Cap.ROUND);
+            chev.setStrokeJoin(Paint.Join.ROUND);
+            chev.setStrokeWidth(2.4f * d);
+            chev.setColor(0xDDFFFFFF);
+            setClickable(true);
+        }
+
+        @Override
+        protected void onDraw(Canvas c) {
+            float cx = getWidth() / 2f;
+            float cy = getHeight() / 2f;
+            float r = Math.min(getWidth(), getHeight()) / 2f - 2 * d;
+            disc.setColor(isPressed() ? 0x66FFFFFF : 0x30FFFFFF);
+            c.drawCircle(cx, cy, r, disc);
+            c.drawCircle(cx, cy, r, edge);
+            float w = r * 0.42f;
+            float h = r * 0.24f;
+            path.reset();
+            path.moveTo(cx - w, cy - h);
+            path.lineTo(cx, cy + h);
+            path.lineTo(cx + w, cy - h);
+            c.drawPath(path, chev);
+        }
+    }
 }
