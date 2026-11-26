@@ -461,3 +461,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.26.1 (beta)
 - The app now declares the DUMP permission, which `adb shell pm grant` needs before it will grant it. (0.26.0 left it out, so the grant was
   refused.) After installing this version, run the grant command again.
+
+## 0.26.2 (beta)
+- Reads the task list in the layout Android 17 uses (the app's own name comes from the task's main screen, tasks with nothing open are
+  skipped), and "Check what my phone reports" now lists the apps it found and, if there are none, shows the start of what Android sent back.
