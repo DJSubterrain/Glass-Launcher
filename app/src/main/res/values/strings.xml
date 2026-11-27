@@ -3,6 +3,4 @@
     <string name="app_name">Glass Launcher</string>
     <string name="settings_name">Glass Launcher settings</string>
     <string name="gesture_desc">Lets Glass Launcher lock the screen, open the notification tray and show recent apps from desktop gestures. It does not read anything on your screen.</string>
-    <string name="preview_name">Glass Launcher previews</string>
-    <string name="preview_desc">Lets Glass Launcher save a small picture of the app you are using, so its Recent apps screen can show what each app last looked like. Pictures stay on this phone and are only taken while the setting is on in Glass Launcher.</string>
 </resources>

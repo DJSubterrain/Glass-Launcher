@@ -83,8 +83,6 @@ public class HomeActivity extends Activity {
     private DotsView dockDots;
     private int dockPage;
     private Drawer drawer;
-    private RecentsView recents;
-    private boolean recentsOpen;
     private LinearLayout editBar;
     private TextView minusBtn;
     private TextView plusBtn;
@@ -356,10 +354,6 @@ public class HomeActivity extends Activity {
             exitEditMode();
             WallpaperPicker.show(this);
         }));
-        editBar.addView(trayRow("\u29c9", "Recent apps", "Switch between or close the apps you have used", v -> {
-            exitEditMode();
-            openRecents();
-        }));
         editBar.addView(trayRow("\u2699", "Settings", "Glass Launcher settings", v -> {
             exitEditMode();
             startActivity(new Intent(this, SettingsActivity.class));
@@ -426,21 +420,6 @@ public class HomeActivity extends Activity {
             }
         });
         root.addView(favTray, new FrameLayout.LayoutParams(-1, -1));
-
-        recents = new RecentsView(this, new RecentsView.Listener() {
-            @Override
-            public void onLaunch(RecentApps.Entry e, View from) {
-                launch(e.cn, from);
-                closeRecents(false);
-            }
-
-            @Override
-            public void onDismiss() {
-                closeRecents(true);
-            }
-        });
-        recents.setVisibility(View.GONE);
-        root.addView(recents, new FrameLayout.LayoutParams(-1, -1));
 
         ring = new BatteryRing(this);
         ring.setVisibility(View.GONE);
@@ -616,7 +595,6 @@ public class HomeActivity extends Activity {
     @Override
     protected void onStop() {
         stopped = true;
-        closeRecents(false);
         favTray.closeNow();
         handler.removeCallbacks(darkTick);
         if (drag != null) {
@@ -653,10 +631,6 @@ public class HomeActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (recentsOpen) {
-            closeRecents(true);
-            return;
-        }
         if (favTray != null && favTray.isOpen()) {
             favTray.close();
         } else if (editMode) {
@@ -676,10 +650,6 @@ public class HomeActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (recentsOpen) {
-            closeRecents(true);
-            return;
-        }
         if (drawerOpen && drawer.closeFolder(true)) {
             return;
         }
@@ -751,7 +721,6 @@ public class HomeActivity extends Activity {
                 bottomInset + Math.round(12 * density));
 
         drawer.setInsets(topInset, bottomInset);
-        recents.setInsets(topInset, bottomInset);
 
         // the favourites handle sits just above the page dots, in the middle
         android.content.SharedPreferences pr = LPrefs.get(this);
@@ -2132,72 +2101,6 @@ public class HomeActivity extends Activity {
                 }).start();
     }
 
-    // ---------------------------------------------------------------- recent apps (beta)
-
-    /** Shrinks and fades the desktop away while the recent apps grow and fade in. */
-    private void openRecents() {
-        if (recentsOpen || drawerOpen || editMode || drag != null || resizer != null) {
-            return;
-        }
-        if (!LPrefs.get(this).getBoolean(LPrefs.K_REC_ON, false)) {
-            Toast.makeText(this, "Turn on Recent apps in Settings > Home screen > Recent apps (beta).",
-                    Toast.LENGTH_LONG).show();
-            return;
-        }
-        favTray.closeNow();
-        recents.refresh();
-        recentsOpen = true;
-        recents.animate().cancel();
-        recents.setVisibility(View.VISIBLE);
-        recents.setAlpha(0f);
-        recents.setScaleX(0.80f);
-        recents.setScaleY(0.80f);
-        recents.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(300)
-                .setInterpolator(new android.view.animation.DecelerateInterpolator()).withLayer().start();
-        homeAway(true, true);
-    }
-
-    private void closeRecents(boolean animate) {
-        if (!recentsOpen) {
-            return;
-        }
-        recentsOpen = false;
-        recents.stopAnimators();
-        recents.animate().cancel();
-        if (!animate) {
-            recents.setVisibility(View.GONE);
-            homeAway(false, false);
-            return;
-        }
-        recents.animate().alpha(0f).scaleX(0.80f).scaleY(0.80f).setDuration(260)
-                .setInterpolator(new android.view.animation.AccelerateInterpolator()).withLayer()
-                .withEndAction(() -> {
-                    if (!recentsOpen) {
-                        recents.setVisibility(View.GONE);
-                    }
-                }).start();
-        homeAway(false, true);
-    }
-
-    /** The desktop shrinks towards the middle of the screen and fades, or comes back. */
-    private void homeAway(boolean away, boolean animate) {
-        View[] parts = {ws, dots, dockPanel, favHandle};
-        float a = away ? 0f : 1f;
-        float s = away ? 0.80f : 1f;
-        for (View v : parts) {
-            v.animate().cancel();
-            v.setPivotX(root.getWidth() / 2f - v.getLeft());
-            v.setPivotY(root.getHeight() / 2f - v.getTop());
-            if (animate) {
-                v.animate().alpha(a).scaleX(s).scaleY(s).setDuration(away ? 300 : 260).withLayer().start();
-            } else {
-                v.setAlpha(a);
-                v.setScaleX(s);
-                v.setScaleY(s);
-            }
-        }
-    }
-
     /** The desktop fades out under the drawer, so only the wallpaper shows behind it. */
     private void homeVisible(boolean show, boolean animate) {
         float a = show ? 1f : 0f;
@@ -2766,9 +2669,6 @@ public class HomeActivity extends Activity {
                 break;
             case "recents":
                 Gestures.recents(this);
-                break;
-            case "grecents":
-                openRecents();
                 break;
             case "lock":
                 Gestures.lockScreen(this);

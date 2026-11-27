@@ -120,10 +120,6 @@ public class SettingsActivity extends Activity {
                     setTitle("Battery ring");
                     buildRing();
                     break;
-                case "recents":
-                    setTitle("Recent apps (beta)");
-                    buildRecents();
-                    break;
                 case "drawer":
                     setTitle("App drawer");
                     buildDrawer();
@@ -447,71 +443,10 @@ public class SettingsActivity extends Activity {
         }
     }
 
-    private void buildRecents() {
-        check("Use Glass Launcher's recent apps", LPrefs.K_REC_ON, false);
-        note("Beta. Off by default. Turn it off and everything goes back to how it was: the Glass gesture and menu row just say it is off, "
-                + "and your \"Recent apps (Android's own)\" gesture keeps working. If this version misbehaves you can also install the "
-                + "0.23.2 rollback build over it.");
-        heading("How to open it");
-        note("Give it to any gesture under Gestures (choose \"Recent apps (Glass, beta)\"), or hold an empty part of the desktop and tap "
-                + "\"Recent apps\". It cannot be opened from the app drawer.");
-        heading("Look");
-        spinner(LPrefs.REC_VIEWS, LPrefs.K_REC_VIEW, 1);
-        slider("Apps shown: %d", LPrefs.K_REC_MAX, 4, 12, 8);
-        note("Cards show the app's icon and name, not a picture of the app: Android does not let a launcher take those.");
-        heading("Previews");
-        check("Show what each app last looked like", LPrefs.K_REC_SHOT, false);
-        boolean son = Previews.serviceOn(this);
-        note("Needs Android 11 or later and its own accessibility switch (\"Glass Launcher previews\"). While it is on, the launcher saves a "
-                + "small picture of the app in front every few seconds, keeps it on this phone only, and shows it on that app's card. "
-                + "It cannot see text or anything else on the screen, apps that block screenshots (banking apps and the like) show no picture, "
-                + "and a picture can be a few seconds old. Closing an app deletes its picture.");
-        note(son ? "The previews switch is on in Android's accessibility settings."
-                : "The previews switch is off. Turn on \"Glass Launcher previews\" under Accessibility > Installed apps. On Android 13 and "
-                + "later, if it is greyed out, open Glass Launcher's App info, tap the three dots and choose Allow restricted settings.");
-        button(son ? "Accessibility settings" : "Turn on the previews switch", v -> {
-            try {
-                startActivity(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS));
-            } catch (RuntimeException e) {
-                Toast.makeText(this, "Could not open that settings page.", Toast.LENGTH_LONG).show();
-            }
-        });
-        button("Delete all saved previews", v -> Toast.makeText(this, Previews.clear(this) + " previews deleted.",
-                Toast.LENGTH_SHORT).show());
-        heading("Closing an app");
-        spinner(LPrefs.REC_CLOSE, LPrefs.K_REC_CLOSE, 0);
-        note("Swipe up works on whichever card is in front or under your finger. With the red X option, drag the card up onto the circle "
-                + "at the top and let go.");
-        heading("Where the close button goes");
-        spinner(LPrefs.REC_XPOS, LPrefs.K_REC_XPOS, 0);
-        note("Only used when closing with a button on the card.");
-        heading("Permission");
-        boolean ok = RecentApps.hasAccess(this);
-        note(ok ? "Usage access is allowed, so the launcher can tell which apps you have used lately."
-                : "Needed to know which apps you have used lately. On Android 13 and later, if the switch is greyed out, open Glass "
-                + "Launcher's App info, tap the three dots and choose Allow restricted settings.");
-        button(ok ? "Usage access settings" : "Allow usage access", v -> {
-            try {
-                startActivity(new Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS));
-            } catch (RuntimeException e) {
-                Toast.makeText(this, "Could not open that settings page.", Toast.LENGTH_LONG).show();
-            }
-        });
-        button("Check what my phone reports", v -> new android.app.AlertDialog.Builder(this)
-                .setTitle("Usage log").setMessage(RecentApps.diagnose(this)).setPositiveButton("OK", null).show());
-        note("To show exactly what Android's own recents shows, give the launcher one extra permission from a computer with adb: "
-                + "adb shell pm grant com.glasslauncher android.permission.DUMP. It survives restarts. Without it the launcher follows "
-                + "the usage log, which cannot tell closed apps from open ones on some phones, so it shows apps used in the last 12 hours. "
-                + "\"Check what my phone reports\" shows which one you are getting.");
-        note("Closing uses Android's \"kill background process\". It stops an app that is idle in the background; it cannot stop one "
-                + "that is showing a notification or playing music, and it does not clear Android's own recents list.");
-    }
-
     private void buildHome() {
         entry("Dock", "Show or hide it, its background and pages", "dock");
         entry("Favourites tray", "A hold-to-open tray of favourite apps and shortcuts", "favs");
         entry("Battery ring", "A glowing battery gauge round the front camera", "ring");
-        entry("Recent apps (beta)", "The launcher's own recent apps, with a grid, carousel or tube", "recents");
         heading("Grid and pages");
         slider("Icon size: %d%%", LPrefs.K_ICON, 40, 200, 100);
         slider("Rows: %d", LPrefs.K_ROWS, 3, 14, 6);

@@ -126,17 +126,6 @@ final class LPrefs {
     static final String K_DESK_DOTS = "desktop_dots";
     static final String K_FAV_SIZE = "fav_size_pct";
     static final String K_FAV_MINROWS = "fav_min_rows";
-    // recent apps (beta)
-    static final String K_REC_ON = "rec_on";
-    static final String K_REC_VIEW = "rec_view";
-    static final String K_REC_CLOSE = "rec_close";
-    static final String K_REC_XPOS = "rec_xpos";
-    static final String K_REC_MAX = "rec_max";
-    static final String K_REC_CLOSED = "rec_closed_at";
-    static final String K_REC_SHOT = "rec_shot";
-    static final String[] REC_VIEWS = {"Grid", "3D carousel", "Tube"};
-    static final String[] REC_CLOSE = {"A close button on each card", "Swipe a card up until it fades out", "Swipe a card up to a red X at the top"};
-    static final String[] REC_XPOS = {"Top right", "Middle (right edge)", "Bottom"};
     static final String[] RING_ANIMS = {"Water ripples", "Comets", "Breathing glow", "Energy flow", "Embers", "A different one each time it starts charging"};
     static final String[] RIPPLE_STYLES = {"Water", "Plain rings"};
     static final String[] RING_STYLES = {"Red to green along the ring", "One colour that follows the charge"};

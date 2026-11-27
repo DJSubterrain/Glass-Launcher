@@ -423,49 +423,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Tilt page effect: the page you are leaving now fades out completely by the halfway point of the swipe, and only then does the next page
   fade in, so the two are never on screen together.
 
-## 0.24.0 (beta)
-- New, optional **Recent apps** screen of the launcher's own, off by default (Settings > Home screen > Recent apps (beta)). Open it with
-  the new "Recent apps (Glass, beta)" gesture action or the "Recent apps" row in the menu that opens when you hold the desktop. It
-  cannot be opened from the app drawer. The desktop shrinks and fades away while the recent apps grow and fade in.
-- Three views: a grid, a 3D carousel and a tube. Cards show the app's icon and name (Android does not let a launcher take pictures of
-  other apps).
-- Close an app with a button on its card (top right, middle of the right edge or bottom), by swiping its card up until it fades out,
-  or by swiping it up onto a red X at the top. "Close all" clears the lot. Closing uses Android's kill-background-process, so apps
-  that are playing music or showing a notification can carry on.
-- Needs "usage access" (the settings page has a button) to know which apps were used lately.
-- Rolling back: turn the switch off, or install the 0.23.2 rollback build over this one (Android will not install a lower version
-  number over a higher one, so the rollback is the same code with a higher number).
-
-## 0.24.1 (beta)
-- Recent apps opens faster: the list of recent apps is now read in the background, so the opening animation no longer waits for it and
-  the cards appear a moment later. (Version number is above the 0.23.2 rollback build, so this installs over either.)
-
-## 0.25.0 (beta)
-- Recent apps now follows the usage log to tell which apps still have a screen open, instead of listing everything used in the last day.
-  Android does not officially tell a launcher this, so if your phone does not report closed screens the list falls back to apps used in
-  the last 12 hours and says so at the top. "Check what my phone reports" on the settings page shows which case you are in.
-- Optional previews: a second accessibility switch ("Glass Launcher previews", Android 11 and later) lets the launcher keep a small picture
-  of each app as you use it and show it on that app's card. Off by default, pictures stay on the phone, apps that block screenshots show
-  none, and closing an app deletes its picture. The existing gesture service is unchanged.
-
-## 0.25.1 (beta)
-- Previews: a picture is now only saved after the usage log confirms that app is in front and has finished opening, so Phone, Camera and
-  other apps no longer end up with a picture of the home screen. Pictures saved by 0.25.0 are cleared once, on first opening Recent apps.
-- Preview cards are now shaped to match the saved picture, so the top of the picture is no longer cut off.
-
-## 0.26.0 (beta)
-- Recent apps can now read Android's own recent-task list, so it shows exactly the apps the system's recents shows (and drops the ones you
-  swipe away there). This needs one permission, granted once from a computer: `adb shell pm grant com.glasslauncher android.permission.DUMP`
-  (it survives restarts). Without it the launcher keeps using the usage log as before. "Check what my phone reports" says which one is in use.
-
-## 0.26.1 (beta)
-- The app now declares the DUMP permission, which `adb shell pm grant` needs before it will grant it. (0.26.0 left it out, so the grant was
-  refused.) After installing this version, run the grant command again.
-
-## 0.26.2 (beta)
-- Reads the task list in the layout Android 17 uses (the app's own name comes from the task's main screen, tasks with nothing open are
-  skipped), and "Check what my phone reports" now lists the apps it found and, if there are none, shows the start of what Android sent back.
-
-## 0.26.3 (beta)
-- Fixed the desktop pages sitting too high, under the status bar: the pages now always start below the status bar's real height, unless you
-  have hidden the status bar yourself with the "Toggle status bar" gesture.
+## 0.27.0
+- Removed the experimental Recent apps screen and its previews, and the extra permissions they needed. Everything else is as in 0.23.2.
+- Kept one fix from the beta: the desktop pages now always start below the status bar's real height, unless you have hidden the status bar
+  yourself with the "Toggle status bar" gesture.
