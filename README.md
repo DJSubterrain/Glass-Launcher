@@ -570,3 +570,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 
 ## 0.32.10
 - Tilt parallax is ten times gentler at every slider setting (the sideways and up-and-down sliders both). Swipe parallax is unchanged.
+
+## 0.32.11
+- The wallpaper chooser opened by holding the desktop now has a Parallax section under the pinned choices: Sideways tilt, Up and down tilt, Swipe and Zoom sliders, the same settings as in
+  Wallpaper Settings. They take effect straight away on the desktop behind the chooser.

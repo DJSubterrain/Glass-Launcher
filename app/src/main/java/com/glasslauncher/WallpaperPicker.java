@@ -164,6 +164,7 @@ final class WallpaperPicker {
         sv.setMinimumHeight(0);
 
         addCells(c, d, dlg, grid, top);
+        addParallax(c, d, grid);
         if (!others.isEmpty()) {
             if (!top.isEmpty()) {
                 TextView more = new TextView(c);
@@ -198,6 +199,66 @@ final class WallpaperPicker {
                 sv.setLayoutParams(lp);
             }
         });
+    }
+
+    /** The parallax settings, here as well as in Settings, so they can be tried against the wallpaper that is being chosen. */
+    private static void addParallax(final Context c, float d, LinearLayout grid) {
+        final android.content.SharedPreferences pr = LPrefs.get(c);
+        TextView head = new TextView(c);
+        head.setText("Parallax");
+        head.setTextColor(0xFFB8C0D0);
+        head.setTextSize(13);
+        head.setPadding(Math.round(6 * d), Math.round(14 * d), 0, Math.round(2 * d));
+        grid.addView(head);
+        final android.widget.SeekBar[] bars = new android.widget.SeekBar[2];
+        bars[0] = parSlider(c, d, grid, "Sideways tilt", LPrefs.K_TILT, 0, 100, pr.getInt(LPrefs.K_TILT, 0), bars, 0);
+        bars[1] = parSlider(c, d, grid, "Up and down tilt", LPrefs.K_TILT_V, 0, 100, LPrefs.tiltV(pr), bars, 1);
+        parSlider(c, d, grid, "Swipe", LPrefs.K_PARALLAX, 0, 100, pr.getInt(LPrefs.K_PARALLAX, 0), bars, -1);
+        parSlider(c, d, grid, "Zoom", LPrefs.K_PAR_ZOOM, 100, 200, pr.getInt(LPrefs.K_PAR_ZOOM, 115), bars, -1);
+    }
+
+    private static android.widget.SeekBar parSlider(final Context c, float d, LinearLayout grid, final String name, final String key,
+                                                    final int min, int max, int value, final android.widget.SeekBar[] bars, final int which) {
+        LinearLayout row = new LinearLayout(c);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(Math.round(6 * d), 0, Math.round(6 * d), 0);
+        final TextView label = new TextView(c);
+        label.setTextColor(0xFFFFFFFF);
+        label.setTextSize(13);
+        label.setText(name + " " + value + "%");
+        row.addView(label, new LinearLayout.LayoutParams(Math.round(132 * d), -2));
+        final android.widget.SeekBar bar = new android.widget.SeekBar(c);
+        bar.setMax(max - min);
+        bar.setProgress(value - min);
+        bar.setProgressTintList(ColorStateList.valueOf(0xFFFFFFFF));
+        bar.setThumbTintList(ColorStateList.valueOf(0xFFFFFFFF));
+        bar.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(android.widget.SeekBar b, int progress, boolean fromUser) {
+                label.setText(name + " " + (progress + min) + "%");
+                if (!fromUser) {
+                    return;
+                }
+                android.content.SharedPreferences p = LPrefs.get(c);
+                p.edit().putInt(key, progress + min).apply();
+                if (which == 0 && !p.contains(LPrefs.K_TILT_V) && bars[1] != null) {
+                    bars[1].setProgress(progress);      // the up and down amount follows until it is set on its own
+                }
+                if (c instanceof HomeActivity) {
+                    ((HomeActivity) c).reconfigureWall();
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(android.widget.SeekBar b) { }
+
+            @Override
+            public void onStopTrackingTouch(android.widget.SeekBar b) { }
+        });
+        row.addView(bar, new LinearLayout.LayoutParams(0, -2, 1f));
+        grid.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        return bar;
     }
 
     private static Cell cellFor(PackageManager pm, ResolveInfo ri) {

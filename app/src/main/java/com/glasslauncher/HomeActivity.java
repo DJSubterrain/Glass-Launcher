@@ -970,7 +970,7 @@ public class HomeActivity extends Activity {
     }
 
     /** Hands the wallpaper settings (and any new wallpaper) to the layer that draws the pictures. */
-    private void reconfigureWall() {
+    void reconfigureWall() {
         if (pageWall == null) {
             return;
         }
