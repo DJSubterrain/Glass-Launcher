@@ -517,3 +517,11 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - App drawer order: new "Oldest installs first" beside "Newest installs first" (the order can also be A to Z, Z to A or most used).
 - Notification badges: a style choice of Dot, Highlighted (a glow round the icon) or Numbered (how many notifications), under Home screen.
 - Folder styles: Grid, Stacked fan (up to three icons overlapped like cards) or Large preview (first app big, three small beneath), under Home screen.
+
+## 0.32.0
+- Notification badges: "Highlighted" now pulses (the glow swells and fades while the icon swells and shrinks with it), and there is a new "Pulsing icon" style
+  where only the icon pulses. Speed, how much the icon changes in size and how far the glow spreads are adjustable, with a live sample on the page.
+- Per-app icon tint: hold an app, then "Tint icon" to blend a colour of your choice over its icon. The opacity in the colour chooser is the strength.
+  "Remove icon tint" puts it back.
+- Wallpaper page (Home screen > Wallpaper): a Parallax slider that slides the wallpaper as you swipe between pages, and an option to use a different
+  picture on each page, fading into each other as you swipe.

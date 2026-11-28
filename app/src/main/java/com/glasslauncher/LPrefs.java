@@ -89,8 +89,13 @@ final class LPrefs {
     static final String K_IOS_STYLE = "ios_style";
     static final String K_NOTIF_DOTS = "notif_dots";
     static final String K_NOTIF_STYLE = "notif_style";
+    static final String K_PARALLAX = "parallax";
+    static final String K_PW_ON = "page_wallpapers";
     static final String K_FOLDER_STYLE = "folder_style";
-    static final String[] NOTIF_STYLES = {"Dot", "Highlighted (glowing icon)", "Numbered"};
+    static final String K_NOTIF_PULSE_SPEED = "notif_pulse_speed";
+    static final String K_NOTIF_PULSE_SIZE = "notif_pulse_size";
+    static final String K_NOTIF_PULSE_GLOW = "notif_pulse_glow";
+    static final String[] NOTIF_STYLES = {"Dot", "Highlighted (pulsing glow and icon)", "Numbered", "Pulsing icon"};
     static final String[] FOLDER_STYLES = {"Grid (2 \u00D7 2 small icons)", "Stacked fan", "Large preview"};
     static final String K_PAGE_FX = "page_effect";
     static final String K_ICON_SWIPE = "icon_swipe_up";

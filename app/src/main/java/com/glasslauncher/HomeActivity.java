@@ -134,6 +134,9 @@ public class HomeActivity extends Activity {
     private final java.util.Map<Integer, AppWidgetHostView> widgetViews = new java.util.HashMap<>();
     private int widgetRev = -1;
     private View dimView;
+    private PageWall pageWall;                 // a different picture behind each page (Settings > Home screen > Wallpaper)
+    private int parallaxPct;
+    private boolean offsetsTouched;
     private boolean lastDark;
     private android.app.WallpaperManager.OnColorsChangedListener wallListener;
 
@@ -215,6 +218,8 @@ public class HomeActivity extends Activity {
 
         root = new FrameLayout(this);
         setContentView(root);
+        pageWall = new PageWall(this);
+        root.addView(pageWall, new FrameLayout.LayoutParams(-1, -1));
         dimView = new View(this);                  // darkens the wallpaper behind the icons (Settings > Home screen)
         dimView.setVisibility(View.GONE);
         root.addView(dimView, new FrameLayout.LayoutParams(-1, -1));
@@ -285,12 +290,15 @@ public class HomeActivity extends Activity {
             @Override
             public void onScrolled() {
                 updateDots();
+                pageWall.invalidate();
+                updateWallpaperOffset();
                 if (editMode) {
                     updateEditLabel();
                 }
             }
         });
         root.addView(ws, new FrameLayout.LayoutParams(-1, -1));
+        pageWall.attach(ws);
 
         dots = new DotsView(this);
         root.addView(dots, new FrameLayout.LayoutParams(-1, Math.round(16 * density), Gravity.BOTTOM));
@@ -940,6 +948,25 @@ public class HomeActivity extends Activity {
         }
     }
 
+    /** Slides the wallpaper a little as the pages are swiped (the parallax setting); 0 leaves the wallpaper where it is. */
+    private void updateWallpaperOffset() {
+        if (ws == null || ws.getWidth() == 0 || (parallaxPct == 0 && !offsetsTouched)) {
+            return;
+        }
+        try {
+            int n = Math.max(1, ws.getPageCount());
+            float p = ws.getScrollX() / (float) ws.getWidth();
+            float f = n > 1 ? Math.max(0f, Math.min(1f, p / (n - 1))) : 0.5f;
+            float off = 0.5f + (f - 0.5f) * parallaxPct / 100f;
+            android.app.WallpaperManager wm = android.app.WallpaperManager.getInstance(this);
+            wm.setWallpaperOffsetSteps(1f / Math.max(1, n - 1), 1f);
+            wm.setWallpaperOffsets(ws.getWindowToken(), off, 0.5f);
+            offsetsTouched = parallaxPct != 0;
+        } catch (RuntimeException e) {
+            // the wallpaper cannot be moved right now: leave it
+        }
+    }
+
     /** Draws everything again from the saved layout and the current settings. */
     private void rebuild() {
         look = LPrefs.Look.load(this);
@@ -948,6 +975,9 @@ public class HomeActivity extends Activity {
         int dim = LPrefs.clamp(LPrefs.get(this).getInt(LPrefs.K_DIM, 0), 0, 70);
         dimView.setBackgroundColor(android.graphics.Color.argb(Math.round(dim * 2.55f), 0, 0, 0));
         dimView.setVisibility(dim == 0 ? View.GONE : View.VISIBLE);
+        parallaxPct = LPrefs.clamp(LPrefs.get(this).getInt(LPrefs.K_PARALLAX, 0), 0, 100);
+        pageWall.configure(LPrefs.get(this).getBoolean(LPrefs.K_PW_ON, false), parallaxPct, Store.pages(this));
+        updateWallpaperOffset();
         if (look.rev != widgetRev) {
             widgetViews.clear();       // settings changed (e.g. the corner radius): widgets are made again
             widgetRev = look.rev;
@@ -1665,6 +1695,15 @@ public class HomeActivity extends Activity {
         acts.add(() -> renameApp(app));
         labels.add("Change icon");
         acts.add(() -> changeIcon(app));
+        labels.add(Tweaks.tint(this, app.cn) == null ? "Tint icon" : "Change icon tint");
+        acts.add(() -> tintIcon(app));
+        if (Tweaks.tint(this, app.cn) != null) {
+            labels.add("Remove icon tint");
+            acts.add(() -> {
+                Tweaks.clearTint(this, app.cn);
+                refreshApps();
+            });
+        }
         if (Tweaks.isHidden(Tweaks.hidden(this), app.cn)) {
             labels.add("Show in drawer");
             acts.add(() -> {
@@ -1814,6 +1853,17 @@ public class HomeActivity extends Activity {
                     refreshApps();
                 })
                 .setNegativeButton("Cancel", null).show();
+    }
+
+    /** Blends a colour over one app's icon; the opacity in the chooser is how strong the tint is. */
+    private void tintIcon(final AppInfo app) {
+        String cur = Tweaks.tint(this, app.cn);
+        int col = cur == null ? 0xFF2F6BFF : Tweaks.tintColour(cur);
+        int pct = cur == null ? 50 : Tweaks.tintStrength(cur);
+        ColourDialog.showWithOpacity(this, "Tint for " + app.label + " (opacity = strength)", col, pct, (c, o) -> {
+            Tweaks.setTint(this, app.cn, c, Math.max(1, o));
+            refreshApps();
+        });
     }
 
     private void changeIcon(final AppInfo app) {

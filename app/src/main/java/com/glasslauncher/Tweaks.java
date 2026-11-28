@@ -90,6 +90,39 @@ final class Tweaks {
         e.apply();
     }
 
+    // ---------------------------------------------------------------- tint
+
+    /** "RRGGBB@strength" (strength 1 to 100), or null when the icon is not tinted. */
+    static String tint(Context c, ComponentName cn) {
+        return LPrefs.get(c).getString("tint_" + flat(cn), null);
+    }
+
+    static void setTint(Context c, ComponentName cn, int colour, int strengthPct) {
+        LPrefs.get(c).edit().putString("tint_" + flat(cn),
+                String.format("%06X@%d", colour & 0xFFFFFF, LPrefs.clamp(strengthPct, 1, 100))).apply();
+    }
+
+    static void clearTint(Context c, ComponentName cn) {
+        LPrefs.get(c).edit().remove("tint_" + flat(cn)).apply();
+    }
+
+    /** The colour of a tint string (opaque), or 0 when it cannot be read. */
+    static int tintColour(String t) {
+        try {
+            return 0xFF000000 | Integer.parseInt(t.substring(0, t.indexOf('@')), 16);
+        } catch (RuntimeException e) {
+            return 0;
+        }
+    }
+
+    static int tintStrength(String t) {
+        try {
+            return LPrefs.clamp(Integer.parseInt(t.substring(t.indexOf('@') + 1)), 1, 100);
+        } catch (RuntimeException e) {
+            return 50;
+        }
+    }
+
     static Bitmap picture(Context c, String name) {
         try {
             return BitmapFactory.decodeFile(new File(new File(c.getFilesDir(), "icons"), name).getPath());

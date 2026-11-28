@@ -168,6 +168,32 @@ final class Icons {
     }
 
     static Bitmap get(Context c, ComponentName cn, int px, int shape, String pack) {
+        Bitmap base = getBase(c, cn, px, shape, pack);
+        String tint = Tweaks.tint(c, cn);
+        if (tint == null) {
+            return base;
+        }
+        String key = "tint|" + cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack + "|" + tint;
+        Bitmap out = CACHE.get(key);
+        if (out == null) {
+            out = tinted(base, Tweaks.tintColour(tint), Tweaks.tintStrength(tint));
+            CACHE.put(key, out);
+        }
+        return out;
+    }
+
+    /** A copy of the icon with a colour blended over it (the icon's shape stays as it is). */
+    static Bitmap tinted(Bitmap src, int colour, int strengthPct) {
+        Bitmap out = Bitmap.createBitmap(src.getWidth(), src.getHeight(), Bitmap.Config.ARGB_8888);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        int a = Math.round(255 * strengthPct / 100f);
+        p.setColorFilter(new android.graphics.PorterDuffColorFilter((colour & 0xFFFFFF) | (a << 24),
+                android.graphics.PorterDuff.Mode.SRC_ATOP));
+        new Canvas(out).drawBitmap(src, 0, 0, p);
+        return out;
+    }
+
+    private static Bitmap getBase(Context c, ComponentName cn, int px, int shape, String pack) {
         if (Skin.tileMode(c) != 0 || Skin.icon3d(c)) {
             String ov = Tweaks.icon(c, cn);
             String key = "style|" + cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack + "|" + (ov == null ? "" : ov);

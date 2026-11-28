@@ -16,6 +16,10 @@ final class IconView extends TextView {
     private java.util.List<String> badgePkgs;
     private int badge;
     private android.graphics.Paint dotPaint;
+    private android.animation.ValueAnimator pulseAnim;
+    private float pulse;               // 0 to 1 and back, as the icon and its glow swell
+    private float pulseSize = 0.08f;   // how much bigger the icon gets
+    private float pulseSpread = 0.4f;  // how much wider the glow gets
 
     IconView(Context c, boolean showLabel, int sp, boolean bold, int colour, String label, Bitmap icon, int iconPx) {
         super(c);
@@ -80,6 +84,76 @@ final class IconView extends TextView {
             badge = n;
             invalidate();
         }
+        updatePulse();
+    }
+
+    /** Shows a pretend notification count (the sample on the settings page). */
+    IconView previewBadge(int n) {
+        badge = n;
+        updatePulse();
+        invalidate();
+        return this;
+    }
+
+    private int badgeStyle() {
+        return badge > 0 ? LPrefs.clamp(LPrefs.get(getContext()).getInt(LPrefs.K_NOTIF_STYLE, 0), 0, 3) : 0;
+    }
+
+    /** Starts or stops the pulsing of the icon and its glow, which is wanted for the Highlighted and Pulsing icon styles. */
+    private void updatePulse() {
+        int style = badgeStyle();
+        boolean want = (style == 1 || style == 3) && isAttachedToWindow();
+        if (want) {
+            android.content.SharedPreferences sp = LPrefs.get(getContext());
+            pulseSize = LPrefs.clamp(sp.getInt(LPrefs.K_NOTIF_PULSE_SIZE, 8), 2, 30) / 100f;
+            pulseSpread = LPrefs.clamp(sp.getInt(LPrefs.K_NOTIF_PULSE_GLOW, 40), 0, 100) / 100f;
+            long period = Math.round(1600.0 / (LPrefs.clamp(sp.getInt(LPrefs.K_NOTIF_PULSE_SPEED, 100), 30, 300) / 100.0));
+            if (pulseAnim == null) {
+                pulseAnim = android.animation.ValueAnimator.ofFloat(0f, 1f);
+                pulseAnim.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+                pulseAnim.setInterpolator(new android.view.animation.LinearInterpolator());
+                pulseAnim.addUpdateListener(a -> {
+                    pulse = 0.5f - 0.5f * (float) Math.cos(2 * Math.PI * a.getAnimatedFraction());
+                    applyPulse();
+                });
+                pulseAnim.setDuration(period);
+                pulseAnim.start();
+            } else if (pulseAnim.getDuration() != period) {
+                pulseAnim.setDuration(period);
+            }
+        } else if (pulseAnim != null) {
+            pulseAnim.cancel();
+            pulseAnim = null;
+            pulse = 0f;
+            applyPulse();
+        }
+    }
+
+    /** Swells the icon about its centre by the current pulse and redraws. */
+    private void applyPulse() {
+        android.graphics.drawable.Drawable d = getCompoundDrawables()[1];
+        if (d != null) {
+            float half = iconPx * (1f + pulseSize * pulse) / 2f;
+            float mid = iconPx / 2f;
+            d.setBounds(Math.round(mid - half), Math.round(mid - half), Math.round(mid + half), Math.round(mid + half));
+        }
+        invalidate();
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        updatePulse();
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        if (pulseAnim != null) {
+            pulseAnim.cancel();
+            pulseAnim = null;
+            pulse = 0f;
+        }
+        super.onDetachedFromWindow();
     }
 
     /** Refreshes every icon below a view. */
@@ -96,7 +170,7 @@ final class IconView extends TextView {
 
     @Override
     protected void onDraw(android.graphics.Canvas c) {
-        int style = badge > 0 ? LPrefs.clamp(LPrefs.get(getContext()).getInt(LPrefs.K_NOTIF_STYLE, 0), 0, 2) : 0;
+        int style = badgeStyle();
         if (badge > 0 && style == 1) {
             // a soft glow in the accent colour behind the icon
             if (dotPaint == null) {
@@ -105,16 +179,18 @@ final class IconView extends TextView {
             int accent = Skin.accent(getContext()) | 0xFF000000;
             float gx = getWidth() / 2f;
             float gy = getPaddingTop() + iconPx / 2f;
-            float gr = iconPx * 0.82f;
+            float gr = iconPx * 0.82f * (1f + pulseSpread * pulse);
+            int top = Math.round(0xA0 * (0.65f + 0.35f * pulse));
+            int mid = Math.round(0x60 * (0.65f + 0.35f * pulse));
             dotPaint.setStyle(android.graphics.Paint.Style.FILL);
             dotPaint.setShader(new android.graphics.RadialGradient(gx, gy, gr,
-                    new int[]{(accent & 0xFFFFFF) | 0xA0000000, (accent & 0xFFFFFF) | 0x60000000, (accent & 0xFFFFFF)},
+                    new int[]{(accent & 0xFFFFFF) | (top << 24), (accent & 0xFFFFFF) | (mid << 24), (accent & 0xFFFFFF)},
                     new float[]{0.45f, 0.7f, 1f}, android.graphics.Shader.TileMode.CLAMP));
             c.drawCircle(gx, gy, gr, dotPaint);
             dotPaint.setShader(null);
         }
         super.onDraw(c);
-        if (badge > 0) {
+        if (badge > 0 && style != 3) {
             if (dotPaint == null) {
                 dotPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
             }

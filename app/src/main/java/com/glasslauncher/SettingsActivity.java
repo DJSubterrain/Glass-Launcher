@@ -184,6 +184,10 @@ public class SettingsActivity extends Activity {
             pageTitle("Search & hidden apps");
             buildSearch();
             break;
+        case "wallpaper":
+            pageTitle("Wallpaper");
+            buildWallpaper();
+            break;
         case "language":
             pageTitle("Language");
             buildLanguage();
@@ -249,6 +253,17 @@ public class SettingsActivity extends Activity {
                 }
             }
             pendingGesture = null;
+            return;
+        }
+        if (req >= REQ_PAGEWALL && req < REQ_PAGEWALL + 100) {
+            if (res == RESULT_OK && data != null && data.getData() != null) {
+                if (PageWall.save(this, req - REQ_PAGEWALL, data.getData())) {
+                    changed();
+                    recreate();
+                } else {
+                    Toast.makeText(this, "That picture could not be used.", Toast.LENGTH_LONG).show();
+                }
+            }
             return;
         }
         if (res != RESULT_OK || data == null || data.getData() == null) {
@@ -392,7 +407,7 @@ public class SettingsActivity extends Activity {
         Runnable realLive = live;
         hits = new java.util.ArrayList<>();
         recording = true;
-        String[] pages = {"main", "home", "dock", "ring", "favs", "drawer", "search", "widgets", "themes", "look", "glass",
+        String[] pages = {"main", "home", "dock", "ring", "favs", "drawer", "search", "widgets", "themes", "look", "glass", "wallpaper",
                 "bgcolours", "gestures", "haptics", "backup", "language", "about"};
         for (String pg : pages) {
             rootPage = new LinearLayout(this);
@@ -637,6 +652,7 @@ public class SettingsActivity extends Activity {
 
     // ---------------------------------------------------------------- pages
 
+    private static final int REQ_PAGEWALL = 200;          // plus the page number
     private static final int REQ_ROLE = 73;
     private static final int REQ_TREE = 71;
     private static final int REQ_IMPORT = 70;
@@ -810,6 +826,7 @@ public class SettingsActivity extends Activity {
 
     private void buildHome() {
         entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
+        entry("Wallpaper", "Parallax, and a different picture on each page", "wallpaper");
         entry("Dock", "Show or hide it, its background and pages", "dock");
         entry("Battery ring", "A glowing battery gauge round the front camera", "ring");
         heading("Grid and pages");
@@ -832,8 +849,27 @@ public class SettingsActivity extends Activity {
         heading("Notification badges");
         check("Show a badge on icons that have notifications", LPrefs.K_NOTIF_DOTS, false);
         spinner(LPrefs.NOTIF_STYLES, LPrefs.K_NOTIF_STYLE, 0);
-        note("Dot is a small accent-coloured dot. Highlighted also makes a soft glow shine round the icon. Numbered shows how many "
-                + "notifications the app has (a folder adds up its apps).");
+        note("Dot is a small accent-coloured dot. Highlighted makes a soft glow pulse round the icon while the icon swells and shrinks with "
+                + "it. Numbered shows how many notifications the app has (a folder adds up its apps). Pulsing icon only swells and shrinks the icon.");
+        int nstyle = prefs.getInt(LPrefs.K_NOTIF_STYLE, 0);
+        if (nstyle == 1 || nstyle == 3) {
+            heading("Pulse");
+            android.graphics.Bitmap sample = Icons.get(this, new android.content.ComponentName(this, SettingsActivity.class),
+                    dp(56), LPrefs.Look.load(this).shape, "");
+            IconView demo = new IconView(this, true, 12, false, 0xFFFFFFFF, "Sample", sample, dp(56));
+            demo.previewBadge(3);
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dp(110), dp(100));
+            dlp.gravity = Gravity.CENTER_HORIZONTAL;
+            dlp.topMargin = dp(10);
+            put(demo, dlp);
+            slider("Pulse speed: %d%%", LPrefs.K_NOTIF_PULSE_SPEED, 30, 300, 100);
+            slider("Icon size change: %d%%", LPrefs.K_NOTIF_PULSE_SIZE, 2, 30, 8);
+            if (nstyle == 1) {
+                slider("Glow spread: %d%%", LPrefs.K_NOTIF_PULSE_GLOW, 0, 100, 40);
+            }
+            note("Speed is how fast it pulses, size change is how much bigger the icon gets at the top of each pulse, and glow spread is "
+                    + "how much wider the glow grows. The sample above shows the result.");
+        }
         boolean access = Notifs.hasAccess(this);
         note(access ? "Notification access is allowed. The launcher only counts notifications for each app; it never reads them."
                 : "This needs notification access, which you allow in Android's settings. The launcher only counts notifications "
@@ -1241,6 +1277,37 @@ public class SettingsActivity extends Activity {
                 + "to make it more transparent.");
         slider("Ripple speed: %d%%", LPrefs.K_RING_PULSE_SPEED, 25, 300, 100);
         slider("How far the ripples reach: %d dp", LPrefs.K_RING_PULSE_REACH, 8, 90, 26);
+    }
+
+    private void buildWallpaper() {
+        heading("Parallax");
+        slider("Parallax: %d%%", LPrefs.K_PARALLAX, 0, 100, 0);
+        note("The wallpaper slides a little as you swipe from page to page, so it seems to sit behind the icons. 0 leaves it still. "
+                + "Your own wallpaper only moves if it is wider than the screen (or is a live wallpaper that follows the pages); pictures "
+                + "set for pages below always move.");
+        heading("A different picture on each page");
+        check("Use a different picture on each page", LPrefs.K_PW_ON, false);
+        note("Pages without a picture show your normal wallpaper. The pictures fade into one another as you swipe.");
+        int pages = Store.pages(this);
+        for (int i = 0; i < pages; i++) {
+            final int page = i;
+            final boolean has = PageWall.has(this, page);
+            button("Page " + (page + 1) + ": " + (has ? "change the picture" : "choose a picture"), v -> {
+                try {
+                    startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                            .setType("image/*"), REQ_PAGEWALL + page);
+                } catch (RuntimeException e) {
+                    Toast.makeText(this, "No picture picker found.", Toast.LENGTH_SHORT).show();
+                }
+            });
+            if (has) {
+                button("Page " + (page + 1) + ": remove the picture", v -> {
+                    PageWall.remove(this, page);
+                    changed();
+                    recreate();
+                });
+            }
+        }
     }
 
     private void buildLanguage() {
@@ -2363,7 +2430,9 @@ public class SettingsActivity extends Activity {
                 || LPrefs.K_SET_SEE.equals(key) || LPrefs.K_SET_VEIL.equals(key) || LPrefs.K_SET_BLUR.equals(key)
                 || LPrefs.K_DARK.equals(key) || LPrefs.K_DARK_MODE.equals(key) || LPrefs.K_ACCENT.equals(key)
                 || LPrefs.K_ACCENT_WALL.equals(key) || LPrefs.K_BUTTON_STYLE.equals(key)
-                || LPrefs.K_FAV_STYLE.equals(key) || LPrefs.K_DRAWER_DIR.equals(key) || LPrefs.K_ICON_MODE.equals(key)) {
+                || LPrefs.K_FAV_STYLE.equals(key) || LPrefs.K_DRAWER_DIR.equals(key) || LPrefs.K_ICON_MODE.equals(key)
+                || LPrefs.K_NOTIF_STYLE.equals(key) || LPrefs.K_NOTIF_PULSE_SPEED.equals(key)
+                || LPrefs.K_NOTIF_PULSE_SIZE.equals(key) || LPrefs.K_NOTIF_PULSE_GLOW.equals(key)) {
             recreate();
         }
     }
