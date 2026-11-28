@@ -506,3 +506,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.30.10
 - Language: the default is now "Follow the phone's language". The launcher uses your phone's language when it is one of the 12 supported ones, and English
   otherwise; the Language page shows which one is in use. (Translations themselves still to come.)
+
+## 0.30.11
+- Settings menu: Home screen, App drawer, Widgets, Themes & look, Gestures, Haptic feedback, Backup & restore, Language, About. Favourites is now an entry
+  at the top of the Home screen settings.

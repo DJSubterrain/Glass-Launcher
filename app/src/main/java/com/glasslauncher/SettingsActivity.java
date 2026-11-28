@@ -484,11 +484,10 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildMain() {
-        entry("Themes & look", "Glass styles, icon style, icon packs, shape and background colours", "themes");
-        entry("Home screen", "Grid and pages, dock and battery ring", "home");
+        entry("Home screen", "Grid and pages, dock, favourites and battery ring", "home");
         entry("App drawer", "Orientation, pages, grid, tabs, search and hidden apps", "drawer");
         entry("Widgets", "Locking, corner radius and hold time", "widgets");
-        entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
+        entry("Themes & look", "Glass styles, icon style, icon packs, shape and background colours", "themes");
         entry("Gestures", "Swipes, double tap and pinch on the desktop", "gestures");
         entry("Haptic feedback", "Vibration when the favourites, drawer, notifications and menu open", "haptics");
         entry("Backup & restore", "Export, import, automatic backups, move from Nova, reset", "backup");
@@ -539,6 +538,7 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildHome() {
+        entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
         entry("Dock", "Show or hide it, its background and pages", "dock");
         entry("Battery ring", "A glowing battery gauge round the front camera", "ring");
         heading("Grid and pages");
