@@ -439,7 +439,64 @@ public class SettingsActivity extends Activity {
         hits = null;
     }
 
+    private android.window.OnBackInvokedCallback backCb;
+
+    /** While a search is typed, the back gesture clears it instead of leaving the settings. */
+    private void updateBackCallback(boolean active) {
+        if (Build.VERSION.SDK_INT < 33) {
+            return;
+        }
+        if (active && backCb == null) {
+            backCb = () -> {
+                if (searchBox != null) {
+                    searchBox.setText("");
+                }
+            };
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCb);
+        } else if (!active && backCb != null) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCb);
+            backCb = null;
+        }
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        if (searching && searchBox != null && searchBox.getText().length() > 0) {
+            searchBox.setText("");
+            return;
+        }
+        super.onBackPressed();
+    }
+
     private void buildSearchBox() {
+        final int barBg = prefs.getInt(LPrefs.K_SET_BG, 0xFF10182C) | 0xFF000000;
+        final View clearBtn = new View(this) {
+            private final android.graphics.Paint pt = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+
+            @Override
+            protected void onDraw(android.graphics.Canvas cv) {
+                float r = Math.min(getWidth(), getHeight()) / 2f;
+                float cx = getWidth() / 2f;
+                float cy = getHeight() / 2f;
+                pt.setStyle(android.graphics.Paint.Style.FILL);
+                pt.setColor(barBg);
+                cv.drawCircle(cx, cy, r, pt);
+                pt.setStyle(android.graphics.Paint.Style.STROKE);
+                pt.setStrokeWidth(dp(1));
+                pt.setColor(0x66FFFFFF);
+                cv.drawCircle(cx, cy, r - dp(0.5f), pt);
+                float k = r * 0.36f;
+                pt.setStrokeWidth(dp(2));
+                pt.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+                pt.setColor(0xFFFFFFFF);
+                cv.drawLine(cx - k, cy - k, cx + k, cy + k, pt);
+                cv.drawLine(cx - k, cy + k, cx + k, cy - k, pt);
+            }
+        };
+        clearBtn.setVisibility(View.GONE);
+        clearBtn.setContentDescription("Clear the search");
+        clearBtn.setOnClickListener(v -> searchBox.setText(""));
         searchBox = new android.widget.EditText(this);
         searchBox.setHint("Search settings");
         searchBox.setHintTextColor(0x99FFFFFF);
@@ -447,7 +504,7 @@ public class SettingsActivity extends Activity {
         searchBox.setSingleLine(true);
         searchBox.setTextSize(16);
         searchBox.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
-        searchBox.setPadding(dp(18), dp(10), dp(18), dp(10));
+        searchBox.setPadding(dp(18), dp(10), dp(48), dp(10));
         GradientDrawable bg = new GradientDrawable();
         bg.setCornerRadius(dp(26));
         bg.setColor(0x2EFFFFFF);
@@ -462,10 +519,17 @@ public class SettingsActivity extends Activity {
 
             @Override
             public void afterTextChanged(android.text.Editable e) {
+                clearBtn.setVisibility(e.length() > 0 ? View.VISIBLE : View.GONE);
+                updateBackCallback(e.toString().trim().length() > 0);
                 showResults(e.toString().trim());
             }
         });
-        pinned.addView(searchBox, new LinearLayout.LayoutParams(-1, -2));
+        FrameLayout holder = new FrameLayout(this);
+        holder.addView(searchBox, new FrameLayout.LayoutParams(-1, -2));
+        FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(dp(28), dp(28), Gravity.END | Gravity.CENTER_VERTICAL);
+        clp.rightMargin = dp(10);
+        holder.addView(clearBtn, clp);
+        pinned.addView(holder, new LinearLayout.LayoutParams(-1, -2));
         pinned.setVisibility(View.VISIBLE);
     }
 
@@ -615,6 +679,7 @@ public class SettingsActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        updateBackCallback(false);
         if (undoListener != null) {
             prefs.unregisterOnSharedPreferenceChangeListener(undoListener);
         }

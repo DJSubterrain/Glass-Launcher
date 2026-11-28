@@ -525,3 +525,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
   "Remove icon tint" puts it back.
 - Wallpaper page (Home screen > Wallpaper): a Parallax slider that slides the wallpaper as you swipe between pages, and an option to use a different
   picture on each page, fading into each other as you swipe.
+
+## 0.32.1
+- Settings search: a round X on the right of the search box clears what you typed, and the back button or back swipe clears the search first (it only
+  leaves the settings when the search is already empty).
