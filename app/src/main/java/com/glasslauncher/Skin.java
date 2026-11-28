@@ -226,7 +226,7 @@ final class Skin {
     /** Part of an icon's cache key for the dark, light and 3D styles. */
     static String styleKey(Context c) {
         int m = iconMode(c);
-        StringBuilder sb = new StringBuilder("|s").append(m);
+        StringBuilder sb = new StringBuilder("|v2s").append(m);
         if (m != 0) {
             sb.append('|').append(Integer.toHexString(modeBg(c, m))).append('@').append(modeBgAlpha(c, m))
                     .append('|').append(Integer.toHexString(modeOverlay(c, m))).append('@').append(modeOverlayAmount(c, m));

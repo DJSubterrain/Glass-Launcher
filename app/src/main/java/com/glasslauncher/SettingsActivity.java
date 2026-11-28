@@ -120,10 +120,6 @@ public class SettingsActivity extends Activity {
                     setTitle("Favourites");
                     buildFavList();
                     break;
-                case "iconstyle":
-                    setTitle("Icon style");
-                    buildIconStyle();
-                    break;
                 case "bgcolours":
                     setTitle("Background colours");
                     buildBackgrounds();
@@ -1031,8 +1027,18 @@ public class SettingsActivity extends Activity {
         note("Used for headings, switches, sliders and highlights.");
     }
 
+    /** The icon shape, which applies to every icon style, then the options that belong to the Glass style. */
     private void iconControls() {
         shapeRow();
+        note("The shape applies to Glass, Dark mode and Light mode icons alike. Original keeps each app's own shape.");
+        if (Skin.iconMode(this) == 0) {
+            glassIconControls();
+        } else {
+            note("The glass icon options appear when the Glass icon style is chosen.");
+        }
+    }
+
+    private void glassIconControls() {
         check("Glass finish on icons", LPrefs.K_ICON_GLASS, false);
         note("Adds a light sheen and a bright rim to icons. It needs a shape chosen above; Original leaves icons as the app drew them.");
         if (Build.VERSION.SDK_INT >= 33) {
@@ -1155,9 +1161,30 @@ public class SettingsActivity extends Activity {
     private void buildThemes() {
         main = true;       // each theme is its own glass card
         entry("Look & feel", "Icon size, shape, icon packs and glass tint", "look");
-        entry("Icon style", "Dark or light mode icons with your own colours, and 3D icons", "iconstyle");
-        note("Pick a look. A theme sets the glass colours and opacity, dark mode, accent colour, button style, icon shape and "
-                + "glass finish, and the look of these settings. Your layout, icons, gestures and other settings stay as they are.");
+        note("Choose how your icons look. A Glass style also sets the panel colours and opacity, dark mode, accent colour and button style. "
+                + "Your layout, icons, gestures and other settings stay as they are.");
+        main = false;
+        card = null;
+        iconStylePreview();
+        heading("Icon style");
+        spinner(new String[]{"Glass", "Dark mode icons", "Light mode icons"}, LPrefs.K_ICON_MODE, 0);
+        final int iconMode = Skin.iconMode(this);
+        if (iconMode != 0) {
+            modeControls(iconMode);
+            main = false;
+            card = null;
+            heading("Icon shape");
+            shapeRow();
+            note("The shape applies to Glass, Dark mode and Light mode icons alike. Original keeps each app's own shape.");
+            heading("3D icons");
+            threeDControls();
+            heading("Personal style");
+            darkModeControls();
+            heading("Accent colour");
+            accentControls();
+            return;
+        }
+        main = true;
         final String cur = Themes.current(this);
         Themes.Theme shown = Themes.ALL[0];
         for (Themes.Theme t : Themes.ALL) {
@@ -1206,44 +1233,40 @@ public class SettingsActivity extends Activity {
         accentControls();
         heading("Icons");
         iconControls();
+        heading("3D icons");
+        threeDControls();
     }
 
-    /** Dark and light mode icons, and 3D icons. */
-    private void buildIconStyle() {
-        final int mode = Skin.iconMode(this);
-        iconStylePreview();
-        heading("Icon style");
-        spinner(new String[]{"Glass (follows your Glass style)", "Dark mode icons", "Light mode icons"}, LPrefs.K_ICON_MODE, 0);
-        note(mode == 0
-                ? "Icons are drawn as before: the glass style from the Themes page, icon packs and so on."
-                : mode == 1
+    /** The colours of the dark or light icon style. */
+    private void modeControls(final int mode) {
+        note(mode == 1
                 ? "Every icon sits on a dark tile of your choosing. Its artwork is turned to greys, then tinted with the overlay colour."
                 : "Every icon sits on a light tile of your choosing. Its artwork is turned to greys, then tinted with the overlay colour.");
-        if (mode != 0) {
-            heading("Tile");
-            bgRow("Tile colour", Skin.modeKey(mode, "bg"), Skin.modeKey(mode, "bga"),
-                    mode == 1 ? 0xFF1C1F26 : 0xFFF1F0EC, mode == 1 ? 92 : 95);
-            note("Use the wheel for the colour, Lightness to make it paler or darker, and Opacity to let the wallpaper show through.");
-            heading("Artwork tint");
-            colourRow("Overlay colour", Skin.modeKey(mode, "ov"), mode == 1 ? 0xFF9DB8FF : 0xFF55627F);
-            slider("Overlay strength: %d%%", Skin.modeKey(mode, "ova"), 0, 100, 35);
-            note("0% leaves the artwork plain grey. Higher values colour the greys with the overlay colour.");
-            note("These styles apply to the system's icons and the launcher's own glass icons. Icons from an icon pack app, and icons you "
-                    + "changed by hand, keep their own look.");
-            button("Reset this style's colours", v -> {
-                SharedPreferences.Editor e = prefs.edit();
-                for (String w : new String[]{"bg", "bga", "ov", "ova"}) {
-                    e.remove(Skin.modeKey(mode, w));
-                }
-                e.apply();
-                changed();
-                recreate();
-            });
-        }
-        heading("3D icons");
+        heading("Tile");
+        bgRow("Tile colour", Skin.modeKey(mode, "bg"), Skin.modeKey(mode, "bga"),
+                mode == 1 ? 0xFF1C1F26 : 0xFFF1F0EC, mode == 1 ? 92 : 95);
+        note("Use the wheel for the colour, Lightness to make it paler or darker, and Opacity to let the wallpaper show through.");
+        heading("Artwork tint");
+        colourRow("Overlay colour", Skin.modeKey(mode, "ov"), mode == 1 ? 0xFF9DB8FF : 0xFF55627F);
+        slider("Overlay strength: %d%%", Skin.modeKey(mode, "ova"), 0, 100, 35);
+        note("0% leaves the artwork plain grey. Higher values colour the greys with the overlay colour. Icons from an icon pack app, "
+                + "and icons you changed by hand, keep their own look.");
+        button("Reset this style's colours", v -> {
+            SharedPreferences.Editor e = prefs.edit();
+            for (String w : new String[]{"bg", "bga", "ov", "ova"}) {
+                e.remove(Skin.modeKey(mode, w));
+            }
+            e.apply();
+            changed();
+            recreate();
+        });
+    }
+
+    /** 3D icons: they work with every icon style. */
+    private void threeDControls() {
         check("3D icons", LPrefs.K_ICON_3D, false);
         note("Gives the colours inside each icon depth. By default the darker colours sit at the back and the lighter ones stand "
-                + "in front, getting lighter the nearer they are. It works with every style above.");
+                + "in front, getting lighter the nearer they are.");
         check("Inverse (lighter colours at the back)", LPrefs.K_ICON_3D_INV, false);
         slider("Depth: %d%%", LPrefs.K_ICON_3D_AMT, 10, 100, 60);
     }

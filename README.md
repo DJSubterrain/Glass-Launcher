@@ -471,3 +471,10 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.30.3
 - The colour chooser now has a number box beside every slider, and a new Hue slider: type Hue (0-359), Saturation, Lightness and Opacity directly,
   as well as the hex code.
+
+## 0.30.4
+- Icon style is now one three-way choice on the Themes page: Glass, Dark mode icons or Light mode icons. The separate "Icon style" page is gone.
+- The Glass card (six styles) and the glass icon options (glass finish, themed icons, tint, fallbacks) only show when Glass is chosen. Dark and
+  Light show their tile and overlay colours instead.
+- The icon shape and 3D icons apply to all three styles.
+- Dark and light icons cached by earlier builds are cleared, so the chosen shape is drawn everywhere.
