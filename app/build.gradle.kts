@@ -10,8 +10,8 @@ android {
         applicationId = "com.glasslauncher"
         minSdk = 26
         targetSdk = 34
-        versionCode = 79
-        versionName = "0.29.0"
+        versionCode = 80
+        versionName = "0.30.0"
     }
 
     // A fixed signing key kept in the repository, so every build installs over the last one.

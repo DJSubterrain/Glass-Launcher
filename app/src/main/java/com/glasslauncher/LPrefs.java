@@ -133,6 +133,17 @@ final class LPrefs {
     static final String K_VD_LABELS = "vdrawer_labels";
     static final String K_VD_LABEL_SP = "vdrawer_label_sp";
     static final String K_VD_BOLD = "vdrawer_bold";
+    static final String K_ICON_MODE = "icon_mode";            // 0 as before, 1 dark mode icons, 2 light mode icons
+    static final String K_ICON_3D = "icon_3d";
+    static final String K_ICON_3D_INV = "icon_3d_inverse";
+    static final String K_ICON_3D_AMT = "icon_3d_amount";
+    static final String K_BG_DOCK = "bg_dock";
+    static final String K_BG_FAV = "bg_fav";
+    static final String K_BG_FAV_A = "bg_fav_a";
+    static final String K_BG_POP = "bg_popup";
+    static final String K_BG_POP_A = "bg_popup_a";
+    static final String K_BG_FOLDER = "bg_folder";
+    static final String K_BG_FOLDER_A = "bg_folder_a";
     static final String K_FAV_STYLE = "fav_style";           // 0 tray, 1 arc, 2 panel
     static final String K_PAN_SIDE = "fpan_side";            // 0 left, 1 right
     static final String K_PAN_Y = "fpan_y_pct";
@@ -184,6 +195,7 @@ final class LPrefs {
         int dockAlpha;
         int drawerAlpha;
         int drawerTint;
+        int dockTint;
         int trayTint;
         int trayAlpha;
         boolean blur;
@@ -229,6 +241,7 @@ final class LPrefs {
             l.dockAlpha = clamp(p.getInt(K_DOCK_ALPHA, 40), 0, 100);
             l.drawerAlpha = clamp(p.getInt(K_DRAWER_ALPHA, 12), 0, 100);
             l.drawerTint = p.contains(K_DRAWER_TINT) ? p.getInt(K_DRAWER_TINT, 0) | 0xFF000000 : l.tint;
+            l.dockTint = p.contains(K_BG_DOCK) ? p.getInt(K_BG_DOCK, 0) | 0xFF000000 : l.tint;
             l.trayTint = p.getInt(K_TRAY_TINT, 0xFF0A0C11) | 0xFF000000;
             l.trayAlpha = clamp(p.getInt(K_TRAY_ALPHA, 94), 0, 100);
             l.blur = p.getBoolean(K_BLUR, true);

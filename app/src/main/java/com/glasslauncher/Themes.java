@@ -116,6 +116,7 @@ final class Themes {
         boolean themedOk = android.os.Build.VERSION.SDK_INT >= 33;
         e.putBoolean(LPrefs.K_ICON_GLASS, t.glassIcons || (t.glassPack && !themedOk));
         e.putBoolean(LPrefs.K_IOS_STYLE, t.ios);
+        e.putInt(LPrefs.K_ICON_MODE, 0);          // a glass style replaces the dark and light icon styles
         SharedPreferences cur = LPrefs.get(c);
         if (t.glassPack && themedOk) {
             e.putString(LPrefs.K_PACK_HOME, Skin.GLASS_PACK);

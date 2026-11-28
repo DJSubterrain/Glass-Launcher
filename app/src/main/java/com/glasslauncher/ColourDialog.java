@@ -140,7 +140,23 @@ final class ColourDialog {
         }
     }
 
+    interface AlphaListener {
+        void picked(int colour, int opacityPct);
+    }
+
     static void show(Context c, String title, int initial, Listener listener) {
+        showImpl(c, title, initial, -1, listener, null);
+    }
+
+    /** The same chooser with an Opacity slider (0 to 100 per cent) under the other two. */
+    static void showWithOpacity(Context c, String title, int initial, int opacityPct, AlphaListener listener) {
+        showImpl(c, title, initial, LPrefs.clamp(opacityPct, 0, 100), null, listener);
+    }
+
+    private static void showImpl(final Context c, String title, int initial, int opacityStart, final Listener listener,
+                                 final AlphaListener alphaListener) {
+        final int[] opacity = {Math.max(0, opacityStart)};
+        final boolean withOpacity = opacityStart >= 0;
         final float density = c.getResources().getDisplayMetrics().density;
         final float[] hsv = new float[3];
         Color.colorToHSV(initial | 0xFF000000, hsv);
@@ -173,7 +189,7 @@ final class ColourDialog {
         swp.topMargin = Math.round(12 * density);
         box.addView(sw, swp);
         GradientDrawable og = new GradientDrawable();
-        og.setColor(original);
+        og.setColor(withOpacity ? (original & 0xFFFFFF) | (Math.round(opacity[0] * 2.55f) << 24) : original);
         og.setCornerRadii(new float[]{10 * density, 10 * density, 0, 0, 0, 0, 10 * density, 10 * density});
         oldSwatch.setBackground(og);
 
@@ -186,7 +202,7 @@ final class ColourDialog {
         final Runnable refresh = () -> {
             int col = Color.HSVToColor(hsv);
             GradientDrawable g = new GradientDrawable();
-            g.setColor(col);
+            g.setColor(withOpacity ? (col & 0xFFFFFF) | (Math.round(opacity[0] * 2.55f) << 24) : col);
             g.setCornerRadii(new float[]{0, 0, 10 * density, 10 * density, 10 * density, 10 * density, 0, 0});
             newSwatch.setBackground(g);
             busy[0] = true;
@@ -209,7 +225,7 @@ final class ColourDialog {
         wlp.topMargin = Math.round(8 * density);
         box.addView(wheel[0], wlp);
 
-        String[] names = {"Saturation", "Brightness"};
+        String[] names = {"Saturation", "Lightness"};
         for (int i = 0; i < 2; i++) {
             final int idx = i + 1;
             TextView label = new TextView(c);
@@ -244,6 +260,42 @@ final class ColourDialog {
                 public void onStopTrackingTouch(SeekBar sb) { }
             });
             bars[i] = bar;
+            box.addView(bar, new LinearLayout.LayoutParams(-1, Math.round(36 * density)));
+        }
+
+        if (withOpacity) {
+            TextView label = new TextView(c);
+            label.setTextColor(0xCCFFFFFF);
+            label.setTextSize(13);
+            label.setPadding(Math.round(4 * density), Math.round(6 * density), 0, 0);
+            label.setText("Opacity: " + opacity[0] + "%");
+            box.addView(label);
+            SeekBar bar = new SeekBar(c);
+            bar.setMax(100);
+            bar.setProgress(opacity[0]);
+            GradientDrawable track = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                    new int[]{0x00FFFFFF, 0xFFFFFFFF});
+            track.setCornerRadius(8 * density);
+            track.setStroke(Math.round(density), 0x55FFFFFF);
+            track.setSize(0, Math.round(14 * density));
+            bar.setProgressDrawable(track);
+            bar.setSplitTrack(false);
+            bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+                @Override
+                public void onProgressChanged(SeekBar sb, int p, boolean fromUser) {
+                    if (fromUser) {
+                        opacity[0] = p;
+                        label.setText("Opacity: " + p + "%");
+                        refresh.run();
+                    }
+                }
+
+                @Override
+                public void onStartTrackingTouch(SeekBar sb) { }
+
+                @Override
+                public void onStopTrackingTouch(SeekBar sb) { }
+            });
             box.addView(bar, new LinearLayout.LayoutParams(-1, Math.round(36 * density)));
         }
 
@@ -337,7 +389,11 @@ final class ColourDialog {
         TextView cancel = GlassButton.text(c, "Cancel", v -> dlg.dismiss());
         TextView ok = GlassButton.text(c, "OK", v -> {
             dlg.dismiss();
-            listener.picked(Color.HSVToColor(hsv));
+            if (alphaListener != null) {
+                alphaListener.picked(Color.HSVToColor(hsv), opacity[0]);
+            } else {
+                listener.picked(Color.HSVToColor(hsv));
+            }
         });
         LinearLayout.LayoutParams okp = new LinearLayout.LayoutParams(-2, Math.round(46 * density));
         okp.leftMargin = Math.round(10 * density);

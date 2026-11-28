@@ -451,3 +451,12 @@ Every addition is optional and off (or unchanged) until you turn it on.
   columns, rows on screen at once, and name settings. Pull down from the top to close it; the A-Z strip, category tabs and pinned most-used row all work.
 - "Pin the most used apps in the first row" stays an option for both directions.
 - Themes: the six glass looks now sit under a single Glass entry, which opens a page of them.
+
+## 0.30.0
+- Background colours (new section in the main settings): colour wheel, lightness and opacity for the dock, page tray, app drawer, favourites,
+  pop-up windows, folders and these settings screens. The colour chooser has a new Opacity slider (and "Brightness" is now called Lightness).
+- Icon style (Themes > Icon style): Glass (as before), Dark mode icons or Light mode icons. Each puts every icon on a tile in your colour,
+  lightness and opacity, turns the artwork to greys and tints them with an overlay colour. A live row of example icons follows every change.
+  Choosing a Glass style goes back to the glass icons.
+- 3D icons: gives the colours inside each icon depth (darker colours at the back, lighter in front, lit from the top left), with an Inverse option
+  and a Depth slider. Works with every icon style.

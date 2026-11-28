@@ -961,9 +961,9 @@ public class HomeActivity extends Activity {
         if (look.dockStyle == 0) {
             dockPanel.setBackground(null);
         } else if (look.dockStyle == 1) {
-            dockPanel.setBackground(new GlassDrawable(Skin.tint(this, look.tint), Skin.alpha(this, look.dockAlpha), 30 * density, false, density));
+            dockPanel.setBackground(new GlassDrawable(Skin.tint(this, look.dockTint), Skin.alpha(this, look.dockAlpha), 30 * density, false, density));
         } else {
-            dockPanel.setBackground(new GlassDrawable(Skin.tint(this, look.tint), Skin.alpha(this, look.dockAlpha), 30 * density, true, density));
+            dockPanel.setBackground(new GlassDrawable(Skin.tint(this, look.dockTint), Skin.alpha(this, look.dockAlpha), 30 * density, true, density));
         }
         drawer.setBackground(new GlassDrawable(Skin.tint(this, look.drawerTint), Skin.alpha(this, look.drawerAlpha), 0, false, density));
         if (editBar != null) {

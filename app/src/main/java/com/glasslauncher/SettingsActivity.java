@@ -120,6 +120,14 @@ public class SettingsActivity extends Activity {
                     setTitle("Favourites");
                     buildFavList();
                     break;
+                case "iconstyle":
+                    setTitle("Icon style");
+                    buildIconStyle();
+                    break;
+                case "bgcolours":
+                    setTitle("Background colours");
+                    buildBackgrounds();
+                    break;
                 case "glass":
                     setTitle("Glass");
                     buildGlass();
@@ -407,6 +415,7 @@ public class SettingsActivity extends Activity {
 
     private void buildMain() {
         entry("Themes & look", "Liquid Glass, Classic, Frosted and more, plus icon size, shape, icon packs and glass tint", "themes");
+        entry("Background colours", "Colour and opacity for the dock, drawer, folders, favourites and more", "bgcolours");
         entry("Home screen", "Grid and pages, dock and battery ring", "home");
         entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
         entry("Widgets", "Locking, corner radius and hold time", "widgets");
@@ -1146,6 +1155,7 @@ public class SettingsActivity extends Activity {
     private void buildThemes() {
         main = true;       // each theme is its own glass card
         entry("Look & feel", "Icon size, shape, icon packs and glass tint", "look");
+        entry("Icon style", "Dark or light mode icons with your own colours, and 3D icons", "iconstyle");
         note("Pick a look. A theme sets the glass colours and opacity, dark mode, accent colour, button style, icon shape and "
                 + "glass finish, and the look of these settings. Your layout, icons, gestures and other settings stay as they are.");
         final String cur = Themes.current(this);
@@ -1196,6 +1206,165 @@ public class SettingsActivity extends Activity {
         accentControls();
         heading("Icons");
         iconControls();
+    }
+
+    /** Dark and light mode icons, and 3D icons. */
+    private void buildIconStyle() {
+        final int mode = Skin.iconMode(this);
+        iconStylePreview();
+        heading("Icon style");
+        spinner(new String[]{"Glass (follows your Glass style)", "Dark mode icons", "Light mode icons"}, LPrefs.K_ICON_MODE, 0);
+        note(mode == 0
+                ? "Icons are drawn as before: the glass style from the Themes page, icon packs and so on."
+                : mode == 1
+                ? "Every icon sits on a dark tile of your choosing. Its artwork is turned to greys, then tinted with the overlay colour."
+                : "Every icon sits on a light tile of your choosing. Its artwork is turned to greys, then tinted with the overlay colour.");
+        if (mode != 0) {
+            heading("Tile");
+            bgRow("Tile colour", Skin.modeKey(mode, "bg"), Skin.modeKey(mode, "bga"),
+                    mode == 1 ? 0xFF1C1F26 : 0xFFF1F0EC, mode == 1 ? 92 : 95);
+            note("Use the wheel for the colour, Lightness to make it paler or darker, and Opacity to let the wallpaper show through.");
+            heading("Artwork tint");
+            colourRow("Overlay colour", Skin.modeKey(mode, "ov"), mode == 1 ? 0xFF9DB8FF : 0xFF55627F);
+            slider("Overlay strength: %d%%", Skin.modeKey(mode, "ova"), 0, 100, 35);
+            note("0% leaves the artwork plain grey. Higher values colour the greys with the overlay colour.");
+            note("These styles apply to the system's icons and the launcher's own glass icons. Icons from an icon pack app, and icons you "
+                    + "changed by hand, keep their own look.");
+            button("Reset this style's colours", v -> {
+                SharedPreferences.Editor e = prefs.edit();
+                for (String w : new String[]{"bg", "bga", "ov", "ova"}) {
+                    e.remove(Skin.modeKey(mode, w));
+                }
+                e.apply();
+                changed();
+                recreate();
+            });
+        }
+        heading("3D icons");
+        check("3D icons", LPrefs.K_ICON_3D, false);
+        note("Gives the colours inside each icon depth. By default the darker colours sit at the back and the lighter ones stand "
+                + "in front, getting lighter the nearer they are. It works with every style above.");
+        check("Inverse (lighter colours at the back)", LPrefs.K_ICON_3D_INV, false);
+        slider("Depth: %d%%", LPrefs.K_ICON_3D_AMT, 10, 100, 60);
+    }
+
+    /** A row of example icons, drawn again whenever a setting on the page changes. */
+    private void iconStylePreview() {
+        final LinearLayout stage = new LinearLayout(this);
+        stage.setGravity(Gravity.CENTER);
+        stage.setPadding(dp(8), dp(14), dp(8), dp(14));
+        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFF5B3F8C, 0xFF1F6F8F, 0xFF2D8F6A});
+        bg.setCornerRadius(dp(16));
+        stage.setBackground(bg);
+        final List<android.content.ComponentName> sample = new ArrayList<>();
+        String[] likely = {"com.google.android.dialer", "com.android.chrome", "com.google.android.apps.messaging",
+                "com.google.android.GoogleCamera", "com.android.settings", "com.google.android.apps.photos",
+                "com.google.android.youtube", "com.google.android.apps.maps", "com.google.android.gm"};
+        List<AppInfo> all = Catalog.load(this);
+        for (String pkg : likely) {
+            for (AppInfo a : all) {
+                if (sample.size() < 5 && a.cn.getPackageName().equals(pkg)) {
+                    sample.add(a.cn);
+                    break;
+                }
+            }
+        }
+        for (AppInfo a : all) {
+            if (sample.size() >= 5) {
+                break;
+            }
+            if (!sample.contains(a.cn)) {
+                sample.add(a.cn);
+            }
+        }
+        final int shape = LPrefs.Look.load(this).shape;
+        live = () -> {
+            stage.removeAllViews();
+            int size = Math.min(dp(60), (getResources().getDisplayMetrics().widthPixels - dp(64)) / 5 - dp(8));
+            for (android.content.ComponentName cn : sample) {
+                android.widget.ImageView iv = new android.widget.ImageView(this);
+                iv.setImageBitmap(Icons.preview(this, cn, size, shape));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
+                lp.setMargins(dp(4), 0, dp(4), 0);
+                stage.addView(iv, lp);
+            }
+        };
+        pinned.setVisibility(View.VISIBLE);
+        pinned.addView(stage, new LinearLayout.LayoutParams(-1, -2));
+        live.run();
+    }
+
+    /** A button that shows a colour and, when asked, its opacity, and opens the colour chooser. */
+    private void bgRow(final String title, final String colKey, final String alphaKey, final int defCol, final int defAlpha) {
+        final Button b = new Button(this);
+        b.setAllCaps(false);
+        b.setTextColor(0xFFFFFFFF);
+        b.setStateListAnimator(null);
+        GlassButton.apply(b);
+        b.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        b.setPadding(dp(16), 0, dp(16), 0);
+        final Runnable paintIt = () -> {
+            int col = prefs.getInt(colKey, defCol) | 0xFF000000;
+            int a = alphaKey == null ? 100 : LPrefs.clamp(prefs.getInt(alphaKey, defAlpha), 0, 100);
+            GradientDrawable sw = new GradientDrawable();
+            sw.setColor((col & 0xFFFFFF) | (Math.round(a * 2.55f) << 24));
+            sw.setCornerRadius(dp(6));
+            sw.setStroke(dp(1), 0x66808080);
+            sw.setSize(dp(28), dp(28));
+            b.setText(title + String.format("   #%06X", col & 0xFFFFFF) + (alphaKey == null ? "" : "   " + a + "%"));
+            b.setCompoundDrawablesWithIntrinsicBounds(sw, null, null, null);
+            b.setCompoundDrawablePadding(dp(12));
+        };
+        paintIt.run();
+        b.setOnClickListener(v -> {
+            int col = prefs.getInt(colKey, defCol) | 0xFF000000;
+            if (alphaKey == null) {
+                ColourDialog.show(this, title, col, c2 -> {
+                    prefs.edit().putInt(colKey, c2 | 0xFF000000).apply();
+                    paintIt.run();
+                    changed();
+                    restyleIf(colKey);
+                });
+            } else {
+                ColourDialog.showWithOpacity(this, title, col, prefs.getInt(alphaKey, defAlpha), (c2, a2) -> {
+                    prefs.edit().putInt(colKey, c2 | 0xFF000000).putInt(alphaKey, a2).apply();
+                    paintIt.run();
+                    changed();
+                    restyleIf(colKey);
+                });
+            }
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56));
+        lp.topMargin = dp(10);
+        lp.bottomMargin = dp(4);
+        put(b, lp);
+    }
+
+    /** The colour and opacity of every background panel, in one place. */
+    private void buildBackgrounds() {
+        note("Tap a panel to choose its colour with the wheel, make it lighter or darker, and set how see-through it is. "
+                + "With dark mode on, the dock, drawer and page tray are also deepened a little, as before.");
+        int glassTint = prefs.getInt(LPrefs.K_TINT, 0xFF8E939C);
+        heading("Home screen");
+        bgRow("Dock", LPrefs.K_BG_DOCK, LPrefs.K_DOCK_ALPHA, glassTint, 40);
+        bgRow("Page tray (hold the home screen)", LPrefs.K_TRAY_TINT, LPrefs.K_TRAY_ALPHA, 0xFF0A0C11, 94);
+        heading("App drawer");
+        bgRow("App drawer", LPrefs.K_DRAWER_TINT, LPrefs.K_DRAWER_ALPHA, glassTint, 12);
+        heading("Favourites");
+        bgRow("Tray, arc and panel", LPrefs.K_BG_FAV, LPrefs.K_BG_FAV_A, 0xFF12141A, 94);
+        heading("Windows and folders");
+        bgRow("Pop-up windows (search, pickers, colour chooser)", LPrefs.K_BG_POP, LPrefs.K_BG_POP_A, 0xFF12141A, 92);
+        bgRow("Folders", LPrefs.K_BG_FOLDER, LPrefs.K_BG_FOLDER_A, 0xFF3A4254, 66);
+        heading("These settings screens");
+        bgRow("Background", LPrefs.K_SET_BG, null, 0xFF10182C, 100);
+        bgRow("Cards", LPrefs.K_SET_TINT, LPrefs.K_SET_ALPHA, 0xFFB8C4E0, 24);
+        button("Reset favourites, pop-ups and folders", v -> {
+            prefs.edit().remove(LPrefs.K_BG_FAV).remove(LPrefs.K_BG_FAV_A).remove(LPrefs.K_BG_POP).remove(LPrefs.K_BG_POP_A)
+                    .remove(LPrefs.K_BG_FOLDER).remove(LPrefs.K_BG_FOLDER_A).remove(LPrefs.K_BG_DOCK).apply();
+            changed();
+            recreate();
+        });
+        note("This returns those panels to the look their style gives them. The dock, drawer, page tray and settings keep the colours above.");
     }
 
     /** The six glass styles, one card each. */
@@ -1789,7 +1958,7 @@ public class SettingsActivity extends Activity {
                 || LPrefs.K_SET_SEE.equals(key) || LPrefs.K_SET_VEIL.equals(key) || LPrefs.K_SET_BLUR.equals(key)
                 || LPrefs.K_DARK.equals(key) || LPrefs.K_DARK_MODE.equals(key) || LPrefs.K_ACCENT.equals(key)
                 || LPrefs.K_ACCENT_WALL.equals(key) || LPrefs.K_BUTTON_STYLE.equals(key)
-                || LPrefs.K_FAV_STYLE.equals(key) || LPrefs.K_DRAWER_DIR.equals(key)) {
+                || LPrefs.K_FAV_STYLE.equals(key) || LPrefs.K_DRAWER_DIR.equals(key) || LPrefs.K_ICON_MODE.equals(key)) {
             recreate();
         }
     }

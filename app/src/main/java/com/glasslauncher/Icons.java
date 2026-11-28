@@ -168,6 +168,21 @@ final class Icons {
     }
 
     static Bitmap get(Context c, ComponentName cn, int px, int shape, String pack) {
+        if (Skin.iconMode(c) != 0 || Skin.icon3d(c)) {
+            String ov = Tweaks.icon(c, cn);
+            String key = "style|" + cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack + "|" + (ov == null ? "" : ov);
+            Bitmap b = CACHE.get(key);
+            if (b == null) {
+                String dk = key + Skin.styleKey(c) + Skin.iconKey(c, pack) + (Skin.glassIcons(c) ? "|g" : "");
+                b = diskGet(c, dk, cn, pack);
+                if (b == null) {
+                    b = styled(c, cn, px, shape, pack);
+                    diskPut(c, dk, cn, pack, b);
+                }
+                CACHE.put(key, b);
+            }
+            return b;
+        }
         if (shape == 0 || !Skin.glassIcons(c)) {
             return plain(c, cn, px, shape, pack);
         }
@@ -184,6 +199,197 @@ final class Icons {
             CACHE.put(key, b);
         }
         return b;
+    }
+
+    /** An icon drawn straight from the current settings, with no cache (the pictures on the settings page). */
+    static Bitmap preview(Context c, ComponentName cn, int px, int shape) {
+        return styled(c, cn, px, shape, "");
+    }
+
+    /** The dark, light and 3D icon styles. */
+    private static Bitmap styled(Context c, ComponentName cn, int px, int shape, String pack) {
+        int mode = Skin.iconMode(c);
+        boolean d3 = Skin.icon3d(c);
+        boolean packOk = pack == null || pack.isEmpty() || Skin.ownPack(pack);
+        Bitmap b = null;
+        boolean modeDone = false;
+        if (mode != 0 && packOk && Tweaks.icon(c, cn) == null) {
+            b = modeTile(c, cn, px, shape, mode, d3);
+            modeDone = b != null;
+        }
+        if (b == null) {
+            b = shape != 0 && Skin.glassIcons(c) ? glassFinish(plain(c, cn, px, shape, pack), shape)
+                    : plain(c, cn, px, shape, pack);
+        }
+        if (d3 && !modeDone) {
+            b = relief(c, b);
+        }
+        return b;
+    }
+
+    /**
+     * A tile in the chosen background colour with the app's artwork on it in greys, tinted with the overlay colour:
+     * the dark and light icon styles. With 3D on, the artwork is given depth first, while it still has its colours.
+     */
+    private static Bitmap modeTile(Context c, ComponentName cn, int px, int shape, int mode, boolean d3) {
+        Drawable d;
+        try {
+            d = c.getPackageManager().getActivityIcon(cn);
+        } catch (Exception e) {
+            d = c.getPackageManager().getDefaultActivityIcon();
+        }
+        int sh = shape == 0 ? 3 : shape;
+        boolean dark = mode == 1;
+        Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(bmp);
+        Path path = shapePath(sh, px);
+        Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        fill.setColor((Skin.modeBg(c, mode) & 0xFFFFFF) | (Math.round(Skin.modeBgAlpha(c, mode) * 2.55f) << 24));
+        cv.drawPath(path, fill);
+
+        // the artwork on its own layer
+        Bitmap art = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
+        Canvas ac = new Canvas(art);
+        boolean drawn = false;
+        if (d instanceof AdaptiveIconDrawable) {
+            Drawable fg = ((AdaptiveIconDrawable) d).getForeground();
+            if (fg != null) {
+                float cov = sample(fg)[0];
+                if (cov > 0.02f && cov < 0.85f) {
+                    int o = Math.round(px * 0.25f);
+                    fg.setBounds(-o, -o, px + o, px + o);
+                    fg.draw(ac);
+                    drawn = true;
+                }
+            }
+        }
+        if (!drawn) {
+            Bitmap small = render(d, Math.round(px * 0.64f), 3);
+            float off = (px - small.getWidth()) / 2f;
+            ac.drawBitmap(small, off, off, null);
+        }
+        if (d3) {
+            art = relief(c, art);
+        }
+        // greys, then the overlay colour over them
+        boolean flip = dark == isDark(art);
+        android.graphics.ColorMatrix cm = new android.graphics.ColorMatrix();
+        if (flip) {
+            cm.set(new float[]{-1, 0, 0, 0, 255, 0, -1, 0, 0, 255, 0, 0, -1, 0, 255, 0, 0, 0, 1, 0});
+            android.graphics.ColorMatrix g = new android.graphics.ColorMatrix();
+            g.setSaturation(0f);
+            cm.postConcat(g);
+        } else {
+            cm.setSaturation(0f);
+        }
+        cm.postConcat(dark
+                ? new android.graphics.ColorMatrix(new float[]{0.55f, 0, 0, 0, 105, 0, 0.55f, 0, 0, 105, 0, 0, 0.55f, 0, 108, 0, 0, 0, 1, 0})
+                : new android.graphics.ColorMatrix(new float[]{0.5f, 0, 0, 0, 20, 0, 0.5f, 0, 0, 20, 0, 0, 0.5f, 0, 20, 0, 0, 0, 1, 0}));
+        int ov = Skin.modeOverlay(c, mode);
+        float amt = Skin.modeOverlayAmount(c, mode) / 100f;
+        float r = (1 - amt) + amt * ((ov >> 16) & 255) / 255f;
+        float gr = (1 - amt) + amt * ((ov >> 8) & 255) / 255f;
+        float bl = (1 - amt) + amt * (ov & 255) / 255f;
+        cm.postConcat(new android.graphics.ColorMatrix(new float[]{r, 0, 0, 0, 0, 0, gr, 0, 0, 0, 0, 0, bl, 0, 0, 0, 0, 0, 1, 0}));
+
+        cv.save();
+        cv.clipPath(path);
+        // a soft shadow under the artwork gives it a little lift
+        Paint blur = new Paint(Paint.ANTI_ALIAS_FLAG);
+        blur.setMaskFilter(new android.graphics.BlurMaskFilter(Math.max(1f, px * 0.025f), android.graphics.BlurMaskFilter.Blur.NORMAL));
+        int[] off = new int[2];
+        Bitmap shadow = art.extractAlpha(blur, off);
+        Paint sp = new Paint(Paint.ANTI_ALIAS_FLAG);
+        sp.setColor(dark ? 0x66000000 : 0x33000000);
+        cv.drawBitmap(shadow, off[0], off[1] + px * 0.02f, sp);
+        shadow.recycle();
+        Paint ap = new Paint(Paint.ANTI_ALIAS_FLAG);
+        ap.setColorFilter(new android.graphics.ColorMatrixColorFilter(cm));
+        cv.drawBitmap(art, 0, 0, ap);
+        cv.restore();
+        art.recycle();
+        return glassFinish(bmp, sh);
+    }
+
+    /**
+     * Gives a picture a 3D look. Every pixel's brightness is taken as its height: by default the darker colours sit at the
+     * back and the lighter ones stand in front, getting lighter with height, and "Inverse" turns that round. Slopes between
+     * heights are lit from the top left so the layers look raised.
+     */
+    static Bitmap relief(Context c, Bitmap src) {
+        android.content.SharedPreferences sp = LPrefs.get(c);
+        return reliefWith(src, sp.getBoolean(LPrefs.K_ICON_3D_INV, false),
+                LPrefs.clamp(sp.getInt(LPrefs.K_ICON_3D_AMT, 60), 10, 100));
+    }
+
+    static Bitmap reliefWith(Bitmap src, boolean inverse, int amt) {
+        int w = src.getWidth();
+        int h = src.getHeight();
+        int[] px = new int[w * h];
+        src.getPixels(px, 0, w, 0, 0, w, h);
+        float[] ht = new float[w * h];
+        for (int i = 0; i < px.length; i++) {
+            int a = px[i] >>> 24;
+            float lum = (0.299f * ((px[i] >> 16) & 255) + 0.587f * ((px[i] >> 8) & 255) + 0.114f * (px[i] & 255)) / 255f;
+            ht[i] = (a / 255f) * (inverse ? 1f - lum : lum);
+        }
+        int rad = Math.max(1, Math.round(w * 0.012f));
+        float[] tmp = new float[w * h];
+        for (int pass = 0; pass < 2; pass++) {
+            // a box blur, across then down, to turn steps into slopes
+            for (int y = 0; y < h; y++) {
+                for (int x = 0; x < w; x++) {
+                    float sum = 0;
+                    int n = 0;
+                    for (int k = -rad; k <= rad; k++) {
+                        int xx = x + k;
+                        if (xx >= 0 && xx < w) {
+                            sum += ht[y * w + xx];
+                            n++;
+                        }
+                    }
+                    tmp[y * w + x] = sum / n;
+                }
+            }
+            for (int y = 0; y < h; y++) {
+                for (int x = 0; x < w; x++) {
+                    float sum = 0;
+                    int n = 0;
+                    for (int k = -rad; k <= rad; k++) {
+                        int yy = y + k;
+                        if (yy >= 0 && yy < h) {
+                            sum += tmp[yy * w + x];
+                            n++;
+                        }
+                    }
+                    ht[y * w + x] = sum / n;
+                }
+            }
+        }
+        float k = (1.6f + amt / 100f * 2.4f) * rad / 2f;
+        float grade = 0.12f + amt / 100f * 0.22f;
+        int[] out = new int[px.length];
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                int i = y * w + x;
+                int a = px[i] >>> 24;
+                if (a == 0) {
+                    continue;
+                }
+                float gx = ht[y * w + Math.min(w - 1, x + 1)] - ht[y * w + Math.max(0, x - 1)];
+                float gy = ht[Math.min(h - 1, y + 1) * w + x] - ht[Math.max(0, y - 1) * w + x];
+                float shade = Math.max(-0.55f, Math.min(0.55f, (0.5f * gx + 0.5f * gy) * k * 2f));
+                float scale = (1f - grade * 0.5f + grade * ht[i]) * (1f + shade);
+                float lift = shade > 0.2f ? (shade - 0.2f) * 140f : 0f;
+                int r = Math.max(0, Math.min(255, Math.round(((px[i] >> 16) & 255) * scale + lift)));
+                int g = Math.max(0, Math.min(255, Math.round(((px[i] >> 8) & 255) * scale + lift)));
+                int b = Math.max(0, Math.min(255, Math.round((px[i] & 255) * scale + lift)));
+                out[i] = (a << 24) | (r << 16) | (g << 8) | b;
+            }
+        }
+        Bitmap res = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        res.setPixels(out, 0, w, 0, 0, w, h);
+        return res;
     }
 
     /**

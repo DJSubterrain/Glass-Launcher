@@ -186,8 +186,63 @@ final class Skin {
         return p(c).getBoolean(LPrefs.K_IOS_STYLE, false);
     }
 
+    /** A panel in the colour and opacity the person chose under Background colours. */
+    private static GlassDrawable chosen(Context c, float density, float radiusPx, String colKey, String alphaKey, int defAlpha) {
+        SharedPreferences sp = p(c);
+        return new GlassDrawable(sp.getInt(colKey, 0) | 0xFF000000, LPrefs.clamp(sp.getInt(alphaKey, defAlpha), 0, 100),
+                radiusPx, false, density);
+    }
+
+    /** Icon style: 0 as before, 1 dark mode icons, 2 light mode icons. */
+    static int iconMode(Context c) {
+        return LPrefs.clamp(p(c).getInt(LPrefs.K_ICON_MODE, 0), 0, 2);
+    }
+
+    static boolean icon3d(Context c) {
+        return p(c).getBoolean(LPrefs.K_ICON_3D, false);
+    }
+
+    /** The name of one of a mode's settings: what = "bg", "bga", "ov" or "ova". */
+    static String modeKey(int mode, String what) {
+        return "im_" + (mode == 1 ? "d" : "l") + "_" + what;
+    }
+
+    static int modeBg(Context c, int mode) {
+        return p(c).getInt(modeKey(mode, "bg"), mode == 1 ? 0xFF1C1F26 : 0xFFF1F0EC) | 0xFF000000;
+    }
+
+    static int modeBgAlpha(Context c, int mode) {
+        return LPrefs.clamp(p(c).getInt(modeKey(mode, "bga"), mode == 1 ? 92 : 95), 0, 100);
+    }
+
+    static int modeOverlay(Context c, int mode) {
+        return p(c).getInt(modeKey(mode, "ov"), mode == 1 ? 0xFF9DB8FF : 0xFF55627F) | 0xFF000000;
+    }
+
+    static int modeOverlayAmount(Context c, int mode) {
+        return LPrefs.clamp(p(c).getInt(modeKey(mode, "ova"), 35), 0, 100);
+    }
+
+    /** Part of an icon's cache key for the dark, light and 3D styles. */
+    static String styleKey(Context c) {
+        int m = iconMode(c);
+        StringBuilder sb = new StringBuilder("|s").append(m);
+        if (m != 0) {
+            sb.append('|').append(Integer.toHexString(modeBg(c, m))).append('@').append(modeBgAlpha(c, m))
+                    .append('|').append(Integer.toHexString(modeOverlay(c, m))).append('@').append(modeOverlayAmount(c, m));
+        }
+        if (icon3d(c)) {
+            sb.append("|3d").append(p(c).getBoolean(LPrefs.K_ICON_3D_INV, false) ? "i" : "n")
+                    .append(LPrefs.clamp(p(c).getInt(LPrefs.K_ICON_3D_AMT, 60), 10, 100));
+        }
+        return sb.toString();
+    }
+
     /** Pop-up panels (search, widgets, hidden apps, colour chooser). */
     static GlassDrawable panel(Context c, float density, float radiusPx) {
+        if (p(c).contains(LPrefs.K_BG_POP)) {
+            return chosen(c, density, radiusPx, LPrefs.K_BG_POP, LPrefs.K_BG_POP_A, 92);
+        }
         if (ios(c)) {
             return dark(c) ? new GlassDrawable(0xFF1C2430, 78, radiusPx, false, density)
                     : new GlassDrawable(0xFF5E7389, 66, radiusPx, false, density);
@@ -198,6 +253,9 @@ final class Skin {
 
     /** The favourites tray: the panel look, but dense enough that icons and names on the desktop behind it do not show through. */
     static GlassDrawable trayPanel(Context c, float density, float radiusPx) {
+        if (p(c).contains(LPrefs.K_BG_FAV)) {
+            return chosen(c, density, radiusPx, LPrefs.K_BG_FAV, LPrefs.K_BG_FAV_A, 94);
+        }
         if (ios(c)) {
             return dark(c) ? new GlassDrawable(0xFF1C2430, 90, radiusPx, false, density)
                     : new GlassDrawable(0xFF5E7389, 86, radiusPx, false, density);
@@ -208,6 +266,9 @@ final class Skin {
 
     /** The panel an open folder sits on. */
     static GlassDrawable folderPanel(Context c, float density, float radiusPx) {
+        if (p(c).contains(LPrefs.K_BG_FOLDER)) {
+            return chosen(c, density, radiusPx, LPrefs.K_BG_FOLDER, LPrefs.K_BG_FOLDER_A, 66);
+        }
         if (ios(c)) {
             return dark(c) ? new GlassDrawable(0xFF1C2430, 62, radiusPx, false, density)
                     : new GlassDrawable(0xFF8DA3B8, 52, radiusPx, false, density);
