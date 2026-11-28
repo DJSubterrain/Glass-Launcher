@@ -1357,6 +1357,18 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildWallpaper() {
+        if (!recording) {
+            final ParallaxPreview preview = new ParallaxPreview(this);
+            pinned.setVisibility(View.VISIBLE);
+            pinned.addView(preview, new LinearLayout.LayoutParams(-1, dp(230)));
+            TextView hint = new TextView(this);
+            hint.setText("Preview: tilt your phone, or drag your finger over the screen. It follows the sliders below as you move them.");
+            hint.setTextColor(0xFFC0C6D4);
+            hint.setTextSize(12);
+            hint.setGravity(Gravity.CENTER);
+            pinned.addView(hint);
+            live = preview::invalidate;
+        }
         heading("Parallax");
         slider("Tilt parallax: %d%%", LPrefs.K_TILT, 0, 100, 0);
         check("Reverse the tilt direction", LPrefs.K_TILT_INV, false);

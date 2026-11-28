@@ -126,7 +126,7 @@ final class PageWall extends View {
         android.content.SharedPreferences pr = LPrefs.get(getContext());
         tilt = LPrefs.clamp(pr.getInt(LPrefs.K_TILT, 0), 0, 100) / 100f;
         zoom = LPrefs.clamp(pr.getInt(LPrefs.K_PAR_ZOOM, 115), 100, 200) / 100f;
-        tiltSign = pr.getBoolean(LPrefs.K_TILT_INV, false) ? -1f : 1f;
+        tiltSrc.sign = pr.getBoolean(LPrefs.K_TILT_INV, false) ? -1f : 1f;
         updateSensor();
         final boolean wantBase = par > 0f || tilt > 0f;
         StringBuilder sg = new StringBuilder();
@@ -211,71 +211,14 @@ final class PageWall extends View {
 
     private float tilt;                   // how much the picture follows the tilt of the phone, 0 to 1
     private float zoom = 1.15f;           // how much larger than the screen the picture is drawn, which is the room it has to move in
-    private float tiltSign = 1f;
-    private float rollS, pitchS, rollB, pitchB;     // smoothed angles, and the slowly following "neutral" angles
-    private boolean haveAngles;
-    private float outX, outY;             // the current movement, -1 to 1
-    private android.hardware.SensorManager sensors;
-    private boolean listening;
-
-    private final android.hardware.SensorEventListener sensorListener = new android.hardware.SensorEventListener() {
-        @Override
-        public void onSensorChanged(android.hardware.SensorEvent e) {
-            float ax = e.values[0];
-            float ay = e.values[1];
-            float az = e.values[2];
-            float roll = (float) Math.toDegrees(Math.atan2(-ax, Math.sqrt(ay * ay + az * az)));
-            float pitch = (float) Math.toDegrees(Math.atan2(az, ay));
-            if (!haveAngles) {
-                rollS = rollB = roll;
-                pitchS = pitchB = pitch;
-                haveAngles = true;
-            }
-            rollS += 0.2f * (roll - rollS);
-            pitchS += 0.2f * (pitch - pitchS);
-            // the neutral position follows how the phone is held, slowly, so any comfortable angle counts as "straight"
-            rollB += 0.004f * (rollS - rollB);
-            pitchB += 0.004f * (pitchS - pitchB);
-            final float range = 14f;      // degrees of tilt for the full movement
-            float tx = Math.max(-1f, Math.min(1f, (rollS - rollB) / range)) * tiltSign;
-            float ty = Math.max(-1f, Math.min(1f, (pitchS - pitchB) / range)) * tiltSign;
-            outX += 0.35f * (tx - outX);
-            outY += 0.35f * (ty - outY);
-            invalidate();
-        }
-
-        @Override
-        public void onAccuracyChanged(android.hardware.Sensor s, int accuracy) { }
-    };
+    private final TiltSource tiltSrc = new TiltSource(getContext(), this::invalidate);
 
     /** Listens to the phone's motion only while tilt parallax is on and the home screen is in front. */
     private void updateSensor() {
-        boolean want = tilt > 0f && isAttachedToWindow() && hasWindowFocus();
-        if (want == listening) {
-            return;
-        }
-        try {
-            if (want) {
-                if (sensors == null) {
-                    sensors = (android.hardware.SensorManager) getContext().getSystemService(Context.SENSOR_SERVICE);
-                }
-                android.hardware.Sensor acc = sensors == null ? null : sensors.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER);
-                if (acc != null) {
-                    haveAngles = false;
-                    sensors.registerListener(sensorListener, acc, android.hardware.SensorManager.SENSOR_DELAY_GAME);
-                    listening = true;
-                }
-            } else {
-                if (sensors != null) {
-                    sensors.unregisterListener(sensorListener);
-                }
-                listening = false;
-                outX = 0f;
-                outY = 0f;
-                invalidate();
-            }
-        } catch (RuntimeException e) {
-            listening = false;
+        if (tilt > 0f && isAttachedToWindow() && hasWindowFocus()) {
+            tiltSrc.start();
+        } else {
+            tiltSrc.stop();
         }
     }
 
@@ -287,10 +230,7 @@ final class PageWall extends View {
 
     @Override
     protected void onDetachedFromWindow() {
-        if (sensors != null) {
-            sensors.unregisterListener(sensorListener);
-        }
-        listening = false;
+        tiltSrc.stop();
         super.onDetachedFromWindow();
     }
 
@@ -300,16 +240,23 @@ final class PageWall extends View {
         updateSensor();
     }
 
-    /** Draws a picture covering the screen, enlarged by the zoom, then slid by the swipe and the tilt within the room that gives. */
-    private void drawLayer(Canvas cv, Bitmap b, int alpha, float swipe, int w, int h) {
+    /**
+     * Places a picture so that it covers a w by h area, enlarged by the zoom, then slid sideways by shiftX and up or down by
+     * shiftY (each -1 to 1 of the room the zoom and the picture's shape leave).
+     */
+    static void place(Matrix m, Bitmap b, int w, int h, float zoom, float shiftX, float shiftY) {
         float cover = Math.max(w / (float) b.getWidth(), h / (float) b.getHeight());
-        float scale = cover * ((par > 0f || tilt > 0f) ? zoom : 1f);
+        float scale = cover * zoom;
         float slackX = Math.max(0f, (b.getWidth() * scale - w) / 2f);
         float slackY = Math.max(0f, (b.getHeight() * scale - h) / 2f);
-        float dx = Math.max(-slackX, Math.min(slackX, slackX * (swipe * par + outX * tilt)));
-        float dy = Math.max(-slackY, Math.min(slackY, slackY * outY * tilt));
+        float dx = Math.max(-slackX, Math.min(slackX, slackX * shiftX));
+        float dy = Math.max(-slackY, Math.min(slackY, slackY * shiftY));
         m.setScale(scale, scale);
         m.postTranslate(w / 2f + dx - b.getWidth() * scale / 2f, h / 2f + dy - b.getHeight() * scale / 2f);
+    }
+
+    private void drawLayer(Canvas cv, Bitmap b, int alpha, float swipe, int w, int h) {
+        place(m, b, w, h, (par > 0f || tilt > 0f) ? zoom : 1f, swipe * par + tiltSrc.x * tilt, tiltSrc.y * tilt);
         paint.setAlpha(alpha);
         cv.drawBitmap(b, m, paint);
     }

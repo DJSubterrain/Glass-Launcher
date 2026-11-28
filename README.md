@@ -545,3 +545,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
   Wallpaper > Tilt parallax, with a "Reverse the tilt direction" switch. Whatever angle you hold the phone at counts as straight, so it follows you if you change position.
 - Zoom: draws the picture larger than the screen to give it room to move (100-200%, 115% by default); a picture that is not the shape of the screen already has room. The old
   slider is now called "Swipe parallax".
+
+## 0.32.5
+- Live parallax preview at the top of Home screen > Wallpaper: a small phone screen with your wallpaper picture and a few icons that stay put. It moves with the real tilt of the
+  phone, or with a finger dragged over it, sways by itself to show the swipe effect, and follows the Tilt, Swipe and Zoom sliders as they are moved. If no picture can be read
+  it shows a sample picture.
