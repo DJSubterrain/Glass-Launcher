@@ -138,18 +138,21 @@ public class WallpaperPhotoActivity extends Activity {
 
         applyBtn = button("Apply", 0xFF3D6FD8);
         applyBtn.setOnClickListener(v -> apply());
-        TextView another = button("Choose another photo", 0xFF2A2F3A);
-        another.setOnClickListener(v -> pick());
+        TextView another = button("Choose another photo (folders)", 0xFF2A2F3A);
+        another.setOnClickListener(v -> pick(true));
+        TextView gallery = button("Choose from the photo gallery", 0xFF2A2F3A);
+        gallery.setOnClickListener(v -> pick(false));
         TextView cancel = button("Cancel", 0xFF2A2F3A);
         cancel.setOnClickListener(v -> finish());
         LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, Math.round(52 * d));
         bp.topMargin = Math.round(10 * d);
         col.addView(applyBtn, bp);
         col.addView(another, bp);
+        col.addView(gallery, bp);
         col.addView(cancel, bp);
         setContentView(sv);
         if (b == null) {
-            pick();
+            pick(true);
         }
     }
 
@@ -180,10 +183,22 @@ public class WallpaperPhotoActivity extends Activity {
         return t;
     }
 
-    private void pick() {
-        Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);
+    /** Opens the file picker in a folder (the one the last picture came from, otherwise Pictures), or the photo gallery view. */
+    private void pick(boolean folders) {
+        Intent i;
+        if (folders) {
+            i = new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);
+            String last = getSharedPreferences("wallstate", MODE_PRIVATE).getString("last_photo", null);
+            Uri start = last != null ? Uri.parse(last)
+                    : Uri.parse("content://com.android.externalstorage.documents/document/primary%3APictures");
+            i.putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, start);
+            i.putExtra(Intent.EXTRA_LOCAL_ONLY, true);
+        } else {
+            i = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);
+            i = Intent.createChooser(i, "Choose a photo");
+        }
         try {
-            startActivityForResult(Intent.createChooser(i, "Choose a photo"), REQ_PICK);
+            startActivityForResult(i, REQ_PICK);
         } catch (RuntimeException e) {
             Toast.makeText(this, "No photo picker found.", Toast.LENGTH_SHORT).show();
         }
@@ -202,6 +217,10 @@ public class WallpaperPhotoActivity extends Activity {
             return;
         }
         final Uri uri = data.getData();
+        if ("com.android.externalstorage.documents".equals(uri.getAuthority())) {
+            // the next time the folder picker opens where this one came from
+            getSharedPreferences("wallstate", MODE_PRIVATE).edit().putString("last_photo", uri.toString()).apply();
+        }
         status.setText("Loading the photo…");
         new Thread(() -> {
             final Bitmap bmp = decode(this, uri);

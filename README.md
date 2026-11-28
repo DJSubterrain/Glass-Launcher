@@ -592,3 +592,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.32.15
 - The Photo wallpaper chooser now has the parallax sliders (Sideways tilt, Up and down tilt, Swipe, Zoom) under its tick boxes, the same settings as Wallpaper Settings. Tilt is gentle by
   design (since 0.32.10), and a picture close to the shape of the screen has little spare room to move in, so a second photo could seem not to move: raise Zoom to give it room.
+
+## 0.32.16
+- The Photo wallpaper chooser now opens the file picker in folder view, starting in the folder the last photo came from (Pictures the first time). "Choose from the photo gallery" is still there
+  for the date-ordered photo grid.
