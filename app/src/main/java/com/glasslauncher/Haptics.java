@@ -108,7 +108,7 @@ final class Haptics {
             }
             VibrationEffect fx = VibrationEffect.createWaveform(times, amps, -1);
             AudioAttributes attrs = new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_TOUCH)
+                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
             v.vibrate(fx, attrs);
         } catch (RuntimeException e) {
