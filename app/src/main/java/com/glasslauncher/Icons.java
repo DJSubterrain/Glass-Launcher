@@ -238,11 +238,21 @@ final class Icons {
         } catch (Exception e) {
             d = c.getPackageManager().getDefaultActivityIcon();
         }
-        int sh = shape == 0 ? 3 : shape;
         boolean dark = mode == 1;
         Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(bmp);
-        Path path = shapePath(sh, px);
+        // the tile follows the icon shape chosen in the settings; "Original" takes the shape the phone gives its icons
+        Path path;
+        if (shape != 0) {
+            path = shapePath(shape, px);
+        } else if (d instanceof AdaptiveIconDrawable) {
+            path = new Path(((AdaptiveIconDrawable) d).getIconMask());
+            android.graphics.Matrix fit = new android.graphics.Matrix();
+            fit.setScale(px / 100f, px / 100f);
+            path.transform(fit);
+        } else {
+            path = shapePath(3, px);
+        }
         Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
         fill.setColor((Skin.modeBg(c, mode) & 0xFFFFFF) | (Math.round(Skin.modeBgAlpha(c, mode) * 2.55f) << 24));
         cv.drawPath(path, fill);
@@ -308,7 +318,7 @@ final class Icons {
         cv.drawBitmap(art, 0, 0, ap);
         cv.restore();
         art.recycle();
-        return glassFinish(bmp, sh);
+        return glassFinish(bmp, path);
     }
 
     /**
@@ -745,10 +755,13 @@ final class Icons {
 
     /** A light diagonal sheen over the icon and a rim that catches the light at opposite corners. */
     private static Bitmap glassFinish(Bitmap src, int shape) {
+        return glassFinish(src, shapePath(shape, src.getWidth()));
+    }
+
+    private static Bitmap glassFinish(Bitmap src, Path path) {
         Bitmap b = src.copy(Bitmap.Config.ARGB_8888, true);
         int s = b.getWidth();
         Canvas cv = new Canvas(b);
-        Path path = shapePath(shape, s);
         cv.save();
         cv.clipPath(path);
         Paint sheen = new Paint(Paint.ANTI_ALIAS_FLAG);

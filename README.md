@@ -463,3 +463,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 
 ## 0.30.1
 - Fixed the vertical app drawer drawing its rows squashed to a sliver: the long grid now keeps its full height inside the scrolling list.
+
+## 0.30.2
+- Dark and light mode icons now follow the icon shape chosen in Look & feel instead of always using a rounded square. With "Original" they take
+  the shape your phone gives its own icons.
