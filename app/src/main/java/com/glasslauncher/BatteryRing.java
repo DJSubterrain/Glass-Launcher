@@ -73,6 +73,7 @@ final class BatteryRing extends View {
     private final float[] pt = new float[2];
     private float fromNow;               // where the filled arc starts and how long it is, in ring degrees
     private float sweepNow;
+    private boolean cometCw;            // comets run clockwise instead of counter-clockwise
     private int anim;                    // the chosen animation: 0 ripples ... 4 embers, 5 = a different one each charge
     private int activeAnim;              // the one actually showing
     private boolean wasConfigured;
@@ -214,6 +215,7 @@ final class BatteryRing extends View {
         rippleStyle = LPrefs.clamp(p.getInt(LPrefs.K_RING_RIPPLE_STYLE, 0), 0, 1);
         crackle = LPrefs.clamp(p.getInt(LPrefs.K_RING_CRACKLE, 35), 0, 100) / 100f;
         configGen++;
+        cometCw = p.getInt(LPrefs.K_RING_COMET_DIR, 0) == 1;
         anim = LPrefs.clamp(p.getInt(LPrefs.K_RING_ANIM, 0), 0, 5);
         activeAnim = anim < 5 ? anim : (wasConfigured ? activeAnim : rnd.nextInt(5));
         wasConfigured = true;
@@ -890,10 +892,11 @@ final class BatteryRing extends View {
         final int segs = 14;
         final float tail = 120f;
         for (int m = 0; m < 2; m++) {
-            float hd = (t * 360f + m * 180f) % 360f;
+            float hd = cometCw ? (360f - t * 360f + m * 180f) % 360f : (t * 360f + m * 180f) % 360f;
             for (int i = segs - 1; i >= 0; i--) {
                 float f = i / (float) segs;
-                float a0 = hd - (i + 1) * tail / segs;
+                // the tail trails behind the head, whichever way it runs
+                float a0 = cometCw ? hd + i * tail / segs : hd - (i + 1) * tail / segs;
                 float k = (1f - f) * (1f - f);
                 fx.setColor(mix(head, 0xFFFFFFFF, 0.75f * (1f - f)));
                 fx.setAlpha(Math.round(235 * k));

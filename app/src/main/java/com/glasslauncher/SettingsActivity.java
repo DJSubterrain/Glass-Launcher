@@ -914,6 +914,8 @@ public class SettingsActivity extends Activity {
         check("Faint track for the empty part of the ring", LPrefs.K_RING_TRACK, true);
         check("Animate while charging", LPrefs.K_RING_PULSE, true);
         spinner(LPrefs.RING_ANIMS, LPrefs.K_RING_ANIM, 0);
+        spinner(LPrefs.COMET_DIRS, LPrefs.K_RING_COMET_DIR, 0);
+        note("Which way the comets run round the ring. It only affects the Comets animation.");
         note("Water ripples spread outward from the ring. Comets chase each other round it. Breathing glow swells and fades. Energy flow "
                 + "runs along the filled part into its tip. Embers drift off and fade. With the last choice, each time the phone starts charging "
                 + "it picks one at random. Turn on \u201CPreview it charging\u201D above to see each one. The speed, reach and glow settings apply "

@@ -485,3 +485,6 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Icon packs moved into Themes & look: "Icon pack" is now a fourth Icon style (Glass, Dark mode, Light mode, Icon pack). Choosing it shows the
   Desktop and dock pack and the App drawer pack. Packs only apply under that style (Glass keeps its own themed sets); the Icon packs section in
   Look & feel is gone.
+
+## 0.30.6
+- Battery ring: a new option beside the animation choice sets which way the Comets run, counter-clockwise (as before) or clockwise.
