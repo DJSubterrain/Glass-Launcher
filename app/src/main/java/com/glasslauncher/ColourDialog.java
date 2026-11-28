@@ -194,7 +194,9 @@ final class ColourDialog {
         oldSwatch.setBackground(og);
 
         final EditText hex = new EditText(c);
-        final SeekBar[] bars = new SeekBar[2];
+        final SeekBar[] bars = new SeekBar[4];       // saturation, lightness, hue, opacity
+        final EditText[] nums = new EditText[4];     // hue, saturation, lightness, opacity
+        final int[] editing = {-1};
         final GradientDrawable[] tracks = new GradientDrawable[2];
         final boolean[] busy = {false};
         final boolean[] typing = {false};
@@ -211,6 +213,19 @@ final class ColourDialog {
             }
             bars[0].setProgress(Math.round(hsv[1] * 100f));
             bars[1].setProgress(Math.round(hsv[2] * 100f));
+            bars[2].setProgress(Math.min(359, Math.round(hsv[0])));
+            if (bars[3] != null) {
+                bars[3].setProgress(opacity[0]);
+            }
+            int[] vals = {Math.min(359, Math.round(hsv[0])), Math.round(hsv[1] * 100f), Math.round(hsv[2] * 100f), opacity[0]};
+            for (int k = 0; k < 4; k++) {
+                if (nums[k] != null && k != editing[0]) {
+                    String t = String.valueOf(vals[k]);
+                    if (!t.contentEquals(nums[k].getText())) {
+                        nums[k].setText(t);
+                    }
+                }
+            }
             float[] full = {hsv[0], 1f, 1f};
             int pure = Color.HSVToColor(full);
             tracks[0].setColors(new int[]{0xFFFFFFFF, pure});
@@ -225,9 +240,27 @@ final class ColourDialog {
         wlp.topMargin = Math.round(8 * density);
         box.addView(wheel[0], wlp);
 
-        String[] names = {"Saturation", "Lightness"};
-        for (int i = 0; i < 2; i++) {
-            final int idx = i + 1;
+        final java.util.function.BiConsumer<Integer, Integer> apply = (k, v) -> {
+            switch (k) {
+                case 0:
+                    hsv[0] = Math.min(359, v);
+                    break;
+                case 1:
+                    hsv[1] = v / 100f;
+                    break;
+                case 2:
+                    hsv[2] = v / 100f;
+                    break;
+                default:
+                    opacity[0] = v;
+                    break;
+            }
+        };
+        String[] names = {"Hue", "Saturation", "Lightness", "Opacity"};
+        int[] maxes = {359, 100, 100, 100};
+        for (int i = 0; i < (withOpacity ? 4 : 3); i++) {
+            final int idx = i;
+            final int max = maxes[i];
             TextView label = new TextView(c);
             label.setText(names[i]);
             label.setTextColor(0xCCFFFFFF);
@@ -235,20 +268,27 @@ final class ColourDialog {
             label.setPadding(Math.round(4 * density), Math.round(6 * density), 0, 0);
             box.addView(label);
             SeekBar bar = new SeekBar(c);
-            bar.setMax(100);
-            GradientDrawable track = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                    new int[]{0xFFFFFFFF, 0xFFFF0000});
+            bar.setMax(max);
+            GradientDrawable track;
+            if (i == 0) {
+                track = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                        new int[]{0xFFFF0000, 0xFFFFFF00, 0xFF00FF00, 0xFF00FFFF, 0xFF0000FF, 0xFFFF00FF, 0xFFFF0000});
+            } else if (i == 3) {
+                track = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{0x00FFFFFF, 0xFFFFFFFF});
+            } else {
+                track = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{0xFFFFFFFF, 0xFFFF0000});
+                tracks[i - 1] = track;
+            }
             track.setCornerRadius(8 * density);
             track.setStroke(Math.round(density), 0x55FFFFFF);
             track.setSize(0, Math.round(14 * density));
             bar.setProgressDrawable(track);
-            tracks[i] = track;
             bar.setSplitTrack(false);
             bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                 @Override
                 public void onProgressChanged(SeekBar sb, int p, boolean fromUser) {
                     if (fromUser) {
-                        hsv[idx] = p / 100f;
+                        apply.accept(idx, p);
                         refresh.run();
                     }
                 }
@@ -259,44 +299,66 @@ final class ColourDialog {
                 @Override
                 public void onStopTrackingTouch(SeekBar sb) { }
             });
-            bars[i] = bar;
-            box.addView(bar, new LinearLayout.LayoutParams(-1, Math.round(36 * density)));
-        }
+            bars[i == 0 ? 2 : i == 3 ? 3 : i - 1] = bar;
 
-        if (withOpacity) {
-            TextView label = new TextView(c);
-            label.setTextColor(0xCCFFFFFF);
-            label.setTextSize(13);
-            label.setPadding(Math.round(4 * density), Math.round(6 * density), 0, 0);
-            label.setText("Opacity: " + opacity[0] + "%");
-            box.addView(label);
-            SeekBar bar = new SeekBar(c);
-            bar.setMax(100);
-            bar.setProgress(opacity[0]);
-            GradientDrawable track = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                    new int[]{0x00FFFFFF, 0xFFFFFFFF});
-            track.setCornerRadius(8 * density);
-            track.setStroke(Math.round(density), 0x55FFFFFF);
-            track.setSize(0, Math.round(14 * density));
-            bar.setProgressDrawable(track);
-            bar.setSplitTrack(false);
-            bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            // a number field beside the slider, for typing the value in
+            final EditText num = new EditText(c);
+            num.setInputType(InputType.TYPE_CLASS_NUMBER);
+            num.setSingleLine(true);
+            num.setGravity(Gravity.CENTER);
+            num.setTextColor(0xFFFFFFFF);
+            num.setTextSize(15);
+            GradientDrawable numBg = new GradientDrawable();
+            numBg.setCornerRadius(12 * density);
+            numBg.setColor(0x26FFFFFF);
+            numBg.setStroke(Math.round(density), 0x40FFFFFF);
+            num.setBackground(numBg);
+            num.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+            nums[i] = num;
+            num.addTextChangedListener(new TextWatcher() {
                 @Override
-                public void onProgressChanged(SeekBar sb, int p, boolean fromUser) {
-                    if (fromUser) {
-                        opacity[0] = p;
-                        label.setText("Opacity: " + p + "%");
-                        refresh.run();
+                public void beforeTextChanged(CharSequence t, int a, int b2, int c2) { }
+
+                @Override
+                public void onTextChanged(CharSequence t, int a, int b2, int c2) { }
+
+                @Override
+                public void afterTextChanged(Editable e) {
+                    if (busy[0] || e.length() == 0) {
+                        return;
                     }
+                    int v;
+                    try {
+                        v = Integer.parseInt(e.toString().trim());
+                    } catch (NumberFormatException ex) {
+                        return;
+                    }
+                    apply.accept(idx, Math.max(0, Math.min(max, v)));
+                    editing[0] = idx;
+                    refresh.run();
+                    editing[0] = -1;
                 }
-
-                @Override
-                public void onStartTrackingTouch(SeekBar sb) { }
-
-                @Override
-                public void onStopTrackingTouch(SeekBar sb) { }
             });
-            box.addView(bar, new LinearLayout.LayoutParams(-1, Math.round(36 * density)));
+            num.setOnEditorActionListener((tv, action, ev) -> {
+                android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager)
+                        c.getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (imm != null) {
+                    imm.hideSoftInputFromWindow(tv.getWindowToken(), 0);
+                }
+                return true;
+            });
+            num.setOnFocusChangeListener((v2, focus) -> {
+                if (!focus) {
+                    refresh.run();       // tidy up what was typed (a value out of range is pulled back in)
+                }
+            });
+            LinearLayout line = new LinearLayout(c);
+            line.setGravity(Gravity.CENTER_VERTICAL);
+            line.addView(bar, new LinearLayout.LayoutParams(0, Math.round(36 * density), 1f));
+            LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(Math.round(72 * density), Math.round(44 * density));
+            np.leftMargin = Math.round(8 * density);
+            line.addView(num, np);
+            box.addView(line, new LinearLayout.LayoutParams(-1, -2));
         }
 
         // hex code with glass copy and paste buttons

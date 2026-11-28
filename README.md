@@ -467,3 +467,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.30.2
 - Dark and light mode icons now follow the icon shape chosen in Look & feel instead of always using a rounded square. With "Original" they take
   the shape your phone gives its own icons.
+
+## 0.30.3
+- The colour chooser now has a number box beside every slider, and a new Hue slider: type Hue (0-359), Saturation, Lightness and Opacity directly,
+  as well as the hex code.
