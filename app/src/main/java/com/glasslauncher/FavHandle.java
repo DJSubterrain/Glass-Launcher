@@ -40,7 +40,6 @@ final class FavHandle extends View {
     private final Runnable fire = () -> {
         if (down) {
             down = false;
-            performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
             resetProgress();
             if (listener != null) {
                 listener.onHold();

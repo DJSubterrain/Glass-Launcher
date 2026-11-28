@@ -76,6 +76,8 @@ public class HomeActivity extends Activity {
     private DotsView dots;
     private FavHandle favHandle;
     private FavTray favTray;
+    private FavArc favArc;
+    private FavPanel favPanel;
     private BatteryRing ring;
     private android.view.DisplayCutout cutout;
     private FrameLayout dockPanel;
@@ -421,6 +423,27 @@ public class HomeActivity extends Activity {
         });
         root.addView(favTray, new FrameLayout.LayoutParams(-1, -1));
 
+        FavEvents favEvents = new FavEvents() {
+            @Override
+            public void onRun(String key, View from) {
+                runFavourite(key, from);
+            }
+
+            @Override
+            public void onOpenChanged(boolean open) {
+                updateHandle();
+            }
+
+            @Override
+            public void onUserOpen() {
+                Haptics.play(HomeActivity.this, Haptics.FAV);
+            }
+        };
+        favArc = new FavArc(this, favEvents);
+        root.addView(favArc, new FrameLayout.LayoutParams(-1, -1));
+        favPanel = new FavPanel(this, favEvents);
+        root.addView(favPanel, new FrameLayout.LayoutParams(-1, -1));
+
         ring = new BatteryRing(this);
         ring.setVisibility(View.GONE);
         root.addView(ring, new FrameLayout.LayoutParams(1, 1, Gravity.TOP | Gravity.LEFT));
@@ -439,6 +462,12 @@ public class HomeActivity extends Activity {
             }
             applyInsets();
             return ins;
+        });
+        // the favourites panel needs the real screen size, which is only known after the first layout
+        root.addOnLayoutChangeListener((lv, nl, nt, nr, nb, pl0, pt0, pr0, pb0) -> {
+            if (look != null && (nr - nl != pr0 - pl0 || nb - nt != pb0 - pt0)) {
+                handler.post(this::applyInsets);
+            }
         });
 
         if (Build.VERSION.SDK_INT >= 27) {
@@ -595,7 +624,7 @@ public class HomeActivity extends Activity {
     @Override
     protected void onStop() {
         stopped = true;
-        favTray.closeNow();
+        closeFavs();
         handler.removeCallbacks(darkTick);
         if (drag != null) {
             cancelDrag();
@@ -631,8 +660,10 @@ public class HomeActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (favTray != null && favTray.isOpen()) {
+        if (favsOpen()) {
             favTray.close();
+            favArc.dismiss();
+            favPanel.close();
         } else if (editMode) {
             exitEditMode();
         } else if (drawerOpen) {
@@ -653,8 +684,10 @@ public class HomeActivity extends Activity {
         if (drawerOpen && drawer.closeFolder(true)) {
             return;
         }
-        if (favTray != null && favTray.isOpen()) {
+        if (favsOpen()) {
             favTray.close();
+            favArc.dismiss();
+            favPanel.close();
             return;
         }
         if (resizer != null) {
@@ -734,6 +767,11 @@ public class HomeActivity extends Activity {
         favHandle.setHoldMs(LPrefs.clamp(pr.getInt(LPrefs.K_FAV_HOLD, 600), 300, 1500));
         updateHandle();
         favTray.setInsets(hl.bottomMargin + Math.round(30 * density));   // clear of the handle, which stays in view below it
+        if (look != null) {
+            favPanel.configure(look, root.getWidth() > 0 ? root.getWidth() : getResources().getDisplayMetrics().widthPixels,
+                root.getHeight() > 0 ? root.getHeight() : getResources().getDisplayMetrics().heightPixels,
+                topInset, bottomInset, pr.getBoolean(LPrefs.K_FAV_ON, true) && FavStyle.current(this) == FavStyle.PANEL);
+        }
         placeRing();
     }
 
@@ -761,25 +799,52 @@ public class HomeActivity extends Activity {
 
     // ---------------------------------------------------------------- favourites
 
-    /** The handle shows when the tray is turned on and closed; it steps out of the way while the tray is open. */
+    private boolean favsOpen() {
+        return (favTray != null && favTray.isOpen()) || (favArc != null && favArc.isOpen())
+                || (favPanel != null && favPanel.isOpen());
+    }
+
+    /** Puts every kind of favourites view away at once. */
+    private void closeFavs() {
+        favTray.closeNow();
+        favArc.closeNow();
+        favPanel.closeNow();
+    }
+
+    /** The handle shows when the favourites are turned on and closed; it steps out of the way while the tray is open. */
     private void updateHandle() {
         if (favHandle == null) {
             return;
         }
         boolean on = LPrefs.get(this).getBoolean(LPrefs.K_FAV_ON, true);
+        int style = FavStyle.current(this);
         boolean open = favTray != null && favTray.isOpen();
-        favHandle.setVisibility(!on ? View.GONE : (open ? View.INVISIBLE : View.VISIBLE));
+        // the panel brings its own handle at the side of the screen
+        favHandle.setVisibility(!on || style == FavStyle.PANEL ? View.GONE : (open ? View.INVISIBLE : View.VISIBLE));
     }
 
     private void openFavs() {
-        if (favTray == null || look == null || drawerOpen || editMode || drag != null || favTray.isOpen()) {
+        if (favTray == null || look == null || drawerOpen || editMode || drag != null || favsOpen()) {
             return;
         }
-        favTray.open(look);
+        Haptics.play(this, Haptics.FAV);
+        int style = FavStyle.current(this);
+        if (style == FavStyle.ARC) {
+            FrameLayout.LayoutParams hl = (FrameLayout.LayoutParams) favHandle.getLayoutParams();
+            float x = root.getWidth() / 2f;
+            float y = root.getHeight() - hl.bottomMargin - 18 * density;     // the middle of the handle's arrow
+            favArc.open(look, x, y);
+        } else if (style == FavStyle.PANEL) {
+            favPanel.open();
+        } else {
+            favTray.open(look);
+        }
     }
 
     private void runFavourite(String key, View from) {
         favTray.close();
+        favArc.closeNow();        // the arc just disappears: the app that opens takes its place
+        favPanel.close();
         if (Favourites.isApp(key)) {
             ComponentName cn = Favourites.component(key);
             if (cn != null) {
@@ -1941,15 +2006,16 @@ public class HomeActivity extends Activity {
             return;
         }
         editMode = true;
-        favTray.closeNow();
+        closeFavs();
         favHandle.animate().alpha(0f).setDuration(150).start();
+        favPanel.animate().alpha(0f).setDuration(150).start();
         ws.setEditMode(true);
         ws.setPivotX(ws.getWidth() / 2f);
         ws.setPivotY(ws.getHeight() / 2f);
         showTray();
         dockPanel.animate().alpha(0.25f).setDuration(200).start();
         updateEditLabel();
-        root.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+        Haptics.play(this, Haptics.MENU);
     }
 
     private void exitEditMode() {
@@ -1958,6 +2024,7 @@ public class HomeActivity extends Activity {
         }
         editMode = false;
         favHandle.animate().alpha(1f).setDuration(200).start();
+        favPanel.animate().alpha(1f).setDuration(200).start();
         ws.setEditMode(false);
         ws.animate().scaleX(1f).scaleY(1f).translationY(0f).setDuration(200).start();
         dockPanel.animate().alpha(1f).setDuration(200).start();
@@ -2065,8 +2132,9 @@ public class HomeActivity extends Activity {
         if (drawerOpen || drag != null) {
             return;
         }
-        favTray.closeNow();
+        closeFavs();
         drawerOpen = true;
+        Haptics.play(this, Haptics.DRAWER);
         drawer.setVisibility(View.VISIBLE);
         drawer.setTranslationY(root.getHeight());
         drawer.animate().translationY(0).setDuration(240).withLayer().start();
@@ -2104,7 +2172,7 @@ public class HomeActivity extends Activity {
     /** The desktop fades out under the drawer, so only the wallpaper shows behind it. */
     private void homeVisible(boolean show, boolean animate) {
         float a = show ? 1f : 0f;
-        View[] parts = {ws, dots, dockPanel, favHandle};
+        View[] parts = {ws, dots, dockPanel, favHandle, favPanel};
         for (View v : parts) {
             v.animate().cancel();
             if (animate) {
@@ -2662,6 +2730,7 @@ public class HomeActivity extends Activity {
                 }
                 break;
             case "notifications":
+                Haptics.play(this, Haptics.NOTIF);
                 Gestures.notifications(this);
                 break;
             case "quick":

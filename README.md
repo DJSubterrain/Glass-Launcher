@@ -427,3 +427,14 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Removed the experimental Recent apps screen and its previews, and the extra permissions they needed. Everything else is as in 0.23.2.
 - Kept one fix from the beta: the desktop pages now always start below the status bar's real height, unless you have hidden the status bar
   yourself with the "Toggle status bar" gesture.
+
+## 0.28.0
+- Haptic feedback (Settings > Haptic feedback): a vibration when the favourites open, the app drawer opens, the notification tray is opened by
+  a launcher gesture, or the launcher menu opens with a long press on the desktop. Each can be switched off and has its own pattern
+  (short burst, double tap, triple tap, long buzz, heartbeat, rising, tick), strength and pulse length, with a Play button to try it.
+  The default for all four is a short burst. The old fixed long-press vibrations were replaced by these.
+- Three favourites styles (Settings > Favourites): the tray as before, a new arc, and a new side panel. The arc grows out of the chevron
+  above the dock, fades towards its ends, turns when you swipe along it and vanishes when you pick something. The panel waits outside
+  the left or right edge with a translucent half-round handle (side, height and handle size are settings); swipe the handle in to pull it out.
+- One Favourites list for all three styles, with its own page (add, remove, reorder). Whatever was in the old tray is already in it.
+- Each style has its own icon size, names on or off, and name size, weight and colour.

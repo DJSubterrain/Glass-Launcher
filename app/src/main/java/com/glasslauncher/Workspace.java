@@ -185,7 +185,6 @@ final class Workspace extends ViewGroup {
     private final Runnable longPress = () -> {
         if (state == IDLE) {
             state = LONG;
-            performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
             if (listener != null) {
                 listener.onLongPressEmpty();
             }

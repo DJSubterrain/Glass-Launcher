@@ -126,6 +126,12 @@ final class LPrefs {
     static final String K_DESK_DOTS = "desktop_dots";
     static final String K_FAV_SIZE = "fav_size_pct";
     static final String K_FAV_MINROWS = "fav_min_rows";
+    static final String K_FAV_STYLE = "fav_style";           // 0 tray, 1 arc, 2 panel
+    static final String K_PAN_SIDE = "fpan_side";            // 0 left, 1 right
+    static final String K_PAN_Y = "fpan_y_pct";
+    static final String K_PAN_HANDLE = "fpan_handle_dp";
+    static final String K_PAN_COLS = "fpan_cols";
+    static final String K_PAN_ALPHA = "fpan_alpha";
     static final String[] RING_ANIMS = {"Water ripples", "Comets", "Breathing glow", "Energy flow", "Embers", "A different one each time it starts charging"};
     static final String[] RIPPLE_STYLES = {"Water", "Plain rings"};
     static final String[] RING_STYLES = {"Red to green along the ring", "One colour that follows the charge"};

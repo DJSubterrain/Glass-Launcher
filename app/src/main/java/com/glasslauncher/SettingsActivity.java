@@ -113,8 +113,16 @@ public class SettingsActivity extends Activity {
                     buildDock();
                     break;
                 case "favs":
-                    setTitle("Favourites tray");
+                    setTitle("Favourites");
                     buildFavs();
+                    break;
+                case "favlist":
+                    setTitle("Favourites");
+                    buildFavList();
+                    break;
+                case "haptics":
+                    setTitle("Haptic feedback");
+                    buildHaptics();
                     break;
                 case "ring":
                     setTitle("Battery ring");
@@ -392,11 +400,12 @@ public class SettingsActivity extends Activity {
 
     private void buildMain() {
         entry("Themes & look", "Liquid Glass, Classic, Frosted and more, plus icon size, shape, icon packs and glass tint", "themes");
-        entry("Home screen", "Grid and pages, dock, favourites tray and battery ring", "home");
+        entry("Home screen", "Grid and pages, dock, favourites and battery ring", "home");
         entry("Widgets", "Locking, corner radius and hold time", "widgets");
         entry("App drawer", "Pages, grid, tabs and names under icons", "drawer");
         entry("Search & hidden apps", "How search results look and which apps are hidden", "search");
         entry("Gestures", "Swipes, double tap and pinch on the desktop", "gestures");
+        entry("Haptic feedback", "Vibration when the favourites, drawer, notifications and menu open", "haptics");
         entry("Backup & restore", "Export, import, automatic backups, move from Nova, reset", "backup");
         entry("About", "Version and information", "about");
         if (!isDefaultHome()) {
@@ -445,7 +454,7 @@ public class SettingsActivity extends Activity {
 
     private void buildHome() {
         entry("Dock", "Show or hide it, its background and pages", "dock");
-        entry("Favourites tray", "A hold-to-open tray of favourite apps and shortcuts", "favs");
+        entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
         entry("Battery ring", "A glowing battery gauge round the front camera", "ring");
         heading("Grid and pages");
         slider("Icon size: %d%%", LPrefs.K_ICON, 40, 200, 100);
@@ -526,29 +535,172 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildFavs() {
-        check("Show the handle above the dock", LPrefs.K_FAV_ON, true);
-        note("A small chevron sits just above the dock, in the middle of the screen (above the page dots if you turn them on). Touch and hold it to open the "
-                + "tray, so an ordinary swipe up for the app drawer never opens it by accident. You can also open the tray "
-                + "with a gesture: choose Favourites tray under Gestures.");
-        slider("Hold time to open: %d ms", LPrefs.K_FAV_HOLD, 300, 1500, 600);
-        slider("Height above the page dots: %d dp", LPrefs.K_FAV_OFF, -20, 60, 0);
-        heading("The tray");
-        slider("Columns: %d", LPrefs.K_FAV_COLS, 3, 5, 4);
-        slider("Shortcut size: %d%%", LPrefs.K_FAV_SIZE, 50, 150, 100);
-        slider("Starting rows: %d", LPrefs.K_FAV_MINROWS, 1, 8, 1);
-        slider("Rows available: %d (the most the tray can grow to)", LPrefs.K_FAV_ROWS, 1, 8, 3);
-        note("Once every row is full the tray stops growing. If yours is full and you want room for more shortcuts, raise this: the next row appears with a + in its first slot.");
-        check("Show names under the shortcuts", LPrefs.K_FAV_LABELS, true);
-        note("The tray appears just above the dock and is only as tall as it needs to be. It starts with the number of rows set here (one by default); once a row is full, a new row appears with a + in its first slot, up to the most rows set here. Tap the + to add an app or a shortcut (Wi-Fi, Bluetooth, Settings, Screenshot and more). Hold a "
-                + "shortcut to get a Remove button above the tray. The chevron at the top of the tray closes it.");
-        button("Clear all favourites", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle("Clear all favourites?")
-                .setMessage("Every shortcut in the tray will be removed.")
-                .setPositiveButton("Clear", (dd, w) -> {
-                    Favourites.save(this, new ArrayList<>());
-                    Toast.makeText(this, "Favourites cleared.", Toast.LENGTH_SHORT).show();
-                })
-                .setNegativeButton("Cancel", null).show());
+        final LPrefs.Look look = LPrefs.Look.load(this);
+        final int style = FavStyle.current(this);
+        heading("Style");
+        spinner(new String[]{"Tray", "Arc", "Panel"}, LPrefs.K_FAV_STYLE, 0);
+        note(style == FavStyle.TRAY
+                ? "A glass grid that rises above the dock. Hold the chevron above the dock to open it."
+                : style == FavStyle.ARC
+                ? "The shortcuts grow out of the chevron above the dock and sit on an arc. Swipe left or right on the arc to turn it."
+                : "A translucent panel that waits just outside the edge of the screen. Swipe its handle in to pull it out.");
+        int count = Favourites.compact(this).size();
+        entry("Favourites", count == 0 ? "Nothing added yet: tap to choose apps and shortcuts"
+                : count + (count == 1 ? " app or shortcut" : " apps and shortcuts") + " (shared by all three styles)", "favlist");
+
+        if (style == FavStyle.PANEL) {
+            check("Show the panel", LPrefs.K_FAV_ON, true);
+            heading("Position");
+            spinner(new String[]{"Left side of the screen", "Right side of the screen"}, LPrefs.K_PAN_SIDE, 0);
+            slider("Vertical position: %d%% down the screen", LPrefs.K_PAN_Y, 5, 95, 50);
+            slider("Handle size: %d dp", LPrefs.K_PAN_HANDLE, 36, 140, 64);
+            note("The handle is the translucent half circle at the edge of the screen. Swipe it into the screen to open the panel, "
+                    + "or tap it. Tap the handle again, or anywhere outside the panel, to close it.");
+            heading("The panel");
+            slider("Columns: %d", LPrefs.K_PAN_COLS, 1, 3, 1);
+            slider("Panel opacity: %d%%", LPrefs.K_PAN_ALPHA, 20, 100, 70);
+        } else {
+            check("Show the handle above the dock", LPrefs.K_FAV_ON, true);
+            note("A small chevron sits just above the dock, in the middle of the screen (above the page dots if you turn them on). Touch and hold it to open "
+                    + (style == FavStyle.ARC ? "the arc" : "the tray") + ", so an ordinary swipe up for the app drawer never opens it by accident. "
+                    + "You can also open it with a gesture: choose Favourites tray under Gestures.");
+            slider("Hold time to open: %d ms", LPrefs.K_FAV_HOLD, 300, 1500, 600);
+            slider("Height above the page dots: %d dp", LPrefs.K_FAV_OFF, -20, 60, 0);
+        }
+
+        if (style == FavStyle.TRAY) {
+            heading("The tray");
+            slider("Columns: %d", LPrefs.K_FAV_COLS, 3, 5, 4);
+            slider("Shortcut size: %d%%", LPrefs.K_FAV_SIZE, 50, 150, 100);
+            slider("Starting rows: %d", LPrefs.K_FAV_MINROWS, 1, 8, 1);
+            slider("Rows available: %d (the most the tray can grow to)", LPrefs.K_FAV_ROWS, 1, 8, 3);
+            note("Once every row is full the tray stops growing. If yours is full and you want room for more shortcuts, raise this: the next row appears with a + in its first slot. "
+                    + "Hold a shortcut in the tray to get a Remove button above it.");
+        } else {
+            heading("Icons");
+            slider("Icon size: %d dp", FavStyle.key(style, "size"), 28, 96, style == FavStyle.ARC ? 52 : 46);
+        }
+        heading("Names");
+        check("Show names under the icons", style == FavStyle.TRAY ? LPrefs.K_FAV_LABELS : FavStyle.key(style, "labels"), true);
+        slider("Name size: %d sp", FavStyle.key(style, "label_sp"), 8, 20, look.labelSp);
+        check("Bold names", FavStyle.key(style, "bold"), look.bold);
+        colourRow("Name colour", FavStyle.key(style, "col"), look.labelCol);
+    }
+
+    /** The Favourites page: the apps and shortcuts that the tray, the arc and the panel all show. */
+    private void buildFavList() {
+        final LPrefs.Look look = LPrefs.Look.load(this);
+        final List<String> list = Favourites.compact(this);
+        heading("Your favourites");
+        if (list.isEmpty()) {
+            note("Nothing here yet. Add the apps and shortcuts you want in the tray, the arc and the panel.");
+        } else {
+            note("Use the arrows to change the order. The first one is at the left of the tray, the left end of the arc and the top of the panel.");
+        }
+        for (int i = 0; i < list.size(); i++) {
+            final int at = i;
+            final String key = list.get(i);
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(0, dp(4), 0, dp(4));
+            android.widget.ImageView pic = new android.widget.ImageView(this);
+            pic.setImageBitmap(Favourites.icon(this, key, dp(40), look));
+            row.addView(pic, new LinearLayout.LayoutParams(dp(40), dp(40)));
+            TextView name = new TextView(this);
+            String shown = Favourites.label(this, key);
+            name.setText(shown.isEmpty() ? key : shown);
+            name.setTextColor(0xFFFFFFFF);
+            name.setTextSize(16);
+            name.setSingleLine(true);
+            name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            name.setPadding(dp(12), 0, dp(8), 0);
+            row.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
+            row.addView(favButton("\u2191", at > 0, v -> moveFav(list, at, at - 1)), new LinearLayout.LayoutParams(dp(44), dp(44)));
+            row.addView(favButton("\u2193", at < list.size() - 1, v -> moveFav(list, at, at + 1)), new LinearLayout.LayoutParams(dp(44), dp(44)));
+            row.addView(favButton("\u2715", true, v -> {
+                list.remove(at);
+                Favourites.save(this, list);
+                changed();
+                refreshFavList();
+            }), new LinearLayout.LayoutParams(dp(44), dp(44)));
+            put(row);
+        }
+        button("Add an app or shortcut", v -> {
+            java.util.Set<String> hid = Tweaks.hidden(this);
+            List<AppInfo> apps = new ArrayList<>();
+            for (AppInfo a : Catalog.load(this)) {
+                if (!Tweaks.isHidden(hid, a.cn)) {
+                    apps.add(a);
+                }
+            }
+            FavPicker.show(this, apps, look, key -> {
+                List<String> now = Favourites.compact(this);
+                if (!now.contains(key)) {
+                    now.add(key);
+                    Favourites.save(this, now);
+                    changed();
+                }
+                refreshFavList();
+            }, null);
+        });
+        if (!list.isEmpty()) {
+            button("Clear all favourites", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                    .setTitle("Clear all favourites?")
+                    .setMessage("Every shortcut will be removed from the tray, the arc and the panel.")
+                    .setPositiveButton("Clear", (dd, w) -> {
+                        Favourites.save(this, new ArrayList<>());
+                        changed();
+                        refreshFavList();
+                    })
+                    .setNegativeButton("Cancel", null).show());
+        }
+    }
+
+    private void moveFav(List<String> list, int from, int to) {
+        if (to < 0 || to >= list.size()) {
+            return;
+        }
+        String k = list.remove(from);
+        list.add(to, k);
+        Favourites.save(this, list);
+        changed();
+        refreshFavList();
+    }
+
+    private void refreshFavList() {
+        clearPage();
+        buildFavList();
+    }
+
+    private TextView favButton(String glyph, boolean enabled, View.OnClickListener l) {
+        TextView b = new TextView(this);
+        b.setText(glyph);
+        b.setTextSize(20);
+        b.setGravity(Gravity.CENTER);
+        b.setTextColor(enabled ? 0xFFFFFFFF : 0x44FFFFFF);
+        if (enabled) {
+            b.setOnClickListener(l);
+        }
+        return b;
+    }
+
+    private void buildHaptics() {
+        note("A short vibration when something opens. Each one can be switched off, and has its own pattern, strength and length. "
+                + "Press Play to feel it. The phone's own \"Touch feedback\" setting still applies, and a phone without fine strength control "
+                + "vibrates at its fixed strength.");
+        for (final String[] ev : Haptics.EVENTS) {
+            final String id = ev[0];
+            heading(ev[1]);
+            if (Haptics.NOTIF.equals(id)) {
+                note("Only when the launcher opens the tray for you (a gesture on the home screen, such as Swipe down). "
+                        + "Android does not tell a launcher when the tray is pulled down from the status bar.");
+            }
+            check("Vibrate", Haptics.keyOn(id), true);
+            spinner(Haptics.PATTERN_NAMES, Haptics.keyPattern(id), 0);
+            slider("Strength: %d%%", Haptics.keyStrength(id), 5, 100, Haptics.DEF_STRENGTH);
+            slider("Length of each pulse: %d ms", Haptics.keyMs(id), 5, 200, Haptics.DEF_MS);
+            button("Play", v -> Haptics.test(this, id));
+        }
     }
 
     /** A small picture of the ring that follows every change made on this page. */
@@ -1517,7 +1669,8 @@ public class SettingsActivity extends Activity {
         if (LPrefs.K_SET_BG.equals(key) || LPrefs.K_SET_TINT.equals(key) || LPrefs.K_SET_ALPHA.equals(key)
                 || LPrefs.K_SET_SEE.equals(key) || LPrefs.K_SET_VEIL.equals(key) || LPrefs.K_SET_BLUR.equals(key)
                 || LPrefs.K_DARK.equals(key) || LPrefs.K_DARK_MODE.equals(key) || LPrefs.K_ACCENT.equals(key)
-                || LPrefs.K_ACCENT_WALL.equals(key) || LPrefs.K_BUTTON_STYLE.equals(key)) {
+                || LPrefs.K_ACCENT_WALL.equals(key) || LPrefs.K_BUTTON_STYLE.equals(key)
+                || LPrefs.K_FAV_STYLE.equals(key)) {
             recreate();
         }
     }

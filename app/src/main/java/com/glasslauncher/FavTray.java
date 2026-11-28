@@ -161,7 +161,8 @@ final class FavTray extends FrameLayout {
     private View shortcutCell(Context c, int slot, String key, int px, boolean labels, LPrefs.Look look) {
         String name = Favourites.label(c, key);
         Bitmap icon = Favourites.icon(c, key, px, look);
-        final IconView v = new IconView(c, labels, look.labelSp, look.bold, look.labelCol, name, icon, px);
+        final IconView v = new IconView(c, labels, FavStyle.labelSp(c, FavStyle.TRAY, look), FavStyle.bold(c, FavStyle.TRAY, look),
+                FavStyle.labelColour(c, FavStyle.TRAY, look), name, icon, px);
         v.setOnClickListener(x -> {
             hideRemove();
             listener.onRun(key, v);
