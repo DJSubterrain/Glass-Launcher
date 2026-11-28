@@ -78,6 +78,15 @@ final class WallpaperPicker {
             }
         }
         final List<Cell> top = new ArrayList<>();
+        Cell photoCell = new Cell();                // the launcher's own chooser for a photo, with previews and parallax
+        photoCell.label = "Photo";
+        photoCell.icon = c.getDrawable(android.R.drawable.ic_menu_gallery);
+        if (photoCell.icon != null) {
+            photoCell.icon = photoCell.icon.mutate();
+            photoCell.icon.setTint(0xFFFFFFFF);
+        }
+        photoCell.intent = new Intent(c, WallpaperPhotoActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        top.add(photoCell);
         if (stock != null) {
             top.add(cellFor(pm, stock));
         }

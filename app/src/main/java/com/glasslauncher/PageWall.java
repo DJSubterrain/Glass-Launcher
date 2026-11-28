@@ -84,6 +84,16 @@ final class PageWall extends View {
         }
     }
 
+    /** Remembers the phone's current wallpaper id as the one the launcher has dealt with (after the launcher itself set a wallpaper). */
+    static void noteWallpaper(Context c) {
+        try {
+            int id = android.app.WallpaperManager.getInstance(c).getWallpaperId(android.app.WallpaperManager.FLAG_SYSTEM);
+            c.getSharedPreferences("wallstate", Context.MODE_PRIVATE).edit().putInt("system_id", id).apply();
+        } catch (RuntimeException ignored) {
+            // the id cannot be read
+        }
+    }
+
     /** Writes what the launcher is drawing and why to logcat (tag GlassWall), for tracking down wallpaper problems. */
     static void logState(Context c, String why, String sig, boolean wantBase, Bitmap base) {
         try {

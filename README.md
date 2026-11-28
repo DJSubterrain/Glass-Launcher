@@ -582,3 +582,9 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Home screen preview for the phone's wallpaper app: Google's "Wallpaper and style" (and the gallery's wallpaper preview) asks the home app for a picture of the home screen to show over the
   wallpaper being chosen, and used to show a black panel because this launcher did not answer. The launcher now keeps a snapshot of your desktop (without the wallpaper; taken whenever it
   goes into the background) and hands it over. Logcat tag GlassPreview shows each request.
+
+## 0.32.14
+- The desktop wallpaper chooser has a new first choice, "Photo": the launcher's own chooser for a picture. Pick a photo and see it on a lock screen preview (clock and date drawn on, so
+  only approximate) and a home screen preview (a snapshot of your real desktop on top), drag either preview to move the picture and use the slider to zoom. Tick where it goes (home
+  screen, lock screen, or both) and whether it is also kept for the launcher's parallax; if parallax was off it is switched on at a gentle tilt amount. Android's own chooser is still
+  there for live wallpapers, and cannot show the home screen of a launcher that is not a system app. Adds the "set wallpaper" permission.

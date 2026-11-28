@@ -48,10 +48,15 @@ public final class PreviewProvider extends ContentProvider {
     }
 
     private Bitmap current() {
+        return latest(getContext());
+    }
+
+    /** The most recent snapshot of the desktop (half size), from memory or from disk; null if none has been taken yet. */
+    static Bitmap latest(Context c) {
         Bitmap b = snapshot;
         if (b == null) {
             try {
-                File f = new File(getContext().getFilesDir(), "home_preview.png");
+                File f = new File(c.getFilesDir(), "home_preview.png");
                 if (f.exists()) {
                     b = BitmapFactory.decodeFile(f.getPath());
                     snapshot = b;
