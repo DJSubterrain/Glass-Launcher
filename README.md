@@ -596,3 +596,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.32.16
 - The Photo wallpaper chooser now opens the file picker in folder view, starting in the folder the last photo came from (Pictures the first time). "Choose from the photo gallery" is still there
   for the date-ordered photo grid.
+
+## 0.32.17
+- Tilt parallax no longer "hits a wall": the picture used to reach its full movement after only about 14 degrees of tilt and then stop while the phone was still turning. The movement now
+  carries on over about 60 degrees, with the same amount of movement per degree as before (so the sliders feel the same for small tilts).

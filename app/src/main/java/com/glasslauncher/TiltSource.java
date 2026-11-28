@@ -125,7 +125,7 @@ final class TiltSource implements SensorEventListener {
         pitchS += 0.2f * (pitch - pitchS);
         rollB += 0.004f * (rollS - rollB);
         pitchB += 0.004f * (pitchS - pitchB);
-        final float range = 14f;     // degrees of tilt for the full movement
+        final float range = 60f;     // degrees of tilt for the full movement: wide, so the picture does not stop moving while the phone is still turning
         tilted = rollS - rollB;
         float tx = Math.max(-1f, Math.min(1f, (tilted + (haveYaw ? turn * 0.7f : 0f)) / range)) * sign;
         float ty = Math.max(-1f, Math.min(1f, (pitchS - pitchB) / range)) * sign;

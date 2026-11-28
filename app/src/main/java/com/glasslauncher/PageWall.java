@@ -298,8 +298,8 @@ final class PageWall extends View {
         updateSensor();
     }
 
-    /** How much of the picture's spare room a full tilt uses at 100%: the sliders were far too strong at 1. */
-    static final float TILT_SCALE = 0.1f;
+    /** How much of the picture's spare room a full tilt (60 degrees) uses at 100%. 0.43 over 60 degrees moves the picture as much per degree as 0.1 over 14 did. */
+    static final float TILT_SCALE = 0.43f;
 
     /**
      * Places a picture so that it covers a w by h area, enlarged by the zoom, then slid sideways by shiftX and up or down by

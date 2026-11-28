@@ -171,8 +171,8 @@ final class ParallaxPreview extends View {
             float sign = pr.getBoolean(LPrefs.K_TILT_INV, false) ? -1f : 1f;
             tilt.sign = sign;
             // the finger drag counts as a tilt too (the same way round as the real one)
-            float tx = Math.max(-1f, Math.min(1f, tilt.x + dragX * sign));
-            float ty = Math.max(-1f, Math.min(1f, tilt.y + dragY * sign));
+            float tx = Math.max(-1f, Math.min(1f, tilt.x + dragX * 0.33f * sign));
+            float ty = Math.max(-1f, Math.min(1f, tilt.y + dragY * 0.33f * sign));
             // the swipe effect sways slowly by itself, as if going from page to page and back
             float sway = swipeAmt > 0f ? (float) Math.sin((System.currentTimeMillis() - born) / 1600.0) : 0f;
             cv.save();
