@@ -588,3 +588,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
   only approximate) and a home screen preview (a snapshot of your real desktop on top), drag either preview to move the picture and use the slider to zoom. Tick where it goes (home
   screen, lock screen, or both) and whether it is also kept for the launcher's parallax; if parallax was off it is switched on at a gentle tilt amount. Android's own chooser is still
   there for live wallpapers, and cannot show the home screen of a launcher that is not a system app. Adds the "set wallpaper" permission.
+
+## 0.32.15
+- The Photo wallpaper chooser now has the parallax sliders (Sideways tilt, Up and down tilt, Swipe, Zoom) under its tick boxes, the same settings as Wallpaper Settings. Tilt is gentle by
+  design (since 0.32.10), and a picture close to the shape of the screen has little spare room to move in, so a second photo could seem not to move: raise Zoom to give it room.

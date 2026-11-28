@@ -130,6 +130,11 @@ public class WallpaperPhotoActivity extends Activity {
         col.addView(cbHome);
         col.addView(cbLock);
         col.addView(cbPar);
+        WallpaperPicker.addParallax(this, d, col);        // the same amounts as in Wallpaper Settings, changed as they are moved
+        TextView parNote = text("A small amount moves the picture only slightly. The picture also needs spare room to move in: "
+                + "a higher zoom, or a picture that is not the shape of the screen, gives it more.", 12, 0xFFB8C0D0);
+        parNote.setPadding(Math.round(6 * d), Math.round(4 * d), 0, 0);
+        col.addView(parNote);
 
         applyBtn = button("Apply", 0xFF3D6FD8);
         applyBtn.setOnClickListener(v -> apply());

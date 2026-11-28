@@ -211,7 +211,7 @@ final class WallpaperPicker {
     }
 
     /** The parallax settings, here as well as in Settings, so they can be tried against the wallpaper that is being chosen. */
-    private static void addParallax(final Context c, float d, LinearLayout grid) {
+    static void addParallax(final Context c, float d, LinearLayout grid) {
         final android.content.SharedPreferences pr = LPrefs.get(c);
         TextView head = new TextView(c);
         head.setText("Parallax");
