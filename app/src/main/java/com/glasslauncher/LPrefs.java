@@ -121,6 +121,7 @@ final class LPrefs {
     static final String K_RING_CRACKLE = "ring_crackle";
     static final String K_RING_CRACKLE_VIS = "ring_crackle_vis";
     static final String K_RING_ANIM = "ring_anim";
+    static final String K_LANG = "language";
     static final String K_RING_COMET_DIR = "ring_comet_dir";
     static final String K_RING_BOLT = "ring_bolt";
     static final String K_RING_BOLT_VIS = "ring_bolt_vis";
@@ -151,6 +152,10 @@ final class LPrefs {
     static final String K_PAN_HANDLE = "fpan_handle_dp";
     static final String K_PAN_COLS = "fpan_cols";
     static final String K_PAN_ALPHA = "fpan_alpha";
+    static final String[] LANGUAGES = {"English", "Fran\u00E7ais (French)", "Deutsch (German)", "Espa\u00F1ol (Spanish)",
+            "Italiano (Italian)", "Portugu\u00EAs (Portuguese)", "Nederlands (Dutch)", "Polski (Polish)", "T\u00FCrk\u00E7e (Turkish)",
+            "\u0420\u0443\u0441\u0441\u043A\u0438\u0439 (Russian)", "\u65E5\u672C\u8A9E (Japanese)", "\uD55C\uAD6D\uC5B4 (Korean)",
+            "\u4E2D\u6587 (Chinese)"};
     static final String[] COMET_DIRS = {"Comets run counter-clockwise", "Comets run clockwise"};
     static final String[] RING_ANIMS = {"Water ripples", "Comets", "Breathing glow", "Energy flow", "Embers", "A different one each time it starts charging"};
     static final String[] RIPPLE_STYLES = {"Water", "Plain rings"};

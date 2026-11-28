@@ -494,3 +494,11 @@ Every addition is optional and off (or unchanged) until you turn it on.
 
 ## 0.30.8
 - The Trapezoid shape is now a square with slanted sides: the top is pushed to the right and the bottom to the left, with softened corners.
+
+## 0.30.9
+- App drawer settings: "Direction" is now "Orientation".
+- The A-Z strip in the app drawer now bulges under your finger: the held letter swells and leans out, and the letters above and below shrink back to normal size.
+- Settings pages stay scrolled to where you were when a setting changes (they used to jump back to the top).
+- Settings menu reordered: Themes & look, Home screen, App drawer, Widgets, Favourites, Gestures, Haptic feedback, Backup & restore, Language, About.
+  "Background colours" is now inside Themes & look, and "Search & hidden apps" inside App drawer.
+- New Language page that saves your choice of the 12 languages; the translations themselves come in a later version.

@@ -72,6 +72,7 @@ public class SettingsActivity extends Activity {
         pinned.setVisibility(View.GONE);
         frame.addView(pinned, new LinearLayout.LayoutParams(-1, -2));
         ScrollView sv = new ScrollView(this);
+        scroll = sv;
         sv.setVerticalScrollBarEnabled(false);
         rootPage = new LinearLayout(this);
         rootPage.setOrientation(LinearLayout.VERTICAL);
@@ -100,6 +101,10 @@ public class SettingsActivity extends Activity {
         };
         prefs.registerOnSharedPreferenceChangeListener(undoListener);
         showUndoState();
+        if (keepScrollY > 0 && java.util.Objects.equals(keepScrollPage, section)) {
+            restoreScroll(keepScrollY);
+        }
+        keepScrollY = -1;
 
         if (section == null) {
             setTitle("Glass Launcher");
@@ -156,6 +161,10 @@ public class SettingsActivity extends Activity {
                 case "search":
                     setTitle("Search & hidden apps");
                     buildSearch();
+                    break;
+                case "language":
+                    setTitle("Language");
+                    buildLanguage();
                     break;
                 case "look":
                     setTitle("Look & feel");
@@ -280,7 +289,29 @@ public class SettingsActivity extends Activity {
     }
 
     private String sig;
+    private ScrollView scroll;
+    private static int keepScrollY = -1;           // where the page was scrolled to when it was redrawn
+    private static String keepScrollPage;
     private TextView undoBtn;
+
+    /** Redraws the page and keeps it scrolled to where it was. */
+    @Override
+    public void recreate() {
+        if (scroll != null) {
+            keepScrollY = scroll.getScrollY();
+            keepScrollPage = section;
+        }
+        super.recreate();
+    }
+
+    private void restoreScroll(final int y) {
+        if (y <= 0 || scroll == null) {
+            return;
+        }
+        final Runnable r = () -> scroll.scrollTo(0, y);
+        scroll.post(r);
+        scroll.postDelayed(r, 80);
+    }
     private SharedPreferences.OnSharedPreferenceChangeListener undoListener;   // held here so it is not collected
 
     private void showUndoState() {
@@ -453,16 +484,15 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildMain() {
-        entry("Themes & look", "Liquid Glass, Classic, Frosted and more, plus icon style, icon packs, size, shape and glass tint", "themes");
-        entry("Background colours", "Colour and opacity for the dock, drawer, folders, favourites and more", "bgcolours");
+        entry("Themes & look", "Glass styles, icon style, icon packs, shape and background colours", "themes");
         entry("Home screen", "Grid and pages, dock and battery ring", "home");
-        entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
+        entry("App drawer", "Orientation, pages, grid, tabs, search and hidden apps", "drawer");
         entry("Widgets", "Locking, corner radius and hold time", "widgets");
-        entry("App drawer", "Pages, grid, tabs and names under icons", "drawer");
-        entry("Search & hidden apps", "How search results look and which apps are hidden", "search");
+        entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
         entry("Gestures", "Swipes, double tap and pinch on the desktop", "gestures");
         entry("Haptic feedback", "Vibration when the favourites, drawer, notifications and menu open", "haptics");
         entry("Backup & restore", "Export, import, automatic backups, move from Nova, reset", "backup");
+        entry("Language", "The language of the settings", "language");
         entry("About", "Version and information", "about");
         if (!isDefaultHome()) {
             button("Make Glass Launcher my home app", v -> requestHomeRole());
@@ -935,8 +965,16 @@ public class SettingsActivity extends Activity {
         slider("How far the ripples reach: %d dp", LPrefs.K_RING_PULSE_REACH, 8, 90, 26);
     }
 
+    private void buildLanguage() {
+        heading("Language of the settings");
+        spinner(LPrefs.LANGUAGES, LPrefs.K_LANG, 0);
+        note("Your choice is saved. The translations themselves are still being written, so the settings stay in English for now "
+                + "and will switch to this language in a later version. Anything that has no translation will always show in English.");
+    }
+
     private void buildDrawer() {
-        heading("Direction");
+        entry("Search & hidden apps", "How search results look and which apps are hidden", "search");
+        heading("Orientation");
         spinner(new String[]{"Pages: swipe sideways", "Vertical: scroll up and down"}, LPrefs.K_DRAWER_DIR, 0);
         final boolean vert = prefs.getInt(LPrefs.K_DRAWER_DIR, 0) == 1;
         if (vert) {
@@ -1203,6 +1241,7 @@ public class SettingsActivity extends Activity {
     private void buildThemes() {
         main = true;       // each theme is its own glass card
         entry("Look & feel", "Icon size, shape and glass tint", "look");
+        entry("Background colours", "Colour and opacity for the dock, drawer, folders, favourites and more", "bgcolours");
         note("Choose how your icons look. A Glass style also sets the panel colours and opacity, dark mode, accent colour and button style. "
                 + "Your layout, icons, gestures and other settings stay as they are.");
         main = false;
@@ -2020,8 +2059,10 @@ public class SettingsActivity extends Activity {
     }
 
     private void clearPage() {
+        int y = scroll == null ? 0 : scroll.getScrollY();
         rootPage.removeAllViews();
         card = null;
+        restoreScroll(y);      // the page is built again straight after: keep the person where they were
     }
 
     /** Settings that change the look of this screen itself: redraw it. */

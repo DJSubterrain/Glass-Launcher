@@ -212,7 +212,7 @@ final class Drawer extends LinearLayout {
         });
         letterBar = new LetterBar(c);
         letterBar.setVisibility(GONE);
-        pagerBox.addView(letterBar, new FrameLayout.LayoutParams(Math.round(26 * d), -1, Gravity.END));
+        pagerBox.addView(letterBar, new FrameLayout.LayoutParams(Math.round(44 * d), -1, Gravity.END));
         addView(pagerBox, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         dots = new DotsView(c);
@@ -230,6 +230,7 @@ final class Drawer extends LinearLayout {
         private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         private List<Character> letters = new ArrayList<>();
         private int active = -1;
+        private float focus = -1f;        // where the finger is along the letters, as a position between them (-1 = not held)
 
         LetterBar(Context c) {
             super(c);
@@ -240,6 +241,7 @@ final class Drawer extends LinearLayout {
         void setLetters(List<Character> l) {
             letters = l;
             active = -1;
+            focus = -1f;
             invalidate();
         }
 
@@ -251,11 +253,28 @@ final class Drawer extends LinearLayout {
             }
             float step = Math.min(getHeight() / (float) n, 22 * d);
             float top = (getHeight() - step * n) / 2f;
-            p.setTextSize(Math.min(11 * d, step * 0.62f));
-            for (int i = 0; i < n; i++) {
-                p.setColor(i == active ? Skin.accent(getContext()) | 0xFF000000 : 0xCCFFFFFF);
-                cv.drawText(String.valueOf(letters.get(i)), getWidth() / 2f,
-                        top + step * i + step / 2f + p.getTextSize() * 0.35f, p);
+            float base = Math.min(11 * d, step * 0.62f);
+            float rest = getWidth() - 13 * d;               // where the letters sit when nothing is held
+            // the held letter swells and the ones either side of it settle back to normal size, like a bulge
+            final float reach = 3.2f;
+            for (int pass = 0; pass < 2; pass++) {
+                for (int i = 0; i < n; i++) {
+                    if ((i == active) != (pass == 1)) {
+                        continue;                            // the held letter is drawn last, on top
+                    }
+                    float k = 0f;
+                    if (focus >= 0f) {
+                        float dist = Math.abs(i - focus);
+                        if (dist < reach) {
+                            k = 0.5f + 0.5f * (float) Math.cos(Math.PI * dist / reach);
+                        }
+                    }
+                    p.setTextSize(base * (1f + 1.2f * k));
+                    p.setColor(i == active ? Skin.accent(getContext()) | 0xFF000000 : 0xCCFFFFFF);
+                    float x = rest - 9 * d * k;              // the bulge also leans out to the left
+                    cv.drawText(String.valueOf(letters.get(i)), x,
+                            top + step * i + step / 2f + p.getTextSize() * 0.35f, p);
+                }
             }
         }
 
@@ -268,13 +287,17 @@ final class Drawer extends LinearLayout {
             switch (e.getActionMasked()) {
                 case android.view.MotionEvent.ACTION_DOWN:
                 case android.view.MotionEvent.ACTION_MOVE:
+                    if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN && e.getX() < getWidth() - 26 * d) {
+                        return false;       // the extra width is only room for the swollen letter, not for touches
+                    }
                     getParent().requestDisallowInterceptTouchEvent(true);
                     float step = Math.min(getHeight() / (float) n, 22 * d);
                     float top = (getHeight() - step * n) / 2f;
+                    focus = Math.max(0f, Math.min(n - 1f, (e.getY() - top) / step - 0.5f));
                     int i = Math.max(0, Math.min(n - 1, (int) ((e.getY() - top) / step)));
+                    invalidate();
                     if (i != active) {
                         active = i;
-                        invalidate();
                         Integer pg = letterPage.get(letters.get(i));
                         if (pg != null && vertical) {
                             vscroll.scrollTo(0, Math.round(pg * vCellH));
@@ -288,6 +311,7 @@ final class Drawer extends LinearLayout {
                     return true;
                 default:
                     active = -1;
+                    focus = -1f;
                     invalidate();
                     return true;
             }
