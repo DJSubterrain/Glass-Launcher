@@ -125,6 +125,7 @@ final class NovaImport {
             String[] f = pack.split(":");
             if (f.length >= 3 && IconPack.list(c).containsKey(f[2])) {
                 ed.putString(LPrefs.K_PACK_HOME, f[2]).putString(LPrefs.K_PACK_DRAWER, f[2]);
+                ed.putInt(LPrefs.K_ICON_MODE, 3);
                 rep.append("Icon pack: ").append(f[0]).append("\n");
             } else if (f.length >= 3) {
                 rep.append("Icon pack ").append(f[0]).append(" is not installed, so system icons are used.\n");

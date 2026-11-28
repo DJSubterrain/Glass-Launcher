@@ -266,8 +266,8 @@ final class LPrefs {
             l.alphaBar = p.getBoolean(K_ALPHA_BAR, false);
             l.tabSwipe = p.getBoolean(K_TAB_SWIPE, false);
             l.drawerTop = clamp(p.getInt(K_DRAWER_TOP, 0), 0, 60);
-            l.packHome = p.getString(K_PACK_HOME, "");
-            l.packDrawer = p.getString(K_PACK_DRAWER, "");
+            l.packHome = Skin.effectivePack(c, p.getString(K_PACK_HOME, ""));
+            l.packDrawer = Skin.effectivePack(c, p.getString(K_PACK_DRAWER, ""));
             l.rev = p.getInt(K_REV, 0);
             return l;
         }

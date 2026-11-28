@@ -126,7 +126,7 @@ final class Skin {
 
     /** Themed icons everywhere that uses the system's icons. */
     static boolean themedIcons(Context c) {
-        return Build.VERSION.SDK_INT >= 33 && p(c).getBoolean(LPrefs.K_ICON_THEMED, false);
+        return Build.VERSION.SDK_INT >= 33 && iconMode(c) == 0 && p(c).getBoolean(LPrefs.K_ICON_THEMED, false);
     }
 
     /** Whether icons for a place whose icon pack choice is {@code pack} are drawn as themed glass icons. */
@@ -160,7 +160,7 @@ final class Skin {
     }
 
     static boolean glassIcons(Context c) {
-        return p(c).getBoolean(LPrefs.K_ICON_GLASS, false);
+        return iconMode(c) == 0 && p(c).getBoolean(LPrefs.K_ICON_GLASS, false);
     }
 
     /** Blends colour a towards colour b (t = 0 is a, 1 is b); the result is opaque. */
@@ -193,9 +193,27 @@ final class Skin {
                 radiusPx, false, density);
     }
 
-    /** Icon style: 0 as before, 1 dark mode icons, 2 light mode icons. */
+    /** Icon style: 0 Glass, 1 dark mode icons, 2 light mode icons, 3 icon pack. */
     static int iconMode(Context c) {
-        return LPrefs.clamp(p(c).getInt(LPrefs.K_ICON_MODE, 0), 0, 2);
+        return LPrefs.clamp(p(c).getInt(LPrefs.K_ICON_MODE, 0), 0, 3);
+    }
+
+    /** 1 or 2 when the dark or light tile style is on, otherwise 0. */
+    static int tileMode(Context c) {
+        int m = iconMode(c);
+        return m == 1 || m == 2 ? m : 0;
+    }
+
+    /**
+     * The icon pack that really applies to a place: any pack under the Icon pack style, only the launcher's own glass sets
+     * under Glass, and none under the dark and light styles.
+     */
+    static String effectivePack(Context c, String pack) {
+        int m = iconMode(c);
+        if (m == 3 || pack == null) {
+            return pack == null ? "" : pack;
+        }
+        return m == 0 && ownPack(pack) ? pack : "";
     }
 
     static boolean icon3d(Context c) {
@@ -225,7 +243,7 @@ final class Skin {
 
     /** Part of an icon's cache key for the dark, light and 3D styles. */
     static String styleKey(Context c) {
-        int m = iconMode(c);
+        int m = tileMode(c);
         StringBuilder sb = new StringBuilder("|v2s").append(m);
         if (m != 0) {
             sb.append('|').append(Integer.toHexString(modeBg(c, m))).append('@').append(modeBgAlpha(c, m))

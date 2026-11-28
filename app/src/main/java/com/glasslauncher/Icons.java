@@ -168,7 +168,7 @@ final class Icons {
     }
 
     static Bitmap get(Context c, ComponentName cn, int px, int shape, String pack) {
-        if (Skin.iconMode(c) != 0 || Skin.icon3d(c)) {
+        if (Skin.tileMode(c) != 0 || Skin.icon3d(c)) {
             String ov = Tweaks.icon(c, cn);
             String key = "style|" + cn.flattenToShortString() + "|" + px + "|" + shape + "|" + pack + "|" + (ov == null ? "" : ov);
             Bitmap b = CACHE.get(key);
@@ -203,12 +203,12 @@ final class Icons {
 
     /** An icon drawn straight from the current settings, with no cache (the pictures on the settings page). */
     static Bitmap preview(Context c, ComponentName cn, int px, int shape) {
-        return styled(c, cn, px, shape, "");
+        return styled(c, cn, px, shape, Skin.effectivePack(c, LPrefs.get(c).getString(LPrefs.K_PACK_HOME, "")));
     }
 
     /** The dark, light and 3D icon styles. */
     private static Bitmap styled(Context c, ComponentName cn, int px, int shape, String pack) {
-        int mode = Skin.iconMode(c);
+        int mode = Skin.tileMode(c);
         boolean d3 = Skin.icon3d(c);
         boolean packOk = pack == null || pack.isEmpty() || Skin.ownPack(pack);
         Bitmap b = null;

@@ -78,15 +78,28 @@ public class SettingsActivity extends Activity {
         rootPage.setPadding(dp(16), dp(8), dp(16), dp(24));
         sv.addView(rootPage);
         frame.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
+        LinearLayout bar = new LinearLayout(this);
+        bar.setPadding(dp(16), dp(10), dp(16), dp(16));
+        undoBtn = GlassButton.text(this, "\u21B6   Undo", v -> undoLast());
+        undoBtn.setTextSize(17);
+        LinearLayout.LayoutParams ulp = new LinearLayout.LayoutParams(0, dp(54), 1f);
+        bar.addView(undoBtn, ulp);
         if (!main) {
-            LinearLayout bar = new LinearLayout(this);
-            bar.setPadding(dp(16), dp(10), dp(16), dp(16));
             TextView back = GlassButton.text(this, "\u2039   Back", v -> finish());
             back.setTextSize(17);
-            bar.addView(back, new LinearLayout.LayoutParams(-1, dp(54)));
-            frame.addView(bar, new LinearLayout.LayoutParams(-1, -2));
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(0, dp(54), 1f);
+            blp.leftMargin = dp(10);
+            bar.addView(back, blp);
         }
+        frame.addView(bar, new LinearLayout.LayoutParams(-1, -2));
         setContentView(frame);
+        UndoLog.sync(prefs);
+        undoListener = (sp, key) -> {
+            UndoLog.onChanged(sp, key);
+            showUndoState();
+        };
+        prefs.registerOnSharedPreferenceChangeListener(undoListener);
+        showUndoState();
 
         if (section == null) {
             setTitle("Glass Launcher");
@@ -267,6 +280,36 @@ public class SettingsActivity extends Activity {
     }
 
     private String sig;
+    private TextView undoBtn;
+    private SharedPreferences.OnSharedPreferenceChangeListener undoListener;   // held here so it is not collected
+
+    private void showUndoState() {
+        if (undoBtn != null) {
+            boolean can = UndoLog.canUndo();
+            undoBtn.setAlpha(can ? 1f : 0.4f);
+        }
+    }
+
+    /** Rolls back the last change made on any settings page. */
+    private void undoLast() {
+        if (!UndoLog.undo(prefs)) {
+            Toast.makeText(this, "Nothing to undo.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Icons.clear();
+        IconPack.forget();
+        LPrefs.bump(this);
+        Toast.makeText(this, "Last change undone.", Toast.LENGTH_SHORT).show();
+        recreate();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (undoListener != null) {
+            prefs.unregisterOnSharedPreferenceChangeListener(undoListener);
+        }
+        super.onDestroy();
+    }
 
     @Override
     protected void onResume() {
@@ -410,7 +453,7 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildMain() {
-        entry("Themes & look", "Liquid Glass, Classic, Frosted and more, plus icon size, shape, icon packs and glass tint", "themes");
+        entry("Themes & look", "Liquid Glass, Classic, Frosted and more, plus icon style, icon packs, size, shape and glass tint", "themes");
         entry("Background colours", "Colour and opacity for the dock, drawer, folders, favourites and more", "bgcolours");
         entry("Home screen", "Grid and pages, dock and battery ring", "home");
         entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
@@ -983,9 +1026,6 @@ public class SettingsActivity extends Activity {
         accentControls();
         heading("Icons");
         iconControls();
-        heading("Icon packs");
-        packRow("Desktop and dock icons", LPrefs.K_PACK_HOME);
-        packRow("App drawer icons", LPrefs.K_PACK_DRAWER);
         heading("Colours");
         colourRow("Name colour", LPrefs.K_LABEL_COL, 0xFFFFFFFF);
         colourRow("Glass tint", LPrefs.K_TINT, 0xFF8E939C);
@@ -1043,7 +1083,7 @@ public class SettingsActivity extends Activity {
         note("Adds a light sheen and a bright rim to icons. It needs a shape chosen above; Original leaves icons as the app drew them.");
         if (Build.VERSION.SDK_INT >= 33) {
             check("Themed glass icons for system icons", LPrefs.K_ICON_THEMED, false);
-            note("You can also pick \"Glass icons (themed)\" under Icon packs below, separately for the desktop and the drawer.");
+            note("You can also pick \"Glass icons (themed)\" under Icon pack in Themes & look, separately for the desktop and the drawer.");
             spinner(LPrefs.GLYPH_COLOURS, LPrefs.K_ICON_GLYPH, 0);
             check("Tint the glass", LPrefs.K_ICON_TINT_ON, false);
             colourRow("Glass tint colour", LPrefs.K_ICON_TINT, 0xFF2F6BFF);
@@ -1093,13 +1133,13 @@ public class SettingsActivity extends Activity {
                     }
                 }
             }
-            final String home = prefs.getString(LPrefs.K_PACK_HOME, "");
-            final String drawerPack = prefs.getString(LPrefs.K_PACK_DRAWER, "");
+            final String home = Skin.effectivePack(this, prefs.getString(LPrefs.K_PACK_HOME, ""));
+            final String drawerPack = Skin.effectivePack(this, prefs.getString(LPrefs.K_PACK_DRAWER, ""));
             final StringBuilder msg = new StringBuilder();
             msg.append("Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n");
-            msg.append("Desktop and dock icons: ").append(Skin.themedIcons(this, prefs.getString(LPrefs.K_PACK_HOME, ""))
+            msg.append("Desktop and dock icons: ").append(Skin.themedIcons(this, Skin.effectivePack(this, prefs.getString(LPrefs.K_PACK_HOME, "")))
                     ? "themed glass" : "not themed").append("\n");
-            msg.append("App drawer icons: ").append(Skin.themedIcons(this, prefs.getString(LPrefs.K_PACK_DRAWER, ""))
+            msg.append("App drawer icons: ").append(Skin.themedIcons(this, Skin.effectivePack(this, prefs.getString(LPrefs.K_PACK_DRAWER, "")))
                     ? "themed glass" : "not themed").append("\n");
             msg.append("Icon shape: ").append(LPrefs.SHAPES[LPrefs.clamp(prefs.getInt(LPrefs.K_SHAPE, 0), 0, LPrefs.SHAPES.length - 1)]).append("\n");
             msg.append("\n");
@@ -1160,17 +1200,24 @@ public class SettingsActivity extends Activity {
 
     private void buildThemes() {
         main = true;       // each theme is its own glass card
-        entry("Look & feel", "Icon size, shape, icon packs and glass tint", "look");
+        entry("Look & feel", "Icon size, shape and glass tint", "look");
         note("Choose how your icons look. A Glass style also sets the panel colours and opacity, dark mode, accent colour and button style. "
                 + "Your layout, icons, gestures and other settings stay as they are.");
         main = false;
         card = null;
         iconStylePreview();
         heading("Icon style");
-        spinner(new String[]{"Glass", "Dark mode icons", "Light mode icons"}, LPrefs.K_ICON_MODE, 0);
+        spinner(new String[]{"Glass", "Dark mode icons", "Light mode icons", "Icon pack"}, LPrefs.K_ICON_MODE, 0);
         final int iconMode = Skin.iconMode(this);
         if (iconMode != 0) {
-            modeControls(iconMode);
+            if (iconMode == 3) {
+                note("Use the icons from an icon pack app. The dock uses the desktop's choice.");
+                heading("Icon pack");
+                packRow("Desktop and dock icons", LPrefs.K_PACK_HOME);
+                packRow("App drawer icons", LPrefs.K_PACK_DRAWER);
+            } else {
+                modeControls(iconMode);
+            }
             main = false;
             card = null;
             heading("Icon shape");
@@ -1249,8 +1296,8 @@ public class SettingsActivity extends Activity {
         heading("Artwork tint");
         colourRow("Overlay colour", Skin.modeKey(mode, "ov"), mode == 1 ? 0xFF9DB8FF : 0xFF55627F);
         slider("Overlay strength: %d%%", Skin.modeKey(mode, "ova"), 0, 100, 35);
-        note("0% leaves the artwork plain grey. Higher values colour the greys with the overlay colour. Icons from an icon pack app, "
-                + "and icons you changed by hand, keep their own look.");
+        note("0% leaves the artwork plain grey. Higher values colour the greys with the overlay colour. Icons you changed by hand keep "
+                + "their own look. Icon packs apply under the Icon pack style.");
         button("Reset this style's colours", v -> {
             SharedPreferences.Editor e = prefs.edit();
             for (String w : new String[]{"bg", "bga", "ov", "ova"}) {

@@ -478,3 +478,10 @@ Every addition is optional and off (or unchanged) until you turn it on.
   Light show their tile and overlay colours instead.
 - The icon shape and 3D icons apply to all three styles.
 - Dark and light icons cached by earlier builds are cleared, so the chosen shape is drawn everywhere.
+
+## 0.30.5
+- Undo button at the bottom of every settings page. It rolls back the last change made on any settings page; settings changed together (such as
+  applying a theme) or a slider being dragged count as one change. Up to 40 steps while the launcher is running.
+- Icon packs moved into Themes & look: "Icon pack" is now a fourth Icon style (Glass, Dark mode, Light mode, Icon pack). Choosing it shows the
+  Desktop and dock pack and the App drawer pack. Packs only apply under that style (Glass keeps its own themed sets); the Icon packs section in
+  Look & feel is gone.
