@@ -185,7 +185,7 @@ public class SettingsActivity extends Activity {
             buildSearch();
             break;
         case "wallpaper":
-            pageTitle("Wallpaper");
+            pageTitle("Wallpaper Settings");
             buildWallpaper();
             break;
         case "language":
@@ -903,7 +903,7 @@ public class SettingsActivity extends Activity {
 
     private void buildHome() {
         entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
-        entry("Wallpaper", "Parallax, and a different picture on each page", "wallpaper");
+        entry("Wallpaper Settings", "Parallax, and a different picture on each page", "wallpaper");
         entry("Dock", "Show or hide it, its background and pages", "dock");
         entry("Battery ring", "A glowing battery gauge round the front camera", "ring");
         heading("Grid and pages");

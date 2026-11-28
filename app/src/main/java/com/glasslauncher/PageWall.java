@@ -61,6 +61,27 @@ final class PageWall extends View {
         return saveTo(c, file(c, page), uri);
     }
 
+    /**
+     * When the person picks a new wallpaper in Android's own chooser, a parallax picture chosen earlier in the launcher would
+     * keep covering it, so it is forgotten. The wallpaper's id is remembered between visits to tell that it changed.
+     */
+    static void forgetOldPictureIfWallpaperChanged(Context c) {
+        try {
+            int id = android.app.WallpaperManager.getInstance(c).getWallpaperId(android.app.WallpaperManager.FLAG_SYSTEM);
+            android.content.SharedPreferences st = c.getSharedPreferences("wallstate", Context.MODE_PRIVATE);
+            int last = st.getInt("system_id", Integer.MIN_VALUE);
+            if (last != id) {
+                if (last != Integer.MIN_VALUE) {
+                    //noinspection ResultOfMethodCallIgnored
+                    baseFile(c).delete();
+                }
+                st.edit().putInt("system_id", id).apply();
+            }
+        } catch (RuntimeException ignored) {
+            // the id cannot be read: leave things as they are
+        }
+    }
+
     /** The current wallpaper as a picture, when Android lets the launcher read it (null for live wallpapers or when refused). */
     static Bitmap systemWallpaper(Context c) {
         try {
@@ -128,6 +149,7 @@ final class PageWall extends View {
         zoom = LPrefs.clamp(pr.getInt(LPrefs.K_PAR_ZOOM, 115), 100, 200) / 100f;
         tiltSrc.sign = pr.getBoolean(LPrefs.K_TILT_INV, false) ? -1f : 1f;
         updateSensor();
+        forgetOldPictureIfWallpaperChanged(getContext());
         final boolean wantBase = par > 0f || tilt > 0f;
         StringBuilder sg = new StringBuilder();
         sg.append(enabled).append('|').append(wantBase).append('|').append(pages);

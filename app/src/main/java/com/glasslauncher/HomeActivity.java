@@ -360,7 +360,7 @@ public class HomeActivity extends Activity {
                 addWidget(info);
             });
         }));
-        editBar.addView(trayRow("\uD83D\uDDBC", "Wallpaper", "Change the wallpaper", v -> {
+        editBar.addView(trayRow("\uD83D\uDDBC", "Wallpaper Settings", "Change the wallpaper", v -> {
             exitEditMode();
             WallpaperPicker.show(this);
         }));
@@ -481,6 +481,7 @@ public class HomeActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 27) {
             wallListener = (colors, which) -> {
                 Skin.wallpaperChanged();
+                handler.post(this::reconfigureWall);
                 if (LPrefs.get(this).getBoolean(LPrefs.K_ACCENT_WALL, false)) {
                     handler.post(() -> {
                         Icons.clear();
@@ -652,6 +653,7 @@ public class HomeActivity extends Activity {
             LPrefs.bump(this);                      // the schedule or the system theme changed while we were away
         }
         scheduleDarkTick();
+        reconfigureWall();                 // a wallpaper chosen in Android's own chooser while we were away
         placeRing();                       // the accessibility switch may have been turned on or off while away
         LPrefs.Look now = LPrefs.Look.load(this);
         if (now.rev != lastRev) {
@@ -967,6 +969,15 @@ public class HomeActivity extends Activity {
         }
     }
 
+    /** Hands the wallpaper settings (and any new wallpaper) to the layer that draws the pictures. */
+    private void reconfigureWall() {
+        if (pageWall == null) {
+            return;
+        }
+        parallaxPct = LPrefs.clamp(LPrefs.get(this).getInt(LPrefs.K_PARALLAX, 0), 0, 100);
+        pageWall.configure(LPrefs.get(this).getBoolean(LPrefs.K_PW_ON, false), parallaxPct, Store.pages(this));
+    }
+
     /** Draws everything again from the saved layout and the current settings. */
     private void rebuild() {
         look = LPrefs.Look.load(this);
@@ -976,7 +987,7 @@ public class HomeActivity extends Activity {
         dimView.setBackgroundColor(android.graphics.Color.argb(Math.round(dim * 2.55f), 0, 0, 0));
         dimView.setVisibility(dim == 0 ? View.GONE : View.VISIBLE);
         parallaxPct = LPrefs.clamp(LPrefs.get(this).getInt(LPrefs.K_PARALLAX, 0), 0, 100);
-        pageWall.configure(LPrefs.get(this).getBoolean(LPrefs.K_PW_ON, false), parallaxPct, Store.pages(this));
+        reconfigureWall();
         updateWallpaperOffset();
         if (look.rev != widgetRev) {
             widgetViews.clear();       // settings changed (e.g. the corner radius): widgets are made again
