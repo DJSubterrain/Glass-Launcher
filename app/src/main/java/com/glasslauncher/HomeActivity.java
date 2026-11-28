@@ -481,6 +481,7 @@ public class HomeActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 27) {
             wallListener = (colors, which) -> {
                 Skin.wallpaperChanged();
+                android.util.Log.i("GlassWall", "system reported the wallpaper colours changed");
                 handler.post(this::reconfigureWall);
                 if (LPrefs.get(this).getBoolean(LPrefs.K_ACCENT_WALL, false)) {
                     handler.post(() -> {

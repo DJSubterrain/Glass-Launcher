@@ -71,6 +71,8 @@ final class PageWall extends View {
             android.content.SharedPreferences st = c.getSharedPreferences("wallstate", Context.MODE_PRIVATE);
             int last = st.getInt("system_id", Integer.MIN_VALUE);
             if (last != id) {
+                android.util.Log.i("GlassWall", "wallpaper id changed " + last + " -> " + id + ", parallax picture "
+                        + (last != Integer.MIN_VALUE && baseFile(c).exists() ? "deleted" : "kept"));
                 if (last != Integer.MIN_VALUE) {
                     //noinspection ResultOfMethodCallIgnored
                     baseFile(c).delete();
@@ -79,6 +81,27 @@ final class PageWall extends View {
             }
         } catch (RuntimeException ignored) {
             // the id cannot be read: leave things as they are
+        }
+    }
+
+    /** Writes what the launcher is drawing and why to logcat (tag GlassWall), for tracking down wallpaper problems. */
+    static void logState(Context c, String why, String sig, boolean wantBase, Bitmap base) {
+        try {
+            android.app.WallpaperManager wm = android.app.WallpaperManager.getInstance(c);
+            String colour = "none";
+            if (base != null && base.getWidth() > 0 && base.getHeight() > 0) {
+                colour = String.format("%08x/%08x/%08x", base.getPixel(base.getWidth() / 4, base.getHeight() / 4),
+                        base.getPixel(base.getWidth() / 2, base.getHeight() / 2), base.getPixel(base.getWidth() * 3 / 4, base.getHeight() * 3 / 4));
+            }
+            android.util.Log.i("GlassWall", why + ": sig=" + sig + " wantBase=" + wantBase
+                    + " baseFile=" + baseFile(c).exists()
+                    + " systemId=" + wm.getWallpaperId(android.app.WallpaperManager.FLAG_SYSTEM)
+                    + " lockId=" + wm.getWallpaperId(android.app.WallpaperManager.FLAG_LOCK)
+                    + " live=" + (wm.getWallpaperInfo() != null ? wm.getWallpaperInfo().getComponent() : "no")
+                    + " base=" + (base == null ? "null" : base.getWidth() + "x" + base.getHeight())
+                    + " pixels(q/mid/3q)=" + colour);
+        } catch (RuntimeException e) {
+            android.util.Log.w("GlassWall", why + ": could not log", e);
         }
     }
 
@@ -197,6 +220,7 @@ final class PageWall extends View {
                 }
             }
             final Bitmap baseOut = newBase;
+            logState(c, "configure", sig, wantBase, baseOut);
             android.util.DisplayMetrics dm = c.getResources().getDisplayMetrics();
             Bitmap[] loaded = new Bitmap[enabled ? pages : 0];
             for (int i = 0; i < loaded.length; i++) {

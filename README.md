@@ -574,3 +574,6 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.32.11
 - The wallpaper chooser opened by holding the desktop now has a Parallax section under the pinned choices: Sideways tilt, Up and down tilt, Swipe and Zoom sliders, the same settings as in
   Wallpaper Settings. They take effect straight away on the desktop behind the chooser.
+
+## 0.32.12
+- Wallpaper diagnostics: the launcher now writes what it draws behind the desktop (and the phone's wallpaper ids) to logcat under the tag GlassWall. `adb logcat -s GlassWall` shows it.
