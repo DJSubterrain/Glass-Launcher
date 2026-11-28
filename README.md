@@ -558,4 +558,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.32.7
 - A wallpaper chosen in Android's own chooser now shows on the home screen: a parallax picture chosen earlier in the launcher used to keep covering it (the new wallpaper only showed
   behind the settings). The launcher now notices the phone's wallpaper changing and forgets that old parallax picture, and checks again whenever the home screen comes back into view.
-- "Wallpaper" in the desktop menu and in Home screen settings is now called "Wallpaper Settings".
+- "Wallpaper" in Home screen settings is now called "Wallpaper Settings" (the desktop long-press menu keeps "Wallpaper").
+
+## 0.32.8
+- The desktop long-press menu says "Wallpaper" again; only the Wallpaper entry in the launcher's settings is called "Wallpaper Settings".

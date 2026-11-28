@@ -360,7 +360,7 @@ public class HomeActivity extends Activity {
                 addWidget(info);
             });
         }));
-        editBar.addView(trayRow("\uD83D\uDDBC", "Wallpaper Settings", "Change the wallpaper", v -> {
+        editBar.addView(trayRow("\uD83D\uDDBC", "Wallpaper", "Change the wallpaper", v -> {
             exitEditMode();
             WallpaperPicker.show(this);
         }));
