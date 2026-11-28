@@ -1607,7 +1607,7 @@ public class SettingsActivity extends Activity {
     /** One tile per icon shape, drawn as that shape. */
     private void shapeRow() {
         final int cur = LPrefs.clamp(prefs.getInt(LPrefs.K_SHAPE, 0), 0, LPrefs.SHAPES.length - 1);
-        final String[] names = {"Original", "Circle", "Squircle", "Rounded", "Square"};
+        final String[] names = {"Original", "Circle", "Squircle", "Rounded", "Square", "Trapezoid"};
         LinearLayout row = new LinearLayout(this);
         row.setPadding(0, dp(8), 0, dp(4));
         for (int i = 0; i < LPrefs.SHAPES.length; i++) {

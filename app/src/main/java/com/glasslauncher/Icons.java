@@ -951,6 +951,7 @@ final class Icons {
                 break;
             }
             case 3:
+            case 5:      // Trapezoid: the tile outline the dark and light icon styles first used
                 p.addRoundRect(new RectF(0, 0, s, s), s * 0.22f, s * 0.22f, Path.Direction.CW);
                 break;
             default:

@@ -165,7 +165,7 @@ final class LPrefs {
     static final String[] DOCK_STYLES = {"No background", "Glass bar", "Glass sheet rising from the bottom"};
     static final String[] TAB_STYLES = {"Text only", "Tabs (glass chips)", "Folded (tabs to the right tucked behind)"};
     static final String[] BUTTON_STYLES = {"Rounded rectangle", "Pill"};
-    static final String[] SHAPES = {"Original (as the app made it)", "Circle", "Squircle", "Rounded square", "Square"};
+    static final String[] SHAPES = {"Original (as the app made it)", "Circle", "Squircle", "Rounded square", "Square", "Trapezoid"};
 
     static SharedPreferences get(Context c) {
         return c.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);

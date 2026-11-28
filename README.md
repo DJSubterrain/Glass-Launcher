@@ -488,3 +488,6 @@ Every addition is optional and off (or unchanged) until you turn it on.
 
 ## 0.30.6
 - Battery ring: a new option beside the animation choice sets which way the Comets run, counter-clockwise (as before) or clockwise.
+
+## 0.30.7
+- New icon shape "Trapezoid" in the icon shape row, matching the tiles the dark and light icon styles drew in the earlier builds. It works with every icon style.
