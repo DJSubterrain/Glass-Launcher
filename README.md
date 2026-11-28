@@ -444,3 +444,10 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Favourites arc: new Spacing, Arc angle and Arc radius settings, and a picture at the top of the Favourites page that follows every change
   (two faint lines for the top and bottom of the arc, example icons with the same size, spacing, fade and names, drawn smaller when the real arc is bigger than the screen).
 - Favourites arc: it now goes round. Swipe past the last shortcut and the list carries on from the first.
+
+## 0.29.0
+- Favourites now has its own section in the main settings (it was inside Home screen).
+- App drawer: a Direction choice. Pages (as before) or Vertical, one long list that scrolls up and down. Vertical has its own icon size,
+  columns, rows on screen at once, and name settings. Pull down from the top to close it; the A-Z strip, category tabs and pinned most-used row all work.
+- "Pin the most used apps in the first row" stays an option for both directions.
+- Themes: the six glass looks now sit under a single Glass entry, which opens a page of them.

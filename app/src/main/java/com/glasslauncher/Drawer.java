@@ -22,6 +22,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -61,6 +62,44 @@ final class Drawer extends LinearLayout {
         }
     }
 
+    /** The vertical drawer: scrolls up and down; a pull down from the top closes it, a swipe sideways changes tab. */
+    private final class VScroll extends ScrollView {
+        private float downX;
+        private float downY;
+        private boolean atTop;
+
+        VScroll(Context c) {
+            super(c);
+            setVerticalScrollBarEnabled(false);
+            setOverScrollMode(OVER_SCROLL_NEVER);
+            setFillViewport(false);
+        }
+
+        @Override
+        public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+            switch (e.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN:
+                    downX = e.getX();
+                    downY = e.getY();
+                    atTop = getScrollY() <= 0;
+                    break;
+                case android.view.MotionEvent.ACTION_UP: {
+                    float dx = e.getX() - downX;
+                    float dy = e.getY() - downY;
+                    if (atTop && getScrollY() <= 0 && dy > 110 * d && dy > 1.5f * Math.abs(dx)) {
+                        listener.onClose();
+                    } else if (Math.abs(dx) > 80 * d && Math.abs(dx) > 1.5f * Math.abs(dy)) {
+                        switchTab(dx < 0 ? 1 : -1);
+                    }
+                    break;
+                }
+                default:
+                    break;
+            }
+            return super.dispatchTouchEvent(e);
+        }
+    }
+
     private static final String ADD = "\u0000add";
 
     private final Listener listener;
@@ -78,6 +117,13 @@ final class Drawer extends LinearLayout {
     private int builtW;
     private int builtH;
     private int iconSize;
+    private final VScroll vscroll;                 // the vertical layout: one long scrolling grid
+    private CellLayout vgrid;
+    private float vCellH;
+    private int vVisRows = 6;
+    private boolean vertical;
+    private final List<List<Object[]>> rowSlots = new ArrayList<>();
+    private boolean[] rowFilled = new boolean[0];
     private final List<List<Object[]>> pageSlots = new ArrayList<>();
     private final List<Boolean> filled = new ArrayList<>();
 
@@ -155,6 +201,15 @@ final class Drawer extends LinearLayout {
         pagerBox = new FrameLayout(c);
         pagerBox.setClipChildren(false);
         pagerBox.addView(pager, new FrameLayout.LayoutParams(-1, -1));
+        vscroll = new VScroll(c);
+        vscroll.setVisibility(GONE);
+        vscroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> fillRows());
+        pagerBox.addView(vscroll, new FrameLayout.LayoutParams(-1, -1));
+        pagerBox.addOnLayoutChangeListener((v, l1, t1, r1, b1, ol, ot, or, ob) -> {
+            if (vertical && (r1 - l1 != builtW || b1 - t1 - pagerBox.getPaddingTop() != builtH)) {
+                post(this::buildPages);
+            }
+        });
         letterBar = new LetterBar(c);
         letterBar.setVisibility(GONE);
         pagerBox.addView(letterBar, new FrameLayout.LayoutParams(Math.round(26 * d), -1, Gravity.END));
@@ -221,7 +276,11 @@ final class Drawer extends LinearLayout {
                         active = i;
                         invalidate();
                         Integer pg = letterPage.get(letters.get(i));
-                        if (pg != null && pg < pager.getPageCount()) {
+                        if (pg != null && vertical) {
+                            vscroll.scrollTo(0, Math.round(pg * vCellH));
+                            fillRows();
+                            performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
+                        } else if (pg != null && pg < pager.getPageCount()) {
                             pager.setPageNow(pg);
                             performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
                         }
@@ -248,8 +307,14 @@ final class Drawer extends LinearLayout {
         }
         tab = names.get(i);
         buildTabs();
-        pager.setPageNow(0);
+        toStart();
         buildPages();
+    }
+
+    /** Back to the first page (or the top of the list). */
+    private void toStart() {
+        pager.setPageNow(0);
+        vscroll.scrollTo(0, 0);
     }
 
     private void sortApps(List<AppInfo> apps) {
@@ -337,7 +402,7 @@ final class Drawer extends LinearLayout {
     void setApps(List<AppInfo> apps, LPrefs.Look look) {
         this.look = look;
         String sig = signature(apps, look);
-        if (sig.equals(builtSignature) && pager.getChildCount() > 0) {
+        if (sig.equals(builtSignature) && (pager.getChildCount() > 0 || vscroll.getChildCount() > 0)) {
             return;                     // nothing the drawer shows has changed
         }
         builtSignature = sig;
@@ -371,7 +436,7 @@ final class Drawer extends LinearLayout {
                 buildPages();
             }
         }
-        pager.setPageNow(0);
+        toStart();
     }
 
     // ---------------------------------------------------------------- tabs
@@ -484,7 +549,7 @@ final class Drawer extends LinearLayout {
             } else {
                 tab = name;
                 buildTabs();
-                pager.setPageNow(0);
+                toStart();
                 buildPages();
             }
         });
@@ -517,10 +582,140 @@ final class Drawer extends LinearLayout {
         }
     }
 
+    private boolean wantsVertical() {
+        return LPrefs.get(getContext()).getInt(LPrefs.K_DRAWER_DIR, 0) == 1;
+    }
+
+    private int vint(String key, int def, int min, int max) {
+        return LPrefs.clamp(LPrefs.get(getContext()).getInt(key, def), min, max);
+    }
+
+    /** The vertical drawer: every app in one long grid, made a screenful at a time. */
+    private void buildScroll() {
+        int w = pagerBox.getWidth();
+        int h = pagerBox.getHeight() - pagerBox.getPaddingTop();
+        if (w == 0 || h <= 0) {
+            return;
+        }
+        android.content.SharedPreferences pr = LPrefs.get(getContext());
+        builtW = w;
+        builtH = h;
+        int cols = vint(LPrefs.K_VD_COLS, 4, 3, 6);
+        int visRows = vint(LPrefs.K_VD_ROWS, 6, 3, 10);
+        int pct = vint(LPrefs.K_VD_ICON, 100, 40, 200);
+        boolean labels = pr.getBoolean(LPrefs.K_VD_LABELS, true);
+        int sp = vint(LPrefs.K_VD_LABEL_SP, 12, 8, 18);
+        boolean bold = pr.getBoolean(LPrefs.K_VD_BOLD, false);
+        int keepY = vscroll.getChildCount() > 0 ? vscroll.getScrollY() : 0;
+
+        List<AppInfo> apps = listForTab();
+        sortApps(apps);
+        List<AppInfo> pinned = tab == null && look.pinned ? Usage.top(getContext(), all, cols) : new ArrayList<>();
+        List<Object> list = new ArrayList<>();
+        if (tab == null) {
+            for (String f : cats.folderList()) {
+                if (!membersOf(f).isEmpty()) {
+                    list.add(f);
+                }
+            }
+        }
+        list.addAll(apps);
+
+        float cellW = w / (float) cols;
+        float cellH = h / (float) visRows;
+        float labelH = labels ? sp * d * 1.3f + 12 * d : 14 * d;
+        int px = Math.min(Math.round(52 * d * pct / 100f), Math.round(cellW * 0.82f));
+        px = Math.max(Math.round(24 * d), Math.min(px, Math.round(cellH - labelH - 8 * d)));
+        vCellH = cellH;
+        vVisRows = visRows;
+        iconSize = px;
+        vLabels = labels;
+        vLabelSp = sp;
+        vBold = bold;
+
+        int startRow = pinned.isEmpty() ? 0 : 1;
+        int bodyRows = (list.size() + cols - 1) / cols;
+        int totalRows = Math.max(visRows, startRow + bodyRows);
+        vgrid = new CellLayout(getContext(), cols, totalRows);
+        rowSlots.clear();
+        for (int r = 0; r < totalRows; r++) {
+            rowSlots.add(new ArrayList<Object[]>());
+        }
+        rowFilled = new boolean[totalRows];
+        letterPage.clear();
+        for (int i = 0; i < pinned.size(); i++) {
+            rowSlots.get(0).add(new Object[]{pinned.get(i), i, 0});
+        }
+        if (startRow == 1) {
+            vgrid.setDividerAfterRow(0);
+        }
+        for (int i = 0; i < list.size(); i++) {
+            Object o = list.get(i);
+            int row = startRow + i / cols;
+            if (o instanceof AppInfo && !letterPage.containsKey(letterOf((AppInfo) o))) {
+                letterPage.put(letterOf((AppInfo) o), row);
+            }
+            rowSlots.get(row).add(new Object[]{o, i % cols, row});
+        }
+        vscroll.removeAllViews();
+        vscroll.addView(vgrid, new ViewGroup.LayoutParams(-1, Math.round(totalRows * cellH)));
+
+        List<Character> letters = new ArrayList<>(letterPage.keySet());
+        java.util.Collections.sort(letters);
+        if (letters.remove(Character.valueOf('#'))) {
+            letters.add('#');
+        }
+        if (look.drawerSort == 1) {
+            java.util.Collections.reverse(letters);
+        }
+        boolean showBar = look.alphaBar && look.drawerSort <= 1 && letters.size() > 1;
+        letterBar.setVisibility(showBar ? VISIBLE : GONE);
+        letterBar.setLetters(showBar ? letters : new ArrayList<Character>());
+        vscroll.post(() -> {
+            vscroll.scrollTo(0, keepY);
+            fillRows();
+        });
+        fillRows();
+        warmIcons(list, px);
+    }
+
+    private boolean vLabels = true;
+    private int vLabelSp = 12;
+    private boolean vBold;
+
+    /** Icons are made only for the rows on screen and a few either side, which keeps the drawer quick to open. */
+    private void fillRows() {
+        if (!vertical || vgrid == null || vCellH <= 0) {
+            return;
+        }
+        int first = (int) (vscroll.getScrollY() / vCellH);
+        for (int r = Math.max(0, first - 2); r <= Math.min(rowSlots.size() - 1, first + vVisRows + 3); r++) {
+            if (rowFilled[r]) {
+                continue;
+            }
+            rowFilled[r] = true;
+            for (Object[] sl : rowSlots.get(r)) {
+                View iv = sl[0] instanceof AppInfo ? iconFor((AppInfo) sl[0], iconSize)
+                        : folderTile((String) sl[0], iconSize);
+                vgrid.addView(iv, new CellLayout.LP((Integer) sl[1], (Integer) sl[2], 1, 1));
+            }
+        }
+    }
+
     private void buildPages() {
         if (look == null) {
             return;
         }
+        vertical = wantsVertical();
+        pager.setVisibility(vertical ? GONE : VISIBLE);
+        vscroll.setVisibility(vertical ? VISIBLE : GONE);
+        dots.setVisibility(vertical ? GONE : VISIBLE);
+        if (vertical) {
+            pager.removeAllViews();
+            buildScroll();
+            return;
+        }
+        vscroll.removeAllViews();
         int w = pager.getWidth();
         int h = pager.getHeight();
         if (w == 0 || h == 0) {
@@ -802,8 +997,10 @@ final class Drawer extends LinearLayout {
 
     private View iconFor(final AppInfo a, int px) {
         Bitmap bmp = Icons.get(getContext(), a.cn, px, look.shape, look.packDrawer);
-        final IconView v = new IconView(getContext(), look.labelsDrawer, look.labelSpDrawer, look.boldDrawer,
-                look.labelCol, a.label, bmp, px);
+        final IconView v = vertical
+                ? new IconView(getContext(), vLabels, vLabelSp, vBold, look.labelCol, a.label, bmp, px)
+                : new IconView(getContext(), look.labelsDrawer, look.labelSpDrawer, look.boldDrawer,
+                        look.labelCol, a.label, bmp, px);
         v.badgeFor(java.util.Collections.singletonList(a.cn.getPackageName()), look.notifDots);
         v.setGravity(Gravity.CENTER);
         v.setOnClickListener(x -> listener.onLaunch(a, v));

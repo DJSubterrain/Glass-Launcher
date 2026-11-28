@@ -120,6 +120,10 @@ public class SettingsActivity extends Activity {
                     setTitle("Favourites");
                     buildFavList();
                     break;
+                case "glass":
+                    setTitle("Glass");
+                    buildGlass();
+                    break;
                 case "haptics":
                     setTitle("Haptic feedback");
                     buildHaptics();
@@ -276,6 +280,9 @@ public class SettingsActivity extends Activity {
         } else if ("home".equals(section)) {
             clearPage();   // the notification access note changes after the person allows it
             buildHome();
+        } else if ("themes".equals(section) && pinned.getVisibility() != View.VISIBLE) {
+            clearPage();   // the Glass card names the style picked on the page above
+            buildThemes();
         }
     }
 
@@ -400,7 +407,8 @@ public class SettingsActivity extends Activity {
 
     private void buildMain() {
         entry("Themes & look", "Liquid Glass, Classic, Frosted and more, plus icon size, shape, icon packs and glass tint", "themes");
-        entry("Home screen", "Grid and pages, dock, favourites and battery ring", "home");
+        entry("Home screen", "Grid and pages, dock and battery ring", "home");
+        entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
         entry("Widgets", "Locking, corner radius and hold time", "widgets");
         entry("App drawer", "Pages, grid, tabs and names under icons", "drawer");
         entry("Search & hidden apps", "How search results look and which apps are hidden", "search");
@@ -454,7 +462,6 @@ public class SettingsActivity extends Activity {
 
     private void buildHome() {
         entry("Dock", "Show or hide it, its background and pages", "dock");
-        entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
         entry("Battery ring", "A glowing battery gauge round the front camera", "ring");
         heading("Grid and pages");
         slider("Icon size: %d%%", LPrefs.K_ICON, 40, 200, 100);
@@ -879,23 +886,37 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildDrawer() {
-        heading("Layout of each page");
-        slider("Icon size: %d%%", LPrefs.K_ICON_DRAWER, 40, 200, 100);
-        slider("Columns: %d", LPrefs.K_DRAWER_COLS, 3, 6, 4);
-        slider("Rows: %d", LPrefs.K_DRAWER_ROWS, 3, 8, 5);
-        note("Apps run alphabetically left to right, row by row, and carry on at the top left of the next page.");
+        heading("Direction");
+        spinner(new String[]{"Pages: swipe sideways", "Vertical: scroll up and down"}, LPrefs.K_DRAWER_DIR, 0);
+        final boolean vert = prefs.getInt(LPrefs.K_DRAWER_DIR, 0) == 1;
+        if (vert) {
+            note("The apps run down in one long list. Pull down from the top to close it. Swipe sideways to change tab, if that is switched on below.");
+            heading("Layout");
+            slider("Icon size: %d%%", LPrefs.K_VD_ICON, 40, 200, 100);
+            slider("Columns: %d", LPrefs.K_VD_COLS, 3, 6, 4);
+            slider("Rows on screen at once: %d", LPrefs.K_VD_ROWS, 3, 10, 6);
+            note("More rows on screen makes each row shorter, so the icons sit closer together. Apps run alphabetically left to right, row by row.");
+        } else {
+            heading("Layout of each page");
+            slider("Icon size: %d%%", LPrefs.K_ICON_DRAWER, 40, 200, 100);
+            slider("Columns: %d", LPrefs.K_DRAWER_COLS, 3, 6, 4);
+            slider("Rows: %d", LPrefs.K_DRAWER_ROWS, 3, 8, 5);
+            note("Apps run alphabetically left to right, row by row, and carry on at the top left of the next page.");
+        }
         check("Pin the most used apps in the first row", LPrefs.K_PINNED, true);
+        note("Turn this off to show only the alphabetical list.");
         slider("Space above the icons: %d dp", LPrefs.K_DRAWER_TOP, 0, 60, 0);
         heading("Order of apps");
         spinner(LPrefs.DRAWER_SORTS, LPrefs.K_DRAWER_SORT, 0);
         check("Show an A\u2013Z strip down the right edge", LPrefs.K_ALPHA_BAR, false);
         note("The strip appears when apps are sorted A to Z or Z to A. Touch or slide along it to jump to a letter.");
-        check("Swipe past the last page to change tab", LPrefs.K_TAB_SWIPE, false);
-        note("Swiping left on the last page goes to the next tab, and swiping right on the first page goes back.");
+        check(vert ? "Swipe sideways to change tab" : "Swipe past the last page to change tab", LPrefs.K_TAB_SWIPE, false);
+        note(vert ? "Swiping left goes to the next tab, and swiping right goes back."
+                : "Swiping left on the last page goes to the next tab, and swiping right on the first page goes back.");
         heading("Names under icons");
-        check("Show the name under each icon", LPrefs.K_LABELS_DRAWER, true);
-        slider("Name size: %d sp", LPrefs.K_LABEL_SP_DRAWER, 8, 18, 12);
-        check("Bold names", LPrefs.K_BOLD_DRAWER, false);
+        check("Show the name under each icon", vert ? LPrefs.K_VD_LABELS : LPrefs.K_LABELS_DRAWER, true);
+        slider("Name size: %d sp", vert ? LPrefs.K_VD_LABEL_SP : LPrefs.K_LABEL_SP_DRAWER, 8, 18, 12);
+        check("Bold names", vert ? LPrefs.K_VD_BOLD : LPrefs.K_BOLD_DRAWER, false);
         heading("Category tabs");
         note("Hold an app in the drawer and let go without moving it to choose its category. "
                 + "Hold a tab to rename or delete it, and tap + to make a new one.");
@@ -1128,6 +1149,61 @@ public class SettingsActivity extends Activity {
         note("Pick a look. A theme sets the glass colours and opacity, dark mode, accent colour, button style, icon shape and "
                 + "glass finish, and the look of these settings. Your layout, icons, gestures and other settings stay as they are.");
         final String cur = Themes.current(this);
+        Themes.Theme shown = Themes.ALL[0];
+        for (Themes.Theme t : Themes.ALL) {
+            if (t.id.equals(cur)) {
+                shown = t;
+            }
+        }
+        LinearLayout grow = new LinearLayout(this);
+        grow.setGravity(Gravity.CENTER_VERTICAL);
+        grow.setPadding(dp(12), dp(12), dp(14), dp(12));
+        grow.setBackground(new GlassDrawable(Skin.accent(this), 38, dp(22), false, density));
+        grow.addView(new ThemePreview(this, shown, density), new LinearLayout.LayoutParams(dp(66), dp(88)));
+        LinearLayout gtexts = new LinearLayout(this);
+        gtexts.setOrientation(LinearLayout.VERTICAL);
+        gtexts.setPadding(dp(16), 0, dp(8), 0);
+        TextView gn = new TextView(this);
+        gn.setText("Glass");
+        gn.setTextSize(18);
+        gn.setTextColor(0xFFFFFFFF);
+        gn.setTypeface(null, android.graphics.Typeface.BOLD);
+        gtexts.addView(gn);
+        TextView gd = new TextView(this);
+        gd.setText("Glass icons, folders and panels in six styles. Now: " + shown.name + ".");
+        gd.setTextSize(14);
+        gd.setTextColor(0xFFC0C6D4);
+        gtexts.addView(gd);
+        grow.addView(gtexts, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView gmark = new TextView(this);
+        gmark.setText("\u203A");
+        gmark.setTextSize(28);
+        gmark.setTextColor(0x99FFFFFF);
+        grow.addView(gmark);
+        grow.setOnClickListener(v -> {
+            startActivity(new Intent(this, SettingsActivity.class).putExtra(EXTRA_PAGE, "glass"));
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+        });
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(-1, -2);
+        glp.bottomMargin = dp(10);
+        rootPage.addView(grow, glp);
+        // a few of the personal choices, so a theme can be adjusted straight away
+        main = false;
+        card = null;
+        heading("Personal style");
+        darkModeControls();
+        heading("Accent colour");
+        accentControls();
+        heading("Icons");
+        iconControls();
+    }
+
+    /** The six glass styles, one card each. */
+    private void buildGlass() {
+        main = true;       // each style is its own glass card
+        note("Pick a glass style. A style sets the glass colours and opacity, dark mode, accent colour, button style, icon shape and "
+                + "glass finish, and the look of these settings. Your layout, icons, gestures and other settings stay as they are.");
+        final String cur = Themes.current(this);
         for (final Themes.Theme t : Themes.ALL) {
             final boolean sel = t.id.equals(cur);
             LinearLayout row = new LinearLayout(this);
@@ -1167,15 +1243,6 @@ public class SettingsActivity extends Activity {
             lp.bottomMargin = dp(10);
             rootPage.addView(row, lp);
         }
-        // a few of the personal choices, so a theme can be adjusted straight away
-        main = false;
-        card = null;
-        heading("Personal style");
-        darkModeControls();
-        heading("Accent colour");
-        accentControls();
-        heading("Icons");
-        iconControls();
     }
 
     /** A little home screen drawn in a theme's colours: icons on a wallpaper and a glass dock. */
@@ -1722,7 +1789,7 @@ public class SettingsActivity extends Activity {
                 || LPrefs.K_SET_SEE.equals(key) || LPrefs.K_SET_VEIL.equals(key) || LPrefs.K_SET_BLUR.equals(key)
                 || LPrefs.K_DARK.equals(key) || LPrefs.K_DARK_MODE.equals(key) || LPrefs.K_ACCENT.equals(key)
                 || LPrefs.K_ACCENT_WALL.equals(key) || LPrefs.K_BUTTON_STYLE.equals(key)
-                || LPrefs.K_FAV_STYLE.equals(key)) {
+                || LPrefs.K_FAV_STYLE.equals(key) || LPrefs.K_DRAWER_DIR.equals(key)) {
             recreate();
         }
     }

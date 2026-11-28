@@ -126,6 +126,13 @@ final class LPrefs {
     static final String K_DESK_DOTS = "desktop_dots";
     static final String K_FAV_SIZE = "fav_size_pct";
     static final String K_FAV_MINROWS = "fav_min_rows";
+    static final String K_DRAWER_DIR = "drawer_dir";          // 0 pages sideways, 1 scrolls up and down
+    static final String K_VD_COLS = "vdrawer_cols";
+    static final String K_VD_ROWS = "vdrawer_rows";           // rows visible at once
+    static final String K_VD_ICON = "vdrawer_icon_pct";
+    static final String K_VD_LABELS = "vdrawer_labels";
+    static final String K_VD_LABEL_SP = "vdrawer_label_sp";
+    static final String K_VD_BOLD = "vdrawer_bold";
     static final String K_FAV_STYLE = "fav_style";           // 0 tray, 1 arc, 2 panel
     static final String K_PAN_SIDE = "fpan_side";            // 0 left, 1 right
     static final String K_PAN_Y = "fpan_y_pct";
