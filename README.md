@@ -529,3 +529,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.32.1
 - Settings search: a round X on the right of the search box clears what you typed, and the back button or back swipe clears the search first (it only
   leaves the settings when the search is already empty).
+
+## 0.32.2
+- Parallax now works with an ordinary still wallpaper. Before, the launcher only asked Android to slide the wallpaper, which does nothing for a picture that is
+  not wider than the screen. Now, with parallax above 0, the launcher draws the wallpaper picture itself, a little wider than the screen, and slides it as you swipe
+  between pages. It tries to read your current wallpaper; if Android does not allow that, choose the picture yourself under Wallpaper > Parallax picture.

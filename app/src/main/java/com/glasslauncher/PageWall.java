@@ -22,6 +22,8 @@ import java.io.InputStream;
 final class PageWall extends View {
     private Workspace ws;
     private Bitmap[] pics = new Bitmap[0];
+    private Bitmap base;                  // the picture drawn behind everything when parallax is on, so that it can move
+    private String loadedSig = "";
     private boolean on;
     private float par;
     private int gen;
@@ -51,8 +53,39 @@ final class PageWall extends View {
         file(c, page).delete();
     }
 
-    /** Reads a picture the person chose, shrinks it to a screen-sized JPEG and keeps it for the page. */
+    static File baseFile(Context c) {
+        return new File(new File(c.getFilesDir(), "pagewalls"), "base.jpg");
+    }
+
     static boolean save(Context c, int page, Uri uri) {
+        return saveTo(c, file(c, page), uri);
+    }
+
+    /** The current wallpaper as a picture, when Android lets the launcher read it (null for live wallpapers or when refused). */
+    static Bitmap systemWallpaper(Context c) {
+        try {
+            android.app.WallpaperManager wm = android.app.WallpaperManager.getInstance(c);
+            if (wm.getWallpaperInfo() != null) {
+                return null;
+            }
+            android.graphics.drawable.Drawable d = wm.getDrawable();
+            if (!(d instanceof android.graphics.drawable.BitmapDrawable)) {
+                return null;
+            }
+            Bitmap b = ((android.graphics.drawable.BitmapDrawable) d).getBitmap();
+            int big = Math.max(b.getWidth(), b.getHeight());
+            if (big > 2600) {
+                float k = 2600f / big;
+                b = Bitmap.createScaledBitmap(b, Math.round(b.getWidth() * k), Math.round(b.getHeight() * k), true);
+            }
+            return b;
+        } catch (Exception | OutOfMemoryError e) {
+            return null;
+        }
+    }
+
+    /** Reads a picture the person chose, shrinks it to a screen-sized JPEG and keeps it. */
+    static boolean saveTo(Context c, File f, Uri uri) {
         try {
             android.util.DisplayMetrics dm = c.getResources().getDisplayMetrics();
             int target = Math.max(dm.widthPixels, dm.heightPixels);
@@ -74,7 +107,6 @@ final class PageWall extends View {
             if (src == null) {
                 return false;
             }
-            File f = file(c, page);
             //noinspection ResultOfMethodCallIgnored
             f.getParentFile().mkdirs();
             try (FileOutputStream out = new FileOutputStream(f)) {
@@ -91,17 +123,55 @@ final class PageWall extends View {
     void configure(final boolean enabled, int parallaxPct, final int pages) {
         on = enabled;
         par = LPrefs.clamp(parallaxPct, 0, 100) / 100f;
+        final boolean wantBase = par > 0f;
+        StringBuilder sg = new StringBuilder();
+        sg.append(enabled).append('|').append(wantBase).append('|').append(pages);
+        final Context c = getContext();
+        if (wantBase) {
+            sg.append('|').append(baseFile(c).lastModified());
+            try {
+                sg.append('|').append(android.app.WallpaperManager.getInstance(c).getWallpaperId(android.app.WallpaperManager.FLAG_SYSTEM));
+            } catch (RuntimeException e) {
+                sg.append("|?");
+            }
+        }
+        if (enabled) {
+            for (int i = 0; i < pages; i++) {
+                sg.append('|').append(file(c, i).lastModified());
+            }
+        }
+        final String sig = sg.toString();
+        if (sig.equals(loadedSig)) {
+            invalidate();           // nothing about the pictures changed: only the parallax amount might have
+            return;
+        }
         final int mine = ++gen;
-        if (!enabled) {
+        if (!enabled && !wantBase) {
             pics = new Bitmap[0];
+            base = null;
+            loadedSig = sig;
             invalidate();
             return;
         }
-        final Context c = getContext();
         new Thread(() -> {
+            Bitmap newBase = null;
+            if (wantBase) {
+                File bf = baseFile(c);
+                if (bf.exists()) {
+                    try {
+                        newBase = BitmapFactory.decodeFile(bf.getPath());
+                    } catch (RuntimeException | OutOfMemoryError e) {
+                        newBase = null;
+                    }
+                }
+                if (newBase == null) {
+                    newBase = systemWallpaper(c);
+                }
+            }
+            final Bitmap baseOut = newBase;
             android.util.DisplayMetrics dm = c.getResources().getDisplayMetrics();
-            Bitmap[] loaded = new Bitmap[pages];
-            for (int i = 0; i < pages; i++) {
+            Bitmap[] loaded = new Bitmap[enabled ? pages : 0];
+            for (int i = 0; i < loaded.length; i++) {
                 File f = file(c, i);
                 if (!f.exists()) {
                     continue;
@@ -124,6 +194,8 @@ final class PageWall extends View {
             ui.post(() -> {
                 if (mine == gen) {
                     pics = loaded;
+                    base = baseOut;
+                    loadedSig = sig;
                     invalidate();
                 }
             });
@@ -132,12 +204,26 @@ final class PageWall extends View {
 
     @Override
     protected void onDraw(Canvas cv) {
-        if (!on || ws == null || pics.length == 0 || getWidth() == 0) {
+        if (ws == null || getWidth() == 0) {
             return;
         }
         int w = getWidth();
         int h = getHeight();
         float p = ws.getScrollX() / (float) w;
+        if (base != null && par > 0f) {
+            // the whole wallpaper, a little wider than the screen, slides slowly across as the pages are swiped
+            int pages = Math.max(1, ws.getPageCount());
+            float f = pages > 1 ? Math.max(0f, Math.min(1f, p / (pages - 1))) : 0.5f;
+            float scale = Math.max(w * (1f + 0.3f * par) / base.getWidth(), h / (float) base.getHeight());
+            float dx = (0.5f - f) * 0.3f * par * w;
+            m.setScale(scale, scale);
+            m.postTranslate(w / 2f + dx - base.getWidth() * scale / 2f, h / 2f - base.getHeight() * scale / 2f);
+            paint.setAlpha(255);
+            cv.drawBitmap(base, m, paint);
+        }
+        if (!on || pics.length == 0) {
+            return;
+        }
         int n = pics.length;
         int k0 = (int) Math.floor(p);
         for (int k = k0; k <= k0 + 1; k++) {

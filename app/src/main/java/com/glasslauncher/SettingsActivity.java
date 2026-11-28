@@ -255,6 +255,17 @@ public class SettingsActivity extends Activity {
             pendingGesture = null;
             return;
         }
+        if (req == REQ_BASEWALL) {
+            if (res == RESULT_OK && data != null && data.getData() != null) {
+                if (PageWall.saveTo(this, PageWall.baseFile(this), data.getData())) {
+                    changed();
+                    recreate();
+                } else {
+                    Toast.makeText(this, "That picture could not be used.", Toast.LENGTH_LONG).show();
+                }
+            }
+            return;
+        }
         if (req >= REQ_PAGEWALL && req < REQ_PAGEWALL + 100) {
             if (res == RESULT_OK && data != null && data.getData() != null) {
                 if (PageWall.save(this, req - REQ_PAGEWALL, data.getData())) {
@@ -718,6 +729,7 @@ public class SettingsActivity extends Activity {
     // ---------------------------------------------------------------- pages
 
     private static final int REQ_PAGEWALL = 200;          // plus the page number
+    private static final int REQ_BASEWALL = 300;
     private static final int REQ_ROLE = 73;
     private static final int REQ_TREE = 71;
     private static final int REQ_IMPORT = 70;
@@ -1348,8 +1360,26 @@ public class SettingsActivity extends Activity {
         heading("Parallax");
         slider("Parallax: %d%%", LPrefs.K_PARALLAX, 0, 100, 0);
         note("The wallpaper slides a little as you swipe from page to page, so it seems to sit behind the icons. 0 leaves it still. "
-                + "Your own wallpaper only moves if it is wider than the screen (or is a live wallpaper that follows the pages); pictures "
-                + "set for pages below always move.");
+                + "With parallax on, the launcher draws the wallpaper picture itself so that it can move: it tries to read your current "
+                + "wallpaper, and if Android does not allow that you can choose the picture here (pick the same one you use as your wallpaper). "
+                + "A live wallpaper moves by itself and is left alone.");
+        final boolean hasBase = PageWall.baseFile(this).exists();
+        button(hasBase ? "Parallax picture: change it" : "Parallax picture: choose one", v -> {
+            try {
+                startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("image/*"), REQ_BASEWALL);
+            } catch (RuntimeException e) {
+                Toast.makeText(this, "No picture picker found.", Toast.LENGTH_SHORT).show();
+            }
+        });
+        if (hasBase) {
+            button("Parallax picture: go back to my current wallpaper", v -> {
+                //noinspection ResultOfMethodCallIgnored
+                PageWall.baseFile(this).delete();
+                changed();
+                recreate();
+            });
+        }
         heading("A different picture on each page");
         check("Use a different picture on each page", LPrefs.K_PW_ON, false);
         note("Pages without a picture show your normal wallpaper. The pictures fade into one another as you swipe.");
