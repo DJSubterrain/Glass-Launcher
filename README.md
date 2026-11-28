@@ -600,3 +600,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.32.17
 - Tilt parallax no longer "hits a wall": the picture used to reach its full movement after only about 14 degrees of tilt and then stop while the phone was still turning. The movement now
   carries on over about 60 degrees, with the same amount of movement per degree as before (so the sliders feel the same for small tilts).
+
+## 0.32.18
+- Smoother tilt parallax: the movement is now driven by one sensor (the phone's gyroscope-based rotation sensor) instead of two sensors that could disagree about where the phone is, which made the
+  picture jump between positions. Sideways follows turning the phone about its upright axis (rolling it like a steering wheel is no longer mixed in, as the two fought each other); up and down follows leaning
+  it forwards and back. Phones without that sensor fall back to the accelerometer alone. A little more smoothing too.

@@ -24,16 +24,6 @@ final class TiltSource implements SensorEventListener {
     private float pitchS;
     private float rollB;
     private float pitchB;
-    private boolean haveYaw;
-    private float yawS;                  // the way the screen faces, in degrees (smoothed), and the slowly following neutral
-    private float yawB;
-    private float turn;                  // how far the phone is turned from neutral, in degrees
-    private float tilted;                // how far it is rolled sideways from neutral, in degrees
-    private final float[] rot = new float[9];
-
-    private static float wrap(float a) {
-        return a - 360f * Math.round(a / 360f);
-    }
 
     TiltSource(Context c, Runnable onChange) {
         context = c;
@@ -44,6 +34,8 @@ final class TiltSource implements SensorEventListener {
         return listening;
     }
 
+    private boolean fused;                  // true when the gyroscope-based rotation sensor is used (smooth), false for the accelerometer alone
+
     void start() {
         if (listening) {
             return;
@@ -52,17 +44,22 @@ final class TiltSource implements SensorEventListener {
             if (sensors == null) {
                 sensors = (SensorManager) context.getSystemService(Context.SENSOR_SERVICE);
             }
-            Sensor acc = sensors == null ? null : sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
-            if (acc != null) {
-                haveAngles = false;
-                haveYaw = false;
+            if (sensors == null) {
+                return;
+            }
+            haveAngles = false;
+            haveYaw = false;
+            Sensor rot = sensors.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR);
+            Sensor acc = sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+            if (rot != null) {
+                // one smooth sensor drives everything, so there are no two sensors disagreeing about where the phone is
+                fused = true;
+                sensors.registerListener(this, rot, SensorManager.SENSOR_DELAY_GAME);
+                listening = true;
+            } else if (acc != null) {
+                fused = false;
                 sensors.registerListener(this, acc, SensorManager.SENSOR_DELAY_GAME);
                 listening = true;
-                // turning the phone about its upright axis cannot be felt through gravity: the gyroscope-based sensor can
-                Sensor rot = sensors.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR);
-                if (rot != null) {
-                    sensors.registerListener(this, rot, SensorManager.SENSOR_DELAY_GAME);
-                }
             }
         } catch (RuntimeException e) {
             listening = false;
@@ -86,11 +83,27 @@ final class TiltSource implements SensorEventListener {
         }
     }
 
+    private static float wrap(float a) {
+        return a - 360f * Math.round(a / 360f);
+    }
+
+    private float yawS;
+    private float yawB;
+    private boolean haveYaw;
+    private final float[] rot = new float[9];
+
     @Override
     public void onSensorChanged(SensorEvent e) {
+        final float range = 60f;     // degrees of tilt for the full movement: wide, so the picture does not stop moving while the phone is still turning
+        float roll;
+        float pitch;
+        float turn = 0f;
         if (e.sensor.getType() == Sensor.TYPE_GAME_ROTATION_VECTOR) {
             SensorManager.getRotationMatrixFromVector(rot, e.values);
-            // where the screen faces on the compass-less horizontal plane; undefined when the phone lies flat, so then it is left alone
+            // the third row is the way up in the phone's own axes: the same numbers the accelerometer gives (divided by gravity)
+            roll = (float) Math.toDegrees(Math.atan2(-rot[6], Math.sqrt(rot[7] * rot[7] + rot[8] * rot[8])));
+            pitch = (float) Math.toDegrees(Math.atan2(rot[8], rot[7]));
+            // the way the screen faces on the horizontal plane; undefined when the phone lies flat, so then it is left alone
             float east = rot[2];
             float north = rot[5];
             if (Math.hypot(east, north) > 0.35) {
@@ -100,20 +113,17 @@ final class TiltSource implements SensorEventListener {
                     yawB = yaw;
                     haveYaw = true;
                 }
-                yawS += 0.2f * wrap(yaw - yawS);
+                yawS += 0.15f * wrap(yaw - yawS);
                 yawB += 0.004f * wrap(yawS - yawB);
-                turn = -wrap(yawS - yawB);        // the right edge moving away counts the same way as the right edge dropping
-                float tx = Math.max(-1f, Math.min(1f, (tilted + turn * 0.7f) / 14f)) * sign;
-                x += 0.35f * (tx - x);
-                changed.run();
             }
-            return;
+            turn = haveYaw ? -wrap(yawS - yawB) : 0f;    // the right edge moving away counts as positive
+        } else {
+            float ax = e.values[0];
+            float ay = e.values[1];
+            float az = e.values[2];
+            roll = (float) Math.toDegrees(Math.atan2(-ax, Math.sqrt(ay * ay + az * az)));
+            pitch = (float) Math.toDegrees(Math.atan2(az, ay));
         }
-        float ax = e.values[0];
-        float ay = e.values[1];
-        float az = e.values[2];
-        float roll = (float) Math.toDegrees(Math.atan2(-ax, Math.sqrt(ay * ay + az * az)));
-        float pitch = (float) Math.toDegrees(Math.atan2(az, ay));
         if (!haveAngles) {
             rollS = roll;
             rollB = roll;
@@ -121,16 +131,17 @@ final class TiltSource implements SensorEventListener {
             pitchB = pitch;
             haveAngles = true;
         }
-        rollS += 0.2f * (roll - rollS);
-        pitchS += 0.2f * (pitch - pitchS);
+        rollS += 0.15f * (roll - rollS);
+        pitchS += 0.15f * (pitch - pitchS);
         rollB += 0.004f * (rollS - rollB);
         pitchB += 0.004f * (pitchS - pitchB);
-        final float range = 60f;     // degrees of tilt for the full movement: wide, so the picture does not stop moving while the phone is still turning
-        tilted = rollS - rollB;
-        float tx = Math.max(-1f, Math.min(1f, (tilted + (haveYaw ? turn * 0.7f : 0f)) / range)) * sign;
+        // sideways follows turning the phone about its upright axis when that can be sensed (rolling it like a steering wheel is
+        // left out then, as the two fight each other); otherwise it follows the roll
+        float side = fused ? turn : (rollS - rollB);
+        float tx = Math.max(-1f, Math.min(1f, side / range)) * sign;
         float ty = Math.max(-1f, Math.min(1f, (pitchS - pitchB) / range)) * sign;
-        x += 0.35f * (tx - x);
-        y += 0.35f * (ty - y);
+        x += 0.3f * (tx - x);
+        y += 0.3f * (ty - y);
         changed.run();
     }
 
