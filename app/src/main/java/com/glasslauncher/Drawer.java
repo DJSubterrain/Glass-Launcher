@@ -658,7 +658,16 @@ final class Drawer extends LinearLayout {
             rowSlots.get(row).add(new Object[]{o, i % cols, row});
         }
         vscroll.removeAllViews();
-        vscroll.addView(vgrid, new ViewGroup.LayoutParams(-1, Math.round(totalRows * cellH)));
+        // a ScrollView measures its child without a height limit, so the grid sits in a box that insists on its full height
+        final int fullH = Math.round(totalRows * cellH);
+        FrameLayout tall = new FrameLayout(getContext()) {
+            @Override
+            protected void onMeasure(int wSpec, int hSpec) {
+                super.onMeasure(wSpec, android.view.View.MeasureSpec.makeMeasureSpec(fullH, android.view.View.MeasureSpec.EXACTLY));
+            }
+        };
+        tall.addView(vgrid, new FrameLayout.LayoutParams(-1, -1));
+        vscroll.addView(tall, new ViewGroup.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         List<Character> letters = new ArrayList<>(letterPage.keySet());
         java.util.Collections.sort(letters);

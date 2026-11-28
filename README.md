@@ -460,3 +460,6 @@ Every addition is optional and off (or unchanged) until you turn it on.
   Choosing a Glass style goes back to the glass icons.
 - 3D icons: gives the colours inside each icon depth (darker colours at the back, lighter in front, lit from the top left), with an Inverse option
   and a Depth slider. Works with every icon style.
+
+## 0.30.1
+- Fixed the vertical app drawer drawing its rows squashed to a sliver: the long grid now keeps its full height inside the scrolling list.
