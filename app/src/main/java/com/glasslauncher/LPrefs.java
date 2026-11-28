@@ -152,7 +152,28 @@ final class LPrefs {
     static final String K_PAN_HANDLE = "fpan_handle_dp";
     static final String K_PAN_COLS = "fpan_cols";
     static final String K_PAN_ALPHA = "fpan_alpha";
-    static final String[] LANGUAGES = {"English", "Fran\u00E7ais (French)", "Deutsch (German)", "Espa\u00F1ol (Spanish)",
+    /** Language codes for LANGUAGES, after the first entry (which follows the phone). */
+    static final String[] LANG_CODES = {"en", "fr", "de", "es", "it", "pt", "nl", "pl", "tr", "ru", "ja", "ko", "zh"};
+
+    /** The language the launcher uses: the one chosen, or the phone's own language when "follow the phone" is chosen and it is supported. */
+    static String language(android.content.Context c) {
+        int i = clamp(get(c).getInt(K_LANG, 0), 0, LANGUAGES.length - 1);
+        if (i > 0) {
+            return LANG_CODES[i - 1];
+        }
+        String sys = java.util.Locale.getDefault().getLanguage();
+        if ("in".equals(sys)) {
+            sys = "id";
+        }
+        for (String code : LANG_CODES) {
+            if (code.equals(sys)) {
+                return code;
+            }
+        }
+        return "en";
+    }
+
+    static final String[] LANGUAGES = {"Follow the phone's language", "English", "Fran\u00E7ais (French)", "Deutsch (German)", "Espa\u00F1ol (Spanish)",
             "Italiano (Italian)", "Portugu\u00EAs (Portuguese)", "Nederlands (Dutch)", "Polski (Polish)", "T\u00FCrk\u00E7e (Turkish)",
             "\u0420\u0443\u0441\u0441\u043A\u0438\u0439 (Russian)", "\u65E5\u672C\u8A9E (Japanese)", "\uD55C\uAD6D\uC5B4 (Korean)",
             "\u4E2D\u6587 (Chinese)"};

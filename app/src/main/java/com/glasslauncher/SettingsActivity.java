@@ -968,6 +968,15 @@ public class SettingsActivity extends Activity {
     private void buildLanguage() {
         heading("Language of the settings");
         spinner(LPrefs.LANGUAGES, LPrefs.K_LANG, 0);
+        String code = LPrefs.language(this);
+        String shown = LPrefs.LANGUAGES[1];
+        for (int i = 0; i < LPrefs.LANG_CODES.length; i++) {
+            if (LPrefs.LANG_CODES[i].equals(code)) {
+                shown = LPrefs.LANGUAGES[i + 1];
+            }
+        }
+        note("By default the launcher uses your phone's language when it is one of these, and English when it is not. Now using: "
+                + shown + ".");
         note("Your choice is saved. The translations themselves are still being written, so the settings stay in English for now "
                 + "and will switch to this language in a later version. Anything that has no translation will always show in English.");
     }

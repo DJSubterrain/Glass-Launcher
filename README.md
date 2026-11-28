@@ -502,3 +502,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Settings menu reordered: Themes & look, Home screen, App drawer, Widgets, Favourites, Gestures, Haptic feedback, Backup & restore, Language, About.
   "Background colours" is now inside Themes & look, and "Search & hidden apps" inside App drawer.
 - New Language page that saves your choice of the 12 languages; the translations themselves come in a later version.
+
+## 0.30.10
+- Language: the default is now "Follow the phone's language". The launcher uses your phone's language when it is one of the 12 supported ones, and English
+  otherwise; the Language page shows which one is in use. (Translations themselves still to come.)
