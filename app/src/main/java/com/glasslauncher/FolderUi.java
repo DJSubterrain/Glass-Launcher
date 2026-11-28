@@ -53,7 +53,7 @@ final class FolderUi {
             } else {
                 Icons.drawRims(cv, tile, px);
             }
-            drawMinis(c, cv, apps, px, shape, pack);
+            drawContents(c, cv, apps, px, shape, pack);
             return bmp;
         }
         // soft shadow under the tile
@@ -79,8 +79,68 @@ final class FolderUi {
         cv.drawRoundRect(box, r, r, p);
         p.setShader(null);
 
-        drawMinis(c, cv, apps, px, shape, pack);
+        drawContents(c, cv, apps, px, shape, pack);
         return bmp;
+    }
+
+    /** What is shown on the folder tile, according to the folder style chosen in the settings. */
+    private static void drawContents(Context c, Canvas cv, List<String> apps, int px, int shape, String pack) {
+        int style = LPrefs.clamp(LPrefs.get(c).getInt(LPrefs.K_FOLDER_STYLE, 0), 0, 2);
+        if (style == 1 && !apps.isEmpty()) {
+            drawFan(c, cv, apps, px, shape, pack);
+        } else if (style == 2 && !apps.isEmpty()) {
+            drawLarge(c, cv, apps, px, shape, pack);
+        } else {
+            drawMinis(c, cv, apps, px, shape, pack);
+        }
+    }
+
+    private static Bitmap iconOf(Context c, String key, int size, int shape, String pack) {
+        String[] pc = split(key);
+        return pc == null ? null : Icons.get(c, new ComponentName(pc[0], pc[1]), size, shape, pack);
+    }
+
+    /** Up to three icons overlapped like a hand of cards, the first one on top. */
+    private static void drawFan(Context c, Canvas cv, List<String> apps, int px, int shape, String pack) {
+        int n = Math.min(3, apps.size());
+        int size = Math.round(px * 0.52f);
+        float pivotX = px / 2f;
+        float pivotY = px * 0.80f;
+        float[][] angles = {{0f}, {0f, 15f}, {0f, -17f, 17f}};
+        Paint shade = new Paint(Paint.ANTI_ALIAS_FLAG);
+        for (int i = n - 1; i >= 0; i--) {
+            Bitmap b = iconOf(c, apps.get(i), size, shape, pack);
+            if (b == null) {
+                continue;
+            }
+            cv.save();
+            cv.rotate(angles[n - 1][i], pivotX, pivotY);
+            if (i > 0) {
+                shade.setColor(0x44000000);
+                cv.drawRoundRect(new RectF(pivotX - size / 2f, pivotY - size, pivotX + size / 2f, pivotY), size * 0.22f, size * 0.22f, shade);
+            }
+            cv.drawBitmap(b, pivotX - size / 2f, pivotY - size, null);
+            cv.restore();
+        }
+    }
+
+    /** The first app large, with the next three small in a row underneath. */
+    private static void drawLarge(Context c, Canvas cv, List<String> apps, int px, int shape, String pack) {
+        int big = Math.round(px * 0.46f);
+        Bitmap first = iconOf(c, apps.get(0), big, shape, pack);
+        if (first != null) {
+            cv.drawBitmap(first, (px - big) / 2f, px * 0.15f, null);
+        }
+        int small = Math.round(px * 0.2f);
+        float gap = px * 0.05f;
+        int count = Math.min(3, apps.size() - 1);
+        float start = (px - (count * small + (count - 1) * gap)) / 2f;
+        for (int j = 0; j < count; j++) {
+            Bitmap b = iconOf(c, apps.get(1 + j), small, shape, pack);
+            if (b != null) {
+                cv.drawBitmap(b, start + j * (small + gap), px * 0.67f, null);
+            }
+        }
     }
 
     /** Two by two icons; with more than four apps the last slot holds a small cluster of the next ones. */

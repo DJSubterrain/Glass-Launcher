@@ -37,6 +37,9 @@ import java.util.Map;
  */
 public class SettingsActivity extends Activity {
     private static final String EXTRA_PAGE = "page";
+    private static final String EXTRA_FOCUS = "focus";         // the title of the option to scroll to (from the search)
+    private static final String EXTRA_TOKEN = "token";
+    private static long lastFocusToken;
 
     private SharedPreferences prefs;
     private LinearLayout rootPage;
@@ -71,6 +74,16 @@ public class SettingsActivity extends Activity {
         pinned.setPadding(dp(16), dp(4), dp(16), dp(8));
         pinned.setVisibility(View.GONE);
         frame.addView(pinned, new LinearLayout.LayoutParams(-1, -2));
+        focusTitle = getIntent().getStringExtra(EXTRA_FOCUS);
+        long token = getIntent().getLongExtra(EXTRA_TOKEN, 0L);
+        if (token == lastFocusToken) {
+            focusTitle = null;                  // this page was only redrawn: the search already took the person there
+        } else if (focusTitle != null) {
+            lastFocusToken = token;
+        }
+        if (main) {
+            buildSearchBox();
+        }
         ScrollView sv = new ScrollView(this);
         scroll = sv;
         sv.setVerticalScrollBarEnabled(false);
@@ -113,81 +126,93 @@ public class SettingsActivity extends Activity {
             if (getActionBar() != null) {
                 getActionBar().setDisplayHomeAsUpEnabled(true);
             }
-            switch (section) {
-                case "home":
-                    setTitle("Home screen");
-                    buildHome();
-                    break;
-                case "themes":
-                    setTitle("Themes & look");
-                    buildThemes();
-                    break;
-                case "widgets":
-                    setTitle("Widgets");
-                    buildWidgets();
-                    break;
-                case "dock":
-                    setTitle("Dock");
-                    buildDock();
-                    break;
-                case "favs":
-                    setTitle("Favourites");
-                    buildFavs();
-                    break;
-                case "favlist":
-                    setTitle("Favourites");
-                    buildFavList();
-                    break;
-                case "bgcolours":
-                    setTitle("Background colours");
-                    buildBackgrounds();
-                    break;
-                case "glass":
-                    setTitle("Glass");
-                    buildGlass();
-                    break;
-                case "haptics":
-                    setTitle("Haptic feedback");
-                    buildHaptics();
-                    break;
-                case "ring":
-                    setTitle("Battery ring");
-                    buildRing();
-                    break;
-                case "drawer":
-                    setTitle("App drawer");
-                    buildDrawer();
-                    break;
-                case "search":
-                    setTitle("Search & hidden apps");
-                    buildSearch();
-                    break;
-                case "language":
-                    setTitle("Language");
-                    buildLanguage();
-                    break;
-                case "look":
-                    setTitle("Look & feel");
-                    buildLook();
-                    break;
-                case "gestures":
-                    setTitle("Gestures");
-                    buildGestures();
-                    break;
-                case "backup":
-                    setTitle("Backup & restore");
-                    buildBackup();
-                    break;
-                default:
-                    setTitle("About");
-                    buildAbout();
-                    break;
-            }
+            buildSection(section);
         }
         head.setText(getTitle());
         head.setAlpha(0f);
         head.setTranslationY(dp(18));
         head.animate().alpha(1f).translationY(0f).setDuration(260).start();
+    }
+
+    private void buildSection(String sec) {
+    switch (sec) {
+        case "home":
+            pageTitle("Home screen");
+            buildHome();
+            break;
+        case "themes":
+            pageTitle("Themes & look");
+            buildThemes();
+            break;
+        case "widgets":
+            pageTitle("Widgets");
+            buildWidgets();
+            break;
+        case "dock":
+            pageTitle("Dock");
+            buildDock();
+            break;
+        case "favs":
+            pageTitle("Favourites");
+            buildFavs();
+            break;
+        case "favlist":
+            pageTitle("Favourites");
+            buildFavList();
+            break;
+        case "bgcolours":
+            pageTitle("Background colours");
+            buildBackgrounds();
+            break;
+        case "glass":
+            pageTitle("Glass");
+            buildGlass();
+            break;
+        case "haptics":
+            pageTitle("Haptic feedback");
+            buildHaptics();
+            break;
+        case "ring":
+            pageTitle("Battery ring");
+            buildRing();
+            break;
+        case "drawer":
+            pageTitle("App drawer");
+            buildDrawer();
+            break;
+        case "search":
+            pageTitle("Search & hidden apps");
+            buildSearch();
+            break;
+        case "language":
+            pageTitle("Language");
+            buildLanguage();
+            break;
+        case "look":
+            pageTitle("Look & feel");
+            buildLook();
+            break;
+        case "gestures":
+            pageTitle("Gestures");
+            buildGestures();
+            break;
+        case "backup":
+            pageTitle("Backup & restore");
+            buildBackup();
+            break;
+        default:
+            pageTitle("About");
+            buildAbout();
+            break;
+    }
+    }
+
+    private void pageTitle(String t) {
+        if (recording) {
+            recTitle = t;
+        } else {
+            setTitle(t);
+        }
     }
 
     @Override
@@ -290,6 +315,245 @@ public class SettingsActivity extends Activity {
 
     private String sig;
     private ScrollView scroll;
+    private String focusTitle;                     // the option the search sent the person to
+    private final java.util.HashMap<String, View> titled = new java.util.HashMap<>();
+    private boolean searching;
+    private android.widget.EditText searchBox;
+
+    /** One thing the search can find: an option, a heading or a page. */
+    private static final class Hit {
+        String section;      // the page that holds it (for a page entry, the page it opens)
+        String pageTitle;
+        String heading;
+        String title;
+        String desc = "";
+        int kind;            // 0 option, 1 page, 2 heading
+    }
+
+    private boolean recording;                     // true while the pages are built off-screen to list what they hold
+    private String recSection;
+    private String recTitle;
+    private String recHeading = "";
+    private Hit lastHit;
+    private java.util.ArrayList<Hit> hits;
+    private java.util.ArrayList<Hit> index;
+
+    private void addHit(String title, String desc, String target, int kind) {
+        Hit h = new Hit();
+        h.section = kind == 1 ? target : recSection;
+        h.pageTitle = recTitle;
+        h.heading = recHeading;
+        h.title = title;
+        h.desc = desc == null ? "" : desc;
+        h.kind = kind;
+        hits.add(h);
+        lastHit = h;
+    }
+
+    private void regHeading(String text, View v) {
+        if (recording) {
+            recHeading = text;
+            addHit(text, "", null, 2);
+        } else if (focusTitle != null) {
+            titled.putIfAbsent(text.toLowerCase(), v);
+        }
+    }
+
+    private void reg(String title, View v) {
+        if (title == null || title.isEmpty()) {
+            return;
+        }
+        if (recording) {
+            addHit(title, "", null, 0);
+        } else if (focusTitle != null) {
+            titled.putIfAbsent(title.toLowerCase(), v);
+        }
+    }
+
+    private void recNote(String text) {
+        if (recording && lastHit != null && lastHit.desc.length() < 700) {
+            lastHit.desc += " " + text;
+        }
+    }
+
+    private static String sliderTitle(String format) {
+        return format.replace("%%", "%").replaceAll("\\s*:?\\s*%d.*$", "").trim();
+    }
+
+    /** Builds every page off-screen once, to list the options each one holds. */
+    private void buildIndex() {
+        if (index != null) {
+            return;
+        }
+        LinearLayout realRoot = rootPage;
+        LinearLayout realPinned = pinned;
+        LinearLayout realCard = card;
+        boolean realMain = main;
+        Runnable realLive = live;
+        hits = new java.util.ArrayList<>();
+        recording = true;
+        String[] pages = {"main", "home", "dock", "ring", "favs", "drawer", "search", "widgets", "themes", "look", "glass",
+                "bgcolours", "gestures", "haptics", "backup", "language", "about"};
+        for (String pg : pages) {
+            rootPage = new LinearLayout(this);
+            pinned = new LinearLayout(this);
+            card = null;
+            main = false;
+            live = null;
+            recSection = "main".equals(pg) ? null : pg;
+            recTitle = "Settings";
+            recHeading = "";
+            lastHit = null;
+            try {
+                if ("main".equals(pg)) {
+                    buildMain();
+                } else {
+                    buildSection(pg);
+                }
+            } catch (RuntimeException e) {
+                // a page that cannot be listed is simply left out of the search
+            }
+        }
+        recording = false;
+        rootPage = realRoot;
+        pinned = realPinned;
+        card = realCard;
+        main = realMain;
+        live = realLive;
+        index = hits;
+        hits = null;
+    }
+
+    private void buildSearchBox() {
+        searchBox = new android.widget.EditText(this);
+        searchBox.setHint("Search settings");
+        searchBox.setHintTextColor(0x99FFFFFF);
+        searchBox.setTextColor(0xFFFFFFFF);
+        searchBox.setSingleLine(true);
+        searchBox.setTextSize(16);
+        searchBox.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        searchBox.setPadding(dp(18), dp(10), dp(18), dp(10));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setCornerRadius(dp(26));
+        bg.setColor(0x2EFFFFFF);
+        bg.setStroke(Math.max(1, dp(1)), 0x55FFFFFF);
+        searchBox.setBackground(bg);
+        searchBox.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence cs, int a, int b, int c) { }
+
+            @Override
+            public void onTextChanged(CharSequence cs, int a, int b, int c) { }
+
+            @Override
+            public void afterTextChanged(android.text.Editable e) {
+                showResults(e.toString().trim());
+            }
+        });
+        pinned.addView(searchBox, new LinearLayout.LayoutParams(-1, -2));
+        pinned.setVisibility(View.VISIBLE);
+    }
+
+    private void showResults(String q) {
+        if (q.isEmpty()) {
+            if (searching) {
+                searching = false;
+                clearPage();
+                buildMain();
+            }
+            return;
+        }
+        searching = true;
+        buildIndex();
+        String[] words = q.toLowerCase().split("\\s+");
+        final java.util.ArrayList<Hit> found = new java.util.ArrayList<>();
+        final java.util.ArrayList<Integer> score = new java.util.ArrayList<>();
+        for (Hit h : index) {
+            String t = h.title.toLowerCase();
+            String all = t + " " + (h.heading == null ? "" : h.heading.toLowerCase()) + " " + h.desc.toLowerCase()
+                    + " " + (h.pageTitle == null ? "" : h.pageTitle.toLowerCase());
+            boolean ok = true;
+            boolean inTitle = true;
+            for (String w : words) {
+                if (!all.contains(w)) {
+                    ok = false;
+                    break;
+                }
+                if (!t.contains(w)) {
+                    inTitle = false;
+                }
+            }
+            if (!ok) {
+                continue;
+            }
+            int sc = t.contains(q.toLowerCase()) ? 0 : inTitle ? 1 : (h.heading != null && h.heading.toLowerCase().contains(words[0])) ? 2 : 3;
+            if (h.kind == 2 && sc > 1) {
+                sc++;
+            }
+            // keep the page order among equals
+            int at = found.size();
+            while (at > 0 && score.get(at - 1) > sc) {
+                at--;
+            }
+            found.add(at, h);
+            score.add(at, sc);
+        }
+        rootPage.removeAllViews();
+        card = null;
+        if (found.isEmpty()) {
+            TextView none = new TextView(this);
+            none.setText("Nothing found for \u201C" + q + "\u201D.");
+            none.setTextColor(0xFFC0C6D4);
+            none.setTextSize(15);
+            none.setPadding(dp(6), dp(16), 0, 0);
+            rootPage.addView(none);
+            return;
+        }
+        int shown = 0;
+        for (final Hit h : found) {
+            if (shown++ >= 40) {
+                break;
+            }
+            String where = h.kind == 1 ? "Opens the " + h.title + " page" : h.pageTitle
+                    + (h.heading != null && !h.heading.isEmpty() && !h.heading.equals(h.title) ? "  \u203A  " + h.heading : "");
+            entryRow(h.title, where, () -> {
+                android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager)
+                        getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (imm != null && searchBox != null) {
+                    imm.hideSoftInputFromWindow(searchBox.getWindowToken(), 0);
+                }
+                Intent in = new Intent(this, SettingsActivity.class);
+                if (h.section != null) {
+                    in.putExtra(EXTRA_PAGE, h.section);
+                }
+                if (h.kind != 1) {
+                    in.putExtra(EXTRA_FOCUS, h.title).putExtra(EXTRA_TOKEN, System.nanoTime());
+                }
+                startActivity(in);
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            });
+        }
+    }
+
+    /** Scrolls to an option the search found and makes it blink so it is easy to spot. */
+    private void focusOn(String title) {
+        final View v = titled.get(title.toLowerCase());
+        if (v == null || scroll == null) {
+            return;
+        }
+        int y = 0;
+        View x = v;
+        while (x != null && x != rootPage) {
+            y += x.getTop();
+            x = x.getParent() instanceof View ? (View) x.getParent() : null;
+        }
+        scroll.smoothScrollTo(0, Math.max(0, y - dp(90)));
+        android.animation.ObjectAnimator blink = android.animation.ObjectAnimator.ofFloat(v, "alpha", 1f, 0.15f, 1f);
+        blink.setDuration(500);
+        blink.setRepeatCount(2);
+        blink.setStartDelay(300);
+        blink.start();
+    }
     private static int keepScrollY = -1;           // where the page was scrolled to when it was redrawn
     private static String keepScrollPage;
     private TextView undoBtn;
@@ -353,14 +617,21 @@ public class SettingsActivity extends Activity {
             clearPage();
             buildGestures();
         } else if (section == null) {
-            clearPage();   // the home app button disappears once the launcher is the default
-            buildMain();
+            if (!searching) {
+                clearPage();   // the home app button disappears once the launcher is the default
+                buildMain();
+            }
         } else if ("home".equals(section)) {
             clearPage();   // the notification access note changes after the person allows it
             buildHome();
         } else if ("themes".equals(section) && pinned.getVisibility() != View.VISIBLE) {
             clearPage();   // the Glass card names the style picked on the page above
             buildThemes();
+        }
+        if (focusTitle != null) {
+            final String f = focusTitle;
+            focusTitle = null;
+            rootPage.postDelayed(() -> focusOn(f), 250);
         }
     }
 
@@ -558,8 +829,11 @@ public class SettingsActivity extends Activity {
         check("Swipe up on an icon for its menu", LPrefs.K_ICON_SWIPE, false);
         note("Swiping up from an app opens its menu (shortcuts, pin, rename, hide and more); from a folder it opens the folder. "
                 + "Swiping up from empty space still runs your Swipe up gesture.");
-        heading("Notification dots");
-        check("Show a dot on icons that have notifications", LPrefs.K_NOTIF_DOTS, false);
+        heading("Notification badges");
+        check("Show a badge on icons that have notifications", LPrefs.K_NOTIF_DOTS, false);
+        spinner(LPrefs.NOTIF_STYLES, LPrefs.K_NOTIF_STYLE, 0);
+        note("Dot is a small accent-coloured dot. Highlighted also makes a soft glow shine round the icon. Numbered shows how many "
+                + "notifications the app has (a folder adds up its apps).");
         boolean access = Notifs.hasAccess(this);
         note(access ? "Notification access is allowed. The launcher only counts notifications for each app; it never reads them."
                 : "This needs notification access, which you allow in Android's settings. The launcher only counts notifications "
@@ -574,6 +848,10 @@ public class SettingsActivity extends Activity {
                 }
             });
         }
+        heading("Folders");
+        spinner(LPrefs.FOLDER_STYLES, LPrefs.K_FOLDER_STYLE, 0);
+        note("How a folder looks on the desktop and in the drawer. Grid shows its first four apps. Stacked fan overlaps up to three "
+                + "like a hand of cards. Large preview shows the first app big with the next three small beneath it.");
         heading("Edit tray");
         colourRow("Tray tint", LPrefs.K_TRAY_TINT, 0xFF0A0C11);
         slider("Tray opacity: %d%%", LPrefs.K_TRAY_ALPHA, 0, 100, 94);
@@ -1370,6 +1648,9 @@ public class SettingsActivity extends Activity {
 
     /** A row of example icons, drawn again whenever a setting on the page changes. */
     private void iconStylePreview() {
+        if (recording) {
+            return;
+        }
         final LinearLayout stage = new LinearLayout(this);
         stage.setGravity(Gravity.CENTER);
         stage.setPadding(dp(8), dp(14), dp(8), dp(14));
@@ -1417,6 +1698,7 @@ public class SettingsActivity extends Activity {
     /** A button that shows a colour and, when asked, its opacity, and opens the colour chooser. */
     private void bgRow(final String title, final String colKey, final String alphaKey, final int defCol, final int defAlpha) {
         final Button b = new Button(this);
+        reg(title, b);
         b.setAllCaps(false);
         b.setTextColor(0xFFFFFFFF);
         b.setStateListAnimator(null);
@@ -2069,6 +2351,7 @@ public class SettingsActivity extends Activity {
 
     private void clearPage() {
         int y = scroll == null ? 0 : scroll.getScrollY();
+        titled.clear();
         rootPage.removeAllViews();
         card = null;
         restoreScroll(y);      // the page is built again straight after: keep the person where they were
@@ -2101,7 +2384,17 @@ public class SettingsActivity extends Activity {
         LPrefs.bump(this);
     }
 
-    private void entry(String title, String subtitle, String target) {
+    private void entry(final String title, String subtitle, final String target) {
+        if (recording) {
+            addHit(title, subtitle, target, 1);
+        }
+        entryRow(title, subtitle, () -> {
+            startActivity(new Intent(this, SettingsActivity.class).putExtra(EXTRA_PAGE, target));
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+        });
+    }
+
+    private void entryRow(String title, String subtitle, final Runnable onClick) {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(18), dp(16), dp(14), dp(16));
@@ -2127,10 +2420,7 @@ public class SettingsActivity extends Activity {
         chev.setTextSize(28);
         chev.setTextColor(0x99FFFFFF);
         row.addView(chev);
-        row.setOnClickListener(v -> {
-            startActivity(new Intent(this, SettingsActivity.class).putExtra(EXTRA_PAGE, target));
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        });
+        row.setOnClickListener(v -> onClick.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.bottomMargin = dp(10);
         rootPage.addView(row, lp);
@@ -2144,11 +2434,13 @@ public class SettingsActivity extends Activity {
         shade(t);
         t.setTypeface(null, android.graphics.Typeface.BOLD);
         t.setPadding(dp(6), dp(20), 0, dp(8));
+        regHeading(text, t);
         card = null;                 // the next control starts a new glass card under this heading
         rootPage.addView(t);
     }
 
     private void note(String text) {
+        recNote(text);
         TextView t = new TextView(this);
         t.setText(text);
         t.setTextSize(13);
@@ -2166,6 +2458,7 @@ public class SettingsActivity extends Activity {
         b.setStateListAnimator(null);
         GlassButton.apply(b);
         b.setOnClickListener(l);
+        reg(text, b);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
         lp.topMargin = dp(10);
         lp.bottomMargin = dp(6);
@@ -2177,6 +2470,7 @@ public class SettingsActivity extends Activity {
         c.setText(text);
         c.setTextColor(0xFFFFFFFF);
         c.setButtonTintList(android.content.res.ColorStateList.valueOf(Skin.accent(this)));
+        reg(text, c);
         c.setChecked(prefs.getBoolean(key, def));
         c.setOnCheckedChangeListener((v, on) -> {
             prefs.edit().putBoolean(key, on).apply();
@@ -2190,6 +2484,7 @@ public class SettingsActivity extends Activity {
         final TextView label = new TextView(this);
         label.setPadding(0, dp(12), 0, 0);
         put(label);
+        reg(sliderTitle(format), label);
         label.setTextColor(0xFFFFFFFF);
         final SeekBar bar = new SeekBar(this);
         bar.setProgressTintList(android.content.res.ColorStateList.valueOf(Skin.accent(this)));
@@ -2275,6 +2570,7 @@ public class SettingsActivity extends Activity {
     }
 
     private void spinner(String[] items, String key, int def) {
+        recNote(String.join(", ", items));
         Spinner sp = new Spinner(this);
         sp.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, items));
         sp.setSelection(LPrefs.clamp(prefs.getInt(key, def), 0, items.length - 1));
@@ -2349,6 +2645,7 @@ public class SettingsActivity extends Activity {
         b.setAllCaps(false);
         b.setTextColor(0xFFFFFFFF);
         b.setStateListAnimator(null);
+        reg(title, b);
         GlassButton.apply(b);
         b.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         b.setPadding(dp(16), 0, dp(16), 0);

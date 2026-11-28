@@ -96,16 +96,60 @@ final class IconView extends TextView {
 
     @Override
     protected void onDraw(android.graphics.Canvas c) {
+        int style = badge > 0 ? LPrefs.clamp(LPrefs.get(getContext()).getInt(LPrefs.K_NOTIF_STYLE, 0), 0, 2) : 0;
+        if (badge > 0 && style == 1) {
+            // a soft glow in the accent colour behind the icon
+            if (dotPaint == null) {
+                dotPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            }
+            int accent = Skin.accent(getContext()) | 0xFF000000;
+            float gx = getWidth() / 2f;
+            float gy = getPaddingTop() + iconPx / 2f;
+            float gr = iconPx * 0.82f;
+            dotPaint.setStyle(android.graphics.Paint.Style.FILL);
+            dotPaint.setShader(new android.graphics.RadialGradient(gx, gy, gr,
+                    new int[]{(accent & 0xFFFFFF) | 0xA0000000, (accent & 0xFFFFFF) | 0x60000000, (accent & 0xFFFFFF)},
+                    new float[]{0.45f, 0.7f, 1f}, android.graphics.Shader.TileMode.CLAMP));
+            c.drawCircle(gx, gy, gr, dotPaint);
+            dotPaint.setShader(null);
+        }
         super.onDraw(c);
         if (badge > 0) {
             if (dotPaint == null) {
                 dotPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
             }
+            dotPaint.setShader(null);
+            int accent = Skin.accent(getContext()) | 0xFF000000;
+            if (style == 2) {
+                // a pill with the number of notifications
+                String t = badge > 99 ? "99+" : String.valueOf(badge);
+                float h = Math.max(15f * density, iconPx * 0.30f);
+                dotPaint.setTextSize(h * 0.62f);
+                dotPaint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+                dotPaint.setTextAlign(android.graphics.Paint.Align.CENTER);
+                float w = Math.max(h, dotPaint.measureText(t) + h * 0.55f);
+                float right = (getWidth() + iconPx) / 2f + h * 0.15f;
+                float top = Math.max(0f, getPaddingTop() - h * 0.25f);
+                android.graphics.RectF pill = new android.graphics.RectF(right - w, top, right, top + h);
+                dotPaint.setStyle(android.graphics.Paint.Style.FILL);
+                dotPaint.setColor(accent);
+                c.drawRoundRect(pill, h / 2f, h / 2f, dotPaint);
+                dotPaint.setStyle(android.graphics.Paint.Style.STROKE);
+                dotPaint.setStrokeWidth(Math.max(1.5f, 1.5f * density));
+                dotPaint.setColor(0xEEFFFFFF);
+                c.drawRoundRect(pill, h / 2f, h / 2f, dotPaint);
+                dotPaint.setStyle(android.graphics.Paint.Style.FILL);
+                dotPaint.setColor(0xFFFFFFFF);
+                c.drawText(t, pill.centerX(), pill.centerY() + dotPaint.getTextSize() * 0.35f, dotPaint);
+                dotPaint.setTypeface(null);
+                dotPaint.setTextAlign(android.graphics.Paint.Align.LEFT);
+                return;
+            }
             float r = Math.max(5f * density, iconPx * 0.11f);
             float cx = (getWidth() + iconPx) / 2f - r * 0.4f;
             float cy = getPaddingTop() + r * 0.6f;
             dotPaint.setStyle(android.graphics.Paint.Style.FILL);
-            dotPaint.setColor(Skin.accent(getContext()) | 0xFF000000);
+            dotPaint.setColor(accent);
             c.drawCircle(cx, cy, r, dotPaint);
             dotPaint.setStyle(android.graphics.Paint.Style.STROKE);
             dotPaint.setStrokeWidth(Math.max(1.5f, 1.5f * density));

@@ -347,6 +347,7 @@ final class Drawer extends LinearLayout {
                 java.util.Collections.reverse(apps);
                 break;
             case 2:
+            case 4:
                 if (installed.isEmpty()) {
                     android.content.pm.PackageManager pm = getContext().getPackageManager();
                     for (AppInfo a : apps) {
@@ -360,10 +361,13 @@ final class Drawer extends LinearLayout {
                         }
                     }
                 }
+                final boolean oldestFirst = look.drawerSort == 4;
                 java.util.Collections.sort(apps, (x, y) -> {
                     Long lx = installed.get(x.cn.getPackageName());
                     Long ly = installed.get(y.cn.getPackageName());
-                    return Long.compare(ly == null ? 0 : ly, lx == null ? 0 : lx);
+                    long a = lx == null ? 0 : lx;
+                    long b = ly == null ? 0 : ly;
+                    return oldestFirst ? Long.compare(a, b) : Long.compare(b, a);
                 });
                 break;
             case 3:

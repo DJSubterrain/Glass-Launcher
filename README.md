@@ -510,3 +510,10 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.30.11
 - Settings menu: Home screen, App drawer, Widgets, Themes & look, Gestures, Haptic feedback, Backup & restore, Language, About. Favourites is now an entry
   at the top of the Home screen settings.
+
+## 0.31.0
+- Settings search: a search box at the top of the main settings page. Type a word and tap a result to jump straight to that page, scrolled to the option, which
+  blinks so you can spot it. It looks through option names, headings, descriptions and the choices inside drop-downs.
+- App drawer order: new "Oldest installs first" beside "Newest installs first" (the order can also be A to Z, Z to A or most used).
+- Notification badges: a style choice of Dot, Highlighted (a glow round the icon) or Numbered (how many notifications), under Home screen.
+- Folder styles: Grid, Stacked fan (up to three icons overlapped like cards) or Large preview (first app big, three small beneath), under Home screen.
