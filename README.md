@@ -534,3 +534,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Parallax now works with an ordinary still wallpaper. Before, the launcher only asked Android to slide the wallpaper, which does nothing for a picture that is
   not wider than the screen. Now, with parallax above 0, the launcher draws the wallpaper picture itself, a little wider than the screen, and slides it as you swipe
   between pages. It tries to read your current wallpaper; if Android does not allow that, choose the picture yourself under Wallpaper > Parallax picture.
+
+## 0.32.3
+- Wallpaper chooser (hold the desktop > Wallpaper): the phone's own wallpaper chooser and Live wallpapers are now pinned first, as in the stock launcher, followed
+  by "More wallpaper apps". Icon pack apps are left out of that list because they tend to register as wallpaper apps without having wallpapers to give; a line at the bottom
+  shows them as well.

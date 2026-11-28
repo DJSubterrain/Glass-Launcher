@@ -31,7 +31,24 @@ import java.util.List;
 final class WallpaperPicker {
     private WallpaperPicker() { }
 
+    /** The apps that are normally the phone's own wallpaper chooser, best first. */
+    private static final String[] STOCK = {
+            "com.google.android.apps.wallpaper", "com.android.wallpaper", "com.android.wallpaperpicker",
+            "com.android.launcher3", "com.sec.android.app.wallpaperchooser", "com.samsung.android.app.dressroom",
+            "com.oneplus.wallpaper", "com.miui.miwallpaper", "com.oppo.wallpaper"
+    };
+
+    private static final class Cell {
+        CharSequence label;
+        android.graphics.drawable.Drawable icon;
+        Intent intent;
+    }
+
     static void show(final Context c) {
+        show(c, false);
+    }
+
+    private static void show(final Context c, final boolean withPacks) {
         final PackageManager pm = c.getPackageManager();
         final List<ResolveInfo> found = new ArrayList<>(pm.queryIntentActivities(new Intent(Intent.ACTION_SET_WALLPAPER), 0));
         if (found.isEmpty()) {
@@ -40,6 +57,60 @@ final class WallpaperPicker {
         }
         Collections.sort(found, (a, b) -> String.valueOf(a.loadLabel(pm)).compareToIgnoreCase(String.valueOf(b.loadLabel(pm))));
         final float d = c.getResources().getDisplayMetrics().density;
+
+        // the two choices every launcher offers first: the phone's own wallpaper chooser, and live wallpapers
+        ResolveInfo stock = null;
+        outer:
+        for (String pkg : STOCK) {
+            for (ResolveInfo ri : found) {
+                if (pkg.equals(ri.activityInfo.packageName)) {
+                    stock = ri;
+                    break outer;
+                }
+            }
+        }
+        if (stock == null) {
+            for (ResolveInfo ri : found) {
+                if ((ri.activityInfo.applicationInfo.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0) {
+                    stock = ri;
+                    break;
+                }
+            }
+        }
+        final List<Cell> top = new ArrayList<>();
+        if (stock != null) {
+            top.add(cellFor(pm, stock));
+        }
+        Intent live = new Intent(android.app.WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER);
+        List<ResolveInfo> liveHandlers = pm.queryIntentActivities(live, 0);
+        if (!liveHandlers.isEmpty()) {
+            Cell lc = new Cell();
+            lc.label = "Live wallpapers";
+            try {
+                lc.icon = liveHandlers.get(0).loadIcon(pm);
+            } catch (RuntimeException ignored) {
+                // the name alone will do
+            }
+            lc.intent = new Intent(live).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            top.add(lc);
+        }
+
+        // then the other apps that offer wallpapers. Icon pack apps are left out: they tend to list themselves here without
+        // having any wallpapers to give (a button below shows them as well)
+        final java.util.Set<String> packs = new java.util.HashSet<>(IconPack.list(c).keySet());
+        final List<Cell> others = new ArrayList<>();
+        int hiddenPacks = 0;
+        for (ResolveInfo ri : found) {
+            String pkg = ri.activityInfo.packageName;
+            if (ri == stock || pkg.equals(c.getPackageName()) || (stock != null && pkg.equals(stock.activityInfo.packageName))) {
+                continue;
+            }
+            if (packs.contains(pkg) && !withPacks) {
+                hiddenPacks++;
+                continue;
+            }
+            others.add(cellFor(pm, ri));
+        }
 
         final Dialog dlg = new Dialog(c, android.R.style.Theme_Material_NoActionBar);
         Window win = dlg.getWindow();
@@ -77,56 +148,29 @@ final class WallpaperPicker {
         panel.addView(sv, new LinearLayout.LayoutParams(-1, -2));
         sv.setMinimumHeight(0);
 
-        final int cols = 4;
-        LinearLayout row = null;
-        for (int i = 0; i < found.size(); i++) {
-            if (i % cols == 0) {
-                row = new LinearLayout(c);
-                grid.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        addCells(c, d, dlg, grid, top);
+        if (!others.isEmpty()) {
+            if (!top.isEmpty()) {
+                TextView more = new TextView(c);
+                more.setText("More wallpaper apps");
+                more.setTextColor(0xFFB8C0D0);
+                more.setTextSize(13);
+                more.setPadding(Math.round(6 * d), Math.round(14 * d), 0, Math.round(4 * d));
+                grid.addView(more);
             }
-            final ResolveInfo ri = found.get(i);
-            LinearLayout cell = new LinearLayout(c);
-            cell.setOrientation(LinearLayout.VERTICAL);
-            cell.setGravity(Gravity.CENTER_HORIZONTAL);
-            cell.setPadding(Math.round(4 * d), Math.round(10 * d), Math.round(4 * d), Math.round(10 * d));
-            GradientDrawable mask = new GradientDrawable();
-            mask.setColor(0xFFFFFFFF);
-            mask.setCornerRadius(18 * d);
-            cell.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), null, mask));
-            ImageView icon = new ImageView(c);
-            try {
-                icon.setImageDrawable(ri.loadIcon(pm));
-            } catch (RuntimeException ignored) {
-                // no icon: the name alone will do
-            }
-            cell.addView(icon, new LinearLayout.LayoutParams(Math.round(52 * d), Math.round(52 * d)));
-            TextView label = new TextView(c);
-            label.setText(ri.loadLabel(pm));
-            label.setTextColor(0xFFFFFFFF);
-            label.setTextSize(12);
-            label.setGravity(Gravity.CENTER);
-            label.setMaxLines(2);
-            label.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            label.setPadding(0, Math.round(6 * d), 0, 0);
-            cell.addView(label, new LinearLayout.LayoutParams(-1, -2));
-            cell.setOnClickListener(v -> {
-                dlg.dismiss();
-                try {
-                    c.startActivity(new Intent(Intent.ACTION_SET_WALLPAPER)
-                            .setComponent(new ComponentName(ri.activityInfo.packageName, ri.activityInfo.name))
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                } catch (RuntimeException e) {
-                    c.startActivity(Intent.createChooser(new Intent(Intent.ACTION_SET_WALLPAPER), "Wallpaper")
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                }
-            });
-            row.addView(cell, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            addCells(c, d, dlg, grid, others);
         }
-        // a last row that is not full still keeps its columns even
-        if (row != null) {
-            for (int k = row.getChildCount(); k < cols; k++) {
-                row.addView(new View(c), new LinearLayout.LayoutParams(0, 1, 1f));
-            }
+        if (hiddenPacks > 0) {
+            TextView showPacks = new TextView(c);
+            showPacks.setText("Also show icon pack apps (" + hiddenPacks + ")");
+            showPacks.setTextColor(0xFFB8C0D0);
+            showPacks.setTextSize(13);
+            showPacks.setPadding(Math.round(6 * d), Math.round(14 * d), 0, Math.round(6 * d));
+            showPacks.setOnClickListener(v -> {
+                dlg.dismiss();
+                show(c, true);
+            });
+            grid.addView(showPacks);
         }
         dlg.setContentView(root);
         dlg.show();
@@ -139,5 +183,74 @@ final class WallpaperPicker {
                 sv.setLayoutParams(lp);
             }
         });
+    }
+
+    private static Cell cellFor(PackageManager pm, ResolveInfo ri) {
+        Cell cell = new Cell();
+        cell.label = ri.loadLabel(pm);
+        try {
+            cell.icon = ri.loadIcon(pm);
+        } catch (RuntimeException ignored) {
+            // no icon: the name alone will do
+        }
+        cell.intent = new Intent(Intent.ACTION_SET_WALLPAPER)
+                .setComponent(new ComponentName(ri.activityInfo.packageName, ri.activityInfo.name))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        return cell;
+    }
+
+    /** Lays the cells out four to a row. */
+    private static void addCells(final Context c, float d, final Dialog dlg, LinearLayout grid, List<Cell> cells) {
+        final int cols = 4;
+        LinearLayout row = null;
+        for (int i = 0; i < cells.size(); i++) {
+            if (i % cols == 0) {
+                row = new LinearLayout(c);
+                grid.addView(row, new LinearLayout.LayoutParams(-1, -2));
+            }
+            final Cell cl = cells.get(i);
+            LinearLayout cell = new LinearLayout(c);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(Gravity.CENTER_HORIZONTAL);
+            cell.setPadding(Math.round(4 * d), Math.round(10 * d), Math.round(4 * d), Math.round(10 * d));
+            GradientDrawable mask = new GradientDrawable();
+            mask.setColor(0xFFFFFFFF);
+            mask.setCornerRadius(18 * d);
+            cell.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), null, mask));
+            ImageView icon = new ImageView(c);
+            if (cl.icon != null) {
+                icon.setImageDrawable(cl.icon);
+            }
+            cell.addView(icon, new LinearLayout.LayoutParams(Math.round(52 * d), Math.round(52 * d)));
+            TextView label = new TextView(c);
+            label.setText(cl.label);
+            label.setTextColor(0xFFFFFFFF);
+            label.setTextSize(12);
+            label.setGravity(Gravity.CENTER);
+            label.setMaxLines(2);
+            label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            label.setPadding(0, Math.round(6 * d), 0, 0);
+            cell.addView(label, new LinearLayout.LayoutParams(-1, -2));
+            cell.setOnClickListener(v -> {
+                dlg.dismiss();
+                try {
+                    c.startActivity(cl.intent);
+                } catch (RuntimeException e) {
+                    try {
+                        c.startActivity(Intent.createChooser(new Intent(Intent.ACTION_SET_WALLPAPER), "Wallpaper")
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    } catch (RuntimeException ignored) {
+                        // nothing can set a wallpaper here
+                    }
+                }
+            });
+            row.addView(cell, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        }
+        // a last row that is not full still keeps its columns even
+        if (row != null) {
+            for (int k = row.getChildCount(); k < cols; k++) {
+                row.addView(new View(c), new LinearLayout.LayoutParams(0, 1, 1f));
+            }
+        }
     }
 }
