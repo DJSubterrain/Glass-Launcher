@@ -951,9 +951,22 @@ final class Icons {
                 break;
             }
             case 3:
-            case 5:      // Trapezoid: the tile outline the dark and light icon styles first used
                 p.addRoundRect(new RectF(0, 0, s, s), s * 0.22f, s * 0.22f, Path.Direction.CW);
                 break;
+            case 5: {
+                // "Trapezoid": a square with slanted sides, the top pushed right and the bottom pushed left, corners softened
+                float k = s * 0.2f;
+                Path q = new Path();
+                q.moveTo(k, 0);
+                q.lineTo(s, 0);
+                q.lineTo(s - k, s);
+                q.lineTo(0, s);
+                q.close();
+                Paint soft = new Paint(Paint.ANTI_ALIAS_FLAG);
+                soft.setPathEffect(new android.graphics.CornerPathEffect(s * 0.09f));
+                soft.getFillPath(q, p);
+                break;
+            }
             default:
                 p.addRect(new RectF(0, 0, s, s), Path.Direction.CW);
                 break;
