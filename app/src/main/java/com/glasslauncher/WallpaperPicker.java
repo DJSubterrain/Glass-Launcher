@@ -99,6 +99,16 @@ final class WallpaperPicker {
         // having any wallpapers to give (a button below shows them as well)
         final java.util.Set<String> packs = new java.util.HashSet<>(IconPack.list(c).keySet());
         final List<Cell> others = new ArrayList<>();
+        // the live wallpaper chooser is already pinned above, so apps that only offer that (or that are named the same as
+        // something already listed) are not shown a second time
+        final java.util.Set<String> livePkgs = new java.util.HashSet<>();
+        for (ResolveInfo lr : liveHandlers) {
+            livePkgs.add(lr.activityInfo.packageName);
+        }
+        final java.util.Set<String> seen = new java.util.HashSet<>();
+        for (Cell t : top) {
+            seen.add(String.valueOf(t.label).trim().toLowerCase());
+        }
         int hiddenPacks = 0;
         for (ResolveInfo ri : found) {
             String pkg = ri.activityInfo.packageName;
@@ -109,12 +119,17 @@ final class WallpaperPicker {
                 hiddenPacks++;
                 continue;
             }
-            others.add(cellFor(pm, ri));
+            Cell oc = cellFor(pm, ri);
+            String key = String.valueOf(oc.label).trim().toLowerCase();
+            if (livePkgs.contains(pkg) || key.contains("live wallpaper") || !seen.add(key)) {
+                continue;
+            }
+            others.add(oc);
         }
 
         final Dialog dlg = new Dialog(c, android.R.style.Theme_Material_NoActionBar);
         Window win = dlg.getWindow();
-        win.setBackgroundDrawable(new ColorDrawable(0x66000000));
+        win.setBackgroundDrawable(new ColorDrawable(0x99000000));
         win.setStatusBarColor(0);
         win.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
 
@@ -122,7 +137,7 @@ final class WallpaperPicker {
         root.setOnClickListener(v -> dlg.dismiss());
         LinearLayout panel = new LinearLayout(c);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setBackground(Skin.panel(c, d, 28 * d));
+        panel.setBackground(Skin.trayPanel(c, d, 28 * d));
         int pad = Math.round(14 * d);
         panel.setPadding(pad, pad, pad, pad);
         panel.setClickable(true);

@@ -550,3 +550,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Live parallax preview at the top of Home screen > Wallpaper: a small phone screen with your wallpaper picture and a few icons that stay put. It moves with the real tilt of the
   phone, or with a finger dragged over it, sways by itself to show the swipe effect, and follows the Tilt, Swipe and Zoom sliders as they are moved. If no picture can be read
   it shows a sample picture.
+
+## 0.32.6
+- Wallpaper chooser: a second "Live wallpapers" entry under "More wallpaper apps" (another app offering the same thing) is no longer listed, and apps with the same name are shown
+  once. The panel is now as solid as the favourites tray and the screen behind it is dimmer, so desktop labels no longer show through.
