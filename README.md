@@ -577,3 +577,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 
 ## 0.32.12
 - Wallpaper diagnostics: the launcher now writes what it draws behind the desktop (and the phone's wallpaper ids) to logcat under the tag GlassWall. `adb logcat -s GlassWall` shows it.
+
+## 0.32.13
+- Home screen preview for the phone's wallpaper app: Google's "Wallpaper and style" (and the gallery's wallpaper preview) asks the home app for a picture of the home screen to show over the
+  wallpaper being chosen, and used to show a black panel because this launcher did not answer. The launcher now keeps a snapshot of your desktop (without the wallpaper; taken whenever it
+  goes into the background) and hands it over. Logcat tag GlassPreview shows each request.

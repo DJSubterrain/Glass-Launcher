@@ -75,7 +75,18 @@
                 <category android:name="android.intent.category.HOME" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+            <!-- tells the phone's wallpaper app where to ask for a picture of the home screen (the same key the Pixel Launcher uses) -->
+            <meta-data
+                android:name="com.android.launcher3.grid.control"
+                android:value="com.glasslauncher.grid_control" />
         </activity>
+
+        <provider
+            android:name=".PreviewProvider"
+            android:authorities="com.glasslauncher.grid_control"
+            android:exported="true"
+            android:readPermission="android.permission.BIND_WALLPAPER"
+            android:writePermission="android.permission.BIND_WALLPAPER" />
 
         <activity
             android:name=".SettingsActivity"

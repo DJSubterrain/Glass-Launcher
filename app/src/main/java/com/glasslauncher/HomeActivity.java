@@ -632,6 +632,39 @@ public class HomeActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        capturePreview();
+        super.onPause();
+    }
+
+    /**
+     * Keeps a picture of the desktop (without the wallpaper) for the phone's wallpaper app, which asks the home app for one to
+     * show on top of the wallpaper being chosen (see PreviewProvider).
+     */
+    private void capturePreview() {
+        try {
+            if (root == null || drawerOpen || root.getWidth() <= 0 || root.getHeight() <= 0) {
+                return;
+            }
+            int w = root.getWidth() / 2;
+            int h = root.getHeight() / 2;
+            int pw = pageWall.getVisibility();
+            int dv = dimView.getVisibility();
+            pageWall.setVisibility(View.INVISIBLE);
+            dimView.setVisibility(View.INVISIBLE);
+            android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas cv = new android.graphics.Canvas(b);
+            cv.scale(0.5f, 0.5f);
+            root.draw(cv);
+            pageWall.setVisibility(pw);
+            dimView.setVisibility(dv);
+            PreviewProvider.store(this, b);
+        } catch (RuntimeException | OutOfMemoryError e) {
+            android.util.Log.w("GlassPreview", "could not take the preview snapshot", e);
+        }
+    }
+
+    @Override
     protected void onStop() {
         stopped = true;
         closeFavs();
