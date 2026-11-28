@@ -264,6 +264,9 @@ final class PageWall extends View {
         updateSensor();
     }
 
+    /** How much of the picture's spare room a full tilt uses at 100%: the sliders were far too strong at 1. */
+    static final float TILT_SCALE = 0.1f;
+
     /**
      * Places a picture so that it covers a w by h area, enlarged by the zoom, then slid sideways by shiftX and up or down by
      * shiftY (each -1 to 1 of the room the zoom and the picture's shape leave).
@@ -280,7 +283,7 @@ final class PageWall extends View {
     }
 
     private void drawLayer(Canvas cv, Bitmap b, int alpha, float swipe, int w, int h) {
-        place(m, b, w, h, (par > 0f || tilt > 0f || tiltV > 0f) ? zoom : 1f, swipe * par + tiltSrc.x * tilt, tiltSrc.y * tiltV);
+        place(m, b, w, h, (par > 0f || tilt > 0f || tiltV > 0f) ? zoom : 1f, swipe * par + tiltSrc.x * tilt * TILT_SCALE, tiltSrc.y * tiltV * TILT_SCALE);
         paint.setAlpha(alpha);
         cv.drawBitmap(b, m, paint);
     }

@@ -567,3 +567,6 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Tilt parallax now has two sliders in Home screen > Wallpaper Settings: "Sideways tilt parallax" and "Up and down tilt parallax" (the up and down one follows the sideways one until you move it).
 - Sideways movement now responds to turning the phone left and right about its upright axis as well as rolling it from side to side, using the phone's gyroscope-based rotation sensor (turning
   cannot be felt through gravity, which is all the old version used). The live preview follows both sliders. If the sideways direction feels the wrong way round, "Reverse the tilt direction" flips both.
+
+## 0.32.10
+- Tilt parallax is ten times gentler at every slider setting (the sideways and up-and-down sliders both). Swipe parallax is unchanged.

@@ -179,7 +179,7 @@ final class ParallaxPreview extends View {
             cv.clipPath(clip);
             cv.translate(frame.left, frame.top);
             PageWall.place(m, pic, Math.round(frame.width()), Math.round(frame.height()),
-                    (swipeAmt > 0f || tiltAmt > 0f || tiltAmtV > 0f) ? zoom : 1f, sway * swipeAmt + tx * tiltAmt, ty * tiltAmtV);
+                    (swipeAmt > 0f || tiltAmt > 0f || tiltAmtV > 0f) ? zoom : 1f, sway * swipeAmt + tx * tiltAmt * PageWall.TILT_SCALE, ty * tiltAmtV * PageWall.TILT_SCALE);
             paint.setAlpha(255);
             cv.drawBitmap(pic, m, paint);
             // a few icons that stay put, so the picture is seen moving behind them
