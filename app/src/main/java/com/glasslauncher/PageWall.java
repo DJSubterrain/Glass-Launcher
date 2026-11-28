@@ -146,11 +146,12 @@ final class PageWall extends View {
         par = LPrefs.clamp(parallaxPct, 0, 100) / 100f;
         android.content.SharedPreferences pr = LPrefs.get(getContext());
         tilt = LPrefs.clamp(pr.getInt(LPrefs.K_TILT, 0), 0, 100) / 100f;
+        tiltV = LPrefs.tiltV(pr) / 100f;
         zoom = LPrefs.clamp(pr.getInt(LPrefs.K_PAR_ZOOM, 115), 100, 200) / 100f;
         tiltSrc.sign = pr.getBoolean(LPrefs.K_TILT_INV, false) ? -1f : 1f;
         updateSensor();
         forgetOldPictureIfWallpaperChanged(getContext());
-        final boolean wantBase = par > 0f || tilt > 0f;
+        final boolean wantBase = par > 0f || tilt > 0f || tiltV > 0f;
         StringBuilder sg = new StringBuilder();
         sg.append(enabled).append('|').append(wantBase).append('|').append(pages);
         final Context c = getContext();
@@ -231,13 +232,14 @@ final class PageWall extends View {
 
     // ------------------------------------------------------------ tilting the phone
 
+    private float tiltV;                  // the same for the up-and-down movement
     private float tilt;                   // how much the picture follows the tilt of the phone, 0 to 1
     private float zoom = 1.15f;           // how much larger than the screen the picture is drawn, which is the room it has to move in
     private final TiltSource tiltSrc = new TiltSource(getContext(), this::invalidate);
 
     /** Listens to the phone's motion only while tilt parallax is on and the home screen is in front. */
     private void updateSensor() {
-        if (tilt > 0f && isAttachedToWindow() && hasWindowFocus()) {
+        if ((tilt > 0f || tiltV > 0f) && isAttachedToWindow() && hasWindowFocus()) {
             tiltSrc.start();
         } else {
             tiltSrc.stop();
@@ -278,7 +280,7 @@ final class PageWall extends View {
     }
 
     private void drawLayer(Canvas cv, Bitmap b, int alpha, float swipe, int w, int h) {
-        place(m, b, w, h, (par > 0f || tilt > 0f) ? zoom : 1f, swipe * par + tiltSrc.x * tilt, tiltSrc.y * tilt);
+        place(m, b, w, h, (par > 0f || tilt > 0f || tiltV > 0f) ? zoom : 1f, swipe * par + tiltSrc.x * tilt, tiltSrc.y * tiltV);
         paint.setAlpha(alpha);
         cv.drawBitmap(b, m, paint);
     }
@@ -291,7 +293,7 @@ final class PageWall extends View {
         int w = getWidth();
         int h = getHeight();
         float p = ws.getScrollX() / (float) w;
-        if (base != null && (par > 0f || tilt > 0f)) {
+        if (base != null && (par > 0f || tilt > 0f || tiltV > 0f)) {
             int pages = Math.max(1, ws.getPageCount());
             float f = pages > 1 ? Math.max(0f, Math.min(1f, p / (pages - 1))) : 0.5f;
             drawLayer(cv, base, 255, (0.5f - f) * 2f, w, h);

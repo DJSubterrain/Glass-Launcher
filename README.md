@@ -562,3 +562,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 
 ## 0.32.8
 - The desktop long-press menu says "Wallpaper" again; only the Wallpaper entry in the launcher's settings is called "Wallpaper Settings".
+
+## 0.32.9
+- Tilt parallax now has two sliders in Home screen > Wallpaper Settings: "Sideways tilt parallax" and "Up and down tilt parallax" (the up and down one follows the sideways one until you move it).
+- Sideways movement now responds to turning the phone left and right about its upright axis as well as rolling it from side to side, using the phone's gyroscope-based rotation sensor (turning
+  cannot be felt through gravity, which is all the old version used). The live preview follows both sliders. If the sideways direction feels the wrong way round, "Reverse the tilt direction" flips both.

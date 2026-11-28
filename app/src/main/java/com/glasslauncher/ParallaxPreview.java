@@ -165,6 +165,7 @@ final class ParallaxPreview extends View {
         if (pic != null) {
             android.content.SharedPreferences pr = LPrefs.get(getContext());
             float tiltAmt = LPrefs.clamp(pr.getInt(LPrefs.K_TILT, 0), 0, 100) / 100f;
+            float tiltAmtV = LPrefs.tiltV(pr) / 100f;
             float swipeAmt = LPrefs.clamp(pr.getInt(LPrefs.K_PARALLAX, 0), 0, 100) / 100f;
             float zoom = LPrefs.clamp(pr.getInt(LPrefs.K_PAR_ZOOM, 115), 100, 200) / 100f;
             float sign = pr.getBoolean(LPrefs.K_TILT_INV, false) ? -1f : 1f;
@@ -178,7 +179,7 @@ final class ParallaxPreview extends View {
             cv.clipPath(clip);
             cv.translate(frame.left, frame.top);
             PageWall.place(m, pic, Math.round(frame.width()), Math.round(frame.height()),
-                    (swipeAmt > 0f || tiltAmt > 0f) ? zoom : 1f, sway * swipeAmt + tx * tiltAmt, ty * tiltAmt);
+                    (swipeAmt > 0f || tiltAmt > 0f || tiltAmtV > 0f) ? zoom : 1f, sway * swipeAmt + tx * tiltAmt, ty * tiltAmtV);
             paint.setAlpha(255);
             cv.drawBitmap(pic, m, paint);
             // a few icons that stay put, so the picture is seen moving behind them

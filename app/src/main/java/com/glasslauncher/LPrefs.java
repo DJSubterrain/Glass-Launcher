@@ -92,6 +92,11 @@ final class LPrefs {
     static final String K_PARALLAX = "parallax";
     static final String K_TILT = "parallax_tilt";
     static final String K_PAR_ZOOM = "parallax_zoom";
+    /** Up-and-down tilt amount; until it is set the up-and-down movement follows K_TILT (the sideways amount). */
+    static final String K_TILT_V = "parallax_tilt_v";
+    static int tiltV(android.content.SharedPreferences p) {
+        return clamp(p.contains(K_TILT_V) ? p.getInt(K_TILT_V, 0) : p.getInt(K_TILT, 0), 0, 100);
+    }
     static final String K_TILT_INV = "parallax_tilt_inv";
     static final String K_PW_ON = "page_wallpapers";
     static final String K_FOLDER_STYLE = "folder_style";

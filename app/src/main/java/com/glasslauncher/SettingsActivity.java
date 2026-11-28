@@ -1370,10 +1370,12 @@ public class SettingsActivity extends Activity {
             live = preview::invalidate;
         }
         heading("Parallax");
-        slider("Tilt parallax: %d%%", LPrefs.K_TILT, 0, 100, 0);
+        slider("Sideways tilt parallax: %d%%", LPrefs.K_TILT, 0, 100, 0);
+        slider("Up and down tilt parallax: %d%%", LPrefs.K_TILT_V, 0, 100, LPrefs.get(this).getInt(LPrefs.K_TILT, 0));
         check("Reverse the tilt direction", LPrefs.K_TILT_INV, false);
         note("The wallpaper moves as you tilt the phone, so it seems to sit behind the icons. It uses the phone's motion sensor only while "
-                + "the home screen is showing, and counts however you are holding the phone as straight. 0 leaves it still.");
+                + "the home screen is showing, and counts however you are holding the phone as straight. Sideways follows both rolling the phone from side "
+                + "to side and turning it left and right; up and down follows leaning it forwards and back. 0 leaves that direction still.");
         slider("Swipe parallax: %d%%", LPrefs.K_PARALLAX, 0, 100, 0);
         note("The wallpaper also slides a little as you swipe from page to page.");
         slider("Zoom: %d%%", LPrefs.K_PAR_ZOOM, 100, 200, 115);
