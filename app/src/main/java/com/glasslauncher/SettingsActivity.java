@@ -1358,9 +1358,16 @@ public class SettingsActivity extends Activity {
 
     private void buildWallpaper() {
         heading("Parallax");
-        slider("Parallax: %d%%", LPrefs.K_PARALLAX, 0, 100, 0);
-        note("The wallpaper slides a little as you swipe from page to page, so it seems to sit behind the icons. 0 leaves it still. "
-                + "With parallax on, the launcher draws the wallpaper picture itself so that it can move: it tries to read your current "
+        slider("Tilt parallax: %d%%", LPrefs.K_TILT, 0, 100, 0);
+        check("Reverse the tilt direction", LPrefs.K_TILT_INV, false);
+        note("The wallpaper moves as you tilt the phone, so it seems to sit behind the icons. It uses the phone's motion sensor only while "
+                + "the home screen is showing, and counts however you are holding the phone as straight. 0 leaves it still.");
+        slider("Swipe parallax: %d%%", LPrefs.K_PARALLAX, 0, 100, 0);
+        note("The wallpaper also slides a little as you swipe from page to page.");
+        slider("Zoom: %d%%", LPrefs.K_PAR_ZOOM, 100, 200, 115);
+        note("How much larger than the screen the picture is drawn. A larger zoom leaves more of the picture outside the screen for the "
+                + "movement to reveal, so the effect is bigger. A picture that is not the shape of the screen already has some room.");
+        note("With either parallax on, the launcher draws the wallpaper picture itself so that it can move: it tries to read your current "
                 + "wallpaper, and if Android does not allow that you can choose the picture here (pick the same one you use as your wallpaper). "
                 + "A live wallpaper moves by itself and is left alone.");
         final boolean hasBase = PageWall.baseFile(this).exists();

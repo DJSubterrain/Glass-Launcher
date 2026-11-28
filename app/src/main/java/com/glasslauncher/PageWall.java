@@ -123,7 +123,12 @@ final class PageWall extends View {
     void configure(final boolean enabled, int parallaxPct, final int pages) {
         on = enabled;
         par = LPrefs.clamp(parallaxPct, 0, 100) / 100f;
-        final boolean wantBase = par > 0f;
+        android.content.SharedPreferences pr = LPrefs.get(getContext());
+        tilt = LPrefs.clamp(pr.getInt(LPrefs.K_TILT, 0), 0, 100) / 100f;
+        zoom = LPrefs.clamp(pr.getInt(LPrefs.K_PAR_ZOOM, 115), 100, 200) / 100f;
+        tiltSign = pr.getBoolean(LPrefs.K_TILT_INV, false) ? -1f : 1f;
+        updateSensor();
+        final boolean wantBase = par > 0f || tilt > 0f;
         StringBuilder sg = new StringBuilder();
         sg.append(enabled).append('|').append(wantBase).append('|').append(pages);
         final Context c = getContext();
@@ -202,6 +207,113 @@ final class PageWall extends View {
         }).start();
     }
 
+    // ------------------------------------------------------------ tilting the phone
+
+    private float tilt;                   // how much the picture follows the tilt of the phone, 0 to 1
+    private float zoom = 1.15f;           // how much larger than the screen the picture is drawn, which is the room it has to move in
+    private float tiltSign = 1f;
+    private float rollS, pitchS, rollB, pitchB;     // smoothed angles, and the slowly following "neutral" angles
+    private boolean haveAngles;
+    private float outX, outY;             // the current movement, -1 to 1
+    private android.hardware.SensorManager sensors;
+    private boolean listening;
+
+    private final android.hardware.SensorEventListener sensorListener = new android.hardware.SensorEventListener() {
+        @Override
+        public void onSensorChanged(android.hardware.SensorEvent e) {
+            float ax = e.values[0];
+            float ay = e.values[1];
+            float az = e.values[2];
+            float roll = (float) Math.toDegrees(Math.atan2(-ax, Math.sqrt(ay * ay + az * az)));
+            float pitch = (float) Math.toDegrees(Math.atan2(az, ay));
+            if (!haveAngles) {
+                rollS = rollB = roll;
+                pitchS = pitchB = pitch;
+                haveAngles = true;
+            }
+            rollS += 0.2f * (roll - rollS);
+            pitchS += 0.2f * (pitch - pitchS);
+            // the neutral position follows how the phone is held, slowly, so any comfortable angle counts as "straight"
+            rollB += 0.004f * (rollS - rollB);
+            pitchB += 0.004f * (pitchS - pitchB);
+            final float range = 14f;      // degrees of tilt for the full movement
+            float tx = Math.max(-1f, Math.min(1f, (rollS - rollB) / range)) * tiltSign;
+            float ty = Math.max(-1f, Math.min(1f, (pitchS - pitchB) / range)) * tiltSign;
+            outX += 0.35f * (tx - outX);
+            outY += 0.35f * (ty - outY);
+            invalidate();
+        }
+
+        @Override
+        public void onAccuracyChanged(android.hardware.Sensor s, int accuracy) { }
+    };
+
+    /** Listens to the phone's motion only while tilt parallax is on and the home screen is in front. */
+    private void updateSensor() {
+        boolean want = tilt > 0f && isAttachedToWindow() && hasWindowFocus();
+        if (want == listening) {
+            return;
+        }
+        try {
+            if (want) {
+                if (sensors == null) {
+                    sensors = (android.hardware.SensorManager) getContext().getSystemService(Context.SENSOR_SERVICE);
+                }
+                android.hardware.Sensor acc = sensors == null ? null : sensors.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER);
+                if (acc != null) {
+                    haveAngles = false;
+                    sensors.registerListener(sensorListener, acc, android.hardware.SensorManager.SENSOR_DELAY_GAME);
+                    listening = true;
+                }
+            } else {
+                if (sensors != null) {
+                    sensors.unregisterListener(sensorListener);
+                }
+                listening = false;
+                outX = 0f;
+                outY = 0f;
+                invalidate();
+            }
+        } catch (RuntimeException e) {
+            listening = false;
+        }
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        updateSensor();
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        if (sensors != null) {
+            sensors.unregisterListener(sensorListener);
+        }
+        listening = false;
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasWindowFocus) {
+        super.onWindowFocusChanged(hasWindowFocus);
+        updateSensor();
+    }
+
+    /** Draws a picture covering the screen, enlarged by the zoom, then slid by the swipe and the tilt within the room that gives. */
+    private void drawLayer(Canvas cv, Bitmap b, int alpha, float swipe, int w, int h) {
+        float cover = Math.max(w / (float) b.getWidth(), h / (float) b.getHeight());
+        float scale = cover * ((par > 0f || tilt > 0f) ? zoom : 1f);
+        float slackX = Math.max(0f, (b.getWidth() * scale - w) / 2f);
+        float slackY = Math.max(0f, (b.getHeight() * scale - h) / 2f);
+        float dx = Math.max(-slackX, Math.min(slackX, slackX * (swipe * par + outX * tilt)));
+        float dy = Math.max(-slackY, Math.min(slackY, slackY * outY * tilt));
+        m.setScale(scale, scale);
+        m.postTranslate(w / 2f + dx - b.getWidth() * scale / 2f, h / 2f + dy - b.getHeight() * scale / 2f);
+        paint.setAlpha(alpha);
+        cv.drawBitmap(b, m, paint);
+    }
+
     @Override
     protected void onDraw(Canvas cv) {
         if (ws == null || getWidth() == 0) {
@@ -210,16 +322,10 @@ final class PageWall extends View {
         int w = getWidth();
         int h = getHeight();
         float p = ws.getScrollX() / (float) w;
-        if (base != null && par > 0f) {
-            // the whole wallpaper, a little wider than the screen, slides slowly across as the pages are swiped
+        if (base != null && (par > 0f || tilt > 0f)) {
             int pages = Math.max(1, ws.getPageCount());
             float f = pages > 1 ? Math.max(0f, Math.min(1f, p / (pages - 1))) : 0.5f;
-            float scale = Math.max(w * (1f + 0.3f * par) / base.getWidth(), h / (float) base.getHeight());
-            float dx = (0.5f - f) * 0.3f * par * w;
-            m.setScale(scale, scale);
-            m.postTranslate(w / 2f + dx - base.getWidth() * scale / 2f, h / 2f - base.getHeight() * scale / 2f);
-            paint.setAlpha(255);
-            cv.drawBitmap(base, m, paint);
+            drawLayer(cv, base, 255, (0.5f - f) * 2f, w, h);
         }
         if (!on || pics.length == 0) {
             return;
@@ -235,13 +341,7 @@ final class PageWall extends View {
             if (b == null) {
                 continue;
             }
-            // the picture is drawn a little larger than the screen so it has room to drift
-            float scale = Math.max(w * (1f + 0.3f * par) / b.getWidth(), h * (1f + 0.3f * par) / b.getHeight());
-            float dx = (k - p) * 0.15f * par * w;
-            m.setScale(scale, scale);
-            m.postTranslate(w / 2f + dx - b.getWidth() * scale / 2f, h / 2f - b.getHeight() * scale / 2f);
-            paint.setAlpha(Math.round(255 * Math.min(1f, a)));
-            cv.drawBitmap(b, m, paint);
+            drawLayer(cv, b, Math.round(255 * Math.min(1f, a)), k - p, w, h);
         }
     }
 }

@@ -539,3 +539,9 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Wallpaper chooser (hold the desktop > Wallpaper): the phone's own wallpaper chooser and Live wallpapers are now pinned first, as in the stock launcher, followed
   by "More wallpaper apps". Icon pack apps are left out of that list because they tend to register as wallpaper apps without having wallpapers to give; a line at the bottom
   shows them as well.
+
+## 0.32.4
+- Tilt parallax: the wallpaper (or the page pictures) now moves as you tilt the phone, using the motion sensor only while the home screen is showing. Settings: Home screen >
+  Wallpaper > Tilt parallax, with a "Reverse the tilt direction" switch. Whatever angle you hold the phone at counts as straight, so it follows you if you change position.
+- Zoom: draws the picture larger than the screen to give it room to move (100-200%, 115% by default); a picture that is not the shape of the screen already has room. The old
+  slider is now called "Swipe parallax".

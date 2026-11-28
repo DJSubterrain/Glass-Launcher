@@ -90,6 +90,9 @@ final class LPrefs {
     static final String K_NOTIF_DOTS = "notif_dots";
     static final String K_NOTIF_STYLE = "notif_style";
     static final String K_PARALLAX = "parallax";
+    static final String K_TILT = "parallax_tilt";
+    static final String K_PAR_ZOOM = "parallax_zoom";
+    static final String K_TILT_INV = "parallax_tilt_inv";
     static final String K_PW_ON = "page_wallpapers";
     static final String K_FOLDER_STYLE = "folder_style";
     static final String K_NOTIF_PULSE_SPEED = "notif_pulse_speed";
