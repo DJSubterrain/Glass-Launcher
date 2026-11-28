@@ -537,6 +537,9 @@ public class SettingsActivity extends Activity {
     private void buildFavs() {
         final LPrefs.Look look = LPrefs.Look.load(this);
         final int style = FavStyle.current(this);
+        if (style == FavStyle.ARC) {
+            arcPreview(look);
+        }
         heading("Style");
         spinner(new String[]{"Tray", "Arc", "Panel"}, LPrefs.K_FAV_STYLE, 0);
         note(style == FavStyle.TRAY
@@ -577,14 +580,63 @@ public class SettingsActivity extends Activity {
             note("Once every row is full the tray stops growing. If yours is full and you want room for more shortcuts, raise this: the next row appears with a + in its first slot. "
                     + "Hold a shortcut in the tray to get a Remove button above it.");
         } else {
-            heading("Icons");
+            heading(style == FavStyle.ARC ? "The arc" : "Icons");
             slider("Icon size: %d dp", FavStyle.key(style, "size"), 28, 96, style == FavStyle.ARC ? 52 : 46);
+            if (style == FavStyle.ARC) {
+                slider("Spacing between icons: %d%%", FavArc.K_SPACING, 50, 220, 100);
+                slider("Arc angle: %d degrees (how much of a circle it covers)", FavArc.K_ANGLE, 60, 180, 164);
+                slider("Arc radius: %d dp (how big the curve is)", FavArc.K_RADIUS, 100, 300, 180);
+                note("Icons fade out towards the two ends of the arc. The arc goes round: swipe past the last shortcut and it carries on from the first. "
+                        + "A name with several words is stacked, one word to a line.");
+            }
         }
         heading("Names");
         check("Show names under the icons", style == FavStyle.TRAY ? LPrefs.K_FAV_LABELS : FavStyle.key(style, "labels"), true);
         slider("Name size: %d sp", FavStyle.key(style, "label_sp"), 8, 20, look.labelSp);
         check("Bold names", FavStyle.key(style, "bold"), look.bold);
         colourRow("Name colour", FavStyle.key(style, "col"), look.labelCol);
+    }
+
+    /** A small picture of the arc that follows every change made on the Favourites page. */
+    private void arcPreview(final LPrefs.Look look) {
+        final FrameLayout stage = new FrameLayout(this);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setCornerRadius(dp(16));
+        bg.setColor(0xFF14161B);
+        stage.setBackground(bg);
+        final FavArc arc = new FavArc(this, new FavEvents() {
+            @Override
+            public void onRun(String key, View from) { }
+
+            @Override
+            public void onOpenChanged(boolean open) { }
+
+            @Override
+            public void onUserOpen() { }
+        });
+        stage.addView(arc, new FrameLayout.LayoutParams(1, 1, Gravity.TOP | Gravity.LEFT));
+        final String[] sampleKeys = {"sys:android.settings.WIFI_SETTINGS", "sys:android.settings.BLUETOOTH_SETTINGS",
+                "sys:android.settings.AIRPLANE_MODE_SETTINGS", "sys:android.settings.BATTERY_SAVER_SETTINGS",
+                "sys:android.settings.DATA_USAGE_SETTINGS", "nova:quick", "nova:screenshot", "nova:lock",
+                "sys:android.settings.SOUND_SETTINGS", "sys:android.settings.SETTINGS"};
+        final int availW = getResources().getDisplayMetrics().widthPixels - dp(32);
+        live = () -> {
+            int[] want = FavArc.previewSize(this, look, 1f);
+            // drawn smaller than real when it would not fit: the shape stays the same
+            float sc = Math.min(1f, Math.min(availW / (float) want[0], dp(230) / (float) want[1]));
+            int h = Math.round(want[1] * sc);
+            ViewGroup.LayoutParams sp = stage.getLayoutParams();
+            if (sp != null && sp.height != h) {
+                sp.height = h;
+                stage.setLayoutParams(sp);
+            }
+            FrameLayout.LayoutParams ap = new FrameLayout.LayoutParams(availW, h, Gravity.TOP | Gravity.LEFT);
+            arc.setLayoutParams(ap);
+            arc.preview(look, java.util.Arrays.asList(sampleKeys), availW, h, sc);
+        };
+        pinned.setVisibility(View.VISIBLE);
+        pinned.addView(stage, new LinearLayout.LayoutParams(-1, dp(200)));
+        live.run();
     }
 
     /** The Favourites page: the apps and shortcuts that the tray, the arc and the panel all show. */

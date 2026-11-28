@@ -438,3 +438,9 @@ Every addition is optional and off (or unchanged) until you turn it on.
   the left or right edge with a translucent half-round handle (side, height and handle size are settings); swipe the handle in to pull it out.
 - One Favourites list for all three styles, with its own page (add, remove, reorder). Whatever was in the old tray is already in it.
 - Each style has its own icon size, names on or off, and name size, weight and colour.
+
+## 0.28.1
+- Favourites arc: names with several words are stacked one word to a line instead of being cut short with "...".
+- Favourites arc: new Spacing, Arc angle and Arc radius settings, and a picture at the top of the Favourites page that follows every change
+  (two faint lines for the top and bottom of the arc, example icons with the same size, spacing, fade and names, drawn smaller when the real arc is bigger than the screen).
+- Favourites arc: it now goes round. Swipe past the last shortcut and the list carries on from the first.

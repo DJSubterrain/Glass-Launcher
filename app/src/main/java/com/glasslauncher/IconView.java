@@ -42,6 +42,25 @@ final class IconView extends TextView {
         setLongClickable(true);
     }
 
+    /** Puts each word of the name on its own line (up to three lines) instead of cutting it short with "...". */
+    IconView stacked(String label) {
+        if (getText().length() == 0 || label == null) {
+            return this;
+        }
+        String[] w = label.trim().split("\\s+");
+        String t;
+        if (w.length <= 3) {
+            t = TextUtils.join("\n", w);
+        } else {
+            t = w[0] + "\n" + w[1] + "\n" + TextUtils.join(" ", java.util.Arrays.copyOfRange(w, 2, w.length));
+        }
+        setSingleLine(false);
+        setMaxLines(3);
+        setEllipsize(TextUtils.TruncateAt.END);
+        setText(t);
+        return this;
+    }
+
     /** The packages whose notifications put a dot on this icon (one for an app, several for a folder). */
     IconView badgeFor(java.util.List<String> pkgs, boolean enabled) {
         badgePkgs = pkgs;
