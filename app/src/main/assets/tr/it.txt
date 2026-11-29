@@ -10,7 +10,7 @@
 10	Un punto, un bagliore o un numero sulle icone con notifiche
 11	Un indicatore di batteria luminoso attorno alla fotocamera frontale
 12	Una versione in scala di grigi della loro icona su una tessera di vetro
-13	Una schermata Home di vetro: lo sfondo traspare e quasi tutto si può cambiare. Questi pochi passaggi la preparano. Solo il primo conta; gli altri sono facoltativi e puoi farli più tardi in Impostazioni.
+13	Una schermata Home con tutto ciò che dovrebbe servirti, e quasi tutto si può cambiare. Questi pochi passaggi la preparano. Solo il primo conta; gli altri sono facoltativi e puoi farli più tardi in Impostazioni.
 14	Un profilo cambia l'aspetto e il comportamento del launcher per un periodo. Può attivarsi da solo a orari stabiliti, oppure puoi sceglierne uno a mano. Il launcher cambia alla prossima apertura e l'ora viene controllata finché è aperto.
 15	Una breve vibrazione quando qualcosa si apre. Ognuna si può disattivare e ha il proprio schema, intensità e durata. Premi Riproduci per sentirla. L'impostazione «Feedback al tocco» del telefono continua a valere, e un telefono senza controllo fine dell'intensità vibra a intensità fissa.
 16	Una sagoma della loro icona su una tessera di vetro

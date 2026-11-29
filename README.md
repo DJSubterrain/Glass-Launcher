@@ -652,3 +652,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 
 - **Renamed Pinnacle Launcher.** New app id `com.djsubterrain.pinnaclelauncher`, so it installs beside Glass Launcher instead of over it. Move your setup across with Backup & restore (old Glass Launcher backups still import).
 - The new text from 0.36.0 (welcome guide, screen lock) is now translated into all 12 languages.
+
+## 0.37.1
+
+- Welcome guide: the first line no longer talks about glass. It now says "A home screen with everything you should need" (translated in all 12 languages).

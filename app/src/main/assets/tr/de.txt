@@ -10,7 +10,7 @@
 10	Ein Punkt, ein Leuchten oder eine Zahl auf Symbolen mit Benachrichtigungen
 11	Eine leuchtende Akkuanzeige rund um die Frontkamera
 12	Eine Graustufenversion ihres Symbols auf einer Glaskachel
-13	Ein Startbildschirm aus Glas: Ihr Hintergrundbild scheint durch, und fast alles lässt sich anpassen. Diese wenigen Schritte machen ihn bereit. Nur der erste ist wichtig; die übrigen sind optional und können später in den Einstellungen erledigt werden.
+13	Ein Startbildschirm mit allem, was Sie brauchen sollten, und fast alles lässt sich anpassen. Diese wenigen Schritte machen ihn bereit. Nur der erste ist wichtig; die übrigen sind optional und können später in den Einstellungen erledigt werden.
 14	Ein Profil verändert für eine Weile Aussehen und Verhalten des Launchers. Es kann sich zu festen Zeiten selbst einschalten, oder Sie wählen eines von Hand. Der Launcher wechselt beim nächsten Öffnen, und die Uhrzeit wird geprüft, solange er geöffnet ist.
 15	Eine kurze Vibration beim Öffnen. Jede lässt sich abschalten und hat ein eigenes Muster, eine eigene Stärke und Länge. Mit „Abspielen“ können Sie sie fühlen. Die Systemeinstellung „Touch-Feedback“ des Telefons gilt weiterhin, und ein Telefon ohne feine Stärkeregelung vibriert mit fester Stärke.
 16	Eine Silhouette ihres Symbols auf einer Glaskachel

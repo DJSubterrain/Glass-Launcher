@@ -10,7 +10,7 @@
 10	Un punto, un brillo o un número en los iconos con notificaciones
 11	Un indicador de batería luminoso alrededor de la cámara frontal
 12	Una versión en escala de grises de su icono sobre una baldosa de cristal
-13	Una pantalla de inicio de cristal: tu fondo de pantalla se transparenta y casi todo se puede cambiar. Estos pocos pasos la dejan lista. Solo el primero es importante; el resto son opcionales y puedes hacerlos más tarde en Ajustes.
+13	Una pantalla de inicio con todo lo que deberías necesitar, y casi todo se puede cambiar. Estos pocos pasos la dejan lista. Solo el primero es importante; el resto son opcionales y puedes hacerlos más tarde en Ajustes.
 14	Un perfil cambia el aspecto y el comportamiento del launcher durante un rato. Puede activarse solo a ciertas horas, o puedes elegir uno a mano. El launcher cambia la próxima vez que lo abras, y la hora se comprueba mientras está abierto.
 15	Una vibración corta cuando se abre algo. Cada una se puede desactivar y tiene su propio patrón, intensidad y duración. Pulsa Reproducir para sentirla. El ajuste «Respuesta táctil» del teléfono sigue aplicándose, y un teléfono sin control fino de la intensidad vibra con intensidad fija.
 16	Una silueta de su icono sobre una baldosa de cristal

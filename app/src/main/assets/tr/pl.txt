@@ -10,7 +10,7 @@
 10	Kropka, poświata lub liczba na ikonach z powiadomieniami
 11	Świecący wskaźnik baterii wokół przedniego aparatu
 12	Wersja ich ikony w odcieniach szarości na szklanym kafelku
-13	Ekran główny ze szkła: tapeta prześwituje, a prawie wszystko można zmienić. Te kilka kroków przygotuje go do pracy. Liczy się tylko pierwszy; pozostałe są opcjonalne i można je wykonać później w Ustawieniach.
+13	Ekran główny ze wszystkim, czego powinieneś potrzebować, a prawie wszystko można zmienić. Te kilka kroków przygotuje go do pracy. Liczy się tylko pierwszy; pozostałe są opcjonalne i można je wykonać później w Ustawieniach.
 14	Profil na jakiś czas zmienia wygląd i zachowanie launchera. Może włączać się sam o ustalonych porach albo możesz wybrać go ręcznie. Launcher zmienia się przy następnym otwarciu, a czas jest sprawdzany, gdy jest otwarty.
 15	Krótka wibracja przy otwarciu czegoś. Każdą można wyłączyć i ma własny wzór, siłę i długość. Naciśnij Odtwórz, aby ją poczuć. Ustawienie telefonu „Reakcja na dotyk” nadal obowiązuje, a telefon bez precyzyjnej regulacji siły wibruje ze stałą siłą.
 16	Sylwetka ich ikony na szklanym kafelku

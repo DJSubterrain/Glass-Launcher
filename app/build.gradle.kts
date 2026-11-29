@@ -10,8 +10,8 @@ android {
         applicationId = "com.djsubterrain.pinnaclelauncher"
         minSdk = 26
         targetSdk = 34
-        versionCode = 119
-        versionName = "0.37.0"
+        versionCode = 120
+        versionName = "0.37.1"
     }
 
     // A fixed signing key kept in the repository, so every build installs over the last one.

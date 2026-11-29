@@ -10,7 +10,7 @@
 10	Un point, une lueur ou un nombre sur les icônes qui ont des notifications
 11	Une jauge de batterie lumineuse autour de la caméra frontale
 12	Une version en niveaux de gris de leur icône sur une tuile de verre
-13	Un écran d'accueil en verre : votre fond d'écran transparaît et presque tout se personnalise. Ces quelques étapes le préparent. Seule la première compte ; les autres sont facultatives et vous pouvez les faire plus tard dans les Réglages.
+13	Un écran d'accueil avec tout ce dont vous devriez avoir besoin, et presque tout se personnalise. Ces quelques étapes le préparent. Seule la première compte ; les autres sont facultatives et vous pouvez les faire plus tard dans les Réglages.
 14	Un profil change l'apparence et le comportement du lanceur pendant un moment. Il peut s'activer tout seul à des heures précises, ou vous pouvez en choisir un à la main. Le lanceur change à sa prochaine ouverture, et l'heure est vérifiée tant qu'il est ouvert.
 15	Une courte vibration à l'ouverture d'un élément. Chacune peut être désactivée et a son propre rythme, sa force et sa durée. Appuyez sur Lecture pour la ressentir. Le réglage « Retour tactile » du téléphone s'applique toujours, et un téléphone sans réglage fin de l'intensité vibre à sa force fixe.
 16	Une silhouette de leur icône sur une tuile de verre

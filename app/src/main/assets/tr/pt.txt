@@ -10,7 +10,7 @@
 10	Um ponto, um brilho ou um número nos ícones com notificações
 11	Um medidor de bateria luminoso em volta da câmera frontal
 12	Uma versão em tons de cinza do ícone sobre uma peça de vidro
-13	Uma tela inicial de vidro: seu papel de parede aparece por trás e quase tudo pode ser alterado. Estes poucos passos deixam tudo pronto. Só o primeiro importa; os outros são opcionais e você pode fazê-los depois em Configurações.
+13	Uma tela inicial com tudo o que você deveria precisar, e quase tudo pode ser alterado. Estes poucos passos deixam tudo pronto. Só o primeiro importa; os outros são opcionais e você pode fazê-los depois em Configurações.
 14	Um perfil muda a aparência e o comportamento do launcher por um tempo. Ele pode ligar sozinho em certos horários, ou você escolhe um à mão. O launcher muda na próxima vez que você o abrir, e a hora é conferida enquanto ele está aberto.
 15	Uma vibração curta quando algo abre. Cada uma pode ser desligada e tem padrão, intensidade e duração próprios. Toque em Reproduzir para senti-la. A configuração «Feedback ao toque» do telefone continua valendo, e um telefone sem controle fino de intensidade vibra com intensidade fixa.
 16	Uma silhueta do ícone sobre uma peça de vidro

@@ -141,7 +141,7 @@ public class WelcomeActivity extends Activity {
         switch (step) {
             case 0:
                 title("Welcome to Pinnacle Launcher");
-                text("A home screen made of glass: your wallpaper shows through, and almost everything can be changed. "
+                text("A home screen with everything you should need, and almost everything can be changed. "
                         + "These few steps get it ready. Only the first one matters; the rest are optional and you can "
                         + "do any of them later in Settings.");
                 text("Nothing is switched on unless you tap it, and Pinnacle Launcher does not collect or share any of your data.");

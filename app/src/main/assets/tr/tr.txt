@@ -10,7 +10,7 @@
 10	Bildirimi olan simgelerde nokta, parıltı veya sayı
 11	Ön kameranın çevresinde parlayan bir pil göstergesi
 12	Simgelerinin cam karo üzerinde gri tonlamalı sürümü
-13	Camdan bir ana ekran: duvar kağıdınız arkadan görünür ve hemen her şey değiştirilebilir. Bu birkaç adım onu hazırlar. Yalnızca ilki önemlidir; diğerleri isteğe bağlıdır ve sonra Ayarlar'dan yapabilirsiniz.
+13	İhtiyacınız olması gereken her şeyi içeren bir ana ekran; hemen her şey değiştirilebilir. Bu birkaç adım onu hazırlar. Yalnızca ilki önemlidir; diğerleri isteğe bağlıdır ve sonra Ayarlar'dan yapabilirsiniz.
 14	Bir profil, başlatıcının görünümünü ve davranışını bir süre değiştirir. Belirli saatlerde kendiliğinden açılabilir ya da birini elle seçebilirsiniz. Başlatıcı bir sonraki açışınızda değişir ve açıkken saat denetlenir.
 15	Bir şey açıldığında kısa bir titreşim. Her biri kapatılabilir ve kendi deseni, şiddeti ve süresi vardır. Hissetmek için Oynat'a basın. Telefonun "Dokunma geri bildirimi" ayarı yine geçerlidir ve ince şiddet denetimi olmayan bir telefon sabit şiddette titrer.
 16	Simgelerinin cam karo üzerinde silueti

@@ -10,7 +10,7 @@
 10	A dot, glow or number on icons that have notifications
 11	A glowing battery gauge round the front camera
 12	A greyscale version of their icon on a glass tile
-13	A home screen made of glass: your wallpaper shows through, and almost everything can be changed. These few steps get it ready. Only the first one matters; the rest are optional and you can do any of them later in Settings.
+13	A home screen with everything you should need, and almost everything can be changed. These few steps get it ready. Only the first one matters; the rest are optional and you can do any of them later in Settings.
 14	A profile changes how the launcher looks and behaves for a while. It can switch itself on at set times, or you can pick one by hand. The launcher changes over when you next open it, and the clock is checked while it is open.
 15	A short vibration when something opens. Each one can be switched off, and has its own pattern, strength and length. Press Play to feel it. The phone's own "Touch feedback" setting still applies, and a phone without fine strength control vibrates at its fixed strength.
 16	A silhouette of their icon on a glass tile

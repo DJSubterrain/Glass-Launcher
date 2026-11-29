@@ -10,7 +10,7 @@
 10	Een stip, gloed of getal op pictogrammen met meldingen
 11	Een oplichtende batterijmeter rond de frontcamera
 12	Een grijswaardenversie van hun pictogram op een glazen tegel
-13	Een startscherm van glas: je achtergrond schemert erdoorheen en bijna alles is aan te passen. Met deze paar stappen maak je het klaar. Alleen de eerste telt; de rest is optioneel en kun je later in Instellingen doen.
+13	Een startscherm met alles wat je nodig zou moeten hebben, en bijna alles is aan te passen. Met deze paar stappen maak je het klaar. Alleen de eerste telt; de rest is optioneel en kun je later in Instellingen doen.
 14	Een profiel verandert een tijdje hoe de launcher eruitziet en zich gedraagt. Het kan zichzelf op vaste tijden inschakelen, of u kiest er zelf een. De launcher schakelt over als u hem de volgende keer opent, en de tijd wordt gecontroleerd zolang hij open is.
 15	Een korte trilling als er iets opent. Elke trilling kan worden uitgezet en heeft een eigen patroon, sterkte en lengte. Tik op Afspelen om het te voelen. De telefooninstelling 'Aanraakfeedback' blijft gelden, en een telefoon zonder fijne sterkteregeling trilt met een vaste sterkte.
 16	Een silhouet van hun pictogram op een glazen tegel
