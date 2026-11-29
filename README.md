@@ -672,3 +672,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 
 - **New app icon**: an adaptive icon (round and rounded-square launchers both fit it) made from the new artwork, plus a 512 px version for the Play Store.
 - Play edition: the Battery ring page no longer mentions showing the ring over other apps (translated in all 12 languages).
+
+## 0.38.2
+
+- **Optimised build.** Smaller APK: the app icon is now a 43 KB WebP instead of a 249 KB PNG and unused resources are stripped (the settings icons are kept explicitly). A baseline profile is included so Google Play installs precompile the launcher's own code. An audit of the draw and start-up paths found nothing slow to fix: gradients are built once per size, the app list loads off the main thread, and the ring is cached.

@@ -1,0 +1,5 @@
+# Baseline profile: tells Android's installer (on Google Play installs) to precompile the launcher's own code,
+# so the first launch and the first swipes do not wait for the JIT. The app is small, so all of it is listed.
+HSPLcom/glasslauncher/**;->**(**)**
+HSPLcom/glasslauncher/**;-><init>(**)**
+Lcom/glasslauncher/**;

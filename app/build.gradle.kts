@@ -10,8 +10,8 @@ android {
         applicationId = "com.djsubterrain.pinnaclelauncher"
         minSdk = 26
         targetSdk = 36
-        versionCode = 123
-        versionName = "0.38.1"
+        versionCode = 124
+        versionName = "0.38.2"
     }
 
     buildFeatures {
@@ -54,6 +54,8 @@ android {
             isDebuggable = false
             // drop unused code and optimise the rest (names are kept so crash logs stay readable)
             isMinifyEnabled = true
+            // drop unused resources too (the settings icons are kept by res/raw/keep.xml)
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         release {

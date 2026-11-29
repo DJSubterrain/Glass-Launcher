@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The settings icons are looked up by name at run time ("ic_s_" + page), so the resource shrinker must keep them. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_s_*,@drawable/ic_launcher_fg,@color/ic_launcher_bg" />
