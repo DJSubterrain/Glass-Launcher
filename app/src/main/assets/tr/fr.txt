@@ -7,54 +7,54 @@
 7	Une animation différente à chaque début de charge
 8	Une image différente sur chaque page
 9	Une couche d'obscurcissement sur le lanceur. L'ambre chaud est plus doux pour les yeux au coucher ; cela ne change pas les autres applis.
-10	Une jauge de batterie lumineuse autour de la caméra frontale
-11	Une version en niveaux de gris de leur icône sur une tuile de verre
-12	Un profil change l'apparence et le comportement du lanceur pendant un moment. Il peut s'activer tout seul à des heures précises, ou vous pouvez en choisir un à la main. Le lanceur change à sa prochaine ouverture, et l'heure est vérifiée tant qu'il est ouvert.
-13	Une courte vibration à l'ouverture d'un élément. Chacune peut être désactivée et a son propre rythme, sa force et sa durée. Appuyez sur Lecture pour la ressentir. Le réglage « Retour tactile » du téléphone s'applique toujours, et un téléphone sans réglage fin de l'intensité vibre à sa force fixe.
-14	Une silhouette de leur icône sur une tuile de verre
-16	Une petite pastille en haut du bureau. Touchez-la pour revenir à cette page.
-17	De temps en temps, une décharge fine et pâle, avec son propre halo, parcourt l'ondulation centrale à un endroit aléatoire, avec parfois une fourche. Une probabilité plus élevée signifie plus souvent. Réduisez la visibilité pour la rendre plus transparente.
-18	A à Z
-19	Un widget n'est saisi qu'après que le doigt est resté immobile dessus pendant cette durée (jamais moins d'1 seconde), ce qui ignore les balayages entre les pages.
-20	À propos
-21	Couleur d'accentuation
-22	Bouton d'accessibilité
-23	Ajouter une appli ou un raccourci
-24	Ajoute un léger reflet et un liseré brillant aux icônes. Il faut choisir une forme ci-dessus ; « Originale » laisse les icônes telles que l'appli les a dessinées.
-25	Autoriser l'accès aux notifications
-26	L'afficher aussi par-dessus les autres applis
-27	S'active aussi quand l'un des Modes de votre téléphone (Sommeil, Conduite, Ne pas déranger…) est actif et le rend silencieux. Android indique au lanceur qu'un Mode est actif, mais pas lequel, et un Mode qui ne rend rien silencieux est invisible. La vérification se fait à l'ouverture du lanceur et pendant qu'il est affiché.
-28	Animer pendant la charge
-29	Tiroir d'applis
-30	Icônes du tiroir d'applis
-31	Appliquer
-32	Appliquer ce thème ? Il remplace vos couleurs de verre, l'opacité, les boutons et le style d'icônes.
-33	Les applis se suivent par ordre alphabétique de gauche à droite, ligne par ligne, et continuent en haut à gauche de la page suivante.
-34	Applis sans icône monochrome :
-35	Arc
-36	Angle de l'arc : %d degrés (part de cercle couverte)
-37	Rayon de l'arc : %d dp (courbure)
-38	Êtes-vous sûr ?
-39	Teinte de l'illustration
-40	Automatique (suivre les horaires)
-41	Sauvegarde automatique
-42	Retour à la configuration par défaut.
-43	Arrière-plan
-44	Couleur d'arrière-plan
+10	Un point, une lueur ou un nombre sur les icônes qui ont des notifications
+11	Une jauge de batterie lumineuse autour de la caméra frontale
+12	Une version en niveaux de gris de leur icône sur une tuile de verre
+13	Un profil change l'apparence et le comportement du lanceur pendant un moment. Il peut s'activer tout seul à des heures précises, ou vous pouvez en choisir un à la main. Le lanceur change à sa prochaine ouverture, et l'heure est vérifiée tant qu'il est ouvert.
+14	Une courte vibration à l'ouverture d'un élément. Chacune peut être désactivée et a son propre rythme, sa force et sa durée. Appuyez sur Lecture pour la ressentir. Le réglage « Retour tactile » du téléphone s'applique toujours, et un téléphone sans réglage fin de l'intensité vibre à sa force fixe.
+15	Une silhouette de leur icône sur une tuile de verre
+17	Une petite pastille en haut du bureau. Touchez-la pour revenir à cette page.
+18	De temps en temps, une décharge fine et pâle, avec son propre halo, parcourt l'ondulation centrale à un endroit aléatoire, avec parfois une fourche. Une probabilité plus élevée signifie plus souvent. Réduisez la visibilité pour la rendre plus transparente.
+19	A à Z
+20	Un widget n'est saisi qu'après que le doigt est resté immobile dessus pendant cette durée (jamais moins d'1 seconde), ce qui ignore les balayages entre les pages.
+21	À propos
+22	Couleur d'accentuation
+23	Bouton d'accessibilité
+24	Ajouter une appli ou un raccourci
+25	Ajoute un léger reflet et un liseré brillant aux icônes. Il faut choisir une forme ci-dessus ; « Originale » laisse les icônes telles que l'appli les a dessinées.
+26	Autoriser l'accès aux notifications
+27	L'afficher aussi par-dessus les autres applis
+28	S'active aussi quand l'un des Modes de votre téléphone (Sommeil, Conduite, Ne pas déranger…) est actif et le rend silencieux. Android indique au lanceur qu'un Mode est actif, mais pas lequel, et un Mode qui ne rend rien silencieux est invisible. La vérification se fait à l'ouverture du lanceur et pendant qu'il est affiché.
+29	Animer pendant la charge
+30	Tiroir d'applis
+31	Icônes du tiroir d'applis
+32	Appliquer
+33	Appliquer ce thème ? Il remplace vos couleurs de verre, l'opacité, les boutons et le style d'icônes.
+34	Les applis se suivent par ordre alphabétique de gauche à droite, ligne par ligne, et continuent en haut à gauche de la page suivante.
+35	Applis sans icône monochrome :
+36	Arc
+37	Angle de l'arc : %d degrés (part de cercle couverte)
+38	Rayon de l'arc : %d dp (courbure)
+39	Êtes-vous sûr ?
+40	Teinte de l'illustration
+41	Automatique (suivre les horaires)
+42	Sauvegarde automatique
+43	Retour à la configuration par défaut.
+44	Arrière-plan
 45	Couleurs d'arrière-plan
 46	Intensité de l'arrière-plan : %d %%
 47	Sauvegarde et restauration
 48	Emplacement de la sauvegarde
 49	Anneau de batterie
-50	Intensité du flou : %d dp
-51	Flouter le fond d'écran derrière le tiroir (Android 12 et versions ultérieures)
-52	Noms en gras
-53	Lueur qui respire
-54	Boutons
-55	Par défaut, le lanceur utilise la langue de votre téléphone si elle fait partie de cette liste, et l'anglais sinon. Langue utilisée :
-56	Taille du trou de la caméra : %d dp (0 = selon Android)
-57	Annuler
-58	Teinte des cartes
+50	Comportement
+51	Intensité du flou : %d dp
+52	Flouter le fond d'écran derrière le tiroir (Android 12 et versions ultérieures)
+53	Noms en gras
+54	Lueur qui respire
+55	Boutons
+56	Par défaut, le lanceur utilise la langue de votre téléphone si elle fait partie de cette liste, et l'anglais sinon. Langue utilisée :
+57	Taille du trou de la caméra : %d dp (0 = selon Android)
+58	Annuler
 59	Cartes
 60	Onglets de catégories
 61	Vérifier quelles applis ont des icônes thématiques
@@ -62,7 +62,7 @@
 63	Choisissez un fichier .novabackup créé dans Nova (Paramètres Nova > Sauvegarde et import). Cela remplace votre écran d'accueil, le dock, les onglets du tiroir et les réglages de grille actuels.
 64	Choisir les applis à masquer…
 65	Choisir un fichier
-66	Choisissez l'apparence de vos icônes. Un style Verre définit aussi les couleurs et l'opacité des panneaux, le mode sombre, la couleur d'accentuation et le style des boutons. Votre disposition, vos icônes, vos gestes et les autres réglages restent inchangés.
+66	Choisissez l'apparence du lanceur. Un style Verre définit aussi les couleurs et l'opacité des panneaux, le mode sombre, la couleur d'accentuation et le style des boutons. Votre disposition, vos icônes, vos gestes et vos autres réglages restent inchangés.
 67	Cercle
 68	Effacer
 69	Supprimer tous les favoris
@@ -86,18 +86,18 @@
 87	Sombre la nuit, clair le jour
 88	Sombre à partir de
 89	Icônes sombres (nuit)
-90	Les icônes sombres sont utilisées quand le mode sombre est actif (y compris le Mode nuit et tout horaire), et les icônes claires le reste du temps. Réglez le mode sombre sous « Style personnel » ci-dessous.
-91	Mode sombre
-92	Icônes du mode sombre
-93	Mode sombre pendant ce profil :
-94	Assombrit le fond d'écran derrière vos icônes pour que les noms restent lisibles. 0 le laisse tel quel.
-97	Journal de débogage effacé
-98	Journal de débogage copié
-99	Page par défaut : %d
-100	Profondeur : %d %%
-101	Icônes du bureau et du dock
-103	Niveau d'obscurcissement : %d %%
-104	Assombrir le fond d'écran : %d %%
+90	Les icônes sombres sont utilisées pendant que le mode sombre est activé (y compris le mode Nuit et tout horaire), et les icônes claires le reste du temps. Le mode sombre se règle sous « Style personnel » dans Thèmes et apparence.
+91	Icônes du mode sombre
+92	Mode sombre pendant ce profil :
+93	Assombrit le fond d'écran derrière vos icônes pour que les noms restent lisibles. 0 le laisse tel quel.
+96	Journal de débogage effacé
+97	Journal de débogage copié
+98	Page par défaut : %d
+99	Profondeur : %d %%
+100	Icônes du bureau et du dock
+102	Niveau d'obscurcissement : %d %%
+103	Assombrir le fond d'écran : %d %%
+104	Assombrissement
 105	Distance depuis le bas : %d dp
 106	Dock
 107	Pages du dock
@@ -105,17 +105,17 @@
 109	Point est un petit point de la couleur d'accentuation. Surligné fait pulser un halo doux autour de l'icône tandis qu'elle gonfle et rétrécit. Numéroté indique le nombre de notifications de l'appli (un dossier additionne ses applis). Icône pulsante fait seulement gonfler et rétrécir l'icône.
 110	Teinte du tiroir
 111	Dessine les applis à icône monochrome comme une tuile de verre claire à liseré lumineux avec le symbole dessus. La couleur du symbole se choisit ci-dessus. Les applis sans icône monochrome gardent leur icône normale, et les icônes d'un pack d'icônes ne sont pas modifiées.
-112	Modifier le plateau
-113	Décharge électrique : probabilité %d %% (0 = jamais)
-114	Décharge électrique : visibilité %d %%
-115	Braises
-116	Activer les applis masquées
-117	Flux d'énergie
-120	Tous les jours
-121	Tous les raccourcis seront retirés du plateau, de l'arc et du panneau.
-122	Toutes les semaines
-123	Exporter maintenant
-124	Export, import, sauvegardes automatiques, migration depuis Nova, réinitialisation
+112	Décharge électrique : probabilité %d %% (0 = jamais)
+113	Décharge électrique : visibilité %d %%
+114	Braises
+115	Activer les applis masquées
+116	Flux d'énergie
+119	Tous les jours
+120	Tous les raccourcis seront retirés du plateau, de l'arc et du panneau.
+121	Toutes les semaines
+122	Exporter maintenant
+123	Export, import, sauvegardes automatiques, migration depuis Nova, réinitialisation
+124	Extras
 125	Fondu
 126	Piste pâle pour la partie vide de l'anneau
 127	Favoris
@@ -133,76 +133,76 @@
 142	Configuration de Glass Launcher
 143	Barre de verre
 144	Finition verre sur les icônes
-145	Opacité du verre : %d %%
-146	Feuille de verre qui monte du bas
-147	Styles de verre, style d'icônes, packs d'icônes, forme et couleurs d'arrière-plan
-148	Teinte du verre
-149	Couleur de la teinte du verre
-150	Diffusion du halo : %d %%
-151	Intensité du halo : %d %%
-152	Niveaux de gris conserve tout le dessin : chaque couleur devient un gris, et l'icône reste reconnaissable sur le verre. Une silhouette est une seule forme pleine, idéale pour les logos simples. Quand une icône ne peut pas être réduite à un logo net (une photo ou un carré plein), toute l'icône est réduite sur le verre à la place, en gris pour le choix Niveaux de gris. La couleur du symbole ci-dessus ne change pas les icônes en niveaux de gris.
-153	Grille (2 × 2 petites icônes)
-154	Grille et pages
-155	Grille et pages, dock, favoris et anneau de batterie
-156	Taille de la poignée : %d dp
-157	Retour haptique
-158	Hauteur au-dessus des points de page : %d dp
-159	Applis masquées
-160	Masquez une appli du tiroir (maintenez-la, relâchez, puis « Masquer du tiroir »). Les applis masquées restent installées et fonctionnent sur le bureau. Cette liste demande aussi votre empreinte ou le verrouillage de l'écran.
-161	Surligné (halo et icône pulsants)
-162	Maintenez une appli dans le tiroir et relâchez sans la déplacer pour choisir sa catégorie. Maintenez un onglet pour le renommer ou le supprimer, et touchez + pour en créer un.
-163	Durée d'appui pour ouvrir : %d ms
-164	Durée d'appui pour saisir un widget : %d ms
-165	Écran d'accueil
-166	Aspect d'un dossier sur le bureau et dans le tiroir. Grille montre ses quatre premières applis. Éventail superpose jusqu'à trois applis comme des cartes. Grand aperçu montre la première appli en grand et les trois suivantes en petit dessous.
-167	Portée des ondulations : %d dp
-168	De combien l'image est agrandie par rapport à l'écran. Un zoom plus grand laisse plus d'image hors écran que le mouvement peut révéler, donc l'effet est plus marqué. Une image qui n'a pas la forme de l'écran a déjà un peu de marge.
-169	Aspect des résultats de recherche et applis masquées
-170	Aspect des pages quand vous balayez de l'une à l'autre.
-171	Actions des icônes
-172	Pack d'icônes
-173	Forme des icônes
-174	Variation de taille des icônes : %d %%
-175	Taille, forme et teinte de verre des icônes
+145	Icônes en verre
+146	Opacité du verre : %d %%
+147	Feuille de verre qui monte du bas
+148	Styles de verre, mode sombre, couleur d'accentuation, boutons et panneaux
+149	Teinte du verre
+150	Couleur de la teinte du verre
+151	Diffusion du halo : %d %%
+152	Intensité du halo : %d %%
+153	Niveaux de gris conserve tout le dessin : chaque couleur devient un gris, et l'icône reste reconnaissable sur le verre. Une silhouette est une seule forme pleine, idéale pour les logos simples. Quand une icône ne peut pas être réduite à un logo net (une photo ou un carré plein), toute l'icône est réduite sur le verre à la place, en gris pour le choix Niveaux de gris. La couleur du symbole ci-dessus ne change pas les icônes en niveaux de gris.
+154	Grille (2 × 2 petites icônes)
+155	Grille et pages
+156	Grille, pages, dossiers et noms sous les icônes
+157	Taille de la poignée : %d dp
+158	Retour haptique
+159	Hauteur au-dessus des points de page : %d dp
+160	Applis masquées
+161	Masquez une appli du tiroir (maintenez-la, relâchez, puis « Masquer du tiroir »). Les applis masquées restent installées et fonctionnent sur le bureau. Cette liste demande aussi votre empreinte ou le verrouillage de l'écran.
+162	Surligné (halo et icône pulsants)
+163	Maintenez une appli dans le tiroir et relâchez sans la déplacer pour choisir sa catégorie. Maintenez un onglet pour le renommer ou le supprimer, et touchez + pour en créer un.
+164	Durée d'appui pour ouvrir : %d ms
+165	Durée d'appui pour saisir un widget : %d ms
+166	Écran d'accueil
+167	Aspect d'un dossier sur le bureau et dans le tiroir. Grille montre ses quatre premières applis. Éventail superpose jusqu'à trois applis comme des cartes. Grand aperçu montre la première appli en grand et les trois suivantes en petit dessous.
+168	Portée des ondulations : %d dp
+169	De combien l'image est agrandie par rapport à l'écran. Un zoom plus grand laisse plus d'image hors écran que le mouvement peut révéler, donc l'effet est plus marqué. Une image qui n'a pas la forme de l'écran a déjà un peu de marge.
+170	Aspect des résultats de recherche et applis masquées
+171	Aspect des pages quand vous balayez de l'une à l'autre.
+172	Actions des icônes
+173	Pack d'icônes
+174	Forme des icônes
+175	Variation de taille des icônes : %d %%
 176	Taille des icônes : %d dp
 177	Taille des icônes : %d %%
 178	Style des icônes
-179	Icônes
-180	Les icônes s'estompent vers les deux extrémités de l'arc. L'arc est circulaire : passé le dernier raccourci, il reprend au premier. Un nom de plusieurs mots est empilé, un mot par ligne.
-181	Icônes dans le dock : %d
-182	Les icônes placées dans le dock sont conservées tant qu'il est masqué.
-183	Si Android indique « Accès refusé à l'appli » ou « Paramètre restreint », faites d'abord ceci : ouvrez les infos de l'appli Glass Launcher ci-dessous, touchez le menu ⋮ en haut à droite, choisissez « Autoriser les paramètres restreints », puis activez le service. (Android bloque cela pour les applis installées hors du Play Store tant que vous ne l'autorisez pas.)
-184	Si deux horaires se chevauchent, le Mode nuit l'emporte sur Travail, et Travail sur Week-end. Une plage qui finit avant de commencer, comme 22:00 à 06:00, passe la nuit.
-185	Importer
-186	Importer une sauvegarde de Glass Launcher
-187	Importer une sauvegarde de Nova Launcher
-188	En mode Travail, ces applis ont leur propre ligne en haut du tiroir d'applis.
-189	Balayage infini (après la dernière page, continuer revient à la première)
-190	Inversé (couleurs plus claires à l'arrière)
-192	Aller à quelle page ?
-193	Garder leur icône d'origine
-194	Langue
-195	Langue des paramètres
-196	Grand aperçu
-197	Dernière modification annulée.
-198	Disposition
-199	Disposition de chaque page
-200	Laissez le balayage infini désactivé pour des pages fixes : à la dernière page, continuer ne fait rien, et revenir en arrière fonctionne.
-201	Laisser tel quel
-202	Côté gauche de l'écran
-203	Durée de chaque pulsation : %d ms
-204	Clair
-205	Clair à nouveau à
-206	Panneaux et dossiers en verre dépoli clair (style iOS)
-207	Icônes claires (jour)
-208	Icônes du mode clair
-209	Pointes d'éclair : probabilité %d %% (0 = jamais)
-210	Pointes d'éclair : visibilité %d %%
-211	Verrouiller les widgets
-212	Verrouiller l'écran, ouvrir les applis récentes, les réglages rapides, le menu d'alimentation, les captures d'écran et abaisser le volet de notifications nécessitent le bouton d'accessibilité d'Android. Le service de Glass Launcher ne lit pas votre écran. Vous le trouverez sous Applis installées → Glass Launcher.
-213	Verrouillage, rayon des coins et durée d'appui
-214	Apparence
-215	Aspect
+179	Style d'icônes, packs d'icônes, forme, finition verre et 3D
+180	Icônes
+181	Les icônes s'estompent vers les deux extrémités de l'arc. L'arc est circulaire : passé le dernier raccourci, il reprend au premier. Un nom de plusieurs mots est empilé, un mot par ligne.
+182	Icônes dans le dock : %d
+183	Les icônes placées dans le dock sont conservées tant qu'il est masqué.
+184	Si Android indique « Accès refusé à l'appli » ou « Paramètre restreint », faites d'abord ceci : ouvrez les infos de l'appli Glass Launcher ci-dessous, touchez le menu ⋮ en haut à droite, choisissez « Autoriser les paramètres restreints », puis activez le service. (Android bloque cela pour les applis installées hors du Play Store tant que vous ne l'autorisez pas.)
+185	Si deux horaires se chevauchent, le Mode nuit l'emporte sur Travail, et Travail sur Week-end. Une plage qui finit avant de commencer, comme 22:00 à 06:00, passe la nuit.
+186	Importer
+187	Importer une sauvegarde de Glass Launcher
+188	Importer une sauvegarde de Nova Launcher
+189	En mode Travail, ces applis ont leur propre ligne en haut du tiroir d'applis.
+190	Balayage infini (après la dernière page, continuer revient à la première)
+191	Inversé (couleurs plus claires à l'arrière)
+193	Aller à quelle page ?
+194	Garder leur icône d'origine
+195	Langue
+196	Langue des paramètres
+197	Grand aperçu
+198	Dernière modification annulée.
+199	Disposition
+200	Disposition de chaque page
+201	Laissez le balayage infini désactivé pour des pages fixes : à la dernière page, continuer ne fait rien, et revenir en arrière fonctionne.
+202	Laisser tel quel
+203	Côté gauche de l'écran
+204	Durée de chaque pulsation : %d ms
+205	Clair
+206	Clair à nouveau à
+207	Panneaux et dossiers en verre dépoli clair (style iOS)
+208	Icônes claires (jour)
+209	Icônes du mode clair
+210	Pointes d'éclair : probabilité %d %% (0 = jamais)
+211	Pointes d'éclair : visibilité %d %%
+212	Verrouiller les widgets
+213	Verrouiller l'écran, ouvrir les applis récentes, les réglages rapides, le menu d'alimentation, les captures d'écran et abaisser le volet de notifications nécessitent le bouton d'accessibilité d'Android. Le service de Glass Launcher ne lit pas votre écran. Vous le trouverez sous Applis installées → Glass Launcher.
+214	Verrouillage, rayon des coins et durée d'appui
+215	Apparence
 216	Faire de Glass Launcher mon appli d'accueil
 217	Crée une sauvegarde et ouvre le menu de partage, pour l'envoyer vers Drive, vous l'envoyer par e-mail ou la garder où vous voulez sans choisir de dossier d'abord.
 218	Accorder la couleur d'accentuation à mon fond d'écran
@@ -255,7 +255,7 @@
 267	Panneaux et dossiers
 268	Parallaxe
 269	Image de parallaxe : revenir à mon fond d'écran actuel
-270	Parallaxe, et une image différente sur chaque page
+270	Parallaxe, assombrissement et une image différente sur chaque page
 271	Style personnel
 272	Choisissez un style de verre. Un style définit les couleurs et l'opacité du verre, le mode sombre, la couleur d'accentuation, le style des boutons, la forme des icônes et la finition verre, ainsi que l'apparence de ces paramètres. Votre disposition, vos icônes, vos gestes et les autres réglages restent inchangés.
 273	Pilule
@@ -292,131 +292,127 @@
 307	Recherche et applis masquées
 308	Rechercher dans les paramètres
 309	Voir le fond d'écran à travers les paramètres
-310	Écran des paramètres
-311	Partager une sauvegarde…
-312	Partager le journal de débogage
-313	Taille des raccourcis : %d %%
-314	Afficher une pastille sur les icônes qui ont des notifications
-315	Afficher une note sur le bureau quand un profil est actif
-316	Afficher une barre A–Z le long du bord droit
-317	Afficher les noms sous les icônes
-318	L'afficher ou le masquer, son arrière-plan et ses pages
-319	Afficher les points de page sur le bureau
-320	Afficher les points de page sur le dock
-321	Afficher les résultats de recherche en icônes avec leurs noms (au lieu d'une liste)
-322	Afficher l'anneau de batterie autour de la caméra
-323	Afficher le dock
-324	Afficher la poignée au-dessus du dock
-325	Afficher le nom sous chaque icône
-326	Afficher le panneau
-327	Afficher aussi les applis professionnelles dans les autres profils
-328	Affiche une icône en forme d'œil en haut à droite du tiroir d'applis. Elle ouvre vos applis masquées après votre empreinte, votre visage ou le verrouillage de l'écran. Désactivez-la pour retirer l'icône et l'option « Masquer du tiroir » ; les applis déjà masquées le restent.
-329	Parallaxe d'inclinaison latérale : %d %%
-330	Fondu (simple)
-331	Espace au-dessus des icônes : %d dp
-332	Espacement entre les icônes : %d %%
-333	La vitesse est la rapidité de la pulsation, la variation de taille est de combien l'icône grossit au sommet de chaque pulsation, et la diffusion du halo est de combien le halo s'élargit. L'exemple ci-dessus montre le résultat.
-334	Carré
-335	Squircle
-336	Éventail
-337	Lignes de départ : %d
-338	Intensité : %d %%
-339	Style
-340	Applis suggérées avant la saisie : %d
-341	Assistance
-342	Balayer vers la gauche / la droite fonctionne sur la dernière / première page, où il n'y a plus de page à atteindre. Double toucher + balayage : touchez une fois, puis touchez à nouveau et balayez sans lever le doigt. Bouton d'accueil : agit quand vous appuyez sur Accueil alors que vous êtes déjà sur la page par défaut.
-343	Parallaxe de balayage : %d %%
-344	Balayer vers le haut sur une icône pour son menu
-345	Balayages, double toucher et pincement sur le bureau
-346	Balayer vers le haut depuis une appli ouvre son menu (raccourcis, épingler, renommer, masquer, etc.) ; depuis un dossier, il l'ouvre. Balayer vers le haut depuis un espace vide lance toujours votre geste « Balayer vers le haut ».
-347	S'activer automatiquement
-348	Taille du texte des onglets : %d sp
-349	Onglets (pastilles de verre)
-350	Touchez un panneau pour choisir sa couleur avec la roue, l'éclaircir ou l'assombrir et régler sa transparence. Avec le mode sombre, le dock, le tiroir et le plateau de pages sont aussi un peu assombris, comme avant.
-351	Texte seul
-352	Cette appli n'a pas ouvert sa liste de raccourcis.
-353	Cet emplacement n'a pas autorisé l'accès permanent.
-354	Cette image n'a pas pu être utilisée.
-355	Ce raccourci n'a rien donné à ouvrir.
-356	Les applis défilent dans une longue liste. Tirez depuis le haut pour la fermer. Balayez sur les côtés pour changer d'onglet, si cette option est activée ci-dessous.
-357	Les points au-dessus du dock qui indiquent la page où vous êtes. Désactivés par défaut ; la poignée des favoris se place à leur ancien emplacement.
-358	Les options des icônes en verre apparaissent quand le style d'icônes Verre est choisi.
-359	La poignée est le demi-cercle translucide au bord de l'écran. Faites-la glisser vers l'écran pour ouvrir le panneau, ou touchez-la. Touchez-la à nouveau, ou n'importe où hors du panneau, pour le fermer.
-360	La langue des paramètres
-361	Le lanceur conserve sur ce téléphone un court journal de ses propres plantages et erreurs. Il n'est jamais envoyé nulle part, sauf si vous choisissez de le copier ou de le partager.
-362	La page où revient le bouton d'accueil, et l'action de geste « Page par défaut ».
-363	Le panneau
-364	Le panneau qui monte quand vous maintenez l'écran d'accueil. Une opacité plus faible laisse voir davantage le fond d'écran derrière.
-365	L'anneau est centré sur la caméra. Android signale souvent un cadre plus grand que le trou lui-même, ce qui écarte trop l'anneau. Réduisez cette valeur pour rapprocher l'anneau, augmentez-la pour l'éloigner.
-366	L'anneau part du haut et tourne dans le sens antihoraire à mesure que la batterie se remplit : rouge, puis orange, jaune et vert, si bien qu'une batterie pleine fait tout l'anneau. Pendant la charge, des ondulations s'en échappent vers l'extérieur.
-367	La forme s'applique aux icônes Verre, Mode sombre et Mode clair. « Originale » garde la forme propre à chaque appli.
-368	La forme des boutons en verre, comme le − et le + qui ajoutent et retirent des pages.
-369	La barre apparaît quand les applis sont triées de A à Z ou de Z à A. Touchez-la ou glissez dessus pour aller à une lettre.
-370	Le plateau
-371	Le fond d'écran glisse aussi un peu quand vous balayez d'une page à l'autre.
-372	Le fond d'écran bouge quand vous inclinez le téléphone, comme s'il se trouvait derrière les icônes. Il n'utilise le capteur de mouvement que lorsque l'écran d'accueil est affiché, et considère comme droite la façon dont vous tenez le téléphone. Le sens latéral suit à la fois le roulis du téléphone de côté et sa rotation à gauche ou à droite ; haut et bas suit l'inclinaison avant et arrière. 0 laisse cette direction immobile.
-373	Leur icône d'origine sur une tuile de verre
-374	Icônes en verre thématiques pour les icônes système
-375	Les icônes en verre thématiques nécessitent Android 13 ou plus récent.
-376	Thèmes et apparence
-377	Ces écrans de paramètres
-378	Ceci n'est qu'une image pour vous aider à régler les choses ; cela ne modifie rien par lui-même. L'anneau réel suit ces réglages quand vous revenez à l'écran d'accueil (ou tout de suite s'il s'affiche par-dessus d'autres applis).
-379	Cela rend à ces panneaux l'apparence de leur style. Le dock, le tiroir, le plateau de pages et les paramètres gardent les couleurs ci-dessus.
-380	Tuile
-381	Couleur de la tuile
-382	Inclinaison
-383	Intensité de la teinte : %d %%
-384	Teinter le verre
-385	Trapèze
-386	Plateau
-387	Opacité du plateau : %d %%
-388	Teinte du plateau
-389	Plateau, arc et panneau
-390	Plateau, arc ou panneau, et les applis qu'ils contiennent
-391	Désactivez pour n'afficher que la liste alphabétique.
-392	Fait tourner le départ de l'anneau autour de la caméra. Les nombres positifs le déplacent dans le sens horaire (vers la droite), les négatifs dans le sens antihoraire (vers la gauche). L'anneau tourne toujours dans le sens antihoraire depuis son départ.
-394	Jusqu'à
-395	Parallaxe d'inclinaison haut-bas : %d %%
-396	Utiliser une image différente sur chaque page
-397	Utilisez les flèches pour changer l'ordre. Le premier est à gauche du plateau, à l'extrémité gauche de l'arc et en haut du panneau.
-398	Utilisez les icônes d'une appli de pack d'icônes. Le dock utilise le choix du bureau.
-399	Utilisez la roue pour la couleur, Luminosité pour l'éclaircir ou l'assombrir, et Opacité pour laisser voir le fond d'écran.
-400	Utilisée pour les titres, les interrupteurs, les curseurs et les surlignages.
-401	Version et informations
-402	Position verticale : %d %% depuis le haut de l'écran
-403	Vertical : défiler vers le haut et le bas
-404	Vibrer
-405	Vibration à l'ouverture des favoris, du tiroir, des notifications et du menu
-406	Paramètres du fond d'écran
-407	Flou du fond d'écran : %d %%
-408	Eau
-409	Ondulations d'eau
-410	Des ondulations d'eau s'étendent vers l'extérieur depuis l'anneau. Les comètes se poursuivent autour de lui. La lueur qui respire gonfle et s'estompe. Le flux d'énergie suit la partie remplie jusqu'à sa pointe. Les braises s'envolent et s'effacent. Avec le dernier choix, à chaque début de charge, l'une est tirée au hasard. Activez « Aperçu en charge » ci-dessus pour les voir. Les réglages de vitesse, de portée et de halo s'appliquent à toutes ; l'aspect des ondulations, la décharge électrique et la foudre ne concernent que les ondulations d'eau.
-411	Week-end
-412	Quand c'est activé, maintenir un widget ne le déplace jamais. Cela ouvre le menu (Redimensionner, Modifier, Retirer). Désactivez pour déplacer les widgets vers un autre endroit ou une autre page.
-413	Départ de l'anneau : %d° (0 = juste au-dessus de la caméra)
-414	Sens dans lequel les comètes tournent autour de l'anneau. Concerne seulement l'animation Comètes.
-415	Blanc
-416	Coins des widgets
-417	Widgets
-418	Les widgets sont enregistrés comme repères (Android ne peut pas restaurer un widget lui-même) ; touchez un repère pour choisir à nouveau le widget.
-419	Fenêtres et dossiers
-420	Avec l'une ou l'autre parallaxe, le lanceur dessine lui-même l'image du fond d'écran pour pouvoir la déplacer : il essaie de lire votre fond d'écran actuel, et si Android ne l'autorise pas, vous pouvez choisir l'image ici (prenez la même que votre fond d'écran). Un fond d'écran animé bouge de lui-même et n'est pas touché.
-421	Avec plusieurs pages, balayez à gauche et à droite sur le dock pour passer de l'une à l'autre.
-422	Quand c'est activé, la couleur d'arrière-plan ci-dessus laisse voir votre fond d'écran (jamais l'écran d'accueil). Une intensité plus faible laisse voir davantage le fond d'écran ; gardez-la assez haute pour lire le texte. Le flou nécessite Android 12 ou plus récent et est désactivé par l'économiseur de batterie.
-423	Travail
-424	Applis professionnelles
-425	Travail, Week-end et Mode nuit qui s'activent tout seuls
-426	Vous pouvez aussi choisir « Icônes en verre (thématiques) » sous Pack d'icônes dans Thèmes et apparence, séparément pour le bureau et le tiroir.
-427	Vous pouvez aussi passer de l'un à l'autre avec le bouton dans la zone de recherche.
-428	Votre choix est enregistré. Les écrans de paramètres sont traduits ; ce qui n'a pas encore de traduction s'affiche en anglais.
-429	Votre écran d'accueil, votre dock et vos onglets du tiroir actuels seront remplacés par ceux de la sauvegarde.
-430	Votre disposition et vos réglages actuels seront remplacés par ceux de la sauvegarde.
-431	Vos favoris
-432	Votre disposition, vos onglets du tiroir et vos réglages reviendront à leur état d'origine, comme à l'installation de Glass Launcher. Exportez d'abord une sauvegarde si vous pourriez en avoir besoin.
-433	Vos applis les plus utilisées, affichées quand la zone de recherche est vide. 0 n'en affiche aucune.
-434	Z à A
-435	Zoom arrière
-436	Zoom : %d %%
-455	« Rouge à vert le long de l'anneau » dessine tout le spectre autour de l'anneau, si bien que la couleur au bout du halo indique la charge. « Une couleur » peint tout le halo de la couleur de la charge actuelle.
-456	« Eau » dessine chaque ondulation avec une crête éclairée et un creux ombré, comme une vague qui s'étend sur l'eau. Elle est dessinée par-dessus, donc ne déforme pas ce qui se trouve derrière.
+310	Partager une sauvegarde…
+311	Partager le journal de débogage
+312	Taille des raccourcis : %d %%
+313	Afficher une pastille sur les icônes qui ont des notifications
+314	Afficher une note sur le bureau quand un profil est actif
+315	Afficher une barre A–Z le long du bord droit
+316	Afficher les noms sous les icônes
+317	L'afficher ou le masquer, son arrière-plan et ses pages
+318	Afficher les points de page sur le bureau
+319	Afficher les points de page sur le dock
+320	Afficher les résultats de recherche en icônes avec leurs noms (au lieu d'une liste)
+321	Afficher l'anneau de batterie autour de la caméra
+322	Afficher le dock
+323	Afficher la poignée au-dessus du dock
+324	Afficher le nom sous chaque icône
+325	Afficher le panneau
+326	Afficher aussi les applis professionnelles dans les autres profils
+327	Affiche une icône en forme d'œil en haut à droite du tiroir d'applis. Elle ouvre vos applis masquées après votre empreinte, votre visage ou le verrouillage de l'écran. Désactivez-la pour retirer l'icône et l'option « Masquer du tiroir » ; les applis déjà masquées le restent.
+328	Parallaxe d'inclinaison latérale : %d %%
+329	Fondu (simple)
+330	Espace au-dessus des icônes : %d dp
+331	Espacement entre les icônes : %d %%
+332	La vitesse est la rapidité de la pulsation, la variation de taille est de combien l'icône grossit au sommet de chaque pulsation, et la diffusion du halo est de combien le halo s'élargit. L'exemple ci-dessus montre le résultat.
+333	Carré
+334	Squircle
+335	Éventail
+336	Lignes de départ : %d
+337	Intensité : %d %%
+338	Style
+339	Applis suggérées avant la saisie : %d
+340	Assistance
+341	Balayer vers la gauche / la droite fonctionne sur la dernière / première page, où il n'y a plus de page à atteindre. Double toucher + balayage : touchez une fois, puis touchez à nouveau et balayez sans lever le doigt. Bouton d'accueil : agit quand vous appuyez sur Accueil alors que vous êtes déjà sur la page par défaut.
+342	Parallaxe de balayage : %d %%
+343	Balayer vers le haut sur une icône pour son menu
+344	Balayages, double toucher et pincement sur le bureau
+345	Balayer vers le haut depuis une appli ouvre son menu (raccourcis, épingler, renommer, masquer, etc.) ; depuis un dossier, il l'ouvre. Balayer vers le haut depuis un espace vide lance toujours votre geste « Balayer vers le haut ».
+346	S'activer automatiquement
+347	Taille du texte des onglets : %d sp
+348	Onglets (pastilles de verre)
+349	Touchez un panneau pour choisir sa couleur avec la roue, l'éclaircir ou l'assombrir et régler sa transparence. Avec le mode sombre, le dock, le tiroir et le plateau de pages sont aussi un peu assombris, comme avant.
+350	Texte seul
+351	Cette appli n'a pas ouvert sa liste de raccourcis.
+352	Cet emplacement n'a pas autorisé l'accès permanent.
+353	Cette image n'a pas pu être utilisée.
+354	Ce raccourci n'a rien donné à ouvrir.
+355	Les applis défilent dans une longue liste. Tirez depuis le haut pour la fermer. Balayez sur les côtés pour changer d'onglet, si cette option est activée ci-dessous.
+356	Les points au-dessus du dock qui indiquent la page où vous êtes. Désactivés par défaut ; la poignée des favoris se place à leur ancien emplacement.
+357	La poignée est le demi-cercle translucide au bord de l'écran. Faites-la glisser vers l'écran pour ouvrir le panneau, ou touchez-la. Touchez-la à nouveau, ou n'importe où hors du panneau, pour le fermer.
+358	La langue des paramètres
+359	Le lanceur conserve sur ce téléphone un court journal de ses propres plantages et erreurs. Il n'est jamais envoyé nulle part, sauf si vous choisissez de le copier ou de le partager.
+360	La page où revient le bouton d'accueil, et l'action de geste « Page par défaut ».
+361	Le panneau
+362	L'anneau est centré sur la caméra. Android signale souvent un cadre plus grand que le trou lui-même, ce qui écarte trop l'anneau. Réduisez cette valeur pour rapprocher l'anneau, augmentez-la pour l'éloigner.
+363	L'anneau part du haut et tourne dans le sens antihoraire à mesure que la batterie se remplit : rouge, puis orange, jaune et vert, si bien qu'une batterie pleine fait tout l'anneau. Pendant la charge, des ondulations s'en échappent vers l'extérieur.
+364	La forme s'applique aux icônes Verre, Mode sombre et Mode clair. « Originale » garde la forme propre à chaque appli.
+365	La forme des boutons en verre, comme le − et le + qui ajoutent et retirent des pages.
+366	La barre apparaît quand les applis sont triées de A à Z ou de Z à A. Touchez-la ou glissez dessus pour aller à une lettre.
+367	Le plateau
+368	Le fond d'écran glisse aussi un peu quand vous balayez d'une page à l'autre.
+369	Le fond d'écran bouge quand vous inclinez le téléphone, comme s'il se trouvait derrière les icônes. Il n'utilise le capteur de mouvement que lorsque l'écran d'accueil est affiché, et considère comme droite la façon dont vous tenez le téléphone. Le sens latéral suit à la fois le roulis du téléphone de côté et sa rotation à gauche ou à droite ; haut et bas suit l'inclinaison avant et arrière. 0 laisse cette direction immobile.
+370	Leur icône d'origine sur une tuile de verre
+371	Icônes en verre thématiques pour les icônes système
+372	Les icônes en verre thématiques nécessitent Android 13 ou plus récent.
+373	Thèmes et apparence
+374	Ces écrans de paramètres
+375	Cette application
+376	Ceci n'est qu'une image pour vous aider à régler les choses ; cela ne modifie rien par lui-même. L'anneau réel suit ces réglages quand vous revenez à l'écran d'accueil (ou tout de suite s'il s'affiche par-dessus d'autres applis).
+377	Cela rend à ces panneaux l'apparence de leur style. Le dock, le tiroir, le plateau de pages et les paramètres gardent les couleurs ci-dessus.
+378	Tuile
+379	Couleur de la tuile
+380	Inclinaison
+381	Intensité de la teinte : %d %%
+382	Teinter le verre
+383	Trapèze
+384	Plateau
+385	Plateau, arc et panneau
+386	Plateau, arc ou panneau, et les applis qu'ils contiennent
+387	Désactivez pour n'afficher que la liste alphabétique.
+388	Fait tourner le départ de l'anneau autour de la caméra. Les nombres positifs le déplacent dans le sens horaire (vers la droite), les négatifs dans le sens antihoraire (vers la gauche). L'anneau tourne toujours dans le sens antihoraire depuis son départ.
+390	Jusqu'à
+391	Parallaxe d'inclinaison haut-bas : %d %%
+392	Utiliser une image différente sur chaque page
+393	Utilisez les flèches pour changer l'ordre. Le premier est à gauche du plateau, à l'extrémité gauche de l'arc et en haut du panneau.
+394	Utilisez les icônes d'une appli de pack d'icônes. Le dock utilise le choix du bureau.
+395	Utilisez la roue pour la couleur, Luminosité pour l'éclaircir ou l'assombrir, et Opacité pour laisser voir le fond d'écran.
+396	Utilisée pour les titres, les interrupteurs, les curseurs et les surlignages.
+397	Version et informations
+398	Position verticale : %d %% depuis le haut de l'écran
+399	Vertical : défiler vers le haut et le bas
+400	Vibrer
+401	Vibration à l'ouverture des favoris, du tiroir, des notifications et du menu
+402	Paramètres du fond d'écran
+403	Flou du fond d'écran : %d %%
+404	Eau
+405	Ondulations d'eau
+406	Des ondulations d'eau s'étendent vers l'extérieur depuis l'anneau. Les comètes se poursuivent autour de lui. La lueur qui respire gonfle et s'estompe. Le flux d'énergie suit la partie remplie jusqu'à sa pointe. Les braises s'envolent et s'effacent. Avec le dernier choix, à chaque début de charge, l'une est tirée au hasard. Activez « Aperçu en charge » ci-dessus pour les voir. Les réglages de vitesse, de portée et de halo s'appliquent à toutes ; l'aspect des ondulations, la décharge électrique et la foudre ne concernent que les ondulations d'eau.
+407	Week-end
+408	Quand c'est activé, maintenir un widget ne le déplace jamais. Cela ouvre le menu (Redimensionner, Modifier, Retirer). Désactivez pour déplacer les widgets vers un autre endroit ou une autre page.
+409	Départ de l'anneau : %d° (0 = juste au-dessus de la caméra)
+410	Sens dans lequel les comètes tournent autour de l'anneau. Concerne seulement l'animation Comètes.
+411	Blanc
+412	Coins des widgets
+413	Widgets
+414	Les widgets sont enregistrés comme repères (Android ne peut pas restaurer un widget lui-même) ; touchez un repère pour choisir à nouveau le widget.
+415	Fenêtres et dossiers
+416	Avec l'une ou l'autre parallaxe, le lanceur dessine lui-même l'image du fond d'écran pour pouvoir la déplacer : il essaie de lire votre fond d'écran actuel, et si Android ne l'autorise pas, vous pouvez choisir l'image ici (prenez la même que votre fond d'écran). Un fond d'écran animé bouge de lui-même et n'est pas touché.
+417	Avec plusieurs pages, balayez à gauche et à droite sur le dock pour passer de l'une à l'autre.
+418	Quand le fond d'écran est visible, la couleur d'arrière-plan ci-dessus le laisse transparaître (jamais sur l'écran d'accueil). Une intensité plus faible laisse voir davantage le fond d'écran ; gardez-la assez élevée pour lire le texte. Le flou nécessite Android 12 ou plus récent et est désactivé par l'économiseur de batterie.
+419	Travail
+420	Applis professionnelles
+421	Travail, Week-end et Mode nuit qui s'activent tout seuls
+422	Vous pouvez aussi choisir « Glass icons (themed) » sous Pack d'icônes dans Icônes, séparément pour le bureau et pour le tiroir.
+423	Vous pouvez aussi passer de l'un à l'autre avec le bouton dans la zone de recherche.
+424	Votre choix est enregistré. Les écrans de paramètres sont traduits ; ce qui n'a pas encore de traduction s'affiche en anglais.
+425	Votre écran d'accueil, votre dock et vos onglets du tiroir actuels seront remplacés par ceux de la sauvegarde.
+426	Votre disposition et vos réglages actuels seront remplacés par ceux de la sauvegarde.
+427	Vos favoris
+428	Votre disposition, vos onglets du tiroir et vos réglages reviendront à leur état d'origine, comme à l'installation de Glass Launcher. Exportez d'abord une sauvegarde si vous pourriez en avoir besoin.
+429	Vos applis les plus utilisées, affichées quand la zone de recherche est vide. 0 n'en affiche aucune.
+430	Z à A
+431	Zoom arrière
+432	Zoom : %d %%
+451	« Rouge à vert le long de l'anneau » dessine tout le spectre autour de l'anneau, si bien que la couleur au bout du halo indique la charge. « Une couleur » peint tout le halo de la couleur de la charge actuelle.
+452	« Eau » dessine chaque ondulation avec une crête éclairée et un creux ombré, comme une vague qui s'étend sur l'eau. Elle est dessinée par-dessus, donc ne déforme pas ce qui se trouve derrière.

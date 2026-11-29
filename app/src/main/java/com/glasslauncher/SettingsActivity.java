@@ -196,9 +196,17 @@ public class SettingsActivity extends Activity {
             pageTitle("Language");
             buildLanguage();
             break;
-        case "look":
-            pageTitle("Look & feel");
-            buildLook();
+        case "icons":
+            pageTitle("Icons");
+            buildIcons();
+            break;
+        case "badges":
+            pageTitle("Notification badges");
+            buildBadges();
+            break;
+        case "look":                       // the old Look & feel page: its options now live under Themes & look and Icons
+            pageTitle("Themes & look");
+            buildThemes();
             break;
         case "gestures":
             pageTitle("Gestures");
@@ -423,7 +431,7 @@ public class SettingsActivity extends Activity {
         Runnable realLive = live;
         hits = new java.util.ArrayList<>();
         recording = true;
-        String[] pages = {"main", "home", "dock", "ring", "favs", "drawer", "search", "widgets", "themes", "profiles", "look", "glass", "wallpaper",
+        String[] pages = {"main", "home", "dock", "ring", "favs", "drawer", "search", "widgets", "themes", "icons", "badges", "profiles", "glass", "wallpaper",
                 "bgcolours", "gestures", "haptics", "backup", "language", "about"};
         for (String pg : pages) {
             rootPage = new LinearLayout(this);
@@ -717,9 +725,9 @@ public class SettingsActivity extends Activity {
                 clearPage();   // the home app button disappears once the launcher is the default
                 buildMain();
             }
-        } else if ("home".equals(section)) {
+        } else if ("badges".equals(section)) {
             clearPage();   // the notification access note changes after the person allows it
-            buildHome();
+            buildBadges();
         } else if ("themes".equals(section) && pinned.getVisibility() != View.VISIBLE) {
             clearPage();   // the Glass card names the style picked on the page above
             buildThemes();
@@ -854,13 +862,25 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildMain() {
-        entry("Home screen", "Grid and pages, dock, favourites and battery ring", "home");
+        heading("Layout");
+        entry("Home screen", "Grid, pages, folders and names under icons", "home");
+        entry("Dock", "Show or hide it, its background and pages", "dock");
+        entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
         entry("App drawer", "Orientation, pages, grid, tabs, search and hidden apps", "drawer");
         entry("Widgets", "Locking, corner radius and hold time", "widgets");
-        entry("Themes & look", "Glass styles, icon style, icon packs, shape and background colours", "themes");
-        entry("Profiles", "Work, Weekend and Night Mode that switch on by themselves", "profiles");
+        heading("Look");
+        entry("Themes & look", "Glass styles, dark mode, accent colour, buttons and panels", "themes");
+        entry("Icons", "Icon style, icon packs, shape, glass finish and 3D", "icons");
+        entry("Background colours", "Colour and opacity for the dock, drawer, folders, favourites and more", "bgcolours");
+        entry("Wallpaper Settings", "Parallax, dimming, and a different picture on each page", "wallpaper");
+        heading("Behaviour");
         entry("Gestures", "Swipes, double tap and pinch on the desktop", "gestures");
+        entry("Profiles", "Work, Weekend and Night Mode that switch on by themselves", "profiles");
+        entry("Notification badges", "A dot, glow or number on icons that have notifications", "badges");
         entry("Haptic feedback", "Vibration when the favourites, drawer, notifications and menu open", "haptics");
+        heading("Extras");
+        entry("Battery ring", "A glowing battery gauge round the front camera", "ring");
+        heading("This app");
         entry("Backup & restore", "Export, import, automatic backups, move from Nova, reset", "backup");
         entry("Language", "The language of the settings", "language");
         entry("About", "Version and information", "about");
@@ -909,10 +929,6 @@ public class SettingsActivity extends Activity {
     }
 
     private void buildHome() {
-        entry("Favourites", "Tray, arc or panel, and the apps in them", "favs");
-        entry("Wallpaper Settings", "Parallax, and a different picture on each page", "wallpaper");
-        entry("Dock", "Show or hide it, its background and pages", "dock");
-        entry("Battery ring", "A glowing battery gauge round the front camera", "ring");
         heading("Grid and pages");
         slider("Icon size: %d%%", LPrefs.K_ICON, 40, 200, 100);
         slider("Rows: %d", LPrefs.K_ROWS, 3, 14, 6);
@@ -921,16 +937,22 @@ public class SettingsActivity extends Activity {
         note("The page the Home button returns to, and the \"Default page\" gesture action.");
         check("Show page dots on the desktop", LPrefs.K_DESK_DOTS, false);
         note("The dots above the dock that show which page you are on. Off by default; the favourites handle sits where they were.");
-        slider("Dim the wallpaper: %d%%", LPrefs.K_DIM, 0, 70, 0);
-        note("Darkens the wallpaper behind your icons so names stay easy to read. 0 leaves it as it is.");
         heading("Moving between pages");
         spinner(LPrefs.PAGE_FX, LPrefs.K_PAGE_FX, 0);
         note("How the pages look as you swipe from one to the next.");
-        heading("Icon actions");
-        check("Swipe up on an icon for its menu", LPrefs.K_ICON_SWIPE, false);
-        note("Swiping up from an app opens its menu (shortcuts, pin, rename, hide and more); from a folder it opens the folder. "
-                + "Swiping up from empty space still runs your Swipe up gesture.");
-        heading("Notification badges");
+        heading("Folders");
+        spinner(LPrefs.FOLDER_STYLES, LPrefs.K_FOLDER_STYLE, 0);
+        note("How a folder looks on the desktop and in the drawer. Grid shows its first four apps. Stacked fan overlaps up to three "
+                + "like a hand of cards. Large preview shows the first app big with the next three small beneath it.");
+        heading("Names under icons");
+        check("Show the name under each icon", LPrefs.K_LABELS, true);
+        slider("Name size: %d sp", LPrefs.K_LABEL_SP, 8, 16, 11);
+        check("Bold names", LPrefs.K_BOLD, false);
+    }
+
+
+    /** Notification badges on icons, with the notification access they need. */
+    private void buildBadges() {
         check("Show a badge on icons that have notifications", LPrefs.K_NOTIF_DOTS, false);
         spinner(LPrefs.NOTIF_STYLES, LPrefs.K_NOTIF_STYLE, 0);
         note("Dot is a small accent-coloured dot. Highlighted makes a soft glow pulse round the icon while the icon swells and shrinks with "
@@ -968,18 +990,6 @@ public class SettingsActivity extends Activity {
                 }
             });
         }
-        heading("Folders");
-        spinner(LPrefs.FOLDER_STYLES, LPrefs.K_FOLDER_STYLE, 0);
-        note("How a folder looks on the desktop and in the drawer. Grid shows its first four apps. Stacked fan overlaps up to three "
-                + "like a hand of cards. Large preview shows the first app big with the next three small beneath it.");
-        heading("Edit tray");
-        colourRow("Tray tint", LPrefs.K_TRAY_TINT, 0xFF0A0C11);
-        slider("Tray opacity: %d%%", LPrefs.K_TRAY_ALPHA, 0, 100, 94);
-        note("The panel that slides up when you hold the home screen. A lower opacity shows more of the wallpaper behind it.");
-        heading("Names under icons");
-        check("Show the name under each icon", LPrefs.K_LABELS, true);
-        slider("Name size: %d sp", LPrefs.K_LABEL_SP, 8, 16, 11);
-        check("Bold names", LPrefs.K_BOLD, false);
     }
 
     private void buildWidgets() {
@@ -1376,6 +1386,9 @@ public class SettingsActivity extends Activity {
             pinned.addView(hint);
             live = preview::invalidate;
         }
+        heading("Dimming");
+        slider("Dim the wallpaper: %d%%", LPrefs.K_DIM, 0, 70, 0);
+        note("Darkens the wallpaper behind your icons so names stay easy to read. 0 leaves it as it is.");
         heading("Parallax");
         slider("Sideways tilt parallax: %d%%", LPrefs.K_TILT, 0, 100, 0);
         slider("Up and down tilt parallax: %d%%", LPrefs.K_TILT_V, 0, 100, LPrefs.get(this).getInt(LPrefs.K_TILT, 0));
@@ -1535,36 +1548,6 @@ public class SettingsActivity extends Activity {
                 .setNegativeButton(tr("Cancel"), null).show();
     }
 
-    private void buildLook() {
-        heading("Dark mode");
-        darkModeControls();
-        heading("Accent colour");
-        accentControls();
-        heading("Icons");
-        iconControls();
-        heading("Colours");
-        colourRow("Name colour", LPrefs.K_LABEL_COL, 0xFFFFFFFF);
-        colourRow("Glass tint", LPrefs.K_TINT, 0xFF8E939C);
-        heading("Buttons");
-        spinner(LPrefs.BUTTON_STYLES, LPrefs.K_BUTTON_STYLE, 0);
-        note("The shape of the glass buttons, such as the \u2212 and + that add and remove pages.");
-        heading("Panels and folders");
-        check("Light frosted panels and folders (iOS style)", LPrefs.K_IOS_STYLE, false);
-        note("Folders and pop-up panels become light, frosted glass like the glass icons, instead of near-black glass.");
-        heading("Settings screen");
-        colourRow("Background colour", LPrefs.K_SET_BG, 0xFF10182C);
-        colourRow("Card tint", LPrefs.K_SET_TINT, 0xFFB8C4E0);
-        slider("Glass opacity: %d%%", LPrefs.K_SET_ALPHA, 0, 100, 24);
-        check("See the wallpaper through the settings", LPrefs.K_SET_SEE, false);
-        slider("Background strength: %d%%", LPrefs.K_SET_VEIL, 10, 100, 55);
-        if (Build.VERSION.SDK_INT >= 31) {
-            slider("Wallpaper blur: %d%%", LPrefs.K_SET_BLUR, 0, 100, 50);
-        }
-        note("With this on, the background colour above lets your wallpaper show through (never the home screen). "
-                + "A lower strength shows more of the wallpaper; keep it high enough to read the text. "
-                + "The blur needs Android 12 or newer and is switched off by battery saver.");
-    }
-
     private void darkModeControls() {
         spinner(LPrefs.DARK_MODES, LPrefs.K_DARK_MODE, Skin.darkMode(this));
         if (Skin.darkMode(this) == 3) {
@@ -1583,23 +1566,12 @@ public class SettingsActivity extends Activity {
         note("Used for headings, switches, sliders and highlights.");
     }
 
-    /** The icon shape, which applies to every icon style, then the options that belong to the Glass style. */
-    private void iconControls() {
-        shapeRow();
-        note("The shape applies to Glass, Dark mode and Light mode icons alike. Original keeps each app's own shape.");
-        if (Skin.iconMode(this) == 0) {
-            glassIconControls();
-        } else {
-            note("The glass icon options appear when the Glass icon style is chosen.");
-        }
-    }
-
     private void glassIconControls() {
         check("Glass finish on icons", LPrefs.K_ICON_GLASS, false);
         note("Adds a light sheen and a bright rim to icons. It needs a shape chosen above; Original leaves icons as the app drew them.");
         if (Build.VERSION.SDK_INT >= 33) {
             check("Themed glass icons for system icons", LPrefs.K_ICON_THEMED, false);
-            note("You can also pick \"Glass icons (themed)\" under Icon pack in Themes & look, separately for the desktop and the drawer.");
+            note("You can also pick \"Glass icons (themed)\" under Icon pack in Icons, separately for the desktop and the drawer.");
             spinner(LPrefs.GLYPH_COLOURS, LPrefs.K_ICON_GLYPH, 0);
             check("Tint the glass", LPrefs.K_ICON_TINT_ON, false);
             colourRow("Glass tint colour", LPrefs.K_ICON_TINT, 0xFF2F6BFF);
@@ -1814,46 +1786,8 @@ public class SettingsActivity extends Activity {
 
     private void buildThemes() {
         main = true;       // each theme is its own glass card
-        entry("Look & feel", "Icon size, shape and glass tint", "look");
-        entry("Background colours", "Colour and opacity for the dock, drawer, folders, favourites and more", "bgcolours");
-        note("Choose how your icons look. A Glass style also sets the panel colours and opacity, dark mode, accent colour and button style. "
+        note("Choose how the launcher looks. A Glass style also sets the panel colours and opacity, dark mode, accent colour and button style. "
                 + "Your layout, icons, gestures and other settings stay as they are.");
-        main = false;
-        card = null;
-        iconStylePreview();
-        heading("Icon style");
-        spinner(new String[]{"Glass", "Dark mode icons", "Light mode icons", "Icon pack", "Dark at night, light by day"}, LPrefs.K_ICON_MODE, 0);
-        final int iconMode = Skin.iconMode(this);
-        final boolean byDay = Skin.iconStyleChoice(this) == 4;
-        if (iconMode != 0) {
-            if (iconMode == 3) {
-                note("Use the icons from an icon pack app. The dock uses the desktop's choice.");
-                heading("Icon pack");
-                packRow("Desktop and dock icons", LPrefs.K_PACK_HOME);
-                packRow("App drawer icons", LPrefs.K_PACK_DRAWER);
-            } else if (byDay) {
-                note("Dark icons are used while dark mode is on (including Night Mode and any schedule), and light icons the rest of the time. "
-                        + "Set when dark mode is on under Personal style below.");
-                heading("Dark icons (night)");
-                modeControls(1);
-                heading("Light icons (day)");
-                modeControls(2);
-            } else {
-                modeControls(iconMode);
-            }
-            main = false;
-            card = null;
-            heading("Icon shape");
-            shapeRow();
-            note("The shape applies to Glass, Dark mode and Light mode icons alike. Original keeps each app's own shape.");
-            heading("3D icons");
-            threeDControls();
-            heading("Personal style");
-            darkModeControls();
-            heading("Accent colour");
-            accentControls();
-            return;
-        }
         main = true;
         final String cur = Themes.current(this);
         Themes.Theme shown = Themes.ALL[0];
@@ -1894,17 +1828,61 @@ public class SettingsActivity extends Activity {
         LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(-1, -2);
         glp.bottomMargin = dp(10);
         rootPage.addView(grow, glp);
-        // a few of the personal choices, so a theme can be adjusted straight away
         main = false;
         card = null;
         heading("Personal style");
         darkModeControls();
         heading("Accent colour");
         accentControls();
-        heading("Icons");
-        iconControls();
+        heading("Colours");
+        colourRow("Glass tint", LPrefs.K_TINT, 0xFF8E939C);
+        heading("Buttons");
+        spinner(LPrefs.BUTTON_STYLES, LPrefs.K_BUTTON_STYLE, 0);
+        note("The shape of the glass buttons, such as the \u2212 and + that add and remove pages.");
+        heading("Panels and folders");
+        check("Light frosted panels and folders (iOS style)", LPrefs.K_IOS_STYLE, false);
+        note("Folders and pop-up panels become light, frosted glass like the glass icons, instead of near-black glass.");
+    }
+
+    /** The icons page: the icon style and its colours, the shape, the glass finish, 3D, and the name colour. */
+    private void buildIcons() {
+        main = false;
+        card = null;
+        iconStylePreview();
+        heading("Icon style");
+        spinner(new String[]{"Glass", "Dark mode icons", "Light mode icons", "Icon pack", "Dark at night, light by day"}, LPrefs.K_ICON_MODE, 0);
+        final int iconMode = Skin.iconMode(this);
+        final boolean byDay = Skin.iconStyleChoice(this) == 4;
+        if (iconMode != 0) {
+            if (iconMode == 3) {
+                note("Use the icons from an icon pack app. The dock uses the desktop's choice.");
+                heading("Icon pack");
+                packRow("Desktop and dock icons", LPrefs.K_PACK_HOME);
+                packRow("App drawer icons", LPrefs.K_PACK_DRAWER);
+            } else if (byDay) {
+                note("Dark icons are used while dark mode is on (including Night Mode and any schedule), and light icons the rest of the time. "
+                        + "Set when dark mode is on under Personal style in Themes & look.");
+                heading("Dark icons (night)");
+                modeControls(1);
+                heading("Light icons (day)");
+                modeControls(2);
+            } else {
+                modeControls(iconMode);
+            }
+            main = false;
+            card = null;
+        }
+        heading("Icon shape");
+        shapeRow();
+        note("The shape applies to Glass, Dark mode and Light mode icons alike. Original keeps each app's own shape.");
+        if (iconMode == 0) {
+            heading("Glass icons");
+            glassIconControls();
+        }
         heading("3D icons");
         threeDControls();
+        heading("Names");
+        colourRow("Name colour", LPrefs.K_LABEL_COL, 0xFFFFFFFF);
     }
 
     /** The colours of the dark or light icon style. */
@@ -2056,6 +2034,14 @@ public class SettingsActivity extends Activity {
         heading("These settings screens");
         bgRow("Background", LPrefs.K_SET_BG, null, 0xFF10182C, 100);
         bgRow("Cards", LPrefs.K_SET_TINT, LPrefs.K_SET_ALPHA, 0xFFB8C4E0, 24);
+        check("See the wallpaper through the settings", LPrefs.K_SET_SEE, false);
+        slider("Background strength: %d%%", LPrefs.K_SET_VEIL, 10, 100, 55);
+        if (Build.VERSION.SDK_INT >= 31) {
+            slider("Wallpaper blur: %d%%", LPrefs.K_SET_BLUR, 0, 100, 50);
+        }
+        note("With the wallpaper showing, the background colour above lets it show through (never the home screen). "
+                + "A lower strength shows more of the wallpaper; keep it high enough to read the text. "
+                + "The blur needs Android 12 or newer and is switched off by battery saver.");
         button("Reset favourites, pop-ups and folders", v -> {
             prefs.edit().remove(LPrefs.K_BG_FAV).remove(LPrefs.K_BG_FAV_A).remove(LPrefs.K_BG_POP).remove(LPrefs.K_BG_POP_A)
                     .remove(LPrefs.K_BG_FOLDER).remove(LPrefs.K_BG_FOLDER_A).remove(LPrefs.K_BG_DOCK).apply();
@@ -2300,6 +2286,10 @@ public class SettingsActivity extends Activity {
         note("Swipe left / right work on the last / first page, where there is no further page to swipe to. "
                 + "Double tap + swipe: tap once, then tap again and swipe without lifting. "
                 + "Home button: runs when you press Home while already on the default page.");
+        heading("Icon actions");
+        check("Swipe up on an icon for its menu", LPrefs.K_ICON_SWIPE, false);
+        note("Swiping up from an app opens its menu (shortcuts, pin, rename, hide and more); from a folder it opens the folder. "
+                + "Swiping up from empty space still runs your Swipe up gesture.");
         heading("Accessibility switch");
         boolean on = Gestures.enabled();
         TextView st = new TextView(this);
@@ -2563,7 +2553,7 @@ public class SettingsActivity extends Activity {
 
     // ---------------------------------------------------------------- building blocks
 
-    /** The settings screen has a background colour and glass tint of its own (Look & feel > Settings screen). */
+    /** The settings screen has a background colour and glass tint of its own (Background colours > These settings screens). */
     private void applyWindow() {
         int bg = prefs.getInt(LPrefs.K_SET_BG, 0xFF10182C) | 0xFF000000;
         if (Skin.dark(this)) {

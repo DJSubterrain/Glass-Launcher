@@ -629,3 +629,14 @@ Every addition is optional and off (or unchanged) until you turn it on.
 
 ## 0.34.3
 - A swipe up that starts on the little chevron above the dock now runs your **Swipe up** gesture (the app drawer by default). Before, the chevron swallowed the touch, so swiping up from the bottom centre did nothing; holding it still opens the favourites tray as before.
+
+## 0.35.0
+- **Settings regrouped** so related options sit together. The main page now has five groups:
+  - **Layout**: Home screen, Dock, Favourites, App drawer, Widgets (Dock and Favourites moved up from inside Home screen).
+  - **Look**: Themes & look, Icons (new page), Background colours, Wallpaper Settings.
+  - **Behaviour**: Gestures, Profiles, Notification badges (new page), Haptic feedback.
+  - **Extras**: Battery ring.
+  - **This app**: Backup & restore, Language, About.
+- The old **Look & feel** page is gone; its options moved: dark mode, accent colour, glass tint, buttons and light frosted panels are under **Themes & look**; icon shape, glass finish, 3D and name colour are under **Icons** with the icon style; the settings-screen wallpaper options joined the other settings-screen colours under **Background colours**.
+- **Dim the wallpaper** moved to Wallpaper Settings. **Swipe up on an icon for its menu** moved to Gestures. The duplicate **Edit tray** colours were removed from Home screen (they are still under Background colours > Page tray).
+- Translations updated for the new group names and page descriptions.

@@ -7,53 +7,53 @@
 7	Una diversa ogni volta che inizia la ricarica
 8	Un'immagine diversa su ogni pagina
 9	Uno strato che oscura il launcher. L'ambra calda affatica meno gli occhi la sera; non cambia le altre app.
-10	Un indicatore di batteria luminoso attorno alla fotocamera frontale
-11	Una versione in scala di grigi della loro icona su una tessera di vetro
-12	Un profilo cambia l'aspetto e il comportamento del launcher per un periodo. Può attivarsi da solo a orari stabiliti, oppure puoi sceglierne uno a mano. Il launcher cambia alla prossima apertura e l'ora viene controllata finché è aperto.
-13	Una breve vibrazione quando qualcosa si apre. Ognuna si può disattivare e ha il proprio schema, intensità e durata. Premi Riproduci per sentirla. L'impostazione «Feedback al tocco» del telefono continua a valere, e un telefono senza controllo fine dell'intensità vibra a intensità fissa.
-14	Una sagoma della loro icona su una tessera di vetro
-16	Una piccola pillola in alto sul desktop. Toccala per tornare a questa pagina.
-17	Ogni tanto una scarica sottile e tenue, con un proprio bagliore, percorre l'onda centrale in un punto casuale, con qualche biforcazione. Una probabilità più alta significa più spesso. Abbassa la visibilità per renderla più trasparente.
-18	Dalla A alla Z
-19	Un widget viene afferrato solo dopo che il dito è rimasto fermo su di esso per questo tempo (mai meno di 1 secondo), così gli scorrimenti tra le pagine vengono ignorati.
-20	Informazioni
-21	Colore di risalto
-22	Interruttore di accessibilità
-23	Aggiungi un'app o una scorciatoia
-24	Aggiunge alle icone un leggero lucido e un bordo brillante. Serve una forma scelta sopra; «Originale» lascia le icone come le ha disegnate l'app.
-25	Consenti l'accesso alle notifiche
-26	Mostralo anche sopra le altre app
-27	Si attiva anche mentre una delle Modalità del telefono (Ora di dormire, Guida, Non disturbare…) è attiva e lo silenzia. Android dice al launcher che una Modalità è attiva ma non quale, e una Modalità che non silenzia nulla non si può vedere. Viene controllato all'apertura del launcher e mentre è visibile.
-28	Anima durante la ricarica
-29	Cassetto delle app
-30	Icone del cassetto delle app
-31	Applica
-32	Applicare questo tema? Sostituisce i colori del vetro, l'opacità, i pulsanti e lo stile delle icone.
-33	Le app sono in ordine alfabetico da sinistra a destra, riga per riga, e proseguono in alto a sinistra nella pagina successiva.
-34	App senza icona a colore singolo:
-35	Arco
-36	Angolo dell'arco: %d gradi (quanto di un cerchio copre)
-37	Raggio dell'arco: %d dp (quanto è ampia la curva)
-38	Sei sicuro?
-39	Tinta dell'immagine
-40	Automatico (segui gli orari)
-41	Backup automatico
-42	Tornato alla configurazione predefinita.
-43	Sfondo
-44	Colore di sfondo
+10	Un punto, un bagliore o un numero sulle icone con notifiche
+11	Un indicatore di batteria luminoso attorno alla fotocamera frontale
+12	Una versione in scala di grigi della loro icona su una tessera di vetro
+13	Un profilo cambia l'aspetto e il comportamento del launcher per un periodo. Può attivarsi da solo a orari stabiliti, oppure puoi sceglierne uno a mano. Il launcher cambia alla prossima apertura e l'ora viene controllata finché è aperto.
+14	Una breve vibrazione quando qualcosa si apre. Ognuna si può disattivare e ha il proprio schema, intensità e durata. Premi Riproduci per sentirla. L'impostazione «Feedback al tocco» del telefono continua a valere, e un telefono senza controllo fine dell'intensità vibra a intensità fissa.
+15	Una sagoma della loro icona su una tessera di vetro
+17	Una piccola pillola in alto sul desktop. Toccala per tornare a questa pagina.
+18	Ogni tanto una scarica sottile e tenue, con un proprio bagliore, percorre l'onda centrale in un punto casuale, con qualche biforcazione. Una probabilità più alta significa più spesso. Abbassa la visibilità per renderla più trasparente.
+19	Dalla A alla Z
+20	Un widget viene afferrato solo dopo che il dito è rimasto fermo su di esso per questo tempo (mai meno di 1 secondo), così gli scorrimenti tra le pagine vengono ignorati.
+21	Informazioni
+22	Colore di risalto
+23	Interruttore di accessibilità
+24	Aggiungi un'app o una scorciatoia
+25	Aggiunge alle icone un leggero lucido e un bordo brillante. Serve una forma scelta sopra; «Originale» lascia le icone come le ha disegnate l'app.
+26	Consenti l'accesso alle notifiche
+27	Mostralo anche sopra le altre app
+28	Si attiva anche mentre una delle Modalità del telefono (Ora di dormire, Guida, Non disturbare…) è attiva e lo silenzia. Android dice al launcher che una Modalità è attiva ma non quale, e una Modalità che non silenzia nulla non si può vedere. Viene controllato all'apertura del launcher e mentre è visibile.
+29	Anima durante la ricarica
+30	Cassetto delle app
+31	Icone del cassetto delle app
+32	Applica
+33	Applicare questo tema? Sostituisce i colori del vetro, l'opacità, i pulsanti e lo stile delle icone.
+34	Le app sono in ordine alfabetico da sinistra a destra, riga per riga, e proseguono in alto a sinistra nella pagina successiva.
+35	App senza icona a colore singolo:
+36	Arco
+37	Angolo dell'arco: %d gradi (quanto di un cerchio copre)
+38	Raggio dell'arco: %d dp (quanto è ampia la curva)
+39	Sei sicuro?
+40	Tinta dell'immagine
+41	Automatico (segui gli orari)
+42	Backup automatico
+43	Tornato alla configurazione predefinita.
+44	Sfondo
 45	Colori di sfondo
 46	Intensità dello sfondo: %d%%
 47	Backup e ripristino
 48	Posizione del backup
 49	Anello della batteria
-50	Intensità della sfocatura: %d dp
-51	Sfoca lo sfondo dietro il cassetto (Android 12 e successivi)
-52	Nomi in grassetto
-53	Bagliore che respira
-54	Pulsanti
-56	Dimensione del foro della fotocamera: %d dp (0 = come lo indica Android)
-57	Annulla
-58	Tinta delle schede
+50	Comportamento
+51	Intensità della sfocatura: %d dp
+52	Sfoca lo sfondo dietro il cassetto (Android 12 e successivi)
+53	Nomi in grassetto
+54	Bagliore che respira
+55	Pulsanti
+57	Dimensione del foro della fotocamera: %d dp (0 = come lo indica Android)
+58	Annulla
 59	Schede
 60	Schede delle categorie
 61	Controlla quali app hanno icone a tema
@@ -61,7 +61,7 @@
 63	Scegli un file .novabackup creato in Nova (Impostazioni di Nova > Backup e importazione). Questo sostituisce la schermata Home, il dock, le schede del cassetto e le impostazioni della griglia attuali.
 64	Scegli le app da nascondere…
 65	Scegli file
-66	Scegli l'aspetto delle icone. Uno stile Vetro imposta anche i colori e l'opacità dei pannelli, la modalità scura, il colore di risalto e lo stile dei pulsanti. Layout, icone, gesti e le altre impostazioni restano come sono.
+66	Scegli l'aspetto del launcher. Uno stile Vetro imposta anche colori e opacità dei pannelli, modalità scura, colore d'accento e stile dei pulsanti. Layout, icone, gesti e altre impostazioni restano invariati.
 67	Cerchio
 68	Cancella
 69	Cancella tutti i preferiti
@@ -85,18 +85,18 @@
 87	Scuro di notte, chiaro di giorno
 88	Scuro dalle
 89	Icone scure (notte)
-90	Le icone scure si usano mentre la modalità scura è attiva (inclusa la Modalità notte e qualsiasi orario), le chiare il resto del tempo. La modalità scura si imposta sotto, in «Stile personale».
-91	Modalità scura
-92	Icone della modalità scura
-93	Modalità scura mentre questo profilo è attivo:
-94	Scurisce lo sfondo dietro le icone così i nomi restano leggibili. Con 0 resta com'è.
-97	Registro di debug cancellato
-98	Registro di debug copiato
-99	Pagina predefinita: %d
-100	Profondità: %d%%
-101	Icone del desktop e del dock
-103	Livello di oscuramento: %d%%
-104	Oscura lo sfondo: %d%%
+90	Le icone scure vengono usate mentre la modalità scura è attiva (compresa la modalità Notte e qualsiasi pianificazione), quelle chiare per il resto del tempo. La modalità scura si imposta in «Stile personale» in Temi e aspetto.
+91	Icone della modalità scura
+92	Modalità scura mentre questo profilo è attivo:
+93	Scurisce lo sfondo dietro le icone così i nomi restano leggibili. Con 0 resta com'è.
+96	Registro di debug cancellato
+97	Registro di debug copiato
+98	Pagina predefinita: %d
+99	Profondità: %d%%
+100	Icone del desktop e del dock
+102	Livello di oscuramento: %d%%
+103	Oscura lo sfondo: %d%%
+104	Oscuramento
 105	Distanza dal basso: %d dp
 106	Dock
 107	Pagine del dock
@@ -104,17 +104,17 @@
 109	«Punto» è un puntino del colore di risalto. «Evidenziato» fa pulsare un morbido bagliore attorno all'icona mentre questa si ingrandisce e si rimpicciolisce. «Numerato» mostra quante notifiche ha l'app (una cartella somma le sue app). «Icona pulsante» ingrandisce e rimpicciolisce solo l'icona.
 110	Tinta del cassetto
 111	Disegna le app con icona a colore singolo come una tessera di vetro chiara con bordo luminoso e il simbolo sopra. Il colore del simbolo si sceglie sopra. Le app senza icona a colore singolo mantengono la loro icona normale, e le icone di un pacchetto di icone non vengono toccate.
-112	Modifica vassoio
-113	Scarica elettrica: probabilità di una %d%% (0 = mai)
-114	Scarica elettrica: visibilità %d%%
-115	Braci
-116	Attiva le app nascoste
-117	Flusso di energia
-120	Ogni giorno
-121	Tutte le scorciatoie verranno rimosse dal vassoio, dall'arco e dal pannello.
-122	Ogni settimana
-123	Esporta ora
-124	Esportazione, importazione, backup automatici, passaggio da Nova, ripristino
+112	Scarica elettrica: probabilità di una %d%% (0 = mai)
+113	Scarica elettrica: visibilità %d%%
+114	Braci
+115	Attiva le app nascoste
+116	Flusso di energia
+119	Ogni giorno
+120	Tutte le scorciatoie verranno rimosse dal vassoio, dall'arco e dal pannello.
+121	Ogni settimana
+122	Esporta ora
+123	Esportazione, importazione, backup automatici, passaggio da Nova, ripristino
+124	Extra
 125	Dissolvenza
 126	Traccia tenue per la parte vuota dell'anello
 127	Preferiti
@@ -132,76 +132,76 @@
 142	Configurazione di Glass Launcher
 143	Barra di vetro
 144	Finitura vetro sulle icone
-145	Opacità del vetro: %d%%
-146	Lastra di vetro che sale dal basso
-147	Stili di vetro, stile delle icone, pacchetti di icone, forma e colori di sfondo
-148	Tinta del vetro
-149	Colore della tinta del vetro
-150	Diffusione del bagliore: %d%%
-151	Intensità del bagliore: %d%%
-152	«Scala di grigi» mantiene l'intero disegno: ogni colore diventa un tono di grigio e l'icona resta riconoscibile sul vetro. Una sagoma è una singola forma piatta e funziona meglio con loghi semplici. Quando un'icona non si può ridurre a un logo pulito (una foto o un quadrato pieno), l'intera icona viene rimpicciolita sul vetro, in grigio con la scala di grigi. Il colore del simbolo sopra non cambia le icone in scala di grigi.
-153	Griglia (2 × 2 piccole icone)
-154	Griglia e pagine
-155	Griglia e pagine, dock, preferiti e anello della batteria
-156	Dimensione della maniglia: %d dp
-157	Feedback aptico
-158	Altezza sopra i puntini delle pagine: %d dp
-159	App nascoste
-160	Nascondi un'app dal cassetto (tienila premuta, rilascia, poi «Nascondi dal cassetto»). Le app nascoste restano installate e funzionano sul desktop. Questo elenco chiede anche l'impronta o il blocco schermo.
-161	Evidenziato (bagliore e icona pulsanti)
-162	Tieni premuta un'app nel cassetto e rilascia senza spostarla per scegliere la sua categoria. Tieni premuta una scheda per rinominarla o eliminarla e tocca + per crearne una nuova.
-163	Tempo di pressione per aprire: %d ms
-164	Tempo di pressione per afferrare un widget: %d ms
-165	Schermata Home
-166	Come appare una cartella sul desktop e nel cassetto. «Griglia» mostra le sue prime quattro app. «Ventaglio» ne sovrappone fino a tre come un mazzo di carte. «Anteprima grande» mostra la prima app grande e le tre successive piccole sotto.
-167	Portata delle onde: %d dp
-168	Quanto più grande dello schermo viene disegnata l'immagine. Uno zoom maggiore lascia più immagine fuori dallo schermo che il movimento può rivelare, quindi l'effetto è più forte. Un'immagine che non ha la forma dello schermo ha già un po' di margine.
-169	Come appaiono i risultati di ricerca e quali app sono nascoste
-170	Come appaiono le pagine quando scorri dall'una all'altra.
-171	Azioni delle icone
-172	Pacchetto di icone
-173	Forma delle icone
-174	Variazione della dimensione delle icone: %d%%
-175	Dimensione, forma e tinta di vetro delle icone
+145	Icone in vetro
+146	Opacità del vetro: %d%%
+147	Lastra di vetro che sale dal basso
+148	Stili vetro, modalità scura, colore d'accento, pulsanti e pannelli
+149	Tinta del vetro
+150	Colore della tinta del vetro
+151	Diffusione del bagliore: %d%%
+152	Intensità del bagliore: %d%%
+153	«Scala di grigi» mantiene l'intero disegno: ogni colore diventa un tono di grigio e l'icona resta riconoscibile sul vetro. Una sagoma è una singola forma piatta e funziona meglio con loghi semplici. Quando un'icona non si può ridurre a un logo pulito (una foto o un quadrato pieno), l'intera icona viene rimpicciolita sul vetro, in grigio con la scala di grigi. Il colore del simbolo sopra non cambia le icone in scala di grigi.
+154	Griglia (2 × 2 piccole icone)
+155	Griglia e pagine
+156	Griglia, pagine, cartelle e nomi sotto le icone
+157	Dimensione della maniglia: %d dp
+158	Feedback aptico
+159	Altezza sopra i puntini delle pagine: %d dp
+160	App nascoste
+161	Nascondi un'app dal cassetto (tienila premuta, rilascia, poi «Nascondi dal cassetto»). Le app nascoste restano installate e funzionano sul desktop. Questo elenco chiede anche l'impronta o il blocco schermo.
+162	Evidenziato (bagliore e icona pulsanti)
+163	Tieni premuta un'app nel cassetto e rilascia senza spostarla per scegliere la sua categoria. Tieni premuta una scheda per rinominarla o eliminarla e tocca + per crearne una nuova.
+164	Tempo di pressione per aprire: %d ms
+165	Tempo di pressione per afferrare un widget: %d ms
+166	Schermata Home
+167	Come appare una cartella sul desktop e nel cassetto. «Griglia» mostra le sue prime quattro app. «Ventaglio» ne sovrappone fino a tre come un mazzo di carte. «Anteprima grande» mostra la prima app grande e le tre successive piccole sotto.
+168	Portata delle onde: %d dp
+169	Quanto più grande dello schermo viene disegnata l'immagine. Uno zoom maggiore lascia più immagine fuori dallo schermo che il movimento può rivelare, quindi l'effetto è più forte. Un'immagine che non ha la forma dello schermo ha già un po' di margine.
+170	Come appaiono i risultati di ricerca e quali app sono nascoste
+171	Come appaiono le pagine quando scorri dall'una all'altra.
+172	Azioni delle icone
+173	Pacchetto di icone
+174	Forma delle icone
+175	Variazione della dimensione delle icone: %d%%
 176	Dimensione delle icone: %d dp
 177	Dimensione delle icone: %d%%
 178	Stile delle icone
-179	Icone
-180	Le icone sfumano verso le due estremità dell'arco. L'arco è circolare: scorri oltre l'ultima scorciatoia e prosegue dalla prima. Un nome di più parole viene impilato, una parola per riga.
-181	Icone nel dock: %d
-182	Le icone che metti nel dock vengono conservate mentre è nascosto.
-183	Se Android dice «All'app è stato negato l'accesso» o «Impostazione limitata», fai prima questo: apri sotto le info dell'app Glass Launcher, tocca il menu ⋮ in alto a destra, scegli «Consenti impostazioni limitate» e poi attiva il servizio. (Android lo blocca per le app installate fuori dal Play Store finché non lo consenti.)
-184	Se due orari si sovrappongono, la Modalità notte prevale su Lavoro e Lavoro su Fine settimana. Un intervallo che finisce prima di iniziare, come dalle 22:00 alle 06:00, passa la notte.
-185	Importa
-186	Importa un backup di Glass Launcher
-187	Importa da un backup di Nova Launcher
-188	In modalità Lavoro queste app hanno una riga tutta loro in cima al cassetto delle app.
-189	Scorrimento infinito (dopo l'ultima pagina, continuando a scorrere si torna alla prima)
-190	Inverso (colori più chiari dietro)
-192	Saltare a quale pagina?
-193	Mantieni la loro icona
-194	Lingua
-195	Lingua delle impostazioni
-196	Anteprima grande
-197	Ultima modifica annullata.
-198	Layout
-199	Layout di ogni pagina
-200	Lascia disattivato lo scorrimento infinito per pagine fisse: all'ultima pagina continuare a scorrere non fa nulla, e scorrere indietro ritorna.
-201	Lascia com'è
-202	Lato sinistro dello schermo
-203	Durata di ogni impulso: %d ms
-204	Chiaro
-205	Di nuovo chiaro dalle
-206	Pannelli e cartelle di vetro satinato chiaro (stile iOS)
-207	Icone chiare (giorno)
-208	Icone della modalità chiara
-209	Punte di fulmine: probabilità di una %d%% (0 = mai)
-210	Punte di fulmine: visibilità %d%%
-211	Blocca i widget
-212	Bloccare lo schermo, aprire le app recenti, le impostazioni rapide, il menu di accensione, gli screenshot e tirare giù il vassoio delle notifiche richiedono l'interruttore di accessibilità di Android. Il servizio di Glass Launcher non legge lo schermo. Lo trovi in App installate → Glass Launcher.
-213	Blocco, raggio degli angoli e tempo di pressione
-214	Aspetto
-215	Aspetto e sensazione
+179	Stile delle icone, pacchetti di icone, forma, finitura vetro e 3D
+180	Icone
+181	Le icone sfumano verso le due estremità dell'arco. L'arco è circolare: scorri oltre l'ultima scorciatoia e prosegue dalla prima. Un nome di più parole viene impilato, una parola per riga.
+182	Icone nel dock: %d
+183	Le icone che metti nel dock vengono conservate mentre è nascosto.
+184	Se Android dice «All'app è stato negato l'accesso» o «Impostazione limitata», fai prima questo: apri sotto le info dell'app Glass Launcher, tocca il menu ⋮ in alto a destra, scegli «Consenti impostazioni limitate» e poi attiva il servizio. (Android lo blocca per le app installate fuori dal Play Store finché non lo consenti.)
+185	Se due orari si sovrappongono, la Modalità notte prevale su Lavoro e Lavoro su Fine settimana. Un intervallo che finisce prima di iniziare, come dalle 22:00 alle 06:00, passa la notte.
+186	Importa
+187	Importa un backup di Glass Launcher
+188	Importa da un backup di Nova Launcher
+189	In modalità Lavoro queste app hanno una riga tutta loro in cima al cassetto delle app.
+190	Scorrimento infinito (dopo l'ultima pagina, continuando a scorrere si torna alla prima)
+191	Inverso (colori più chiari dietro)
+193	Saltare a quale pagina?
+194	Mantieni la loro icona
+195	Lingua
+196	Lingua delle impostazioni
+197	Anteprima grande
+198	Ultima modifica annullata.
+199	Layout
+200	Layout di ogni pagina
+201	Lascia disattivato lo scorrimento infinito per pagine fisse: all'ultima pagina continuare a scorrere non fa nulla, e scorrere indietro ritorna.
+202	Lascia com'è
+203	Lato sinistro dello schermo
+204	Durata di ogni impulso: %d ms
+205	Chiaro
+206	Di nuovo chiaro dalle
+207	Pannelli e cartelle di vetro satinato chiaro (stile iOS)
+208	Icone chiare (giorno)
+209	Icone della modalità chiara
+210	Punte di fulmine: probabilità di una %d%% (0 = mai)
+211	Punte di fulmine: visibilità %d%%
+212	Blocca i widget
+213	Bloccare lo schermo, aprire le app recenti, le impostazioni rapide, il menu di accensione, gli screenshot e tirare giù il vassoio delle notifiche richiedono l'interruttore di accessibilità di Android. Il servizio di Glass Launcher non legge lo schermo. Lo trovi in App installate → Glass Launcher.
+214	Blocco, raggio degli angoli e tempo di pressione
+215	Aspetto
 216	Rendi Glass Launcher la mia app Home
 217	Crea un backup e apre il menu di condivisione, così puoi inviarlo a Drive, mandartelo per e-mail o tenerlo ovunque senza scegliere prima una cartella.
 218	Adatta il colore di risalto al mio sfondo
@@ -254,7 +254,7 @@
 267	Pannelli e cartelle
 268	Parallasse
 269	Immagine per la parallasse: torna al mio sfondo attuale
-270	Parallasse e un'immagine diversa su ogni pagina
+270	Parallasse, oscuramento e un'immagine diversa su ogni pagina
 271	Stile personale
 272	Scegli uno stile di vetro. Uno stile imposta i colori e l'opacità del vetro, la modalità scura, il colore di risalto, lo stile dei pulsanti, la forma delle icone e la finitura vetro, e l'aspetto di queste impostazioni. Layout, icone, gesti e le altre impostazioni restano come sono.
 273	Pillola
@@ -291,131 +291,127 @@
 307	Ricerca e app nascoste
 308	Cerca nelle impostazioni
 309	Vedi lo sfondo attraverso le impostazioni
-310	Schermata delle impostazioni
-311	Condividi un backup…
-312	Condividi il registro di debug
-313	Dimensione delle scorciatoie: %d%%
-314	Mostra un indicatore sulle icone che hanno notifiche
-315	Mostra una nota sul desktop mentre un profilo è attivo
-316	Mostra una striscia A–Z lungo il bordo destro
-317	Mostra i nomi sotto le icone
-318	Mostrala o nascondila, il suo sfondo e le sue pagine
-319	Mostra i puntini delle pagine sul desktop
-320	Mostra i puntini delle pagine sul dock
-321	Mostra i risultati di ricerca come icone con nomi (invece di un elenco)
-322	Mostra l'anello della batteria attorno alla fotocamera
-323	Mostra il dock
-324	Mostra la maniglia sopra il dock
-325	Mostra il nome sotto ogni icona
-326	Mostra il pannello
-327	Mostra le app di lavoro anche negli altri profili
-328	Mostra un'icona a occhio in alto a destra nel cassetto delle app. Apre le tue app nascoste dopo l'impronta, il volto o il blocco schermo. Disattivalo per rimuovere l'icona a occhio e l'opzione «Nascondi dal cassetto»; le app già nascoste restano nascoste.
-329	Parallasse con inclinazione laterale: %d%%
-330	Scorrimento (semplice)
-331	Spazio sopra le icone: %d dp
-332	Spaziatura tra le icone: %d%%
-333	La velocità indica quanto pulsa veloce, la variazione di dimensione quanto si ingrandisce l'icona al culmine di ogni impulso, e la diffusione del bagliore quanto si allarga il bagliore. L'esempio sopra mostra il risultato.
-334	Quadrato
-335	Squircle
-336	Ventaglio
-337	Righe iniziali: %d
-338	Intensità: %d%%
-339	Stile
-340	App suggerite prima di digitare: %d
-341	Assistenza
-342	Scorri a sinistra / destra funziona sull'ultima / prima pagina, dove non ci sono altre pagine verso cui scorrere. Doppio tocco + scorrimento: tocca una volta, poi tocca di nuovo e scorri senza sollevare il dito. Pulsante Home: agisce quando premi Home mentre sei già sulla pagina predefinita.
-343	Parallasse con scorrimento: %d%%
-344	Scorri verso l'alto su un'icona per il suo menu
-345	Scorrimenti, doppio tocco e pizzico sul desktop
-346	Scorrere verso l'alto da un'app ne apre il menu (scorciatoie, fissa, rinomina, nascondi e altro); da una cartella la apre. Scorrere verso l'alto da uno spazio vuoto esegue ancora il tuo gesto «Scorri verso l'alto».
-347	Attiva automaticamente
-348	Dimensione del testo delle schede: %d sp
-349	Schede (chip di vetro)
-350	Tocca un pannello per scegliere il suo colore con la ruota, renderlo più chiaro o più scuro e impostare quanto è trasparente. Con la modalità scura attiva, anche il dock, il cassetto e il vassoio delle pagine sono un po' più scuri, come prima.
-351	Solo testo
-352	Quell'app non ha aperto il suo elenco di scorciatoie.
-353	Quella posizione non ha consentito l'accesso permanente.
-354	Non è stato possibile usare quell'immagine.
-355	Quella scorciatoia non ha dato nulla da aprire.
-356	Le app scorrono in un unico lungo elenco. Tira giù dall'alto per chiuderlo. Scorri lateralmente per cambiare scheda, se è attivato qui sotto.
-357	I puntini sopra il dock che mostrano in che pagina sei. Disattivati per impostazione predefinita; la maniglia dei preferiti sta dove stavano loro.
-358	Le opzioni delle icone di vetro compaiono quando è scelto lo stile di icone Vetro.
-359	La maniglia è il semicerchio traslucido sul bordo dello schermo. Trascinala nello schermo per aprire il pannello, oppure toccala. Tocca di nuovo la maniglia, o un punto qualsiasi fuori dal pannello, per chiuderlo.
-360	La lingua delle impostazioni
-361	Il launcher tiene su questo telefono un breve registro dei propri arresti anomali ed errori. Non viene mai inviato da nessuna parte, a meno che tu non scelga di copiarlo o condividerlo.
-362	La pagina a cui torna il pulsante Home, e l'azione del gesto «Pagina predefinita».
-363	Il pannello
-364	Il pannello che sale quando tieni premuta la schermata Home. Un'opacità più bassa mostra di più lo sfondo dietro.
-365	L'anello è centrato sulla fotocamera. Android spesso segnala un riquadro più grande del foro stesso, che spinge l'anello troppo in fuori. Riduci questo valore per avvicinare l'anello, aumentalo per allontanarlo.
-366	L'anello parte dall'alto e gira in senso antiorario mentre la batteria si riempie: rosso, poi arancione, giallo e verde, così una batteria piena è l'anello intero. Mentre il telefono si carica, delle onde si espandono verso l'esterno.
-367	La forma si applica allo stesso modo alle icone Vetro, della modalità scura e della modalità chiara. «Originale» mantiene la forma propria di ogni app.
-368	La forma dei pulsanti di vetro, come il − e il + che aggiungono e rimuovono pagine.
-369	La striscia compare quando le app sono ordinate dalla A alla Z o dalla Z alla A. Toccala o scorri lungo di essa per saltare a una lettera.
-370	Il vassoio
-371	Lo sfondo scorre anche un po' quando passi da una pagina all'altra.
-372	Lo sfondo si muove quando inclini il telefono, così sembra stare dietro le icone. Usa il sensore di movimento solo mentre la schermata Home è visibile, e considera dritto il modo in cui tieni il telefono. Laterale segue sia il rollio del telefono da un lato all'altro sia la rotazione a sinistra e a destra; su e giù segue l'inclinazione in avanti e indietro. Con 0 quella direzione resta ferma.
-373	La loro icona su una tessera di vetro
-374	Icone di vetro a tema per le icone di sistema
-375	Le icone di vetro a tema richiedono Android 13 o successivo.
-376	Temi e aspetto
-377	Queste schermate di impostazioni
-378	Questa è solo un'immagine per aiutarti a configurare; non cambia nulla da sola. L'anello vero segue queste impostazioni quando torni alla schermata Home (o subito se è mostrato sopra altre app).
-379	Questo riporta quei pannelli all'aspetto che dà loro il loro stile. Dock, cassetto, vassoio delle pagine e impostazioni mantengono i colori sopra.
-380	Tessera
-381	Colore della tessera
-382	Inclinazione
-383	Intensità della tinta: %d%%
-384	Tingi il vetro
-385	Trapezio
-386	Vassoio
-387	Opacità del vassoio: %d%%
-388	Tinta del vassoio
-389	Vassoio, arco e pannello
-390	Vassoio, arco o pannello, e le app al loro interno
-391	Disattiva per mostrare solo l'elenco alfabetico.
-392	Ruota l'inizio dell'anello attorno alla fotocamera. I numeri positivi lo spostano in senso orario (a destra), quelli negativi in senso antiorario (a sinistra). L'anello gira sempre in senso antiorario dal suo inizio.
-394	Fino alle
-395	Parallasse con inclinazione su e giù: %d%%
-396	Usa un'immagine diversa su ogni pagina
-397	Usa le frecce per cambiare l'ordine. Il primo è a sinistra del vassoio, all'estremità sinistra dell'arco e in cima al pannello.
-398	Usa le icone di un'app di pacchetti di icone. Il dock usa la scelta del desktop.
-399	Usa la ruota per il colore, Luminosità per schiarirlo o scurirlo e Opacità per far vedere lo sfondo.
-400	Usato per titoli, interruttori, cursori ed evidenziazioni.
-401	Versione e informazioni
-402	Posizione verticale: %d%% dall'alto dello schermo
-403	Verticale: scorri su e giù
-404	Vibra
-405	Vibrazione all'apertura di preferiti, cassetto, notifiche e menu
-406	Impostazioni dello sfondo
-407	Sfocatura dello sfondo: %d%%
-408	Acqua
-409	Onde d'acqua
-410	Le onde d'acqua si espandono verso l'esterno dall'anello. Le comete si inseguono attorno ad esso. Il bagliore che respira si gonfia e svanisce. Il flusso di energia corre lungo la parte piena fino alla sua punta. Le braci si allontanano e svaniscono. Con l'ultima scelta, ogni volta che il telefono inizia a caricarsi ne sceglie una a caso. Attiva «Anteprima della ricarica» sopra per vederle. Le impostazioni di velocità, portata e bagliore valgono per tutte; l'aspetto delle onde, la scarica elettrica e il fulmine appartengono alle onde d'acqua.
-411	Fine settimana
-412	Se attivo, tenere premuto un widget non lo trascina mai. Apre invece il menu (Ridimensiona, Modifica, Rimuovi). Disattivalo per spostare i widget in un altro punto o pagina.
-413	Dove inizia l'anello: %d° (0 = esattamente sopra la fotocamera)
-414	In che senso girano le comete attorno all'anello. Riguarda solo l'animazione Comete.
-415	Bianco
-416	Angoli dei widget
-417	Widget
-418	I widget vengono salvati come segnaposto (Android non può ripristinare un widget in sé); tocca un segnaposto per scegliere di nuovo il widget.
-419	Finestre e cartelle
-420	Con una delle parallassi attiva, il launcher disegna lui stesso l'immagine dello sfondo in modo che possa muoversi: prova a leggere il tuo sfondo attuale e, se Android non lo permette, puoi scegliere qui l'immagine (scegli la stessa che usi come sfondo). Uno sfondo animato si muove da solo e non viene toccato.
-421	Con più di una pagina, scorri a sinistra e a destra sul dock per passare dall'una all'altra.
-422	Con questo attivo, il colore di sfondo sopra lascia vedere il tuo sfondo (mai la schermata Home). Un'intensità più bassa mostra di più lo sfondo; tienila abbastanza alta da leggere il testo. La sfocatura richiede Android 12 o successivo e viene disattivata dal risparmio energetico.
-423	Lavoro
-424	App di lavoro
-425	Lavoro, Fine settimana e Modalità notte che si attivano da soli
-426	Puoi anche scegliere «Icone di vetro (a tema)» in Pacchetto di icone dentro Temi e aspetto, separatamente per il desktop e il cassetto.
-427	Puoi anche passare dall'uno all'altro con il pulsante dentro la casella di ricerca.
-428	La tua scelta viene salvata. Le schermate delle impostazioni sono tradotte; ciò che non ha ancora una traduzione resta in inglese.
-429	La tua schermata Home, il dock e le schede del cassetto attuali verranno sostituiti da quelli del backup.
-430	Il tuo layout e le tue impostazioni attuali verranno sostituiti da quelli del backup.
-431	I tuoi preferiti
-432	Layout, schede del cassetto e impostazioni torneranno com'erano quando Glass Launcher era nuovo. Esporta prima un backup se potresti volerli di nuovo.
-433	Le tue app più usate, mostrate quando la casella di ricerca è vuota. Con 0 non ne mostra nessuna.
-434	Dalla Z alla A
-435	Riduci
-436	Zoom: %d%%
-455	«Dal rosso al verde lungo l'anello» disegna l'intero spettro attorno all'anello, così il colore alla fine del bagliore mostra la carica. «Un solo colore» dipinge invece tutto il bagliore del colore della carica attuale.
-456	«Acqua» disegna ogni onda con una cresta illuminata e un cavo in ombra, così sembra un'onda che si espande sull'acqua. Viene disegnata sopra, quindi non deforma ciò che sta dietro.
+310	Condividi un backup…
+311	Condividi il registro di debug
+312	Dimensione delle scorciatoie: %d%%
+313	Mostra un indicatore sulle icone che hanno notifiche
+314	Mostra una nota sul desktop mentre un profilo è attivo
+315	Mostra una striscia A–Z lungo il bordo destro
+316	Mostra i nomi sotto le icone
+317	Mostrala o nascondila, il suo sfondo e le sue pagine
+318	Mostra i puntini delle pagine sul desktop
+319	Mostra i puntini delle pagine sul dock
+320	Mostra i risultati di ricerca come icone con nomi (invece di un elenco)
+321	Mostra l'anello della batteria attorno alla fotocamera
+322	Mostra il dock
+323	Mostra la maniglia sopra il dock
+324	Mostra il nome sotto ogni icona
+325	Mostra il pannello
+326	Mostra le app di lavoro anche negli altri profili
+327	Mostra un'icona a occhio in alto a destra nel cassetto delle app. Apre le tue app nascoste dopo l'impronta, il volto o il blocco schermo. Disattivalo per rimuovere l'icona a occhio e l'opzione «Nascondi dal cassetto»; le app già nascoste restano nascoste.
+328	Parallasse con inclinazione laterale: %d%%
+329	Scorrimento (semplice)
+330	Spazio sopra le icone: %d dp
+331	Spaziatura tra le icone: %d%%
+332	La velocità indica quanto pulsa veloce, la variazione di dimensione quanto si ingrandisce l'icona al culmine di ogni impulso, e la diffusione del bagliore quanto si allarga il bagliore. L'esempio sopra mostra il risultato.
+333	Quadrato
+334	Squircle
+335	Ventaglio
+336	Righe iniziali: %d
+337	Intensità: %d%%
+338	Stile
+339	App suggerite prima di digitare: %d
+340	Assistenza
+341	Scorri a sinistra / destra funziona sull'ultima / prima pagina, dove non ci sono altre pagine verso cui scorrere. Doppio tocco + scorrimento: tocca una volta, poi tocca di nuovo e scorri senza sollevare il dito. Pulsante Home: agisce quando premi Home mentre sei già sulla pagina predefinita.
+342	Parallasse con scorrimento: %d%%
+343	Scorri verso l'alto su un'icona per il suo menu
+344	Scorrimenti, doppio tocco e pizzico sul desktop
+345	Scorrere verso l'alto da un'app ne apre il menu (scorciatoie, fissa, rinomina, nascondi e altro); da una cartella la apre. Scorrere verso l'alto da uno spazio vuoto esegue ancora il tuo gesto «Scorri verso l'alto».
+346	Attiva automaticamente
+347	Dimensione del testo delle schede: %d sp
+348	Schede (chip di vetro)
+349	Tocca un pannello per scegliere il suo colore con la ruota, renderlo più chiaro o più scuro e impostare quanto è trasparente. Con la modalità scura attiva, anche il dock, il cassetto e il vassoio delle pagine sono un po' più scuri, come prima.
+350	Solo testo
+351	Quell'app non ha aperto il suo elenco di scorciatoie.
+352	Quella posizione non ha consentito l'accesso permanente.
+353	Non è stato possibile usare quell'immagine.
+354	Quella scorciatoia non ha dato nulla da aprire.
+355	Le app scorrono in un unico lungo elenco. Tira giù dall'alto per chiuderlo. Scorri lateralmente per cambiare scheda, se è attivato qui sotto.
+356	I puntini sopra il dock che mostrano in che pagina sei. Disattivati per impostazione predefinita; la maniglia dei preferiti sta dove stavano loro.
+357	La maniglia è il semicerchio traslucido sul bordo dello schermo. Trascinala nello schermo per aprire il pannello, oppure toccala. Tocca di nuovo la maniglia, o un punto qualsiasi fuori dal pannello, per chiuderlo.
+358	La lingua delle impostazioni
+359	Il launcher tiene su questo telefono un breve registro dei propri arresti anomali ed errori. Non viene mai inviato da nessuna parte, a meno che tu non scelga di copiarlo o condividerlo.
+360	La pagina a cui torna il pulsante Home, e l'azione del gesto «Pagina predefinita».
+361	Il pannello
+362	L'anello è centrato sulla fotocamera. Android spesso segnala un riquadro più grande del foro stesso, che spinge l'anello troppo in fuori. Riduci questo valore per avvicinare l'anello, aumentalo per allontanarlo.
+363	L'anello parte dall'alto e gira in senso antiorario mentre la batteria si riempie: rosso, poi arancione, giallo e verde, così una batteria piena è l'anello intero. Mentre il telefono si carica, delle onde si espandono verso l'esterno.
+364	La forma si applica allo stesso modo alle icone Vetro, della modalità scura e della modalità chiara. «Originale» mantiene la forma propria di ogni app.
+365	La forma dei pulsanti di vetro, come il − e il + che aggiungono e rimuovono pagine.
+366	La striscia compare quando le app sono ordinate dalla A alla Z o dalla Z alla A. Toccala o scorri lungo di essa per saltare a una lettera.
+367	Il vassoio
+368	Lo sfondo scorre anche un po' quando passi da una pagina all'altra.
+369	Lo sfondo si muove quando inclini il telefono, così sembra stare dietro le icone. Usa il sensore di movimento solo mentre la schermata Home è visibile, e considera dritto il modo in cui tieni il telefono. Laterale segue sia il rollio del telefono da un lato all'altro sia la rotazione a sinistra e a destra; su e giù segue l'inclinazione in avanti e indietro. Con 0 quella direzione resta ferma.
+370	La loro icona su una tessera di vetro
+371	Icone di vetro a tema per le icone di sistema
+372	Le icone di vetro a tema richiedono Android 13 o successivo.
+373	Temi e aspetto
+374	Queste schermate di impostazioni
+375	Questa app
+376	Questa è solo un'immagine per aiutarti a configurare; non cambia nulla da sola. L'anello vero segue queste impostazioni quando torni alla schermata Home (o subito se è mostrato sopra altre app).
+377	Questo riporta quei pannelli all'aspetto che dà loro il loro stile. Dock, cassetto, vassoio delle pagine e impostazioni mantengono i colori sopra.
+378	Tessera
+379	Colore della tessera
+380	Inclinazione
+381	Intensità della tinta: %d%%
+382	Tingi il vetro
+383	Trapezio
+384	Vassoio
+385	Vassoio, arco e pannello
+386	Vassoio, arco o pannello, e le app al loro interno
+387	Disattiva per mostrare solo l'elenco alfabetico.
+388	Ruota l'inizio dell'anello attorno alla fotocamera. I numeri positivi lo spostano in senso orario (a destra), quelli negativi in senso antiorario (a sinistra). L'anello gira sempre in senso antiorario dal suo inizio.
+390	Fino alle
+391	Parallasse con inclinazione su e giù: %d%%
+392	Usa un'immagine diversa su ogni pagina
+393	Usa le frecce per cambiare l'ordine. Il primo è a sinistra del vassoio, all'estremità sinistra dell'arco e in cima al pannello.
+394	Usa le icone di un'app di pacchetti di icone. Il dock usa la scelta del desktop.
+395	Usa la ruota per il colore, Luminosità per schiarirlo o scurirlo e Opacità per far vedere lo sfondo.
+396	Usato per titoli, interruttori, cursori ed evidenziazioni.
+397	Versione e informazioni
+398	Posizione verticale: %d%% dall'alto dello schermo
+399	Verticale: scorri su e giù
+400	Vibra
+401	Vibrazione all'apertura di preferiti, cassetto, notifiche e menu
+402	Impostazioni dello sfondo
+403	Sfocatura dello sfondo: %d%%
+404	Acqua
+405	Onde d'acqua
+406	Le onde d'acqua si espandono verso l'esterno dall'anello. Le comete si inseguono attorno ad esso. Il bagliore che respira si gonfia e svanisce. Il flusso di energia corre lungo la parte piena fino alla sua punta. Le braci si allontanano e svaniscono. Con l'ultima scelta, ogni volta che il telefono inizia a caricarsi ne sceglie una a caso. Attiva «Anteprima della ricarica» sopra per vederle. Le impostazioni di velocità, portata e bagliore valgono per tutte; l'aspetto delle onde, la scarica elettrica e il fulmine appartengono alle onde d'acqua.
+407	Fine settimana
+408	Se attivo, tenere premuto un widget non lo trascina mai. Apre invece il menu (Ridimensiona, Modifica, Rimuovi). Disattivalo per spostare i widget in un altro punto o pagina.
+409	Dove inizia l'anello: %d° (0 = esattamente sopra la fotocamera)
+410	In che senso girano le comete attorno all'anello. Riguarda solo l'animazione Comete.
+411	Bianco
+412	Angoli dei widget
+413	Widget
+414	I widget vengono salvati come segnaposto (Android non può ripristinare un widget in sé); tocca un segnaposto per scegliere di nuovo il widget.
+415	Finestre e cartelle
+416	Con una delle parallassi attiva, il launcher disegna lui stesso l'immagine dello sfondo in modo che possa muoversi: prova a leggere il tuo sfondo attuale e, se Android non lo permette, puoi scegliere qui l'immagine (scegli la stessa che usi come sfondo). Uno sfondo animato si muove da solo e non viene toccato.
+417	Con più di una pagina, scorri a sinistra e a destra sul dock per passare dall'una all'altra.
+418	Con lo sfondo visibile, il colore di sfondo qui sopra lo lascia trasparire (mai nella schermata Home). Un'intensità minore mostra più sfondo; tienila abbastanza alta da leggere il testo. La sfocatura richiede Android 12 o successivo e si disattiva con il risparmio energetico.
+419	Lavoro
+420	App di lavoro
+421	Lavoro, Fine settimana e Modalità notte che si attivano da soli
+422	Puoi anche scegliere «Glass icons (themed)» in Pacchetto di icone, nella sezione Icone, separatamente per desktop e drawer.
+423	Puoi anche passare dall'uno all'altro con il pulsante dentro la casella di ricerca.
+424	La tua scelta viene salvata. Le schermate delle impostazioni sono tradotte; ciò che non ha ancora una traduzione resta in inglese.
+425	La tua schermata Home, il dock e le schede del cassetto attuali verranno sostituiti da quelli del backup.
+426	Il tuo layout e le tue impostazioni attuali verranno sostituiti da quelli del backup.
+427	I tuoi preferiti
+428	Layout, schede del cassetto e impostazioni torneranno com'erano quando Glass Launcher era nuovo. Esporta prima un backup se potresti volerli di nuovo.
+429	Le tue app più usate, mostrate quando la casella di ricerca è vuota. Con 0 non ne mostra nessuna.
+430	Dalla Z alla A
+431	Riduci
+432	Zoom: %d%%
+451	«Dal rosso al verde lungo l'anello» disegna l'intero spettro attorno all'anello, così il colore alla fine del bagliore mostra la carica. «Un solo colore» dipinge invece tutto il bagliore del colore della carica attuale.
+452	«Acqua» disegna ogni onda con una cresta illuminata e un cavo in ombra, così sembra un'onda che si espande sull'acqua. Viene disegnata sopra, quindi non deforma ciò che sta dietro.

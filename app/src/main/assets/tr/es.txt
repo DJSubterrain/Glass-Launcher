@@ -7,53 +7,53 @@
 7	Una distinta cada vez que empieza a cargar
 8	Una imagen distinta en cada página
 9	Una capa que atenúa el launcher. El ámbar cálido es más suave para la vista al acostarte; no cambia otras apps.
-10	Un indicador de batería luminoso alrededor de la cámara frontal
-11	Una versión en escala de grises de su icono sobre una baldosa de cristal
-12	Un perfil cambia el aspecto y el comportamiento del launcher durante un rato. Puede activarse solo a ciertas horas, o puedes elegir uno a mano. El launcher cambia la próxima vez que lo abras, y la hora se comprueba mientras está abierto.
-13	Una vibración corta cuando se abre algo. Cada una se puede desactivar y tiene su propio patrón, intensidad y duración. Pulsa Reproducir para sentirla. El ajuste «Respuesta táctil» del teléfono sigue aplicándose, y un teléfono sin control fino de la intensidad vibra con intensidad fija.
-14	Una silueta de su icono sobre una baldosa de cristal
-16	Una pequeña píldora en la parte superior del escritorio. Púlsala para volver a esta página.
-17	De vez en cuando una descarga fina y tenue, con su propio brillo, recorre la onda central en un punto al azar, con alguna bifurcación. Una probabilidad mayor significa más a menudo. Baja la visibilidad para hacerla más transparente.
-18	De la A a la Z
-19	Un widget solo se coge cuando el dedo se ha quedado quieto sobre él durante este tiempo (nunca menos de 1 segundo), así que se ignoran los deslizamientos entre páginas.
-20	Acerca de
-21	Color de énfasis
-22	Interruptor de accesibilidad
-23	Añadir una app o un acceso directo
-24	Añade un brillo suave y un borde luminoso a los iconos. Hace falta elegir una forma arriba; «Original» deja los iconos como los dibujó la app.
-25	Permitir el acceso a las notificaciones
-26	Mostrarlo también sobre otras apps
-27	También se activa mientras uno de los Modos de tu teléfono (Hora de dormir, Conducción, No molestar…) está activo y lo silencia. Android avisa al launcher de que hay un Modo activo, pero no de cuál, y un Modo que no silencia nada no se puede ver. Se comprueba al abrir el launcher y mientras se muestra.
-28	Animar durante la carga
-29	Cajón de apps
-30	Iconos del cajón de apps
-31	Aplicar
-32	¿Aplicar este tema? Sustituye tus colores de cristal, la opacidad, los botones y el estilo de iconos.
-33	Las apps van en orden alfabético de izquierda a derecha, fila por fila, y continúan arriba a la izquierda de la página siguiente.
-34	Apps sin icono de un solo color:
-35	Arco
-36	Ángulo del arco: %d grados (cuánto de un círculo cubre)
-37	Radio del arco: %d dp (lo grande que es la curva)
-38	¿Seguro?
-39	Tinte de la ilustración
-40	Automático (seguir los horarios)
-41	Copia de seguridad automática
-42	Se ha vuelto a la configuración predeterminada.
-43	Fondo
-44	Color de fondo
+10	Un punto, un brillo o un número en los iconos con notificaciones
+11	Un indicador de batería luminoso alrededor de la cámara frontal
+12	Una versión en escala de grises de su icono sobre una baldosa de cristal
+13	Un perfil cambia el aspecto y el comportamiento del launcher durante un rato. Puede activarse solo a ciertas horas, o puedes elegir uno a mano. El launcher cambia la próxima vez que lo abras, y la hora se comprueba mientras está abierto.
+14	Una vibración corta cuando se abre algo. Cada una se puede desactivar y tiene su propio patrón, intensidad y duración. Pulsa Reproducir para sentirla. El ajuste «Respuesta táctil» del teléfono sigue aplicándose, y un teléfono sin control fino de la intensidad vibra con intensidad fija.
+15	Una silueta de su icono sobre una baldosa de cristal
+17	Una pequeña píldora en la parte superior del escritorio. Púlsala para volver a esta página.
+18	De vez en cuando una descarga fina y tenue, con su propio brillo, recorre la onda central en un punto al azar, con alguna bifurcación. Una probabilidad mayor significa más a menudo. Baja la visibilidad para hacerla más transparente.
+19	De la A a la Z
+20	Un widget solo se coge cuando el dedo se ha quedado quieto sobre él durante este tiempo (nunca menos de 1 segundo), así que se ignoran los deslizamientos entre páginas.
+21	Acerca de
+22	Color de énfasis
+23	Interruptor de accesibilidad
+24	Añadir una app o un acceso directo
+25	Añade un brillo suave y un borde luminoso a los iconos. Hace falta elegir una forma arriba; «Original» deja los iconos como los dibujó la app.
+26	Permitir el acceso a las notificaciones
+27	Mostrarlo también sobre otras apps
+28	También se activa mientras uno de los Modos de tu teléfono (Hora de dormir, Conducción, No molestar…) está activo y lo silencia. Android avisa al launcher de que hay un Modo activo, pero no de cuál, y un Modo que no silencia nada no se puede ver. Se comprueba al abrir el launcher y mientras se muestra.
+29	Animar durante la carga
+30	Cajón de apps
+31	Iconos del cajón de apps
+32	Aplicar
+33	¿Aplicar este tema? Sustituye tus colores de cristal, la opacidad, los botones y el estilo de iconos.
+34	Las apps van en orden alfabético de izquierda a derecha, fila por fila, y continúan arriba a la izquierda de la página siguiente.
+35	Apps sin icono de un solo color:
+36	Arco
+37	Ángulo del arco: %d grados (cuánto de un círculo cubre)
+38	Radio del arco: %d dp (lo grande que es la curva)
+39	¿Seguro?
+40	Tinte de la ilustración
+41	Automático (seguir los horarios)
+42	Copia de seguridad automática
+43	Se ha vuelto a la configuración predeterminada.
+44	Fondo
 45	Colores de fondo
 46	Intensidad del fondo: %d %%
 47	Copia de seguridad y restauración
 48	Ubicación de la copia
 49	Anillo de batería
-50	Intensidad del desenfoque: %d dp
-51	Desenfocar el fondo de pantalla detrás del cajón (Android 12 y posteriores)
-52	Nombres en negrita
-53	Brillo que respira
-54	Botones
-56	Tamaño del agujero de la cámara: %d dp (0 = como lo indica Android)
-57	Cancelar
-58	Tinte de las tarjetas
+50	Comportamiento
+51	Intensidad del desenfoque: %d dp
+52	Desenfocar el fondo de pantalla detrás del cajón (Android 12 y posteriores)
+53	Nombres en negrita
+54	Brillo que respira
+55	Botones
+57	Tamaño del agujero de la cámara: %d dp (0 = como lo indica Android)
+58	Cancelar
 59	Tarjetas
 60	Pestañas de categorías
 61	Comprobar qué apps tienen iconos temáticos
@@ -61,7 +61,7 @@
 63	Elige un archivo .novabackup creado en Nova (Ajustes de Nova > Copia de seguridad e importación). Esto sustituye tu pantalla de inicio, el dock, las pestañas del cajón y los ajustes de la cuadrícula actuales.
 64	Elegir apps que ocultar…
 65	Elegir archivo
-66	Elige el aspecto de tus iconos. Un estilo de cristal también define los colores y la opacidad de los paneles, el modo oscuro, el color de énfasis y el estilo de los botones. Tu diseño, iconos, gestos y demás ajustes no cambian.
+66	Elige el aspecto del lanzador. Un estilo de cristal también define los colores y la opacidad de los paneles, el modo oscuro, el color de énfasis y el estilo de los botones. Tu diseño, iconos, gestos y demás ajustes se mantienen.
 67	Círculo
 68	Borrar
 69	Borrar todos los favoritos
@@ -85,18 +85,18 @@
 87	Oscuro de noche, claro de día
 88	Oscuro desde
 89	Iconos oscuros (noche)
-90	Los iconos oscuros se usan mientras el modo oscuro está activo (incluido el Modo noche y cualquier horario), y los claros el resto del tiempo. El modo oscuro se ajusta abajo, en «Estilo personal».
-91	Modo oscuro
-92	Iconos del modo oscuro
-93	Modo oscuro mientras este perfil está activo:
-94	Oscurece el fondo de pantalla detrás de tus iconos para que los nombres se lean bien. Con 0 queda como está.
-97	Registro de depuración borrado
-98	Registro de depuración copiado
-99	Página predeterminada: %d
-100	Profundidad: %d %%
-101	Iconos del escritorio y del dock
-103	Nivel de atenuación: %d %%
-104	Atenuar el fondo de pantalla: %d %%
+90	Los iconos oscuros se usan mientras el modo oscuro está activado (incluido el modo Noche y cualquier programación) y los claros el resto del tiempo. El modo oscuro se define en «Estilo personal», dentro de Temas y aspecto.
+91	Iconos del modo oscuro
+92	Modo oscuro mientras este perfil está activo:
+93	Oscurece el fondo de pantalla detrás de tus iconos para que los nombres se lean bien. Con 0 queda como está.
+96	Registro de depuración borrado
+97	Registro de depuración copiado
+98	Página predeterminada: %d
+99	Profundidad: %d %%
+100	Iconos del escritorio y del dock
+102	Nivel de atenuación: %d %%
+103	Atenuar el fondo de pantalla: %d %%
+104	Atenuación
 105	Distancia desde abajo: %d dp
 106	Dock
 107	Páginas del dock
@@ -104,17 +104,17 @@
 109	«Punto» es un puntito del color de énfasis. «Resaltado» hace pulsar un suave resplandor alrededor del icono mientras este se hincha y se encoge. «Numerado» muestra cuántas notificaciones tiene la app (una carpeta suma las de sus apps). «Icono pulsante» solo hincha y encoge el icono.
 110	Tinte del cajón
 111	Dibuja las apps con icono de un solo color como una baldosa de cristal clara con borde luminoso y el símbolo encima. El color del símbolo se elige arriba. Las apps sin icono de un solo color conservan su icono normal, y los iconos de un paquete de iconos no se tocan.
-112	Editar bandeja
-113	Descarga eléctrica: probabilidad de una %d %% (0 = nunca)
-114	Descarga eléctrica: visibilidad %d %%
-115	Brasas
-116	Activar apps ocultas
-117	Flujo de energía
-120	Todos los días
-121	Se quitarán todos los accesos directos de la bandeja, el arco y el panel.
-122	Cada semana
-123	Exportar ahora
-124	Exportar, importar, copias automáticas, migrar desde Nova, restablecer
+112	Descarga eléctrica: probabilidad de una %d %% (0 = nunca)
+113	Descarga eléctrica: visibilidad %d %%
+114	Brasas
+115	Activar apps ocultas
+116	Flujo de energía
+119	Todos los días
+120	Se quitarán todos los accesos directos de la bandeja, el arco y el panel.
+121	Cada semana
+122	Exportar ahora
+123	Exportar, importar, copias automáticas, migrar desde Nova, restablecer
+124	Extras
 125	Fundido
 126	Pista tenue para la parte vacía del anillo
 127	Favoritos
@@ -132,76 +132,76 @@
 142	Configuración de Glass Launcher
 143	Barra de cristal
 144	Acabado de cristal en los iconos
-145	Opacidad del cristal: %d %%
-146	Lámina de cristal que sube desde abajo
-147	Estilos de cristal, estilo de iconos, paquetes de iconos, forma y colores de fondo
-148	Tinte del cristal
-149	Color del tinte del cristal
-150	Extensión del brillo: %d %%
-151	Intensidad del brillo: %d %%
-152	«Escala de grises» conserva todo el diseño: cada color pasa a un tono de gris y el icono sigue siendo reconocible sobre el cristal. Una silueta es una sola forma plana y funciona mejor con logotipos sencillos. Cuando un icono no se puede reducir a un logotipo limpio (una foto o un cuadrado sólido), se reduce todo el icono sobre el cristal, en gris con la opción de escala de grises. El color del símbolo de arriba no cambia los iconos en escala de grises.
-153	Cuadrícula (2 × 2 iconos pequeños)
-154	Cuadrícula y páginas
-155	Cuadrícula y páginas, dock, favoritos y anillo de batería
-156	Tamaño del asa: %d dp
-157	Respuesta háptica
-158	Altura sobre los puntos de página: %d dp
-159	Apps ocultas
-160	Oculta una app del cajón (mantenla pulsada, suéltala y elige «Ocultar del cajón»). Las apps ocultas siguen instaladas y funcionan en el escritorio. Esta lista también pide tu huella o el bloqueo de pantalla.
-161	Resaltado (brillo e icono pulsantes)
-162	Mantén pulsada una app en el cajón y suéltala sin moverla para elegir su categoría. Mantén una pestaña para cambiarle el nombre o eliminarla, y toca + para crear una nueva.
-163	Tiempo de pulsación para abrir: %d ms
-164	Tiempo de pulsación para coger un widget: %d ms
-165	Pantalla de inicio
-166	Cómo se ve una carpeta en el escritorio y en el cajón. «Cuadrícula» muestra sus cuatro primeras apps. «Abanico apilado» superpone hasta tres como una mano de cartas. «Vista previa grande» muestra la primera app grande y las tres siguientes pequeñas debajo.
-167	Alcance de las ondas: %d dp
-168	Cuánto más grande que la pantalla se dibuja la imagen. Un zoom mayor deja más imagen fuera de la pantalla para que el movimiento la revele, así que el efecto es mayor. Una imagen que no tiene la forma de la pantalla ya tiene algo de margen.
-169	Cómo se ven los resultados de búsqueda y qué apps están ocultas
-170	Cómo se ven las páginas al deslizar de una a otra.
-171	Acciones de los iconos
-172	Paquete de iconos
-173	Forma de los iconos
-174	Cambio de tamaño del icono: %d %%
-175	Tamaño, forma y tinte de cristal de los iconos
+145	Iconos de cristal
+146	Opacidad del cristal: %d %%
+147	Lámina de cristal que sube desde abajo
+148	Estilos de cristal, modo oscuro, color de énfasis, botones y paneles
+149	Tinte del cristal
+150	Color del tinte del cristal
+151	Extensión del brillo: %d %%
+152	Intensidad del brillo: %d %%
+153	«Escala de grises» conserva todo el diseño: cada color pasa a un tono de gris y el icono sigue siendo reconocible sobre el cristal. Una silueta es una sola forma plana y funciona mejor con logotipos sencillos. Cuando un icono no se puede reducir a un logotipo limpio (una foto o un cuadrado sólido), se reduce todo el icono sobre el cristal, en gris con la opción de escala de grises. El color del símbolo de arriba no cambia los iconos en escala de grises.
+154	Cuadrícula (2 × 2 iconos pequeños)
+155	Cuadrícula y páginas
+156	Cuadrícula, páginas, carpetas y nombres bajo los iconos
+157	Tamaño del asa: %d dp
+158	Respuesta háptica
+159	Altura sobre los puntos de página: %d dp
+160	Apps ocultas
+161	Oculta una app del cajón (mantenla pulsada, suéltala y elige «Ocultar del cajón»). Las apps ocultas siguen instaladas y funcionan en el escritorio. Esta lista también pide tu huella o el bloqueo de pantalla.
+162	Resaltado (brillo e icono pulsantes)
+163	Mantén pulsada una app en el cajón y suéltala sin moverla para elegir su categoría. Mantén una pestaña para cambiarle el nombre o eliminarla, y toca + para crear una nueva.
+164	Tiempo de pulsación para abrir: %d ms
+165	Tiempo de pulsación para coger un widget: %d ms
+166	Pantalla de inicio
+167	Cómo se ve una carpeta en el escritorio y en el cajón. «Cuadrícula» muestra sus cuatro primeras apps. «Abanico apilado» superpone hasta tres como una mano de cartas. «Vista previa grande» muestra la primera app grande y las tres siguientes pequeñas debajo.
+168	Alcance de las ondas: %d dp
+169	Cuánto más grande que la pantalla se dibuja la imagen. Un zoom mayor deja más imagen fuera de la pantalla para que el movimiento la revele, así que el efecto es mayor. Una imagen que no tiene la forma de la pantalla ya tiene algo de margen.
+170	Cómo se ven los resultados de búsqueda y qué apps están ocultas
+171	Cómo se ven las páginas al deslizar de una a otra.
+172	Acciones de los iconos
+173	Paquete de iconos
+174	Forma de los iconos
+175	Cambio de tamaño del icono: %d %%
 176	Tamaño de los iconos: %d dp
 177	Tamaño de los iconos: %d %%
 178	Estilo de iconos
-179	Iconos
-180	Los iconos se desvanecen hacia los dos extremos del arco. El arco es circular: desliza más allá del último acceso directo y continúa desde el primero. Un nombre de varias palabras se apila, una palabra por línea.
-181	Iconos en el dock: %d
-182	Los iconos que pones en el dock se conservan mientras está oculto.
-183	Si Android dice «Se denegó el acceso a la app» o «Ajuste restringido», haz esto primero: abre abajo la información de la app de Glass Launcher, toca el menú ⋮ arriba a la derecha, elige «Permitir ajustes restringidos» y luego activa el servicio. (Android bloquea esto en apps instaladas fuera de Play Store hasta que lo permites.)
-184	Si dos horarios se solapan, el Modo noche gana al de Trabajo, y Trabajo al de Fin de semana. Un tramo que termina antes de empezar, como de 22:00 a 06:00, pasa la noche.
-185	Importar
-186	Importar una copia de Glass Launcher
-187	Importar desde una copia de Nova Launcher
-188	En el modo Trabajo, estas apps tienen su propia fila arriba del cajón de apps.
-189	Deslizamiento infinito (tras la última página, seguir deslizando vuelve a la primera)
-190	Inverso (colores más claros al fondo)
-192	¿A qué página saltar?
-193	Conservar su propio icono
-194	Idioma
-195	Idioma de los ajustes
-196	Vista previa grande
-197	Último cambio deshecho.
-198	Diseño
-199	Diseño de cada página
-200	Deja desactivado el deslizamiento infinito para páginas fijas: en la última página seguir deslizando no hace nada, y deslizar hacia atrás vuelve.
-201	Dejarlo como está
-202	Lado izquierdo de la pantalla
-203	Duración de cada pulso: %d ms
-204	Claro
-205	Claro de nuevo a las
-206	Paneles y carpetas de cristal esmerilado claro (estilo iOS)
-207	Iconos claros (día)
-208	Iconos del modo claro
-209	Picos de rayo: probabilidad de uno %d %% (0 = nunca)
-210	Picos de rayo: visibilidad %d %%
-211	Bloquear widgets
-212	Bloquear la pantalla, abrir las apps recientes, los ajustes rápidos, el menú de encendido, las capturas y bajar la bandeja de notificaciones requieren el interruptor de accesibilidad de Android. El servicio de Glass Launcher no lee tu pantalla. Lo encuentras en Apps instaladas → Glass Launcher.
-213	Bloqueo, radio de esquinas y tiempo de pulsación
-214	Aspecto
-215	Aspecto y sensación
+179	Estilo de iconos, paquetes de iconos, forma, acabado de cristal y 3D
+180	Iconos
+181	Los iconos se desvanecen hacia los dos extremos del arco. El arco es circular: desliza más allá del último acceso directo y continúa desde el primero. Un nombre de varias palabras se apila, una palabra por línea.
+182	Iconos en el dock: %d
+183	Los iconos que pones en el dock se conservan mientras está oculto.
+184	Si Android dice «Se denegó el acceso a la app» o «Ajuste restringido», haz esto primero: abre abajo la información de la app de Glass Launcher, toca el menú ⋮ arriba a la derecha, elige «Permitir ajustes restringidos» y luego activa el servicio. (Android bloquea esto en apps instaladas fuera de Play Store hasta que lo permites.)
+185	Si dos horarios se solapan, el Modo noche gana al de Trabajo, y Trabajo al de Fin de semana. Un tramo que termina antes de empezar, como de 22:00 a 06:00, pasa la noche.
+186	Importar
+187	Importar una copia de Glass Launcher
+188	Importar desde una copia de Nova Launcher
+189	En el modo Trabajo, estas apps tienen su propia fila arriba del cajón de apps.
+190	Deslizamiento infinito (tras la última página, seguir deslizando vuelve a la primera)
+191	Inverso (colores más claros al fondo)
+193	¿A qué página saltar?
+194	Conservar su propio icono
+195	Idioma
+196	Idioma de los ajustes
+197	Vista previa grande
+198	Último cambio deshecho.
+199	Diseño
+200	Diseño de cada página
+201	Deja desactivado el deslizamiento infinito para páginas fijas: en la última página seguir deslizando no hace nada, y deslizar hacia atrás vuelve.
+202	Dejarlo como está
+203	Lado izquierdo de la pantalla
+204	Duración de cada pulso: %d ms
+205	Claro
+206	Claro de nuevo a las
+207	Paneles y carpetas de cristal esmerilado claro (estilo iOS)
+208	Iconos claros (día)
+209	Iconos del modo claro
+210	Picos de rayo: probabilidad de uno %d %% (0 = nunca)
+211	Picos de rayo: visibilidad %d %%
+212	Bloquear widgets
+213	Bloquear la pantalla, abrir las apps recientes, los ajustes rápidos, el menú de encendido, las capturas y bajar la bandeja de notificaciones requieren el interruptor de accesibilidad de Android. El servicio de Glass Launcher no lee tu pantalla. Lo encuentras en Apps instaladas → Glass Launcher.
+214	Bloqueo, radio de esquinas y tiempo de pulsación
+215	Aspecto
 216	Hacer de Glass Launcher mi app de inicio
 217	Crea una copia y abre el menú de compartir, para que puedas enviarla a Drive, mandártela por correo o guardarla donde quieras sin elegir antes una carpeta.
 218	Adaptar el color de énfasis a mi fondo de pantalla
@@ -254,7 +254,7 @@
 267	Paneles y carpetas
 268	Paralaje
 269	Imagen de paralaje: volver a mi fondo de pantalla actual
-270	Paralaje y una imagen distinta en cada página
+270	Paralaje, atenuación y una imagen distinta en cada página
 271	Estilo personal
 272	Elige un estilo de cristal. Un estilo define los colores y la opacidad del cristal, el modo oscuro, el color de énfasis, el estilo de los botones, la forma de los iconos y el acabado de cristal, además del aspecto de estos ajustes. Tu diseño, iconos, gestos y demás ajustes no cambian.
 273	Píldora
@@ -291,131 +291,127 @@
 307	Búsqueda y apps ocultas
 308	Buscar en los ajustes
 309	Ver el fondo de pantalla a través de los ajustes
-310	Pantalla de ajustes
-311	Compartir una copia…
-312	Compartir el registro de depuración
-313	Tamaño de los accesos directos: %d %%
-314	Mostrar un indicador en los iconos con notificaciones
-315	Mostrar una nota en el escritorio mientras hay un perfil activo
-316	Mostrar una franja A–Z en el borde derecho
-317	Mostrar los nombres bajo los iconos
-318	Mostrarlo u ocultarlo, su fondo y sus páginas
-319	Mostrar los puntos de página en el escritorio
-320	Mostrar los puntos de página en el dock
-321	Mostrar los resultados de búsqueda como iconos con nombres (en lugar de una lista)
-322	Mostrar el anillo de batería alrededor de la cámara
-323	Mostrar el dock
-324	Mostrar el asa sobre el dock
-325	Mostrar el nombre bajo cada icono
-326	Mostrar el panel
-327	Mostrar también las apps de trabajo en otros perfiles
-328	Muestra un icono de ojo arriba a la derecha del cajón de apps. Abre tus apps ocultas tras tu huella, tu cara o el bloqueo de pantalla. Desactívalo para quitar el icono de ojo y la opción «Ocultar del cajón»; las apps ya ocultas siguen ocultas.
-329	Paralaje de inclinación lateral: %d %%
-330	Deslizar (simple)
-331	Espacio sobre los iconos: %d dp
-332	Espacio entre iconos: %d %%
-333	La velocidad es lo rápido que pulsa, el cambio de tamaño es cuánto crece el icono en lo alto de cada pulso, y la extensión del brillo es cuánto se ensancha el resplandor. El ejemplo de arriba muestra el resultado.
-334	Cuadrado
-335	Squircle
-336	Abanico apilado
-337	Filas iniciales: %d
-338	Intensidad: %d %%
-339	Estilo
-340	Apps sugeridas antes de escribir: %d
-341	Ayuda
-342	Deslizar a izquierda / derecha funciona en la última / primera página, donde no hay más páginas a las que deslizar. Doble toque + deslizar: toca una vez, vuelve a tocar y desliza sin levantar el dedo. Botón de inicio: actúa cuando pulsas Inicio estando ya en la página predeterminada.
-343	Paralaje de deslizamiento: %d %%
-344	Deslizar hacia arriba en un icono para ver su menú
-345	Deslizamientos, doble toque y pellizco en el escritorio
-346	Deslizar hacia arriba desde una app abre su menú (accesos directos, fijar, renombrar, ocultar y más); desde una carpeta, la abre. Deslizar hacia arriba desde un espacio vacío sigue ejecutando tu gesto «Deslizar hacia arriba».
-347	Activar automáticamente
-348	Tamaño del texto de las pestañas: %d sp
-349	Pestañas (chips de cristal)
-350	Toca un panel para elegir su color con la rueda, aclararlo u oscurecerlo y ajustar su transparencia. Con el modo oscuro activado, el dock, el cajón y la bandeja de páginas también se oscurecen un poco, como antes.
-351	Solo texto
-352	Esa app no abrió su lista de accesos directos.
-353	Esa ubicación no permitió el acceso permanente.
-354	No se pudo usar esa imagen.
-355	Ese acceso directo no dio nada que abrir.
-356	Las apps van en una sola lista larga hacia abajo. Tira desde arriba para cerrarla. Desliza hacia los lados para cambiar de pestaña, si está activado abajo.
-357	Los puntos sobre el dock que indican en qué página estás. Desactivados por defecto; el asa de favoritos queda donde estaban.
-358	Las opciones de los iconos de cristal aparecen al elegir el estilo de iconos Cristal.
-359	El asa es el semicírculo translúcido en el borde de la pantalla. Deslízala hacia dentro para abrir el panel, o tócala. Vuelve a tocar el asa, o cualquier punto fuera del panel, para cerrarlo.
-360	El idioma de los ajustes
-361	El launcher guarda en este teléfono un registro corto de sus propios fallos y errores. Nunca se envía a ningún sitio salvo que elijas copiarlo o compartirlo.
-362	La página a la que vuelve el botón de inicio, y la acción de gesto «Página predeterminada».
-363	El panel
-364	El panel que sube al mantener pulsada la pantalla de inicio. Una opacidad menor deja ver más el fondo de pantalla detrás.
-365	El anillo está centrado en la cámara. Android suele indicar un recuadro mayor que el propio agujero, lo que aleja demasiado el anillo. Reduce esto para acercar el anillo o auméntalo para alejarlo.
-366	El anillo empieza arriba y gira en sentido antihorario a medida que se llena la batería: rojo, luego naranja, amarillo y verde, de modo que una batería llena es el anillo entero. Mientras el teléfono carga, salen ondas hacia fuera.
-367	La forma se aplica por igual a los iconos de Cristal, del modo oscuro y del modo claro. «Original» conserva la forma propia de cada app.
-368	La forma de los botones de cristal, como el − y el + que añaden y quitan páginas.
-369	La franja aparece cuando las apps se ordenan de la A a la Z o de la Z a la A. Tócala o desliza por ella para saltar a una letra.
-370	La bandeja
-371	El fondo de pantalla también se desliza un poco al pasar de una página a otra.
-372	El fondo de pantalla se mueve al inclinar el teléfono, como si estuviera detrás de los iconos. Usa el sensor de movimiento solo mientras se muestra la pantalla de inicio, y considera recta la forma en que sostengas el teléfono. Lateral sigue tanto el balanceo del teléfono de lado a lado como su giro a izquierda y derecha; arriba y abajo sigue la inclinación hacia delante y hacia atrás. 0 deja esa dirección quieta.
-373	Su propio icono sobre una baldosa de cristal
-374	Iconos de cristal temáticos para los iconos del sistema
-375	Los iconos de cristal temáticos requieren Android 13 o posterior.
-376	Temas y aspecto
-377	Estas pantallas de ajustes
-378	Esto es solo una imagen para ayudarte a configurar; no cambia nada por sí misma. El anillo real sigue estos ajustes al volver a la pantalla de inicio (o al instante si se muestra sobre otras apps).
-379	Esto devuelve esos paneles al aspecto que les da su estilo. El dock, el cajón, la bandeja de páginas y los ajustes conservan los colores de arriba.
-380	Baldosa
-381	Color de la baldosa
-382	Inclinación
-383	Intensidad del tinte: %d %%
-384	Teñir el cristal
-385	Trapecio
-386	Bandeja
-387	Opacidad de la bandeja: %d %%
-388	Tinte de la bandeja
-389	Bandeja, arco y panel
-390	Bandeja, arco o panel, y las apps que contienen
-391	Desactívalo para mostrar solo la lista alfabética.
-392	Gira el inicio del anillo alrededor de la cámara. Los números positivos lo mueven en sentido horario (a la derecha), los negativos en sentido antihorario (a la izquierda). El anillo siempre gira en sentido antihorario desde su inicio.
-394	Hasta
-395	Paralaje de inclinación arriba y abajo: %d %%
-396	Usar una imagen distinta en cada página
-397	Usa las flechas para cambiar el orden. El primero queda a la izquierda de la bandeja, en el extremo izquierdo del arco y arriba en el panel.
-398	Usa los iconos de una app de paquete de iconos. El dock usa la elección del escritorio.
-399	Usa la rueda para el color, Luminosidad para aclararlo u oscurecerlo y Opacidad para dejar ver el fondo de pantalla.
-400	Se usa en títulos, interruptores, controles deslizantes y resaltados.
-401	Versión e información
-402	Posición vertical: %d %% hacia abajo en la pantalla
-403	Vertical: desplazarse arriba y abajo
-404	Vibrar
-405	Vibración al abrirse los favoritos, el cajón, las notificaciones y el menú
-406	Ajustes del fondo de pantalla
-407	Desenfoque del fondo: %d %%
-408	Agua
-409	Ondas de agua
-410	Ondas de agua se extienden hacia fuera desde el anillo. Los cometas se persiguen alrededor. El brillo que respira se hincha y se desvanece. El flujo de energía recorre la parte llena hasta su punta. Las brasas se van flotando y se apagan. Con la última opción, cada vez que el teléfono empieza a cargar elige una al azar. Activa «Vista previa de la carga» arriba para ver cada una. Los ajustes de velocidad, alcance y brillo se aplican a todas; el aspecto de las ondas, la descarga eléctrica y el rayo pertenecen a las ondas de agua.
-411	Fin de semana
-412	Si está activado, mantener pulsado un widget nunca lo arrastra. Abre el menú (Cambiar tamaño, Editar, Quitar). Desactívalo para mover widgets a otro sitio o página.
-413	Dónde empieza el anillo: %d° (0 = justo encima de la cámara)
-414	En qué sentido giran los cometas alrededor del anillo. Solo afecta a la animación Cometas.
-415	Blanco
-416	Esquinas de los widgets
-417	Widgets
-418	Los widgets se guardan como marcadores (Android no puede restaurar un widget en sí); toca un marcador para elegir de nuevo el widget.
-419	Ventanas y carpetas
-420	Con cualquiera de los paralajes activado, el launcher dibuja él mismo la imagen del fondo para poder moverla: intenta leer tu fondo de pantalla actual y, si Android no lo permite, puedes elegir la imagen aquí (elige la misma que usas como fondo). Un fondo animado se mueve solo y no se toca.
-421	Con más de una página, desliza a izquierda y derecha en el dock para moverte entre ellas.
-422	Con esto activado, el color de fondo de arriba deja ver tu fondo de pantalla (nunca la pantalla de inicio). Una intensidad menor deja ver más el fondo; mantenla lo bastante alta para leer el texto. El desenfoque requiere Android 12 o posterior y lo desactiva el ahorro de batería.
-423	Trabajo
-424	Apps de trabajo
-425	Trabajo, Fin de semana y Modo noche que se activan solos
-426	También puedes elegir «Iconos de cristal (temáticos)» en Paquete de iconos, dentro de Temas y aspecto, por separado para el escritorio y el cajón.
-427	También puedes cambiar entre los dos con el botón del cuadro de búsqueda.
-428	Tu elección se guarda. Las pantallas de ajustes están traducidas; lo que aún no tiene traducción se muestra en inglés.
-429	Tu pantalla de inicio, dock y pestañas del cajón actuales se sustituirán por los de la copia.
-430	Tu diseño y ajustes actuales se sustituirán por los de la copia.
-431	Tus favoritos
-432	Tu diseño, pestañas del cajón y ajustes volverán a como estaban cuando Glass Launcher era nuevo. Exporta antes una copia si puede que quieras recuperarlos.
-433	Tus apps más usadas, que se muestran cuando el cuadro de búsqueda está vacío. Con 0 no se muestra ninguna.
-434	De la Z a la A
-435	Alejar
-436	Zoom: %d %%
-455	«Del rojo al verde a lo largo del anillo» dibuja todo el espectro alrededor del anillo, de modo que el color al final del brillo muestra la carga. «Un solo color» pinta en su lugar todo el brillo con el color de la carga actual.
-456	«Agua» dibuja cada onda con una cresta iluminada y un valle sombreado para que parezca una ola que se extiende sobre el agua. Se dibuja encima, así que no deforma lo que hay detrás.
+310	Compartir una copia…
+311	Compartir el registro de depuración
+312	Tamaño de los accesos directos: %d %%
+313	Mostrar un indicador en los iconos con notificaciones
+314	Mostrar una nota en el escritorio mientras hay un perfil activo
+315	Mostrar una franja A–Z en el borde derecho
+316	Mostrar los nombres bajo los iconos
+317	Mostrarlo u ocultarlo, su fondo y sus páginas
+318	Mostrar los puntos de página en el escritorio
+319	Mostrar los puntos de página en el dock
+320	Mostrar los resultados de búsqueda como iconos con nombres (en lugar de una lista)
+321	Mostrar el anillo de batería alrededor de la cámara
+322	Mostrar el dock
+323	Mostrar el asa sobre el dock
+324	Mostrar el nombre bajo cada icono
+325	Mostrar el panel
+326	Mostrar también las apps de trabajo en otros perfiles
+327	Muestra un icono de ojo arriba a la derecha del cajón de apps. Abre tus apps ocultas tras tu huella, tu cara o el bloqueo de pantalla. Desactívalo para quitar el icono de ojo y la opción «Ocultar del cajón»; las apps ya ocultas siguen ocultas.
+328	Paralaje de inclinación lateral: %d %%
+329	Deslizar (simple)
+330	Espacio sobre los iconos: %d dp
+331	Espacio entre iconos: %d %%
+332	La velocidad es lo rápido que pulsa, el cambio de tamaño es cuánto crece el icono en lo alto de cada pulso, y la extensión del brillo es cuánto se ensancha el resplandor. El ejemplo de arriba muestra el resultado.
+333	Cuadrado
+334	Squircle
+335	Abanico apilado
+336	Filas iniciales: %d
+337	Intensidad: %d %%
+338	Estilo
+339	Apps sugeridas antes de escribir: %d
+340	Ayuda
+341	Deslizar a izquierda / derecha funciona en la última / primera página, donde no hay más páginas a las que deslizar. Doble toque + deslizar: toca una vez, vuelve a tocar y desliza sin levantar el dedo. Botón de inicio: actúa cuando pulsas Inicio estando ya en la página predeterminada.
+342	Paralaje de deslizamiento: %d %%
+343	Deslizar hacia arriba en un icono para ver su menú
+344	Deslizamientos, doble toque y pellizco en el escritorio
+345	Deslizar hacia arriba desde una app abre su menú (accesos directos, fijar, renombrar, ocultar y más); desde una carpeta, la abre. Deslizar hacia arriba desde un espacio vacío sigue ejecutando tu gesto «Deslizar hacia arriba».
+346	Activar automáticamente
+347	Tamaño del texto de las pestañas: %d sp
+348	Pestañas (chips de cristal)
+349	Toca un panel para elegir su color con la rueda, aclararlo u oscurecerlo y ajustar su transparencia. Con el modo oscuro activado, el dock, el cajón y la bandeja de páginas también se oscurecen un poco, como antes.
+350	Solo texto
+351	Esa app no abrió su lista de accesos directos.
+352	Esa ubicación no permitió el acceso permanente.
+353	No se pudo usar esa imagen.
+354	Ese acceso directo no dio nada que abrir.
+355	Las apps van en una sola lista larga hacia abajo. Tira desde arriba para cerrarla. Desliza hacia los lados para cambiar de pestaña, si está activado abajo.
+356	Los puntos sobre el dock que indican en qué página estás. Desactivados por defecto; el asa de favoritos queda donde estaban.
+357	El asa es el semicírculo translúcido en el borde de la pantalla. Deslízala hacia dentro para abrir el panel, o tócala. Vuelve a tocar el asa, o cualquier punto fuera del panel, para cerrarlo.
+358	El idioma de los ajustes
+359	El launcher guarda en este teléfono un registro corto de sus propios fallos y errores. Nunca se envía a ningún sitio salvo que elijas copiarlo o compartirlo.
+360	La página a la que vuelve el botón de inicio, y la acción de gesto «Página predeterminada».
+361	El panel
+362	El anillo está centrado en la cámara. Android suele indicar un recuadro mayor que el propio agujero, lo que aleja demasiado el anillo. Reduce esto para acercar el anillo o auméntalo para alejarlo.
+363	El anillo empieza arriba y gira en sentido antihorario a medida que se llena la batería: rojo, luego naranja, amarillo y verde, de modo que una batería llena es el anillo entero. Mientras el teléfono carga, salen ondas hacia fuera.
+364	La forma se aplica por igual a los iconos de Cristal, del modo oscuro y del modo claro. «Original» conserva la forma propia de cada app.
+365	La forma de los botones de cristal, como el − y el + que añaden y quitan páginas.
+366	La franja aparece cuando las apps se ordenan de la A a la Z o de la Z a la A. Tócala o desliza por ella para saltar a una letra.
+367	La bandeja
+368	El fondo de pantalla también se desliza un poco al pasar de una página a otra.
+369	El fondo de pantalla se mueve al inclinar el teléfono, como si estuviera detrás de los iconos. Usa el sensor de movimiento solo mientras se muestra la pantalla de inicio, y considera recta la forma en que sostengas el teléfono. Lateral sigue tanto el balanceo del teléfono de lado a lado como su giro a izquierda y derecha; arriba y abajo sigue la inclinación hacia delante y hacia atrás. 0 deja esa dirección quieta.
+370	Su propio icono sobre una baldosa de cristal
+371	Iconos de cristal temáticos para los iconos del sistema
+372	Los iconos de cristal temáticos requieren Android 13 o posterior.
+373	Temas y aspecto
+374	Estas pantallas de ajustes
+375	Esta aplicación
+376	Esto es solo una imagen para ayudarte a configurar; no cambia nada por sí misma. El anillo real sigue estos ajustes al volver a la pantalla de inicio (o al instante si se muestra sobre otras apps).
+377	Esto devuelve esos paneles al aspecto que les da su estilo. El dock, el cajón, la bandeja de páginas y los ajustes conservan los colores de arriba.
+378	Baldosa
+379	Color de la baldosa
+380	Inclinación
+381	Intensidad del tinte: %d %%
+382	Teñir el cristal
+383	Trapecio
+384	Bandeja
+385	Bandeja, arco y panel
+386	Bandeja, arco o panel, y las apps que contienen
+387	Desactívalo para mostrar solo la lista alfabética.
+388	Gira el inicio del anillo alrededor de la cámara. Los números positivos lo mueven en sentido horario (a la derecha), los negativos en sentido antihorario (a la izquierda). El anillo siempre gira en sentido antihorario desde su inicio.
+390	Hasta
+391	Paralaje de inclinación arriba y abajo: %d %%
+392	Usar una imagen distinta en cada página
+393	Usa las flechas para cambiar el orden. El primero queda a la izquierda de la bandeja, en el extremo izquierdo del arco y arriba en el panel.
+394	Usa los iconos de una app de paquete de iconos. El dock usa la elección del escritorio.
+395	Usa la rueda para el color, Luminosidad para aclararlo u oscurecerlo y Opacidad para dejar ver el fondo de pantalla.
+396	Se usa en títulos, interruptores, controles deslizantes y resaltados.
+397	Versión e información
+398	Posición vertical: %d %% hacia abajo en la pantalla
+399	Vertical: desplazarse arriba y abajo
+400	Vibrar
+401	Vibración al abrirse los favoritos, el cajón, las notificaciones y el menú
+402	Ajustes del fondo de pantalla
+403	Desenfoque del fondo: %d %%
+404	Agua
+405	Ondas de agua
+406	Ondas de agua se extienden hacia fuera desde el anillo. Los cometas se persiguen alrededor. El brillo que respira se hincha y se desvanece. El flujo de energía recorre la parte llena hasta su punta. Las brasas se van flotando y se apagan. Con la última opción, cada vez que el teléfono empieza a cargar elige una al azar. Activa «Vista previa de la carga» arriba para ver cada una. Los ajustes de velocidad, alcance y brillo se aplican a todas; el aspecto de las ondas, la descarga eléctrica y el rayo pertenecen a las ondas de agua.
+407	Fin de semana
+408	Si está activado, mantener pulsado un widget nunca lo arrastra. Abre el menú (Cambiar tamaño, Editar, Quitar). Desactívalo para mover widgets a otro sitio o página.
+409	Dónde empieza el anillo: %d° (0 = justo encima de la cámara)
+410	En qué sentido giran los cometas alrededor del anillo. Solo afecta a la animación Cometas.
+411	Blanco
+412	Esquinas de los widgets
+413	Widgets
+414	Los widgets se guardan como marcadores (Android no puede restaurar un widget en sí); toca un marcador para elegir de nuevo el widget.
+415	Ventanas y carpetas
+416	Con cualquiera de los paralajes activado, el launcher dibuja él mismo la imagen del fondo para poder moverla: intenta leer tu fondo de pantalla actual y, si Android no lo permite, puedes elegir la imagen aquí (elige la misma que usas como fondo). Un fondo animado se mueve solo y no se toca.
+417	Con más de una página, desliza a izquierda y derecha en el dock para moverte entre ellas.
+418	Con el fondo de pantalla visible, el color de fondo de arriba lo deja transparentar (nunca en la pantalla de inicio). Una intensidad menor muestra más fondo; mantenla lo bastante alta para leer el texto. El desenfoque requiere Android 12 o posterior y se desactiva con el ahorro de batería.
+419	Trabajo
+420	Apps de trabajo
+421	Trabajo, Fin de semana y Modo noche que se activan solos
+422	También puedes elegir «Glass icons (themed)» en Paquete de iconos, dentro de Iconos, por separado para el escritorio y el cajón.
+423	También puedes cambiar entre los dos con el botón del cuadro de búsqueda.
+424	Tu elección se guarda. Las pantallas de ajustes están traducidas; lo que aún no tiene traducción se muestra en inglés.
+425	Tu pantalla de inicio, dock y pestañas del cajón actuales se sustituirán por los de la copia.
+426	Tu diseño y ajustes actuales se sustituirán por los de la copia.
+427	Tus favoritos
+428	Tu diseño, pestañas del cajón y ajustes volverán a como estaban cuando Glass Launcher era nuevo. Exporta antes una copia si puede que quieras recuperarlos.
+429	Tus apps más usadas, que se muestran cuando el cuadro de búsqueda está vacío. Con 0 no se muestra ninguna.
+430	De la Z a la A
+431	Alejar
+432	Zoom: %d %%
+451	«Del rojo al verde a lo largo del anillo» dibuja todo el espectro alrededor del anillo, de modo que el color al final del brillo muestra la carga. «Un solo color» pinta en su lugar todo el brillo con el color de la carga actual.
+452	«Agua» dibuja cada onda con una cresta iluminada y un valle sombreado para que parezca una ola que se extiende sobre el agua. Se dibuja encima, así que no deforma lo que hay detrás.

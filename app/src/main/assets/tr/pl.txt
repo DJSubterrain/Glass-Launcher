@@ -7,53 +7,53 @@
 7	Inna za każdym razem, gdy zaczyna się ładowanie
 8	Inny obraz na każdej stronie
 9	Warstwa przyciemniająca launcher. Ciepły bursztyn jest łagodniejszy dla oczu wieczorem; nie zmienia innych aplikacji.
-10	Świecący wskaźnik baterii wokół przedniego aparatu
-11	Wersja ich ikony w odcieniach szarości na szklanym kafelku
-12	Profil na jakiś czas zmienia wygląd i zachowanie launchera. Może włączać się sam o ustalonych porach albo możesz wybrać go ręcznie. Launcher zmienia się przy następnym otwarciu, a czas jest sprawdzany, gdy jest otwarty.
-13	Krótka wibracja przy otwarciu czegoś. Każdą można wyłączyć i ma własny wzór, siłę i długość. Naciśnij Odtwórz, aby ją poczuć. Ustawienie telefonu „Reakcja na dotyk” nadal obowiązuje, a telefon bez precyzyjnej regulacji siły wibruje ze stałą siłą.
-14	Sylwetka ich ikony na szklanym kafelku
-16	Mała pigułka u góry pulpitu. Dotknij jej, aby wrócić do tej strony.
-17	Od czasu do czasu cienkie, słabe wyładowanie z własnym blaskiem przebiega po środkowej fali w losowym miejscu, tu i ówdzie z rozwidleniem. Większa szansa oznacza częściej. Zmniejsz widoczność, aby było bardziej przezroczyste.
-18	Od A do Z
-19	Widżet jest podnoszony dopiero, gdy palec pozostanie na nim nieruchomo przez ten czas (nigdy poniżej 1 sekundy), więc przesunięcia między stronami są ignorowane.
-20	Informacje
-21	Kolor akcentu
-22	Przełącznik ułatwień dostępu
-23	Dodaj aplikację lub skrót
-24	Dodaje do ikon delikatny połysk i jasną obwódkę. Wymaga wybranego kształtu powyżej; „Oryginalny” zostawia ikony takimi, jak narysowała je aplikacja.
-25	Zezwól na dostęp do powiadomień
-26	Pokaż też nad innymi aplikacjami
-27	Włącza się także, gdy jeden z Trybów telefonu (Pora snu, Jazda, Nie przeszkadzać…) jest aktywny i wycisza telefon. Android informuje launcher, że jakiś Tryb jest włączony, ale nie który, a Tryb, który niczego nie wycisza, jest niewidoczny. Sprawdzane przy otwarciu launchera i gdy jest wyświetlany.
-28	Animuj podczas ładowania
-29	Szuflada aplikacji
-30	Ikony szuflady aplikacji
-31	Zastosuj
-32	Zastosować ten motyw? Zastępuje kolory szkła, przezroczystość, przyciski i styl ikon.
-33	Aplikacje układają się alfabetycznie od lewej do prawej, rząd po rzędzie, i kontynuują w lewym górnym rogu następnej strony.
-34	Aplikacje bez jednokolorowej ikony:
-35	Łuk
-36	Kąt łuku: %d stopni (jaką część koła obejmuje)
-37	Promień łuku: %d dp (jak duża jest krzywizna)
-38	Na pewno?
-39	Odcień grafiki
-40	Automatycznie (według harmonogramów)
-41	Automatyczna kopia zapasowa
-42	Przywrócono domyślną konfigurację.
-43	Tło
-44	Kolor tła
+10	Kropka, poświata lub liczba na ikonach z powiadomieniami
+11	Świecący wskaźnik baterii wokół przedniego aparatu
+12	Wersja ich ikony w odcieniach szarości na szklanym kafelku
+13	Profil na jakiś czas zmienia wygląd i zachowanie launchera. Może włączać się sam o ustalonych porach albo możesz wybrać go ręcznie. Launcher zmienia się przy następnym otwarciu, a czas jest sprawdzany, gdy jest otwarty.
+14	Krótka wibracja przy otwarciu czegoś. Każdą można wyłączyć i ma własny wzór, siłę i długość. Naciśnij Odtwórz, aby ją poczuć. Ustawienie telefonu „Reakcja na dotyk” nadal obowiązuje, a telefon bez precyzyjnej regulacji siły wibruje ze stałą siłą.
+15	Sylwetka ich ikony na szklanym kafelku
+17	Mała pigułka u góry pulpitu. Dotknij jej, aby wrócić do tej strony.
+18	Od czasu do czasu cienkie, słabe wyładowanie z własnym blaskiem przebiega po środkowej fali w losowym miejscu, tu i ówdzie z rozwidleniem. Większa szansa oznacza częściej. Zmniejsz widoczność, aby było bardziej przezroczyste.
+19	Od A do Z
+20	Widżet jest podnoszony dopiero, gdy palec pozostanie na nim nieruchomo przez ten czas (nigdy poniżej 1 sekundy), więc przesunięcia między stronami są ignorowane.
+21	Informacje
+22	Kolor akcentu
+23	Przełącznik ułatwień dostępu
+24	Dodaj aplikację lub skrót
+25	Dodaje do ikon delikatny połysk i jasną obwódkę. Wymaga wybranego kształtu powyżej; „Oryginalny” zostawia ikony takimi, jak narysowała je aplikacja.
+26	Zezwól na dostęp do powiadomień
+27	Pokaż też nad innymi aplikacjami
+28	Włącza się także, gdy jeden z Trybów telefonu (Pora snu, Jazda, Nie przeszkadzać…) jest aktywny i wycisza telefon. Android informuje launcher, że jakiś Tryb jest włączony, ale nie który, a Tryb, który niczego nie wycisza, jest niewidoczny. Sprawdzane przy otwarciu launchera i gdy jest wyświetlany.
+29	Animuj podczas ładowania
+30	Szuflada aplikacji
+31	Ikony szuflady aplikacji
+32	Zastosuj
+33	Zastosować ten motyw? Zastępuje kolory szkła, przezroczystość, przyciski i styl ikon.
+34	Aplikacje układają się alfabetycznie od lewej do prawej, rząd po rzędzie, i kontynuują w lewym górnym rogu następnej strony.
+35	Aplikacje bez jednokolorowej ikony:
+36	Łuk
+37	Kąt łuku: %d stopni (jaką część koła obejmuje)
+38	Promień łuku: %d dp (jak duża jest krzywizna)
+39	Na pewno?
+40	Odcień grafiki
+41	Automatycznie (według harmonogramów)
+42	Automatyczna kopia zapasowa
+43	Przywrócono domyślną konfigurację.
+44	Tło
 45	Kolory tła
 46	Siła tła: %d%%
 47	Kopia zapasowa i przywracanie
 48	Lokalizacja kopii zapasowej
 49	Pierścień baterii
-50	Siła rozmycia: %d dp
-51	Rozmyj tapetę za szufladą (Android 12 i nowszy)
-52	Pogrubione nazwy
-53	Oddychający blask
-54	Przyciski
-56	Rozmiar otworu aparatu: %d dp (0 = tak, jak podaje Android)
-57	Anuluj
-58	Odcień kart
+50	Zachowanie
+51	Siła rozmycia: %d dp
+52	Rozmyj tapetę za szufladą (Android 12 i nowszy)
+53	Pogrubione nazwy
+54	Oddychający blask
+55	Przyciski
+57	Rozmiar otworu aparatu: %d dp (0 = tak, jak podaje Android)
+58	Anuluj
 59	Karty
 60	Karty kategorii
 61	Sprawdź, które aplikacje mają ikony motywowe
@@ -61,7 +61,7 @@
 63	Wybierz plik .novabackup utworzony w Novie (Ustawienia Novy > Kopia zapasowa i import). To zastąpi obecny ekran główny, dok, karty szuflady i ustawienia siatki.
 64	Wybierz aplikacje do ukrycia…
 65	Wybierz plik
-66	Wybierz wygląd ikon. Styl Szkło ustawia też kolory i przezroczystość paneli, tryb ciemny, kolor akcentu i styl przycisków. Układ, ikony, gesty i pozostałe ustawienia zostają bez zmian.
+66	Wybierz wygląd launchera. Styl szklany ustawia też kolory i krycie paneli, tryb ciemny, kolor akcentu i styl przycisków. Układ, ikony, gesty i pozostałe ustawienia pozostają bez zmian.
 67	Koło
 68	Wyczyść
 69	Wyczyść wszystkie ulubione
@@ -85,18 +85,18 @@
 87	Ciemny w nocy, jasny w dzień
 88	Ciemny od
 89	Ciemne ikony (noc)
-90	Ciemne ikony są używane, gdy tryb ciemny jest włączony (także Tryb nocny i każdy harmonogram), a jasne przez resztę czasu. Tryb ciemny ustawiasz niżej w „Styl osobisty”.
-91	Tryb ciemny
-92	Ikony trybu ciemnego
-93	Tryb ciemny, gdy ten profil jest włączony:
-94	Przyciemnia tapetę za ikonami, aby nazwy pozostały czytelne. Przy 0 zostaje bez zmian.
-97	Dziennik debugowania wyczyszczony
-98	Dziennik debugowania skopiowany
-99	Strona domyślna: %d
-100	Głębia: %d%%
-101	Ikony pulpitu i doku
-103	Poziom przyciemnienia: %d%%
-104	Przyciemnij tapetę: %d%%
+90	Ciemne ikony są używane, gdy tryb ciemny jest włączony (także tryb nocny i każdy harmonogram), a jasne przez resztę czasu. Tryb ciemny ustawisz w sekcji „Styl osobisty” w Motywy i wygląd.
+91	Ikony trybu ciemnego
+92	Tryb ciemny, gdy ten profil jest włączony:
+93	Przyciemnia tapetę za ikonami, aby nazwy pozostały czytelne. Przy 0 zostaje bez zmian.
+96	Dziennik debugowania wyczyszczony
+97	Dziennik debugowania skopiowany
+98	Strona domyślna: %d
+99	Głębia: %d%%
+100	Ikony pulpitu i doku
+102	Poziom przyciemnienia: %d%%
+103	Przyciemnij tapetę: %d%%
+104	Przyciemnianie
 105	Odległość od dołu: %d dp
 106	Dok
 107	Strony doku
@@ -104,17 +104,17 @@
 109	„Kropka” to mała kropka w kolorze akcentu. „Wyróżnione” sprawia, że wokół ikony pulsuje miękki blask, a ikona rośnie i maleje. „Numerowane” pokazuje, ile powiadomień ma aplikacja (folder sumuje swoje aplikacje). „Pulsująca ikona” tylko powiększa i zmniejsza ikonę.
 110	Odcień szuflady
 111	Rysuje aplikacje z jednokolorową ikoną jako przejrzysty szklany kafelek z jasną obwódką i symbolem na wierzchu. Kolor symbolu wybierasz powyżej. Aplikacje bez jednokolorowej ikony zachowują zwykłą ikonę, a ikony z paczki ikon pozostają nietknięte.
-112	Edytuj tackę
-113	Wyładowanie elektryczne: szansa na jedno %d%% (0 = nigdy)
-114	Wyładowanie elektryczne: widoczność %d%%
-115	Żar
-116	Włącz ukryte aplikacje
-117	Przepływ energii
-120	Codziennie
-121	Każdy skrót zostanie usunięty z tacki, łuku i panelu.
-122	Co tydzień
-123	Eksportuj teraz
-124	Eksport, import, automatyczne kopie zapasowe, przejście z Novy, resetowanie
+112	Wyładowanie elektryczne: szansa na jedno %d%% (0 = nigdy)
+113	Wyładowanie elektryczne: widoczność %d%%
+114	Żar
+115	Włącz ukryte aplikacje
+116	Przepływ energii
+119	Codziennie
+120	Każdy skrót zostanie usunięty z tacki, łuku i panelu.
+121	Co tydzień
+122	Eksportuj teraz
+123	Eksport, import, automatyczne kopie zapasowe, przejście z Novy, resetowanie
+124	Dodatki
 125	Zanikanie
 126	Blady ślad dla pustej części pierścienia
 127	Ulubione
@@ -132,76 +132,76 @@
 142	Konfiguracja Glass Launchera
 143	Szklany pasek
 144	Szklane wykończenie ikon
-145	Przezroczystość szkła: %d%%
-146	Szklana tafla wysuwająca się z dołu
-147	Style szkła, styl ikon, paczki ikon, kształt i kolory tła
-148	Odcień szkła
-149	Kolor odcienia szkła
-150	Rozproszenie blasku: %d%%
-151	Siła blasku: %d%%
-152	„Odcienie szarości” zachowują cały wzór: każdy kolor staje się odcieniem szarości, więc ikona pozostaje rozpoznawalna na szkle. Sylwetka to jeden płaski kształt, najlepszy dla prostych logo. Gdy ikony nie da się zredukować do czystego logo (zdjęcie lub pełny kwadrat), cała ikona jest zmniejszana na szkle, w szarości dla opcji odcieni szarości. Kolor symbolu powyżej nie zmienia ikon w odcieniach szarości.
-153	Siatka (2 × 2 małe ikony)
-154	Siatka i strony
-155	Siatka i strony, dok, ulubione i pierścień baterii
-156	Rozmiar uchwytu: %d dp
-157	Reakcja haptyczna
-158	Wysokość nad kropkami stron: %d dp
-159	Ukryte aplikacje
-160	Ukryj aplikację w szufladzie (przytrzymaj ją, puść, a potem „Ukryj w szufladzie”). Ukryte aplikacje pozostają zainstalowane i działają na pulpicie. Ta lista wymaga też odcisku palca lub blokady ekranu.
-161	Wyróżnione (pulsujący blask i ikona)
-162	Przytrzymaj aplikację w szufladzie i puść bez przesuwania, aby wybrać jej kategorię. Przytrzymaj kartę, aby ją zmienić nazwę lub usunąć, a dotknij +, aby utworzyć nową.
-163	Czas przytrzymania do otwarcia: %d ms
-164	Czas przytrzymania do podniesienia widżetu: %d ms
-165	Ekran główny
-166	Jak wygląda folder na pulpicie i w szufladzie. „Siatka” pokazuje jego pierwsze cztery aplikacje. „Wachlarz” nakłada do trzech jak karty w ręku. „Duży podgląd” pokazuje pierwszą aplikację dużą, a trzy kolejne małe pod nią.
-167	Zasięg fal: %d dp
-168	O ile większy od ekranu jest rysowany obraz. Większe powiększenie zostawia więcej obrazu poza ekranem, który ruch może odsłonić, więc efekt jest większy. Obraz, który nie ma kształtu ekranu, ma już trochę zapasu.
-169	Jak wyglądają wyniki wyszukiwania i które aplikacje są ukryte
-170	Jak wyglądają strony przy przesuwaniu z jednej na drugą.
-171	Akcje ikon
-172	Paczka ikon
-173	Kształt ikon
-174	Zmiana rozmiaru ikony: %d%%
-175	Rozmiar, kształt i odcień szkła ikon
+145	Szklane ikony
+146	Przezroczystość szkła: %d%%
+147	Szklana tafla wysuwająca się z dołu
+148	Style szkła, tryb ciemny, kolor akcentu, przyciski i panele
+149	Odcień szkła
+150	Kolor odcienia szkła
+151	Rozproszenie blasku: %d%%
+152	Siła blasku: %d%%
+153	„Odcienie szarości” zachowują cały wzór: każdy kolor staje się odcieniem szarości, więc ikona pozostaje rozpoznawalna na szkle. Sylwetka to jeden płaski kształt, najlepszy dla prostych logo. Gdy ikony nie da się zredukować do czystego logo (zdjęcie lub pełny kwadrat), cała ikona jest zmniejszana na szkle, w szarości dla opcji odcieni szarości. Kolor symbolu powyżej nie zmienia ikon w odcieniach szarości.
+154	Siatka (2 × 2 małe ikony)
+155	Siatka i strony
+156	Siatka, strony, foldery i nazwy pod ikonami
+157	Rozmiar uchwytu: %d dp
+158	Reakcja haptyczna
+159	Wysokość nad kropkami stron: %d dp
+160	Ukryte aplikacje
+161	Ukryj aplikację w szufladzie (przytrzymaj ją, puść, a potem „Ukryj w szufladzie”). Ukryte aplikacje pozostają zainstalowane i działają na pulpicie. Ta lista wymaga też odcisku palca lub blokady ekranu.
+162	Wyróżnione (pulsujący blask i ikona)
+163	Przytrzymaj aplikację w szufladzie i puść bez przesuwania, aby wybrać jej kategorię. Przytrzymaj kartę, aby ją zmienić nazwę lub usunąć, a dotknij +, aby utworzyć nową.
+164	Czas przytrzymania do otwarcia: %d ms
+165	Czas przytrzymania do podniesienia widżetu: %d ms
+166	Ekran główny
+167	Jak wygląda folder na pulpicie i w szufladzie. „Siatka” pokazuje jego pierwsze cztery aplikacje. „Wachlarz” nakłada do trzech jak karty w ręku. „Duży podgląd” pokazuje pierwszą aplikację dużą, a trzy kolejne małe pod nią.
+168	Zasięg fal: %d dp
+169	O ile większy od ekranu jest rysowany obraz. Większe powiększenie zostawia więcej obrazu poza ekranem, który ruch może odsłonić, więc efekt jest większy. Obraz, który nie ma kształtu ekranu, ma już trochę zapasu.
+170	Jak wyglądają wyniki wyszukiwania i które aplikacje są ukryte
+171	Jak wyglądają strony przy przesuwaniu z jednej na drugą.
+172	Akcje ikon
+173	Paczka ikon
+174	Kształt ikon
+175	Zmiana rozmiaru ikony: %d%%
 176	Rozmiar ikon: %d dp
 177	Rozmiar ikon: %d%%
 178	Styl ikon
-179	Ikony
-180	Ikony zanikają ku obu końcom łuku. Łuk jest okrągły: przesuń za ostatni skrót, a zacznie od pierwszego. Nazwa złożona z kilku słów jest ułożona w stos, jedno słowo w wierszu.
-181	Ikony w doku: %d
-182	Ikony włożone do doku są zachowywane, gdy jest ukryty.
-183	Jeśli Android pokaże „Odmówiono aplikacji dostępu” lub „Ustawienie ograniczone”, zrób najpierw to: otwórz poniżej informacje o aplikacji Glass Launcher, dotknij menu ⋮ w prawym górnym rogu, wybierz „Zezwól na ustawienia z ograniczeniami”, a potem włącz usługę. (Android blokuje to dla aplikacji zainstalowanych spoza Sklepu Play, dopóki tego nie zezwolisz.)
-184	Jeśli dwa harmonogramy się pokrywają, Tryb nocny wygrywa z Pracą, a Praca z Weekendem. Przedział kończący się przed początkiem, np. od 22:00 do 06:00, trwa przez noc.
-185	Importuj
-186	Importuj kopię zapasową Glass Launchera
-187	Importuj z kopii zapasowej Nova Launchera
-188	W trybie Pracy te aplikacje mają własny rząd na górze szuflady aplikacji.
-189	Nieskończone przesuwanie (po ostatniej stronie dalsze przesuwanie wraca do pierwszej)
-190	Odwrócone (jaśniejsze kolory z tyłu)
-192	Przejść do której strony?
-193	Zachowaj ich własną ikonę
-194	Język
-195	Język ustawień
-196	Duży podgląd
-197	Cofnięto ostatnią zmianę.
-198	Układ
-199	Układ każdej strony
-200	Zostaw wyłączone Nieskończone przesuwanie dla stałych stron: na ostatniej stronie dalsze przesuwanie nic nie robi, a przesunięcie wstecz wraca.
-201	Zostaw bez zmian
-202	Lewa strona ekranu
-203	Długość każdego impulsu: %d ms
-204	Jasny
-205	Znów jasny od
-206	Jasne, matowe panele i foldery (styl iOS)
-207	Jasne ikony (dzień)
-208	Ikony trybu jasnego
-209	Szpice błyskawic: szansa na jeden %d%% (0 = nigdy)
-210	Szpice błyskawic: widoczność %d%%
-211	Zablokuj widżety
-212	Blokowanie ekranu, otwieranie ostatnich aplikacji, szybkich ustawień, menu zasilania, zrzuty ekranu i rozwijanie panelu powiadomień wymagają przełącznika ułatwień dostępu Androida. Usługa Glass Launchera nie czyta Twojego ekranu. Znajdziesz ją w Zainstalowane aplikacje → Glass Launcher.
-213	Blokowanie, promień rogów i czas przytrzymania
-214	Wygląd
-215	Wygląd i styl
+179	Styl ikon, paczki ikon, kształt, szklane wykończenie i 3D
+180	Ikony
+181	Ikony zanikają ku obu końcom łuku. Łuk jest okrągły: przesuń za ostatni skrót, a zacznie od pierwszego. Nazwa złożona z kilku słów jest ułożona w stos, jedno słowo w wierszu.
+182	Ikony w doku: %d
+183	Ikony włożone do doku są zachowywane, gdy jest ukryty.
+184	Jeśli Android pokaże „Odmówiono aplikacji dostępu” lub „Ustawienie ograniczone”, zrób najpierw to: otwórz poniżej informacje o aplikacji Glass Launcher, dotknij menu ⋮ w prawym górnym rogu, wybierz „Zezwól na ustawienia z ograniczeniami”, a potem włącz usługę. (Android blokuje to dla aplikacji zainstalowanych spoza Sklepu Play, dopóki tego nie zezwolisz.)
+185	Jeśli dwa harmonogramy się pokrywają, Tryb nocny wygrywa z Pracą, a Praca z Weekendem. Przedział kończący się przed początkiem, np. od 22:00 do 06:00, trwa przez noc.
+186	Importuj
+187	Importuj kopię zapasową Glass Launchera
+188	Importuj z kopii zapasowej Nova Launchera
+189	W trybie Pracy te aplikacje mają własny rząd na górze szuflady aplikacji.
+190	Nieskończone przesuwanie (po ostatniej stronie dalsze przesuwanie wraca do pierwszej)
+191	Odwrócone (jaśniejsze kolory z tyłu)
+193	Przejść do której strony?
+194	Zachowaj ich własną ikonę
+195	Język
+196	Język ustawień
+197	Duży podgląd
+198	Cofnięto ostatnią zmianę.
+199	Układ
+200	Układ każdej strony
+201	Zostaw wyłączone Nieskończone przesuwanie dla stałych stron: na ostatniej stronie dalsze przesuwanie nic nie robi, a przesunięcie wstecz wraca.
+202	Zostaw bez zmian
+203	Lewa strona ekranu
+204	Długość każdego impulsu: %d ms
+205	Jasny
+206	Znów jasny od
+207	Jasne, matowe panele i foldery (styl iOS)
+208	Jasne ikony (dzień)
+209	Ikony trybu jasnego
+210	Szpice błyskawic: szansa na jeden %d%% (0 = nigdy)
+211	Szpice błyskawic: widoczność %d%%
+212	Zablokuj widżety
+213	Blokowanie ekranu, otwieranie ostatnich aplikacji, szybkich ustawień, menu zasilania, zrzuty ekranu i rozwijanie panelu powiadomień wymagają przełącznika ułatwień dostępu Androida. Usługa Glass Launchera nie czyta Twojego ekranu. Znajdziesz ją w Zainstalowane aplikacje → Glass Launcher.
+214	Blokowanie, promień rogów i czas przytrzymania
+215	Wygląd
 216	Ustaw Glass Launcher jako moją aplikację startową
 217	Tworzy kopię zapasową i otwiera menu udostępniania, więc możesz wysłać ją na Dysk, e-mailem do siebie lub zachować gdziekolwiek bez wcześniejszego wybierania folderu.
 218	Dopasuj kolor akcentu do mojej tapety
@@ -254,7 +254,7 @@
 267	Panele i foldery
 268	Paralaksa
 269	Obraz paralaksy: wróć do mojej obecnej tapety
-270	Paralaksa i inny obraz na każdej stronie
+270	Paralaksa, przyciemnianie i inny obraz na każdej stronie
 271	Styl osobisty
 272	Wybierz styl szkła. Styl ustawia kolory i przezroczystość szkła, tryb ciemny, kolor akcentu, styl przycisków, kształt ikon i szklane wykończenie oraz wygląd tych ustawień. Układ, ikony, gesty i pozostałe ustawienia zostają bez zmian.
 273	Pigułka
@@ -291,131 +291,127 @@
 307	Wyszukiwanie i ukryte aplikacje
 308	Szukaj w ustawieniach
 309	Pokaż tapetę przez ustawienia
-310	Ekran ustawień
-311	Udostępnij kopię zapasową…
-312	Udostępnij dziennik debugowania
-313	Rozmiar skrótów: %d%%
-314	Pokaż plakietkę na ikonach z powiadomieniami
-315	Pokaż notatkę na pulpicie, gdy profil jest włączony
-316	Pokaż pasek A–Z wzdłuż prawej krawędzi
-317	Pokaż nazwy pod ikonami
-318	Pokaż lub ukryj, jego tło i strony
-319	Pokaż kropki stron na pulpicie
-320	Pokaż kropki stron na doku
-321	Pokaż wyniki wyszukiwania jako ikony z nazwami (zamiast listy)
-322	Pokaż pierścień baterii wokół aparatu
-323	Pokaż dok
-324	Pokaż uchwyt nad dokiem
-325	Pokaż nazwę pod każdą ikoną
-326	Pokaż panel
-327	Pokaż aplikacje służbowe także w innych profilach
-328	Pokazuje ikonę oka w prawym górnym rogu szuflady aplikacji. Otwiera ukryte aplikacje po odcisku palca, twarzy lub blokadzie ekranu. Wyłącz, aby usunąć ikonę oka i opcję „Ukryj w szufladzie”; już ukryte aplikacje pozostają ukryte.
-329	Paralaksa przechyłu na boki: %d%%
-330	Przesuwanie (zwykłe)
-331	Miejsce nad ikonami: %d dp
-332	Odstęp między ikonami: %d%%
-333	Szybkość to jak szybko pulsuje, zmiana rozmiaru to o ile ikona rośnie na szczycie każdego pulsu, a rozproszenie blasku to o ile szerzej rozlewa się blask. Przykład powyżej pokazuje wynik.
-334	Kwadrat
-335	Squircle
-336	Wachlarz
-337	Rzędy startowe: %d
-338	Siła: %d%%
-339	Styl
-340	Sugerowane aplikacje przed wpisaniem: %d
-341	Pomoc
-342	Przesunięcie w lewo / w prawo działa na ostatniej / pierwszej stronie, gdzie nie ma dalszej strony. Podwójne dotknięcie + przesunięcie: dotknij raz, potem dotknij ponownie i przesuń bez odrywania palca. Przycisk ekranu głównego: działa, gdy naciśniesz Ekran główny, będąc już na stronie domyślnej.
-343	Paralaksa przesunięcia: %d%%
-344	Przesuń w górę na ikonie, aby zobaczyć jej menu
-345	Przesunięcia, podwójne dotknięcie i ściągnięcie palców na pulpicie
-346	Przesunięcie w górę z aplikacji otwiera jej menu (skróty, przypnij, zmień nazwę, ukryj i więcej); z folderu otwiera folder. Przesunięcie w górę z pustego miejsca nadal wykonuje Twój gest „Przesunięcie w górę”.
-347	Włączaj automatycznie
-348	Rozmiar tekstu kart: %d sp
-349	Karty (szklane żetony)
-350	Dotknij panelu, aby wybrać jego kolor kołem, rozjaśnić lub przyciemnić i ustawić przezroczystość. Przy włączonym trybie ciemnym dok, szuflada i tacka stron są też nieco przyciemnione, jak wcześniej.
-351	Tylko tekst
-352	Ta aplikacja nie otworzyła listy skrótów.
-353	Ta lokalizacja nie zezwoliła na stały dostęp.
-354	Nie udało się użyć tego obrazu.
-355	Ten skrót nie dał niczego do otwarcia.
-356	Aplikacje układają się w jedną długą listę w dół. Pociągnij z góry, aby ją zamknąć. Przesuwaj na boki, aby zmienić kartę, jeśli jest to włączone poniżej.
-357	Kropki nad dokiem pokazujące, na której jesteś stronie. Domyślnie wyłączone; uchwyt ulubionych jest tam, gdzie były.
-358	Opcje szklanych ikon pojawiają się po wybraniu stylu ikon Szkło.
-359	Uchwyt to półprzezroczysty półokrąg na krawędzi ekranu. Przeciągnij go na ekran, aby otworzyć panel, lub dotknij. Dotknij uchwytu ponownie albo gdziekolwiek poza panelem, aby go zamknąć.
-360	Język ustawień
-361	Launcher przechowuje na tym telefonie krótki dziennik własnych awarii i błędów. Nigdy nie jest nigdzie wysyłany, chyba że sam go skopiujesz lub udostępnisz.
-362	Strona, do której wraca przycisk ekranu głównego, oraz akcja gestu „Strona domyślna”.
-363	Panel
-364	Panel wysuwający się po przytrzymaniu ekranu głównego. Mniejsza przezroczystość pokazuje więcej tapety za nim.
-365	Pierścień jest wyśrodkowany na aparacie. Android często podaje ramkę większą niż sam otwór, co odsuwa pierścień za daleko. Zmniejsz tę wartość, aby przybliżyć pierścień, lub zwiększ, aby go odsunąć.
-366	Pierścień zaczyna się u góry i biegnie przeciwnie do ruchu wskazówek zegara, gdy bateria się napełnia: czerwony, potem pomarańczowy, żółty i zielony, więc pełna bateria to cały pierścień. Gdy telefon się ładuje, od pierścienia rozchodzą się fale.
-367	Kształt dotyczy w równym stopniu ikon Szkło, trybu ciemnego i trybu jasnego. „Oryginalny” zachowuje własny kształt każdej aplikacji.
-368	Kształt szklanych przycisków, takich jak − i +, które dodają i usuwają strony.
-369	Pasek pojawia się, gdy aplikacje są posortowane od A do Z lub od Z do A. Dotknij go lub przesuń po nim, aby przeskoczyć do litery.
-370	Tacka
-371	Tapeta też trochę się przesuwa, gdy przechodzisz ze strony na stronę.
-372	Tapeta porusza się, gdy przechylasz telefon, więc wydaje się leżeć za ikonami. Używa czujnika ruchu tylko wtedy, gdy widać ekran główny, i uznaje za prosty każdy sposób trzymania telefonu. Na boki podąża zarówno za przechylaniem telefonu z boku na bok, jak i za obracaniem go w lewo i w prawo; góra i dół podąża za pochylaniem do przodu i do tyłu. 0 zostawia ten kierunek nieruchomy.
-373	Ich własna ikona na szklanym kafelku
-374	Motywowe szklane ikony dla ikon systemowych
-375	Motywowe szklane ikony wymagają Androida 13 lub nowszego.
-376	Motywy i wygląd
-377	Te ekrany ustawień
-378	To tylko obrazek pomagający w ustawieniach; sam niczego nie zmienia. Prawdziwy pierścień stosuje te ustawienia po powrocie na ekran główny (lub od razu, jeśli jest pokazany nad innymi aplikacjami).
-379	Przywraca te panele do wyglądu, jaki nadaje im ich styl. Dok, szuflada, tacka stron i ustawienia zachowują kolory powyżej.
-380	Kafelek
-381	Kolor kafelka
-382	Przechył
-383	Siła odcienia: %d%%
-384	Zabarw szkło
-385	Trapez
-386	Tacka
-387	Przezroczystość tacki: %d%%
-388	Odcień tacki
-389	Tacka, łuk i panel
-390	Tacka, łuk lub panel i zawarte w nich aplikacje
-391	Wyłącz, aby pokazywać tylko listę alfabetyczną.
-392	Obraca początek pierścienia wokół aparatu. Liczby dodatnie przesuwają go zgodnie z ruchem wskazówek zegara (w prawo), ujemne przeciwnie (w lewo). Pierścień zawsze biegnie przeciwnie do ruchu wskazówek zegara od swojego początku.
-394	Do
-395	Paralaksa przechyłu w górę i w dół: %d%%
-396	Użyj innego obrazu na każdej stronie
-397	Użyj strzałek, aby zmienić kolejność. Pierwszy jest po lewej stronie tacki, na lewym końcu łuku i na górze panelu.
-398	Użyj ikon z aplikacji paczki ikon. Dok używa wyboru pulpitu.
-399	Użyj koła do wyboru koloru, Jasności, aby go rozjaśnić lub przyciemnić, i Przezroczystości, aby tapeta prześwitywała.
-400	Używany w nagłówkach, przełącznikach, suwakach i wyróżnieniach.
-401	Wersja i informacje
-402	Pozycja pionowa: %d%% od góry ekranu
-403	Pionowo: przewijanie w górę i w dół
-404	Wibruj
-405	Wibracja przy otwieraniu ulubionych, szuflady, powiadomień i menu
-406	Ustawienia tapety
-407	Rozmycie tapety: %d%%
-408	Woda
-409	Fale na wodzie
-410	Fale na wodzie rozchodzą się na zewnątrz od pierścienia. Komety gonią się wokół niego. Oddychający blask puchnie i zanika. Przepływ energii biegnie wzdłuż wypełnionej części do jej końca. Żar unosi się i gaśnie. Przy ostatnim wyborze za każdym razem, gdy telefon zaczyna się ładować, losuje jedną. Włącz powyżej „Podgląd ładowania”, aby zobaczyć każdą. Ustawienia szybkości, zasięgu i blasku dotyczą wszystkich; wygląd fal, wyładowanie elektryczne i błyskawica należą do fal na wodzie.
-411	Weekend
-412	Gdy włączone, przytrzymanie widżetu nigdy go nie przeciąga. Zamiast tego otwiera menu (Zmień rozmiar, Edytuj, Usuń). Wyłącz, aby przenosić widżety w inne miejsce lub na inną stronę.
-413	Gdzie zaczyna się pierścień: %d° (0 = tuż nad aparatem)
-414	W którą stronę komety krążą wokół pierścienia. Dotyczy tylko animacji Komety.
-415	Biały
-416	Rogi widżetów
-417	Widżety
-418	Widżety są zapisywane jako znaczniki (Android nie potrafi przywrócić samego widżetu); dotknij znacznika, aby ponownie wybrać widżet.
-419	Okna i foldery
-420	Przy włączonej dowolnej paralaksie launcher sam rysuje obraz tapety, aby mógł się poruszać: próbuje odczytać Twoją obecną tapetę, a jeśli Android na to nie pozwala, możesz wybrać obraz tutaj (wybierz ten sam, którego używasz jako tapety). Tapeta animowana porusza się sama i pozostaje nietknięta.
-421	Przy więcej niż jednej stronie przesuwaj w lewo i w prawo na doku, aby przechodzić między nimi.
-422	Gdy to włączone, kolor tła powyżej pozwala prześwitywać tapecie (nigdy ekranowi głównemu). Mniejsza siła pokazuje więcej tapety; zostaw ją na tyle wysoką, by tekst był czytelny. Rozmycie wymaga Androida 12 lub nowszego i jest wyłączane przez oszczędzanie baterii.
-423	Praca
-424	Aplikacje służbowe
-425	Praca, Weekend i Tryb nocny, które włączają się same
-426	Możesz też wybrać „Szklane ikony (motywowe)” w Paczce ikon w Motywach i wyglądzie, osobno dla pulpitu i szuflady.
-427	Możesz też przełączać się między nimi przyciskiem w polu wyszukiwania.
-428	Twój wybór jest zapisany. Ekrany ustawień są przetłumaczone; to, co nie ma jeszcze tłumaczenia, jest po angielsku.
-429	Twój obecny ekran główny, dok i karty szuflady zostaną zastąpione tymi z kopii zapasowej.
-430	Twój obecny układ i ustawienia zostaną zastąpione tymi z kopii zapasowej.
-431	Twoje ulubione
-432	Twój układ, karty szuflady i ustawienia wrócą do stanu z czasów, gdy Glass Launcher był nowy. Najpierw wyeksportuj kopię zapasową, jeśli możesz ich jeszcze potrzebować.
-433	Twoje najczęściej używane aplikacje, pokazywane, gdy pole wyszukiwania jest puste. Przy 0 nie pokazuje żadnej.
-434	Od Z do A
-435	Oddal
-436	Powiększenie: %d%%
-455	„Od czerwieni do zieleni wzdłuż pierścienia” rysuje całe widmo wokół pierścienia, więc kolor na końcu blasku pokazuje poziom naładowania. „Jeden kolor” maluje cały blask w kolorze aktualnego naładowania.
-456	„Woda” rysuje każdą falę z oświetlonym grzbietem i zacienioną doliną, tak że wygląda jak fala rozchodząca się po wodzie. Jest rysowana na wierzchu, więc nie zagina tego, co jest za nią.
+310	Udostępnij kopię zapasową…
+311	Udostępnij dziennik debugowania
+312	Rozmiar skrótów: %d%%
+313	Pokaż plakietkę na ikonach z powiadomieniami
+314	Pokaż notatkę na pulpicie, gdy profil jest włączony
+315	Pokaż pasek A–Z wzdłuż prawej krawędzi
+316	Pokaż nazwy pod ikonami
+317	Pokaż lub ukryj, jego tło i strony
+318	Pokaż kropki stron na pulpicie
+319	Pokaż kropki stron na doku
+320	Pokaż wyniki wyszukiwania jako ikony z nazwami (zamiast listy)
+321	Pokaż pierścień baterii wokół aparatu
+322	Pokaż dok
+323	Pokaż uchwyt nad dokiem
+324	Pokaż nazwę pod każdą ikoną
+325	Pokaż panel
+326	Pokaż aplikacje służbowe także w innych profilach
+327	Pokazuje ikonę oka w prawym górnym rogu szuflady aplikacji. Otwiera ukryte aplikacje po odcisku palca, twarzy lub blokadzie ekranu. Wyłącz, aby usunąć ikonę oka i opcję „Ukryj w szufladzie”; już ukryte aplikacje pozostają ukryte.
+328	Paralaksa przechyłu na boki: %d%%
+329	Przesuwanie (zwykłe)
+330	Miejsce nad ikonami: %d dp
+331	Odstęp między ikonami: %d%%
+332	Szybkość to jak szybko pulsuje, zmiana rozmiaru to o ile ikona rośnie na szczycie każdego pulsu, a rozproszenie blasku to o ile szerzej rozlewa się blask. Przykład powyżej pokazuje wynik.
+333	Kwadrat
+334	Squircle
+335	Wachlarz
+336	Rzędy startowe: %d
+337	Siła: %d%%
+338	Styl
+339	Sugerowane aplikacje przed wpisaniem: %d
+340	Pomoc
+341	Przesunięcie w lewo / w prawo działa na ostatniej / pierwszej stronie, gdzie nie ma dalszej strony. Podwójne dotknięcie + przesunięcie: dotknij raz, potem dotknij ponownie i przesuń bez odrywania palca. Przycisk ekranu głównego: działa, gdy naciśniesz Ekran główny, będąc już na stronie domyślnej.
+342	Paralaksa przesunięcia: %d%%
+343	Przesuń w górę na ikonie, aby zobaczyć jej menu
+344	Przesunięcia, podwójne dotknięcie i ściągnięcie palców na pulpicie
+345	Przesunięcie w górę z aplikacji otwiera jej menu (skróty, przypnij, zmień nazwę, ukryj i więcej); z folderu otwiera folder. Przesunięcie w górę z pustego miejsca nadal wykonuje Twój gest „Przesunięcie w górę”.
+346	Włączaj automatycznie
+347	Rozmiar tekstu kart: %d sp
+348	Karty (szklane żetony)
+349	Dotknij panelu, aby wybrać jego kolor kołem, rozjaśnić lub przyciemnić i ustawić przezroczystość. Przy włączonym trybie ciemnym dok, szuflada i tacka stron są też nieco przyciemnione, jak wcześniej.
+350	Tylko tekst
+351	Ta aplikacja nie otworzyła listy skrótów.
+352	Ta lokalizacja nie zezwoliła na stały dostęp.
+353	Nie udało się użyć tego obrazu.
+354	Ten skrót nie dał niczego do otwarcia.
+355	Aplikacje układają się w jedną długą listę w dół. Pociągnij z góry, aby ją zamknąć. Przesuwaj na boki, aby zmienić kartę, jeśli jest to włączone poniżej.
+356	Kropki nad dokiem pokazujące, na której jesteś stronie. Domyślnie wyłączone; uchwyt ulubionych jest tam, gdzie były.
+357	Uchwyt to półprzezroczysty półokrąg na krawędzi ekranu. Przeciągnij go na ekran, aby otworzyć panel, lub dotknij. Dotknij uchwytu ponownie albo gdziekolwiek poza panelem, aby go zamknąć.
+358	Język ustawień
+359	Launcher przechowuje na tym telefonie krótki dziennik własnych awarii i błędów. Nigdy nie jest nigdzie wysyłany, chyba że sam go skopiujesz lub udostępnisz.
+360	Strona, do której wraca przycisk ekranu głównego, oraz akcja gestu „Strona domyślna”.
+361	Panel
+362	Pierścień jest wyśrodkowany na aparacie. Android często podaje ramkę większą niż sam otwór, co odsuwa pierścień za daleko. Zmniejsz tę wartość, aby przybliżyć pierścień, lub zwiększ, aby go odsunąć.
+363	Pierścień zaczyna się u góry i biegnie przeciwnie do ruchu wskazówek zegara, gdy bateria się napełnia: czerwony, potem pomarańczowy, żółty i zielony, więc pełna bateria to cały pierścień. Gdy telefon się ładuje, od pierścienia rozchodzą się fale.
+364	Kształt dotyczy w równym stopniu ikon Szkło, trybu ciemnego i trybu jasnego. „Oryginalny” zachowuje własny kształt każdej aplikacji.
+365	Kształt szklanych przycisków, takich jak − i +, które dodają i usuwają strony.
+366	Pasek pojawia się, gdy aplikacje są posortowane od A do Z lub od Z do A. Dotknij go lub przesuń po nim, aby przeskoczyć do litery.
+367	Tacka
+368	Tapeta też trochę się przesuwa, gdy przechodzisz ze strony na stronę.
+369	Tapeta porusza się, gdy przechylasz telefon, więc wydaje się leżeć za ikonami. Używa czujnika ruchu tylko wtedy, gdy widać ekran główny, i uznaje za prosty każdy sposób trzymania telefonu. Na boki podąża zarówno za przechylaniem telefonu z boku na bok, jak i za obracaniem go w lewo i w prawo; góra i dół podąża za pochylaniem do przodu i do tyłu. 0 zostawia ten kierunek nieruchomy.
+370	Ich własna ikona na szklanym kafelku
+371	Motywowe szklane ikony dla ikon systemowych
+372	Motywowe szklane ikony wymagają Androida 13 lub nowszego.
+373	Motywy i wygląd
+374	Te ekrany ustawień
+375	Ta aplikacja
+376	To tylko obrazek pomagający w ustawieniach; sam niczego nie zmienia. Prawdziwy pierścień stosuje te ustawienia po powrocie na ekran główny (lub od razu, jeśli jest pokazany nad innymi aplikacjami).
+377	Przywraca te panele do wyglądu, jaki nadaje im ich styl. Dok, szuflada, tacka stron i ustawienia zachowują kolory powyżej.
+378	Kafelek
+379	Kolor kafelka
+380	Przechył
+381	Siła odcienia: %d%%
+382	Zabarw szkło
+383	Trapez
+384	Tacka
+385	Tacka, łuk i panel
+386	Tacka, łuk lub panel i zawarte w nich aplikacje
+387	Wyłącz, aby pokazywać tylko listę alfabetyczną.
+388	Obraca początek pierścienia wokół aparatu. Liczby dodatnie przesuwają go zgodnie z ruchem wskazówek zegara (w prawo), ujemne przeciwnie (w lewo). Pierścień zawsze biegnie przeciwnie do ruchu wskazówek zegara od swojego początku.
+390	Do
+391	Paralaksa przechyłu w górę i w dół: %d%%
+392	Użyj innego obrazu na każdej stronie
+393	Użyj strzałek, aby zmienić kolejność. Pierwszy jest po lewej stronie tacki, na lewym końcu łuku i na górze panelu.
+394	Użyj ikon z aplikacji paczki ikon. Dok używa wyboru pulpitu.
+395	Użyj koła do wyboru koloru, Jasności, aby go rozjaśnić lub przyciemnić, i Przezroczystości, aby tapeta prześwitywała.
+396	Używany w nagłówkach, przełącznikach, suwakach i wyróżnieniach.
+397	Wersja i informacje
+398	Pozycja pionowa: %d%% od góry ekranu
+399	Pionowo: przewijanie w górę i w dół
+400	Wibruj
+401	Wibracja przy otwieraniu ulubionych, szuflady, powiadomień i menu
+402	Ustawienia tapety
+403	Rozmycie tapety: %d%%
+404	Woda
+405	Fale na wodzie
+406	Fale na wodzie rozchodzą się na zewnątrz od pierścienia. Komety gonią się wokół niego. Oddychający blask puchnie i zanika. Przepływ energii biegnie wzdłuż wypełnionej części do jej końca. Żar unosi się i gaśnie. Przy ostatnim wyborze za każdym razem, gdy telefon zaczyna się ładować, losuje jedną. Włącz powyżej „Podgląd ładowania”, aby zobaczyć każdą. Ustawienia szybkości, zasięgu i blasku dotyczą wszystkich; wygląd fal, wyładowanie elektryczne i błyskawica należą do fal na wodzie.
+407	Weekend
+408	Gdy włączone, przytrzymanie widżetu nigdy go nie przeciąga. Zamiast tego otwiera menu (Zmień rozmiar, Edytuj, Usuń). Wyłącz, aby przenosić widżety w inne miejsce lub na inną stronę.
+409	Gdzie zaczyna się pierścień: %d° (0 = tuż nad aparatem)
+410	W którą stronę komety krążą wokół pierścienia. Dotyczy tylko animacji Komety.
+411	Biały
+412	Rogi widżetów
+413	Widżety
+414	Widżety są zapisywane jako znaczniki (Android nie potrafi przywrócić samego widżetu); dotknij znacznika, aby ponownie wybrać widżet.
+415	Okna i foldery
+416	Przy włączonej dowolnej paralaksie launcher sam rysuje obraz tapety, aby mógł się poruszać: próbuje odczytać Twoją obecną tapetę, a jeśli Android na to nie pozwala, możesz wybrać obraz tutaj (wybierz ten sam, którego używasz jako tapety). Tapeta animowana porusza się sama i pozostaje nietknięta.
+417	Przy więcej niż jednej stronie przesuwaj w lewo i w prawo na doku, aby przechodzić między nimi.
+418	Gdy tapeta jest widoczna, kolor tła powyżej pozwala jej prześwitywać (nigdy na ekranie głównym). Niższa intensywność pokazuje więcej tapety; utrzymaj ją na tyle wysoką, by tekst był czytelny. Rozmycie wymaga Androida 12 lub nowszego i jest wyłączane przez oszczędzanie baterii.
+419	Praca
+420	Aplikacje służbowe
+421	Praca, Weekend i Tryb nocny, które włączają się same
+422	Możesz też wybrać „Glass icons (themed)” w sekcji Paczka ikon w Ikony, osobno dla pulpitu i szuflady.
+423	Możesz też przełączać się między nimi przyciskiem w polu wyszukiwania.
+424	Twój wybór jest zapisany. Ekrany ustawień są przetłumaczone; to, co nie ma jeszcze tłumaczenia, jest po angielsku.
+425	Twój obecny ekran główny, dok i karty szuflady zostaną zastąpione tymi z kopii zapasowej.
+426	Twój obecny układ i ustawienia zostaną zastąpione tymi z kopii zapasowej.
+427	Twoje ulubione
+428	Twój układ, karty szuflady i ustawienia wrócą do stanu z czasów, gdy Glass Launcher był nowy. Najpierw wyeksportuj kopię zapasową, jeśli możesz ich jeszcze potrzebować.
+429	Twoje najczęściej używane aplikacje, pokazywane, gdy pole wyszukiwania jest puste. Przy 0 nie pokazuje żadnej.
+430	Od Z do A
+431	Oddal
+432	Powiększenie: %d%%
+451	„Od czerwieni do zieleni wzdłuż pierścienia” rysuje całe widmo wokół pierścienia, więc kolor na końcu blasku pokazuje poziom naładowania. „Jeden kolor” maluje cały blask w kolorze aktualnego naładowania.
+452	„Woda” rysuje każdą falę z oświetlonym grzbietem i zacienioną doliną, tak że wygląda jak fala rozchodząca się po wodzie. Jest rysowana na wierzchu, więc nie zagina tego, co jest za nią.

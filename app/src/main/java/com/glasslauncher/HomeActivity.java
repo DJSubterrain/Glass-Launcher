@@ -134,7 +134,7 @@ public class HomeActivity extends Activity {
     private final java.util.Map<Integer, AppWidgetHostView> widgetViews = new java.util.HashMap<>();
     private int widgetRev = -1;
     private View dimView;
-    private PageWall pageWall;                 // a different picture behind each page (Settings > Home screen > Wallpaper)
+    private PageWall pageWall;                 // a different picture behind each page (Settings > Wallpaper Settings)
     private int parallaxPct;
     private boolean offsetsTouched;
     private boolean lastDark;
