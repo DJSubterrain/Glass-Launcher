@@ -121,6 +121,9 @@ public class SettingsActivity extends Activity {
 
         if (section == null) {
             setTitle("Glass Launcher");
+            if (WelcomeActivity.due(this)) {
+                startActivity(new Intent(this, WelcomeActivity.class));
+            }
             buildMain();
         } else {
             if (getActionBar() != null) {
@@ -883,6 +886,8 @@ public class SettingsActivity extends Activity {
         heading("This app");
         entry("Backup & restore", "Export, import, automatic backups, move from Nova, reset", "backup");
         entry("Language", "The language of the settings", "language");
+        flatRow(tr("Welcome guide"), tr("Set up the home app, badges and gestures again"), "welcome",
+                () -> startActivity(new Intent(this, WelcomeActivity.class)));
         entry("About", "Version and information", "about");
         if (!isDefaultHome()) {
             button("Make Glass Launcher my home app", v -> requestHomeRole());
@@ -2290,6 +2295,7 @@ public class SettingsActivity extends Activity {
         check("Swipe up on an icon for its menu", LPrefs.K_ICON_SWIPE, false);
         note("Swiping up from an app opens its menu (shortcuts, pin, rename, hide and more); from a folder it opens the folder. "
                 + "Swiping up from empty space still runs your Swipe up gesture.");
+        buildLockMethod();
         heading("Accessibility switch");
         boolean on = Gestures.enabled();
         TextView st = new TextView(this);
@@ -2307,6 +2313,53 @@ public class SettingsActivity extends Activity {
         button("1. Open Glass Launcher's app info", v -> startActivity(new Intent(
                 Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + getPackageName()))));
         button("2. Open accessibility settings", v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+    }
+
+    /** Two ways to lock the screen: the accessibility switch (keeps fingerprint unlock) or the device admin. */
+    private void buildLockMethod() {
+        heading("Screen lock");
+        final boolean admin = LockAdmin.active(this);
+        String m = prefs.getString(LPrefs.K_LOCK_METHOD, "auto");
+        TextView st = new TextView(this);
+        String how;
+        if ("admin".equals(m)) {
+            how = admin ? "Device admin" : "Device admin (not turned on yet)";
+        } else if ("accessibility".equals(m)) {
+            how = "Accessibility switch";
+        } else {
+            how = Gestures.enabled() ? "Accessibility switch" : (admin ? "Device admin" : "Not set up yet");
+        }
+        st.setText(tr("The screen is locked with:") + " " + tr(how));
+        st.setTextSize(16);
+        st.setTypeface(null, android.graphics.Typeface.BOLD);
+        st.setPadding(0, dp(4), 0, dp(4));
+        put(st);
+        note("The accessibility switch locks like the power button, so your fingerprint or face still unlocks the phone. "
+                + "The device admin works without any accessibility access, but Android then asks for your PIN, pattern "
+                + "or password the first time you unlock.");
+        button("Lock with the accessibility switch", v -> {
+            prefs.edit().putString(LPrefs.K_LOCK_METHOD, "accessibility").apply();
+            clearPage();
+            buildGestures();
+        });
+        button(admin ? "Lock with the device admin" : "Set up the device admin", v -> {
+            prefs.edit().putString(LPrefs.K_LOCK_METHOD, "admin").apply();
+            if (admin) {
+                clearPage();
+                buildGestures();
+            } else {
+                startActivity(LockAdmin.enableIntent(this));
+            }
+        });
+        if (admin) {
+            button("Turn the device admin off", v -> {
+                LockAdmin.remove(this);
+                prefs.edit().putString(LPrefs.K_LOCK_METHOD, "auto").apply();
+                clearPage();
+                buildGestures();
+            });
+            note("Android will not let you uninstall an app while its device admin is on. Turn it off here first.");
+        }
     }
 
     private void gestureRow(final String id, final String title) {
@@ -2687,10 +2740,64 @@ public class SettingsActivity extends Activity {
         if (recording) {
             addHit(title, subtitle, target, 1);
         }
-        entryRow(title, subtitle, () -> {
+        Runnable open = () -> {
             startActivity(new Intent(this, SettingsActivity.class).putExtra(EXTRA_PAGE, target));
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        });
+        };
+        if (main) {
+            flatRow(title, subtitle, target, open);
+        } else {
+            entryRow(title, subtitle, open);
+        }
+    }
+
+    /** The main page's rows: flat, with a round icon, like other launchers' settings. */
+    private void flatRow(String title, String subtitle, String target, final Runnable onClick) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(dp(64));
+        row.setPadding(dp(8), dp(8), dp(8), dp(8));
+        GradientDrawable mask = new GradientDrawable();
+        mask.setColor(0xFFFFFFFF);
+        mask.setCornerRadius(dp(16));
+        row.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x33FFFFFF), null, mask));
+        int accent = Skin.accent(this);
+        android.widget.ImageView icon = new android.widget.ImageView(this);
+        int res = getResources().getIdentifier("ic_s_" + target, "drawable", getPackageName());
+        GradientDrawable disc = new GradientDrawable();
+        disc.setShape(GradientDrawable.OVAL);
+        disc.setColor(0x26FFFFFF);
+        icon.setBackground(disc);
+        icon.setPadding(dp(9), dp(9), dp(9), dp(9));
+        if (res != 0) {
+            icon.setImageResource(res);
+            icon.setImageTintList(android.content.res.ColorStateList.valueOf(accent));
+        }
+        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(42), dp(42));
+        ilp.rightMargin = dp(16);
+        row.addView(icon, ilp);
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView t = new TextView(this);
+        t.setText(title);
+        t.setTextSize(17);
+        t.setTextColor(0xFFFFFFFF);
+        t.setTypeface(null, android.graphics.Typeface.BOLD);
+        shade(t);
+        texts.addView(t);
+        TextView st = new TextView(this);
+        st.setText(subtitle);
+        st.setTextSize(13);
+        st.setMaxLines(2);
+        st.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        st.setTextColor(softText(0xFFB0B0B0));
+        shade(st);
+        texts.addView(st);
+        row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+        row.setOnClickListener(v -> onClick.run());
+        rootPage.addView(row, new LinearLayout.LayoutParams(-1, -2));
     }
 
     private void entryRow(String title, String subtitle, final Runnable onClick) {

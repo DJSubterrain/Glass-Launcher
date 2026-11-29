@@ -101,6 +101,8 @@ final class LPrefs {
     static final String K_IOS_STYLE = "ios_style";
     static final String K_NOTIF_DOTS = "notif_dots";
     static final String K_NOTIF_STYLE = "notif_style";
+    /** How the lock gesture locks the screen: "auto", "accessibility" or "admin". */
+    static final String K_LOCK_METHOD = "lock_method";
     static final String K_PARALLAX = "parallax";
     static final String K_TILT = "parallax_tilt";
     static final String K_PAR_ZOOM = "parallax_zoom";

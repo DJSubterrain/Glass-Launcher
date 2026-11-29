@@ -640,3 +640,10 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - The old **Look & feel** page is gone; its options moved: dark mode, accent colour, glass tint, buttons and light frosted panels are under **Themes & look**; icon shape, glass finish, 3D and name colour are under **Icons** with the icon style; the settings-screen wallpaper options joined the other settings-screen colours under **Background colours**.
 - **Dim the wallpaper** moved to Wallpaper Settings. **Swipe up on an icon for its menu** moved to Gestures. The duplicate **Edit tray** colours were removed from Home screen (they are still under Background colours > Page tray).
 - Translations updated for the new group names and page descriptions.
+
+## 0.36.0
+
+- **Settings main page**: flat grouped list with a round icon, a title and a summary per row, like other launchers (Layout, Look, Behaviour, Extras, This app).
+- **Screen lock without accessibility**: an optional device admin that can only lock the screen. Choose it, or the accessibility switch, under Gestures > Screen lock. The double-tap lock uses whichever is on.
+- **Welcome guide**: shown once on a fresh install (never on an update), reopen it from Settings > This app. It covers making the launcher the home app, notification access for badges, and the screen lock / accessibility choice with a plain statement of what the accessibility service does.
+- New text in this version is English only until translated.

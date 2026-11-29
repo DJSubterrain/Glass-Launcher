@@ -25,7 +25,33 @@ final class Gestures {
     }
 
     static void lockScreen(Context c) {
+        String m = LPrefs.get(c).getString(LPrefs.K_LOCK_METHOD, "auto");
+        boolean admin = "admin".equals(m) || ("auto".equals(m) && !enabled() && LockAdmin.active(c));
+        if (admin) {
+            if (!LockAdmin.lock(c)) {
+                askToEnableAdmin(c);
+            }
+            return;
+        }
         global(c, AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN, "lock the screen");
+    }
+
+    private static void askToEnableAdmin(Context c) {
+        try {
+            new AlertDialog.Builder(c)
+                    .setTitle(Strings.tr(c, "Turn on screen lock"))
+                    .setMessage(Strings.tr(c, "Allow the device admin so the launcher can lock the screen. It can only lock "
+                            + "the screen: it cannot wipe the phone or read anything. After this kind of lock Android asks "
+                            + "for your PIN, pattern or password, not your fingerprint."))
+                    .setPositiveButton(Strings.tr(c, "Continue"), (d, w) -> {
+                        LPrefs.get(c).edit().putString(LPrefs.K_LOCK_METHOD, "admin").apply();
+                        c.startActivity(LockAdmin.enableIntent(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    })
+                    .setNegativeButton(Strings.tr(c, "Not now"), null)
+                    .show();
+        } catch (RuntimeException e) {
+            Toast.makeText(c, "Turn on the device admin in Gestures settings.", Toast.LENGTH_LONG).show();
+        }
     }
 
     static void recents(Context c) {
@@ -75,7 +101,11 @@ final class Gestures {
 
     private static void askToEnable(Context c, String what) {
         try {
-            new AlertDialog.Builder(c)
+            AlertDialog.Builder b = new AlertDialog.Builder(c);
+            if ("lock the screen".equals(what)) {
+                b.setNeutralButton(Strings.tr(c, "Use device admin instead"), (d, w) -> askToEnableAdmin(c));
+            }
+            b
                     .setTitle("Turn on gestures")
                     .setMessage("Android only lets a launcher " + what + " through an accessibility service. "
                             + "Glass Launcher's service does not read your screen. If Android says the setting is "
