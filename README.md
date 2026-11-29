@@ -626,3 +626,6 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Profile schedules are cheaper to work out: the "when does the profile next change" check used to step through every minute of the next week on every clock tick and every time the launcher was opened; it now looks only at the From/Until times and midnight. Android is only asked about the phone's Modes when a profile follows them and no higher-priority profile has already won.
 - Notification glow on icons no longer makes new arrays and shapes on every frame of its pulse.
 - The build now removes unused code and optimises the rest (names are kept so the debug log is still readable). The app is a little smaller and starts a little faster.
+
+## 0.34.3
+- A swipe up that starts on the little chevron above the dock now runs your **Swipe up** gesture (the app drawer by default). Before, the chevron swallowed the touch, so swiping up from the bottom centre did nothing; holding it still opens the favourites tray as before.

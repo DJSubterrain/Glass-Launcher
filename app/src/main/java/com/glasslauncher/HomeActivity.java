@@ -316,6 +316,7 @@ public class HomeActivity extends Activity {
         // the chevron above the dock: hold it to open the favourites tray
         favHandle = new FavHandle(this);
         favHandle.setListener(this::openFavs);
+        favHandle.setSwipeUpListener(() -> perform(GestureMap.get(HomeActivity.this, "swipe_up")));
         root.addView(favHandle, new FrameLayout.LayoutParams(Math.round(52 * density), Math.round(36 * density),
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
 

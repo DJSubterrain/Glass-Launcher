@@ -13,8 +13,9 @@ import android.view.View;
 import android.view.ViewConfiguration;
 
 /**
- * The small chevron above the dock that opens the favourites tray. It only reacts to a press-and-hold,
- * so a swipe up for the app drawer that passes over it does not open the tray by accident.
+ * The small chevron above the dock that opens the favourites tray. It only opens the tray on a press-and-hold,
+ * and a swipe up that starts on it is passed on as the desktop's "swipe up" gesture (the app drawer, say),
+ * so it does not open the tray by accident.
  * While held, a ring fills round the chevron to show how long is left.
  */
 final class FavHandle extends View {
@@ -31,15 +32,18 @@ final class FavHandle extends View {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final int slop;
     private Listener listener;
+    private Runnable swipeUp;
     private long holdMs = 600;
     private float progress;
     private boolean down;
+    private boolean tracking;        // a finger is on the handle, whether or not the hold is still counting
     private float downX;
     private float downY;
     private ValueAnimator fill;
     private final Runnable fire = () -> {
         if (down) {
             down = false;
+            tracking = false;
             resetProgress();
             if (listener != null) {
                 listener.onHold();
@@ -67,6 +71,11 @@ final class FavHandle extends View {
         listener = l;
     }
 
+    /** What to do when a swipe up starts on the chevron. */
+    void setSwipeUpListener(Runnable r) {
+        swipeUp = r;
+    }
+
     void setHoldMs(int ms) {
         holdMs = Math.max(250, ms);
     }
@@ -85,6 +94,7 @@ final class FavHandle extends View {
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 down = true;
+                tracking = true;
                 downX = e.getX();
                 downY = e.getY();
                 getParent().requestDisallowInterceptTouchEvent(true);
@@ -105,7 +115,20 @@ final class FavHandle extends View {
                 }
                 return true;
             case MotionEvent.ACTION_UP:
+                if (tracking) {
+                    tracking = false;
+                    float dy = downY - e.getY();
+                    float dx = Math.abs(e.getX() - downX);
+                    if (swipeUp != null && dy > 36 * d && dx < dy) {
+                        cancelHold();
+                        swipeUp.run();
+                        return true;
+                    }
+                }
+                cancelHold();
+                return true;
             case MotionEvent.ACTION_CANCEL:
+                tracking = false;
                 cancelHold();
                 return true;
             default:
