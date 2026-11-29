@@ -1,0 +1,420 @@
+1	0 ist die Standardposition. Mit einer negativen Zahl rutscht das Dock tiefer, mit einer positiven höher.
+2	Bei 0 % bleibt das Motiv schlicht grau. Höhere Werte färben die Grautöne mit der Überlagerungsfarbe ein. Von Hand geänderte Symbole behalten ihr Aussehen. Symbolpakete gelten unter dem Stil „Symbolpaket“.
+3	1. App-Info von Glass Launcher öffnen
+4	2. Bedienungshilfen öffnen
+5	3D-Symbole
+6	Ein tieferes, dunkleres Glas für Ordner, Schaltflächen, Felder, das Dock, die App-Übersicht, die Ablage und diese Einstellungen. „System folgen“ nutzt die dunkle Darstellung von Android.
+7	Jedes Mal eine andere beim Start des Ladevorgangs
+8	Auf jeder Seite ein anderes Bild
+9	Eine abdunkelnde Schicht über dem Launcher. Warmes Bernstein schont abends die Augen; andere Apps bleiben unverändert.
+10	Eine leuchtende Akkuanzeige rund um die Frontkamera
+11	Eine Graustufenversion ihres Symbols auf einer Glaskachel
+12	Ein Profil verändert für eine Weile Aussehen und Verhalten des Launchers. Es kann sich zu festen Zeiten selbst einschalten, oder Sie wählen eines von Hand. Der Launcher wechselt beim nächsten Öffnen, und die Uhrzeit wird geprüft, solange er geöffnet ist.
+13	Eine kurze Vibration beim Öffnen. Jede lässt sich abschalten und hat ein eigenes Muster, eine eigene Stärke und Länge. Mit „Abspielen“ können Sie sie fühlen. Die Systemeinstellung „Touch-Feedback“ des Telefons gilt weiterhin, und ein Telefon ohne feine Stärkeregelung vibriert mit fester Stärke.
+14	Eine Silhouette ihres Symbols auf einer Glaskachel
+16	Eine kleine Anzeige oben auf dem Desktop. Tippen Sie darauf, um zu dieser Seite zurückzukehren.
+17	Hin und wieder läuft eine dünne, schwache Entladung mit eigenem Leuchten an einer zufälligen Stelle über die mittlere Welle, hier und da mit einer Verzweigung. Eine höhere Wahrscheinlichkeit bedeutet häufiger. Verringern Sie die Sichtbarkeit, um sie durchsichtiger zu machen.
+18	A bis Z
+19	Ein Widget wird erst aufgenommen, wenn der Finger so lange still darauf geblieben ist (nie unter 1 Sekunde); Wischen zwischen Seiten wird also ignoriert.
+20	Info
+21	Akzentfarbe
+22	Schalter für Bedienungshilfen
+23	App oder Verknüpfung hinzufügen
+24	Fügt Symbolen einen hellen Schimmer und einen leuchtenden Rand hinzu. Oben muss eine Form gewählt sein; „Original“ lässt Symbole so, wie die App sie gezeichnet hat.
+25	Benachrichtigungszugriff erlauben
+26	Auch über anderen Apps anzeigen
+27	Schaltet sich auch ein, solange einer der Modi Ihres Telefons (Schlafenszeit, Autofahren, Nicht stören …) aktiv ist und es stummschaltet. Android meldet dem Launcher nur, dass ein Modus aktiv ist, nicht welcher, und ein Modus, der nichts stummschaltet, ist nicht erkennbar. Geprüft wird beim Öffnen des Launchers und solange er angezeigt wird.
+28	Beim Laden animieren
+29	App-Übersicht
+30	Symbole der App-Übersicht
+31	Anwenden
+32	Dieses Design anwenden? Es ersetzt Ihre Glasfarben, die Deckkraft, die Schaltflächen und den Symbolstil.
+33	Apps stehen alphabetisch von links nach rechts, Zeile für Zeile, und gehen oben links auf der nächsten Seite weiter.
+34	Apps ohne einfarbiges Symbol:
+35	Bogen
+36	Bogenwinkel: %d Grad (wie viel eines Kreises er abdeckt)
+37	Bogenradius: %d dp (wie stark die Kurve ist)
+38	Sind Sie sicher?
+39	Motivtönung
+40	Automatisch (Zeitplänen folgen)
+41	Automatische Sicherung
+42	Zurück zur Standardeinrichtung.
+43	Hintergrund
+44	Hintergrundfarbe
+45	Hintergrundfarben
+46	Hintergrundstärke: %d %%
+47	Sichern und Wiederherstellen
+48	Sicherungsort
+49	Akkuring
+50	Unschärfe: %d dp
+51	Hintergrundbild hinter der App-Übersicht weichzeichnen (Android 12 und neuer)
+52	Fette Namen
+53	Atmendes Leuchten
+54	Schaltflächen
+56	Kameraloch-Größe: %d dp (0 = wie von Android gemeldet)
+57	Abbrechen
+58	Kartentönung
+59	Karten
+60	Kategorie-Tabs
+61	Prüfen, welche Apps thematische Symbole haben
+62	Ihre Apps werden geprüft …
+63	Wählen Sie eine in Nova erstellte .novabackup-Datei (Nova-Einstellungen > Sichern und Importieren). Dadurch werden Ihr aktueller Startbildschirm, das Dock, die Tabs der App-Übersicht und die Rastereinstellungen ersetzt.
+64	Apps zum Ausblenden wählen …
+65	Datei wählen
+66	Wählen Sie, wie Ihre Symbole aussehen. Ein Glasstil legt auch die Feldfarben und die Deckkraft, den dunklen Modus, die Akzentfarbe und den Schaltflächenstil fest. Layout, Symbole, Gesten und andere Einstellungen bleiben unverändert.
+67	Kreis
+68	Leeren
+69	Alle Favoriten löschen
+70	Alle Favoriten löschen?
+71	Debug-Protokoll leeren
+72	Farbe und Deckkraft für Dock, App-Übersicht, Ordner, Favoriten und mehr
+73	Farben
+74	Spalten: %d
+75	Kometen
+76	Kometen laufen im Uhrzeigersinn
+77	Kometen laufen gegen den Uhrzeigersinn
+78	Debug-Protokoll kopieren
+79	Eckenradius: %d dp
+80	Export nicht möglich
+81	Diese Einstellungsseite konnte nicht geöffnet werden.
+82	Teilen nicht möglich
+83	Würfel
+84	Aktuelles Profil
+85	Schneidet jedes Widget auf diesen Eckenradius zu und rundet so Widgets mit eckigen Ecken (bei Nova sind es etwa 16). Bei 0 bleibt jedes Widget, wie es sich selbst zeichnet. Ein Widget, das bereits größere runde Ecken zeichnet, lässt sich nur in seinen eigenen Einstellungen ändern.
+86	Dunkel
+87	Nachts dunkel, tagsüber hell
+88	Dunkel ab
+89	Dunkle Symbole (Nacht)
+90	Dunkle Symbole werden verwendet, solange der dunkle Modus aktiv ist (auch Nachtmodus und jeder Zeitplan), sonst helle Symbole. Der dunkle Modus wird unten unter „Persönlicher Stil“ eingestellt.
+91	Dunkler Modus
+92	Symbole im dunklen Modus
+93	Dunkler Modus, solange dieses Profil aktiv ist:
+94	Dunkelt das Hintergrundbild hinter Ihren Symbolen ab, damit Namen gut lesbar bleiben. Bei 0 bleibt es unverändert.
+97	Debug-Protokoll geleert
+98	Debug-Protokoll kopiert
+99	Standardseite: %d
+100	Tiefe: %d %%
+101	Desktop- und Dock-Symbole
+103	Abdunkelungsgrad: %d %%
+104	Hintergrundbild abdunkeln: %d %%
+105	Abstand vom unteren Rand: %d dp
+106	Dock
+107	Dock-Seiten
+108	Punkt
+109	„Punkt“ ist ein kleiner Punkt in der Akzentfarbe. „Hervorgehoben“ lässt ein weiches Leuchten um das Symbol pulsieren, während das Symbol mit anschwillt und schrumpft. „Nummeriert“ zeigt, wie viele Benachrichtigungen die App hat (ein Ordner addiert seine Apps). „Pulsierendes Symbol“ lässt nur das Symbol anschwellen und schrumpfen.
+110	App-Übersicht-Tönung
+111	Zeichnet Apps mit einfarbigem Symbol als klare Glaskachel mit hellem Rand und dem Symbol darauf. Die Symbolfarbe wird oben gewählt. Apps ohne einfarbiges Symbol behalten ihr normales Symbol, und Symbole eines Symbolpakets bleiben unverändert.
+112	Ablage bearbeiten
+113	Elektrische Entladung: Wahrscheinlichkeit %d %% (0 = nie)
+114	Elektrische Entladung: Sichtbarkeit %d %%
+115	Glut
+116	Ausgeblendete Apps aktivieren
+117	Energiefluss
+120	Jeden Tag
+121	Jede Verknüpfung wird aus der Ablage, dem Bogen und dem Feld entfernt.
+122	Jede Woche
+123	Jetzt exportieren
+124	Export, Import, automatische Sicherungen, Umzug von Nova, Zurücksetzen
+125	Ausblenden
+126	Schwache Spur für den leeren Teil des Rings
+127	Favoriten
+128	Gefaltet (Tabs rechts dahinter verstaut)
+129	Ordner
+130	Ordner und Pop-up-Felder werden zu hellem, mattem Glas wie die Glassymbole, statt zu fast schwarzem Glas.
+131	Systemmodi / Routinen folgen
+132	Der Sprache des Telefons folgen
+133	System folgen
+135	Von
+136	Abstand zwischen Kamera und Ring: %d dp
+137	Gesten
+138	Verleiht den Farben in jedem Symbol Tiefe. Standardmäßig liegen die dunkleren Farben hinten und die helleren vorn, und sie werden heller, je näher sie sind.
+142	Glass-Launcher-Einrichtung
+143	Glasleiste
+144	Glasglanz auf Symbolen
+145	Glas-Deckkraft: %d %%
+146	Glasfläche, die vom unteren Rand aufsteigt
+147	Glasstile, Symbolstil, Symbolpakete, Form und Hintergrundfarben
+148	Glastönung
+149	Farbe der Glastönung
+150	Leuchtausbreitung: %d %%
+151	Leuchtstärke: %d %%
+152	„Graustufen“ erhält das ganze Motiv: Jede Farbe wird zu einem Grauton, sodass das Symbol auf Glas erkennbar bleibt. Eine Silhouette ist eine einzelne flache Form und eignet sich am besten für einfache Logos. Lässt sich ein Symbol nicht auf ein sauberes Logo reduzieren (ein Foto oder ein volles Quadrat), wird stattdessen das ganze Symbol auf das Glas verkleinert, bei Graustufen in Grau. Die Symbolfarbe oben ändert Graustufensymbole nicht.
+153	Raster (2 × 2 kleine Symbole)
+154	Raster und Seiten
+155	Raster und Seiten, Dock, Favoriten und Akkuring
+156	Griffgröße: %d dp
+157	Haptisches Feedback
+158	Höhe über den Seitenpunkten: %d dp
+159	Ausgeblendete Apps
+160	Blenden Sie eine App in der App-Übersicht aus (gedrückt halten, loslassen, dann „Aus App-Übersicht ausblenden“). Ausgeblendete Apps bleiben installiert und funktionieren weiter auf dem Desktop. Diese Liste fragt auch nach Ihrem Fingerabdruck oder der Bildschirmsperre.
+161	Hervorgehoben (pulsierendes Leuchten und Symbol)
+162	Halten Sie eine App in der App-Übersicht und lassen Sie los, ohne sie zu bewegen, um ihre Kategorie zu wählen. Halten Sie einen Tab, um ihn umzubenennen oder zu löschen, und tippen Sie auf +, um einen neuen anzulegen.
+163	Haltezeit zum Öffnen: %d ms
+164	Haltezeit zum Aufnehmen eines Widgets: %d ms
+165	Startbildschirm
+166	Wie ein Ordner auf dem Desktop und in der App-Übersicht aussieht. „Raster“ zeigt seine ersten vier Apps. „Gestapelter Fächer“ überlappt bis zu drei wie ein Kartenblatt. „Große Vorschau“ zeigt die erste App groß und die nächsten drei klein darunter.
+167	Wie weit die Wellen reichen: %d dp
+168	Wie viel größer als der Bildschirm das Bild gezeichnet wird. Ein größerer Zoom lässt mehr vom Bild außerhalb des Bildschirms, das die Bewegung sichtbar machen kann, der Effekt wird also stärker. Ein Bild, das nicht die Form des Bildschirms hat, hat schon etwas Spielraum.
+169	Wie Suchergebnisse aussehen und welche Apps ausgeblendet sind
+170	Wie die Seiten aussehen, wenn Sie von einer zur nächsten wischen.
+171	Symbolaktionen
+172	Symbolpaket
+173	Symbolform
+174	Änderung der Symbolgröße: %d %%
+175	Symbolgröße, Form und Glastönung
+176	Symbolgröße: %d dp
+177	Symbolgröße: %d %%
+178	Symbolstil
+179	Symbole
+180	Symbole blenden zu den beiden Enden des Bogens hin aus. Der Bogen läuft rund: Wischen Sie über die letzte Verknüpfung hinaus, und er geht bei der ersten weiter. Ein Name aus mehreren Wörtern wird gestapelt, ein Wort pro Zeile.
+181	Symbole im Dock: %d
+182	Symbole, die Sie ins Dock legen, bleiben erhalten, solange es ausgeblendet ist.
+183	Wenn Android „App wurde der Zugriff verweigert“ oder „Eingeschränkte Einstellung“ meldet, gehen Sie zuerst so vor: Öffnen Sie unten die App-Info von Glass Launcher, tippen Sie oben rechts auf das ⋮-Menü, wählen Sie „Eingeschränkte Einstellungen zulassen“ und schalten Sie dann den Dienst ein. (Android blockiert das bei Apps, die außerhalb des Play Stores installiert wurden, bis Sie es erlauben.)
+184	Überschneiden sich zwei Zeitpläne, gewinnt der Nachtmodus vor Arbeit und Arbeit vor Wochenende. Ein Zeitraum, der vor seinem Beginn endet, etwa 22:00 bis 06:00, läuft über Nacht.
+185	Importieren
+186	Glass-Launcher-Sicherung importieren
+187	Aus Nova-Launcher-Sicherung importieren
+188	Im Arbeitsmodus bekommen diese Apps oben in der App-Übersicht eine eigene Zeile.
+189	Endloses Wischen (nach der letzten Seite geht es beim Weiterwischen zur ersten zurück)
+190	Invers (hellere Farben hinten)
+192	Zu welcher Seite springen?
+193	Eigenes Symbol behalten
+194	Sprache
+195	Sprache der Einstellungen
+196	Große Vorschau
+197	Letzte Änderung rückgängig gemacht.
+198	Layout
+199	Layout jeder Seite
+200	Lassen Sie „Endloses Wischen“ aus für feste Seiten: Auf der letzten Seite bewirkt Weiterwischen nichts, und Zurückwischen kehrt zurück.
+201	So lassen, wie es ist
+202	Linke Bildschirmseite
+203	Länge jedes Pulses: %d ms
+204	Hell
+205	Wieder hell ab
+206	Helle, mattierte Felder und Ordner (iOS-Stil)
+207	Helle Symbole (Tag)
+208	Symbole im hellen Modus
+209	Blitzspitzen: Wahrscheinlichkeit %d %% (0 = nie)
+210	Blitzspitzen: Sichtbarkeit %d %%
+211	Widgets sperren
+212	Zum Sperren des Bildschirms, Öffnen der zuletzt verwendeten Apps, der Schnelleinstellungen, des Ein-/Aus-Menüs, für Screenshots und zum Herunterziehen der Benachrichtigungsleiste wird der Schalter für Bedienungshilfen von Android benötigt. Der Dienst von Glass Launcher liest Ihren Bildschirm nicht. Sie finden ihn unter Installierte Apps → Glass Launcher.
+213	Sperren, Eckenradius und Haltezeit
+214	Aussehen
+215	Aussehen und Verhalten
+216	Glass Launcher zu meiner Start-App machen
+217	Erstellt eine Sicherung und öffnet das Teilen-Menü, sodass Sie sie an Drive senden, sich per E-Mail schicken oder irgendwo aufbewahren können, ohne zuerst einen Ordner zu wählen.
+218	Akzentfarbe an mein Hintergrundbild anpassen
+219	Mehr Zeilen auf dem Bildschirm machen jede Zeile kürzer, sodass die Symbole näher beieinander sitzen. Apps stehen alphabetisch von links nach rechts, Zeile für Zeile.
+220	Meistgenutzte zuerst
+221	Von Nova Launcher umziehen
+222	Nach links oder rechts verschieben: %d dp
+223	Nach oben oder unten verschieben: %d dp
+224	Wechsel zwischen Seiten
+225	Widgets verschieben
+226	Namensfarbe
+227	Namensgröße: %d sp
+228	Namen
+229	Namen unter den Symbolen
+231	Zuletzt installierte zuerst
+232	Nachtmodus
+233	Kein Hintergrund
+234	Es wurden keine Symbolpakete gefunden. Installieren Sie eines aus dem Play Store (zum Beispiel ein Paket, das sich als Nova-, ADW- oder Apex-kompatibel ausweist), dann erscheint es hier.
+235	Keine Bildauswahl gefunden.
+236	Normal
+237	Normalerweise erscheint der Ring auf dem Startbildschirm und in der App-Übersicht. Hiermit wird er auch über jeder App gezeichnet, über den Schalter für Bedienungshilfen von Glass Launcher (siehe Gesten). Er liest nie Ihren Bildschirm.
+238	Noch nichts hier. Fügen Sie die Apps und Verknüpfungen hinzu, die Sie in der Ablage, im Bogen und im Feld haben möchten.
+239	Nichts rückgängig zu machen.
+240	Benachrichtigungs-Badges
+241	Nova-Import
+242	Hin und wieder schießt ein dünner Blitz von der Kamera in zufälliger Entfernung hinaus. Die Wellen krümmen ihn beim Durchqueren, jedes Mal ein wenig anders, und er verblasst, je weiter er reicht. Sie erscheinen nur, solange die Wellen angezeigt werden.
+243	Nummeriert
+244	OK
+245	Aus
+246	Anbieten, im Web nach dem Eingegebenen zu suchen
+247	Älteste Installationen zuerst
+248	An
+249	Nach Zeitplan
+250	Sobald jede Zeile voll ist, wächst die Ablage nicht weiter. Ist Ihre voll und Sie möchten Platz für mehr Verknüpfungen, erhöhen Sie diesen Wert: Die nächste Zeile erscheint mit einem + im ersten Platz. Halten Sie eine Verknüpfung in der Ablage gedrückt, um darüber eine Schaltfläche „Entfernen“ zu erhalten.
+251	Eine Farbe, die der Ladung folgt
+252	Nur wenn der Launcher die Leiste für Sie öffnet (eine Geste auf dem Startbildschirm, etwa „Nach unten wischen“). Android teilt einem Launcher nicht mit, wenn die Leiste von der Statusleiste heruntergezogen wird.
+253	Öffnet die Dateiauswahl Ihres Telefons, in der Sie auch einen neuen Ordner anlegen können. Wählen Sie einen Ordner in Google Drive, Dropbox oder OneDrive (falls deren Apps installiert sind), um in die Cloud zu sichern. Der gewählte Ort wird gemerkt. Die Dateien heißen Glass_Launcher_Backup_ gefolgt von Datum und Uhrzeit.
+254	Reihenfolge der Apps
+255	Ausrichtung
+256	Ausrichtung, Seiten, Raster, Tabs, Suche und ausgeblendete Apps
+257	Original (so, wie die App es gemacht hat)
+258	Überlagerungsfarbe
+259	Überlagerungsstärke: %d %%
+261	Seitenablage (Startbildschirm gedrückt halten)
+262	Seiten ohne Bild zeigen Ihr normales Hintergrundbild. Die Bilder blenden beim Wischen ineinander über.
+263	Seiten: %d
+264	Seiten: seitlich wischen
+265	Feld
+266	Feld-Deckkraft: %d %%
+267	Felder und Ordner
+268	Parallaxe
+269	Parallaxe-Bild: zurück zu meinem aktuellen Hintergrundbild
+270	Parallaxe und ein anderes Bild auf jeder Seite
+271	Persönlicher Stil
+272	Wählen Sie einen Glasstil. Ein Stil legt Glasfarben und Deckkraft, den dunklen Modus, die Akzentfarbe, den Schaltflächenstil, die Symbolform und den Glasglanz sowie das Aussehen dieser Einstellungen fest. Layout, Symbole, Gesten und andere Einstellungen bleiben unverändert.
+273	Pille
+274	Meistgenutzte Apps in der ersten Zeile anheften
+275	Einfache Ringe
+276	Abspielen
+278	Pop-up-Fenster (Suche, Auswahlen, Farbauswahl)
+280	Position
+281	Position und Größe
+282	Profile
+283	Puls
+284	Pulsgeschwindigkeit: %d %%
+285	Pulsierendes Symbol
+286	Abstürze und Fehler aufzeichnen
+287	Rot zu Grün entlang des Rings
+288	Ihr Layout ersetzen?
+289	Ihre Einrichtung ersetzen?
+290	Zurücksetzen
+291	Favoriten, Pop-ups und Ordner zurücksetzen
+292	Farben dieses Stils zurücksetzen
+293	Auf Standardeinrichtung zurücksetzen
+294	Neigungsrichtung umkehren
+295	Rechte Bildschirmseite
+296	Ringstärke: %d dp
+297	Wellengeschwindigkeit: %d %%
+298	Abgerundetes Rechteck
+299	Abgerundetes Quadrat
+300	Verfügbare Zeilen: %d (so viele kann die Ablage maximal erreichen)
+301	Gleichzeitig sichtbare Zeilen: %d
+302	Zeilen: %d
+303	Speichern
+305	Am oben angegebenen Sicherungsort gespeichert. Wählen Sie zuerst einen Ort.
+306	Suche
+307	Suche und ausgeblendete Apps
+308	Einstellungen durchsuchen
+309	Hintergrundbild durch die Einstellungen sehen
+310	Einstellungsbildschirm
+311	Sicherung teilen …
+312	Debug-Protokoll teilen
+313	Verknüpfungsgröße: %d %%
+314	Ein Badge auf Symbolen mit Benachrichtigungen anzeigen
+315	Hinweis auf dem Desktop anzeigen, solange ein Profil aktiv ist
+316	Einen A–Z-Streifen am rechten Rand anzeigen
+317	Namen unter den Symbolen anzeigen
+318	Ein- oder ausblenden, Hintergrund und Seiten
+319	Seitenpunkte auf dem Desktop anzeigen
+320	Seitenpunkte auf dem Dock anzeigen
+321	Suchergebnisse als Symbole mit Namen anzeigen (statt als Liste)
+322	Akkuring um die Kamera anzeigen
+323	Dock anzeigen
+324	Griff über dem Dock anzeigen
+325	Namen unter jedem Symbol anzeigen
+326	Feld anzeigen
+327	Arbeits-Apps auch in anderen Profilen anzeigen
+328	Zeigt oben rechts in der App-Übersicht ein Augensymbol. Es öffnet Ihre ausgeblendeten Apps nach Fingerabdruck, Gesicht oder Bildschirmsperre. Schalten Sie dies aus, um das Augensymbol und die Option „Aus App-Übersicht ausblenden“ zu entfernen; bereits ausgeblendete Apps bleiben ausgeblendet.
+329	Seitliche Neigungsparallaxe: %d %%
+330	Gleiten (einfach)
+331	Platz über den Symbolen: %d dp
+332	Abstand zwischen Symbolen: %d %%
+333	Geschwindigkeit ist, wie schnell es pulsiert, Größenänderung ist, um wie viel das Symbol auf dem Höhepunkt jedes Pulses größer wird, und Leuchtausbreitung ist, um wie viel breiter das Leuchten wird. Das Beispiel oben zeigt das Ergebnis.
+334	Quadrat
+335	Squircle
+336	Gestapelter Fächer
+337	Startzeilen: %d
+338	Stärke: %d %%
+339	Stil
+340	Vorgeschlagene Apps vor der Eingabe: %d
+341	Support
+342	Nach links / rechts wischen funktioniert auf der letzten / ersten Seite, wo es keine weitere Seite zum Wischen gibt. Doppeltippen + Wischen: einmal tippen, dann erneut tippen und wischen, ohne loszulassen. Home-Taste: wird ausgeführt, wenn Sie Home drücken, während Sie schon auf der Standardseite sind.
+343	Wisch-Parallaxe: %d %%
+344	Auf einem Symbol nach oben wischen für sein Menü
+345	Wischen, Doppeltippen und Zusammenziehen auf dem Desktop
+346	Nach oben wischen von einer App öffnet ihr Menü (Verknüpfungen, Anheften, Umbenennen, Ausblenden und mehr); bei einem Ordner öffnet es den Ordner. Nach oben wischen von leerer Fläche führt weiterhin Ihre Geste „Nach oben wischen“ aus.
+347	Automatisch einschalten
+348	Tab-Textgröße: %d sp
+349	Tabs (Glas-Chips)
+350	Tippen Sie auf ein Feld, um seine Farbe mit dem Farbrad zu wählen, es heller oder dunkler zu machen und die Durchsichtigkeit einzustellen. Bei aktivem dunklem Modus werden Dock, App-Übersicht und Seitenablage wie bisher auch etwas abgedunkelt.
+351	Nur Text
+352	Diese App wollte ihre Verknüpfungsliste nicht öffnen.
+353	Dieser Ort hat keinen dauerhaften Zugriff erlaubt.
+354	Dieses Bild konnte nicht verwendet werden.
+355	Diese Verknüpfung hat nichts zum Öffnen geliefert.
+356	Die Apps laufen in einer langen Liste nach unten. Ziehen Sie von oben herunter, um sie zu schließen. Wischen Sie seitlich, um den Tab zu wechseln, falls unten eingeschaltet.
+357	Die Punkte über dem Dock, die zeigen, auf welcher Seite Sie sind. Standardmäßig aus; der Favoriten-Griff sitzt dort, wo sie waren.
+358	Die Glassymbol-Optionen erscheinen, wenn der Symbolstil „Glas“ gewählt ist.
+359	Der Griff ist der durchscheinende Halbkreis am Bildschirmrand. Wischen Sie ihn in den Bildschirm, um das Feld zu öffnen, oder tippen Sie darauf. Tippen Sie erneut auf den Griff oder irgendwo außerhalb des Felds, um es zu schließen.
+360	Die Sprache der Einstellungen
+361	Der Launcher führt auf diesem Telefon ein kurzes Protokoll seiner eigenen Abstürze und Fehler. Es wird nirgendwohin gesendet, es sei denn, Sie kopieren oder teilen es.
+362	Die Seite, zu der die Home-Taste zurückkehrt, und die Gestenaktion „Standardseite“.
+363	Das Feld
+364	Das Feld, das hochfährt, wenn Sie den Startbildschirm gedrückt halten. Eine niedrigere Deckkraft zeigt mehr vom Hintergrundbild dahinter.
+365	Der Ring ist auf die Kamera zentriert. Android meldet oft einen größeren Kasten als das Loch selbst, was den Ring zu weit nach außen schiebt. Machen Sie diesen Wert kleiner, um den Ring heranzuholen, oder größer, um ihn wegzuschieben.
+366	Der Ring beginnt oben und läuft gegen den Uhrzeigersinn, während sich der Akku füllt: Rot, dann Orange, Gelb und Grün, sodass ein voller Akku der ganze Ring ist. Während das Telefon lädt, breiten sich Wellen von ihm nach außen aus.
+367	Die Form gilt für Glas-, Dunkelmodus- und Hellmodus-Symbole gleichermaßen. „Original“ behält die eigene Form jeder App.
+368	Die Form der Glasschaltflächen, etwa das − und + zum Hinzufügen und Entfernen von Seiten.
+369	Der Streifen erscheint, wenn Apps von A bis Z oder Z bis A sortiert sind. Berühren oder gleiten Sie daran entlang, um zu einem Buchstaben zu springen.
+370	Die Ablage
+371	Das Hintergrundbild gleitet auch ein wenig, wenn Sie von Seite zu Seite wischen.
+372	Das Hintergrundbild bewegt sich, wenn Sie das Telefon neigen, sodass es hinter den Symbolen zu liegen scheint. Es nutzt den Bewegungssensor des Telefons nur, solange der Startbildschirm angezeigt wird, und zählt jede Haltung als gerade. Seitlich folgt sowohl dem Kippen des Telefons zur Seite als auch dem Drehen nach links und rechts; oben und unten folgt dem Neigen nach vorn und hinten. Bei 0 bleibt diese Richtung still.
+373	Ihr eigenes Symbol auf einer Glaskachel
+374	Thematische Glassymbole für Systemsymbole
+375	Thematische Glassymbole benötigen Android 13 oder neuer.
+376	Designs und Aussehen
+377	Diese Einstellungsbildschirme
+378	Dies ist nur ein Bild als Einrichtungshilfe; es ändert von selbst nichts. Der echte Ring folgt diesen Einstellungen, wenn Sie zum Startbildschirm zurückkehren (oder sofort, wenn er über anderen Apps angezeigt wird).
+379	Das setzt diese Felder auf das Aussehen zurück, das ihr Stil ihnen gibt. Dock, App-Übersicht, Seitenablage und Einstellungen behalten die Farben oben.
+380	Kachel
+381	Kachelfarbe
+382	Neigung
+383	Tönungsstärke: %d %%
+384	Glas tönen
+385	Trapez
+386	Ablage
+387	Ablage-Deckkraft: %d %%
+388	Ablagetönung
+389	Ablage, Bogen und Feld
+390	Ablage, Bogen oder Feld und die Apps darin
+391	Schalten Sie dies aus, um nur die alphabetische Liste anzuzeigen.
+392	Dreht den Beginn des Rings um die Kamera. Positive Zahlen verschieben ihn im Uhrzeigersinn (nach rechts), negative gegen den Uhrzeigersinn (nach links). Der Ring läuft von seinem Beginn aus immer gegen den Uhrzeigersinn.
+394	Bis
+395	Auf-und-ab-Neigungsparallaxe: %d %%
+396	Auf jeder Seite ein anderes Bild verwenden
+397	Ändern Sie die Reihenfolge mit den Pfeilen. Das erste steht links in der Ablage, am linken Ende des Bogens und oben im Feld.
+398	Verwenden Sie die Symbole aus einer Symbolpaket-App. Das Dock nutzt die Wahl des Desktops.
+399	Mit dem Farbrad wählen Sie die Farbe, mit „Helligkeit“ machen Sie sie heller oder dunkler, und mit „Deckkraft“ lassen Sie das Hintergrundbild durchscheinen.
+400	Wird für Überschriften, Schalter, Regler und Hervorhebungen verwendet.
+401	Version und Informationen
+402	Vertikale Position: %d %% vom oberen Bildschirmrand
+403	Vertikal: nach oben und unten scrollen
+404	Vibrieren
+405	Vibration beim Öffnen der Favoriten, der App-Übersicht, der Benachrichtigungen und des Menüs
+406	Hintergrundbild-Einstellungen
+407	Hintergrund-Unschärfe: %d %%
+408	Wasser
+409	Wasserwellen
+410	Wasserwellen breiten sich vom Ring nach außen aus. Kometen jagen einander um ihn herum. Atmendes Leuchten schwillt an und verblasst. Energiefluss läuft am gefüllten Teil entlang bis zu dessen Spitze. Glut treibt davon und verblasst. Bei der letzten Wahl wird jedes Mal, wenn das Telefon zu laden beginnt, zufällig eine gewählt. Schalten Sie oben „Laden in der Vorschau“ ein, um jede zu sehen. Die Einstellungen für Geschwindigkeit, Reichweite und Leuchten gelten für alle; Wellenoptik, elektrische Entladung und Blitz gehören zu den Wasserwellen.
+411	Wochenende
+412	Wenn eingeschaltet, zieht das Gedrückthalten eines Widgets es nie. Stattdessen öffnet es das Menü (Größe ändern, Bearbeiten, Entfernen). Schalten Sie dies aus, um Widgets an eine andere Stelle oder Seite zu verschieben.
+413	Wo der Ring beginnt: %d° (0 = genau über der Kamera)
+414	In welche Richtung die Kometen um den Ring laufen. Betrifft nur die Animation „Kometen“.
+415	Weiß
+416	Widget-Ecken
+417	Widgets
+418	Widgets werden als Platzhalter gespeichert (Android kann ein Widget selbst nicht wiederherstellen); tippen Sie auf einen Platzhalter, um das Widget erneut zu wählen.
+419	Fenster und Ordner
+420	Ist eine der Parallaxen an, zeichnet der Launcher das Hintergrundbild selbst, damit es sich bewegen kann: Er versucht, Ihr aktuelles Hintergrundbild zu lesen, und wenn Android das nicht erlaubt, können Sie das Bild hier wählen (wählen Sie dasselbe wie Ihr Hintergrundbild). Ein Live-Hintergrund bewegt sich selbst und bleibt unberührt.
+421	Bei mehr als einer Seite wischen Sie auf dem Dock nach links und rechts, um zwischen ihnen zu wechseln.
+422	Bei Aktivierung lässt die Hintergrundfarbe oben Ihr Hintergrundbild durchscheinen (nie den Startbildschirm). Eine niedrigere Stärke zeigt mehr vom Hintergrundbild; halten Sie sie hoch genug, um den Text zu lesen. Die Unschärfe benötigt Android 12 oder neuer und wird vom Energiesparmodus abgeschaltet.
+423	Arbeit
+424	Arbeits-Apps
+425	Arbeit, Wochenende und Nachtmodus, die sich von selbst einschalten
+426	Sie können unter Symbolpaket in „Designs und Aussehen“ auch „Glassymbole (thematisch)“ wählen, getrennt für den Desktop und die App-Übersicht.
+427	Mit der Schaltfläche im Suchfeld können Sie auch zwischen beiden wechseln.
+428	Ihre Wahl wird gespeichert. Die Einstellungsbildschirme sind übersetzt; was noch keine Übersetzung hat, erscheint auf Englisch.
+429	Ihr aktueller Startbildschirm, das Dock und die Tabs der App-Übersicht werden durch die aus der Sicherung ersetzt.
+430	Ihr aktuelles Layout und Ihre Einstellungen werden durch die aus der Sicherung ersetzt.
+431	Ihre Favoriten
+432	Layout, Tabs der App-Übersicht und Einstellungen kehren in den Zustand zurück, den sie hatten, als Glass Launcher neu war. Exportieren Sie zuerst eine Sicherung, falls Sie sie wieder brauchen könnten.
+433	Ihre meistgenutzten Apps, angezeigt, wenn das Suchfeld leer ist. Bei 0 werden keine angezeigt.
+434	Z bis A
+435	Herauszoomen
+436	Zoom: %d %%
+455	„Rot zu Grün entlang des Rings“ zeichnet das ganze Spektrum rund um den Ring, sodass die Farbe am Ende des Leuchtens die Ladung zeigt. „Eine Farbe“ malt stattdessen das ganze Leuchten in der Farbe der aktuellen Ladung.
+456	„Wasser“ zeichnet jede Welle mit einem beleuchteten Kamm und einem schattierten Tal, sodass sie wie eine Welle aussieht, die sich über Wasser ausbreitet. Sie wird obenauf gezeichnet und verbiegt daher nicht, was dahinter liegt.

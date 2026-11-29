@@ -1,0 +1,459 @@
+1	0 is the standard position. Use a negative number to move the dock lower, or a positive number to raise it.
+2	0% leaves the artwork plain grey. Higher values colour the greys with the overlay colour. Icons you changed by hand keep their own look. Icon packs apply under the Icon pack style.
+3	1. Open Glass Launcher's app info
+4	2. Open accessibility settings
+5	3D icons
+6	A deeper, darker glass for folders, buttons, panels, the dock, the app drawer, the tray and these settings. "Follow the system" uses Android's own dark theme setting.
+7	A different one each time it starts charging
+8	A different picture on each page
+9	A dimming layer over the launcher. Warm amber is easier on the eyes at bedtime; it does not change other apps.
+10	A glowing battery gauge round the front camera
+11	A greyscale version of their icon on a glass tile
+12	A profile changes how the launcher looks and behaves for a while. It can switch itself on at set times, or you can pick one by hand. The launcher changes over when you next open it, and the clock is checked while it is open.
+13	A short vibration when something opens. Each one can be switched off, and has its own pattern, strength and length. Press Play to feel it. The phone's own "Touch feedback" setting still applies, and a phone without fine strength control vibrates at its fixed strength.
+14	A silhouette of their icon on a glass tile
+15	A small chevron sits just above the dock, in the middle of the screen (above the page dots if you turn them on). Touch and hold it to open 
+16	A small pill at the top of the desktop. Tap it to come back to this page.
+17	A thin, faint discharge with its own glow crawls along the middle ripple at a random spot now and then, with a fork here and there. A higher chance means more often. Lower the visibility to make it more transparent.
+18	A to Z
+19	A widget is only picked up after the finger has stayed still on it for this long (never under 1 second), so swipes between pages are ignored.
+20	About
+21	Accent colour
+22	Accessibility switch
+23	Add an app or shortcut
+24	Adds a light sheen and a bright rim to icons. It needs a shape chosen above; Original leaves icons as the app drew them.
+25	Allow notification access
+26	Also show it over other apps
+27	Also switches on while one of your phone's Modes (Bedtime, Driving, Do Not Disturb...) is on and silencing it. Android tells the launcher that a Mode is on but not which one, and a Mode that silences nothing cannot be seen. It is checked when you open the launcher and while it is showing.
+28	Animate while charging
+29	App drawer
+30	App drawer icons
+31	Apply
+32	Apply this theme? It replaces your glass colours, opacity, buttons and icon style.
+33	Apps run alphabetically left to right, row by row, and carry on at the top left of the next page.
+34	Apps that have no single-colour icon:
+35	Arc
+36	Arc angle: %d degrees (how much of a circle it covers)
+37	Arc radius: %d dp (how big the curve is)
+38	Are you sure?
+39	Artwork tint
+40	Automatic (follow the schedules)
+41	Automatic backup
+42	Back to the default setup.
+43	Background
+44	Background colour
+45	Background colours
+46	Background strength: %d%%
+47	Backup & restore
+48	Backup location
+49	Battery ring
+50	Blur strength: %d dp
+51	Blur the wallpaper behind the drawer (Android 12 and later)
+52	Bold names
+53	Breathing glow
+54	Buttons
+55	By default the launcher uses your phone's language when it is one of these, and English when it is not. Now using: 
+56	Camera hole size: %d dp (0 = as Android reports it)
+57	Cancel
+58	Card tint
+59	Cards
+60	Category tabs
+61	Check which apps have themed icons
+62	Checking your apps…
+63	Choose a .novabackup file made in Nova (Nova Settings > Backup & import settings). This replaces your current home screen, dock, drawer tabs and grid settings.
+64	Choose apps to hide…
+65	Choose file
+66	Choose how your icons look. A Glass style also sets the panel colours and opacity, dark mode, accent colour and button style. Your layout, icons, gestures and other settings stay as they are.
+67	Circle
+68	Clear
+69	Clear all favourites
+70	Clear all favourites?
+71	Clear the debug log
+72	Colour and opacity for the dock, drawer, folders, favourites and more
+73	Colours
+74	Columns: %d
+75	Comets
+76	Comets run clockwise
+77	Comets run counter-clockwise
+78	Copy the debug log
+79	Corner radius: %d dp
+80	Could not export
+81	Could not open that settings page.
+82	Could not share
+83	Cube
+84	Current profile
+85	Cuts every widget to this corner radius, which rounds widgets that draw square corners (Nova's is about 16). 0 leaves each widget as it draws itself. A widget that already draws bigger rounded corners of its own can only be changed in its own settings.
+86	Dark
+87	Dark at night, light by day
+88	Dark from
+89	Dark icons (night)
+90	Dark icons are used while dark mode is on (including Night Mode and any schedule), and light icons the rest of the time. Set when dark mode is on under Personal style below.
+91	Dark mode
+92	Dark mode icons
+93	Dark mode while this profile is on:
+94	Darkens the wallpaper behind your icons so names stay easy to read. 0 leaves it as it is.
+95	Days   
+96	Days for 
+97	Debug log cleared
+98	Debug log copied
+99	Default page: %d
+100	Depth: %d%%
+101	Desktop and dock icons
+102	Deutsch (German)
+103	Dim level: %d%%
+104	Dim the wallpaper: %d%%
+105	Distance from the bottom: %d dp
+106	Dock
+107	Dock pages
+108	Dot
+109	Dot is a small accent-coloured dot. Highlighted makes a soft glow pulse round the icon while the icon swells and shrinks with it. Numbered shows how many notifications the app has (a folder adds up its apps). Pulsing icon only swells and shrinks the icon.
+110	Drawer tint
+111	Draws apps that have a single-colour icon as a clear glass tile with a light rim and the symbol on it. The symbol colour is chosen above. Apps without a single-colour icon keep their normal icon, and an icon pack's icons are left alone.
+112	Edit tray
+113	Electric discharge: chance of one %d%% (0 = never)
+114	Electric discharge: how visible %d%%
+115	Embers
+116	Enable hidden apps
+117	Energy flow
+118	English
+119	Español (Spanish)
+120	Every day
+121	Every shortcut will be removed from the tray, the arc and the panel.
+122	Every week
+123	Export now
+124	Export, import, automatic backups, move from Nova, reset
+125	Fade
+126	Faint track for the empty part of the ring
+127	Favourites
+128	Folded (tabs to the right tucked behind)
+129	Folders
+130	Folders and pop-up panels become light, frosted glass like the glass icons, instead of near-black glass.
+131	Follow system Modes / routines
+132	Follow the phone's language
+133	Follow the system
+134	Français (French)
+135	From
+136	Gap between the camera and the ring: %d dp
+137	Gestures
+138	Gives the colours inside each icon depth. By default the darker colours sit at the back and the lighter ones stand in front, getting lighter the nearer they are.
+139	Glass
+140	Glass Launcher
+141	Glass Launcher 
+142	Glass Launcher setup
+143	Glass bar
+144	Glass finish on icons
+145	Glass opacity: %d%%
+146	Glass sheet rising from the bottom
+147	Glass styles, icon style, icon packs, shape and background colours
+148	Glass tint
+149	Glass tint colour
+150	Glow spread: %d%%
+151	Glow strength: %d%%
+152	Greyscale keeps the whole design: each colour becomes a shade of grey, so the icon stays recognisable on glass. A silhouette is a single flat shape and works best for simple logos. Where an icon can't be reduced to a clean logo (a photo or a solid square) the whole icon is shrunk onto the glass instead, in grey for the greyscale choice. The symbol colour above does not change greyscale icons.
+153	Grid (2 × 2 small icons)
+154	Grid and pages
+155	Grid and pages, dock, favourites and battery ring
+156	Handle size: %d dp
+157	Haptic feedback
+158	Height above the page dots: %d dp
+159	Hidden apps
+160	Hide an app from the drawer (hold it and let go, then Hide from drawer). Hidden apps stay installed and keep working on the desktop. This list asks for your fingerprint or screen lock too.
+161	Highlighted (pulsing glow and icon)
+162	Hold an app in the drawer and let go without moving it to choose its category. Hold a tab to rename or delete it, and tap + to make a new one.
+163	Hold time to open: %d ms
+164	Hold time to pick up a widget: %d ms
+165	Home screen
+166	How a folder looks on the desktop and in the drawer. Grid shows its first four apps. Stacked fan overlaps up to three like a hand of cards. Large preview shows the first app big with the next three small beneath it.
+167	How far the ripples reach: %d dp
+168	How much larger than the screen the picture is drawn. A larger zoom leaves more of the picture outside the screen for the movement to reveal, so the effect is bigger. A picture that is not the shape of the screen already has some room.
+169	How search results look and which apps are hidden
+170	How the pages look as you swipe from one to the next.
+171	Icon actions
+172	Icon pack
+173	Icon shape
+174	Icon size change: %d%%
+175	Icon size, shape and glass tint
+176	Icon size: %d dp
+177	Icon size: %d%%
+178	Icon style
+179	Icons
+180	Icons fade out towards the two ends of the arc. The arc goes round: swipe past the last shortcut and it carries on from the first. A name with several words is stacked, one word to a line.
+181	Icons in the dock: %d
+182	Icons you put in the dock are kept while it is hidden.
+183	If Android says "App was denied access" or "Restricted setting", do this first: open Glass Launcher's app info below, tap the ⋮ menu at the top right, choose "Allow restricted settings", then switch the service on. (Android blocks this for apps installed outside the Play Store until you allow it.)
+184	If two schedules overlap, Night Mode wins over Work, and Work over Weekend. A window that ends before it starts, such as 22:00 to 06:00, runs overnight.
+185	Import
+186	Import a Glass Launcher backup
+187	Import from Nova Launcher backup
+188	In Work mode these apps get their own row at the top of the app drawer.
+189	Infinite swipe (after the last page, swiping on goes back to the first)
+190	Inverse (lighter colours at the back)
+191	Italiano (Italian)
+192	Jump to which page?
+193	Keep their own icon
+194	Language
+195	Language of the settings
+196	Large preview
+197	Last change undone.
+198	Layout
+199	Layout of each page
+200	Leave Infinite swipe off for fixed pages: at the last page swiping on does nothing, and swiping back returns.
+201	Leave it as it is
+202	Left side of the screen
+203	Length of each pulse: %d ms
+204	Light
+205	Light again at
+206	Light frosted panels and folders (iOS style)
+207	Light icons (day)
+208	Light mode icons
+209	Lightning spikes: chance of one %d%% (0 = never)
+210	Lightning spikes: how visible %d%%
+211	Lock widgets
+212	Locking the screen, opening recent apps, quick settings, the power menu, screenshots and pulling down the notification tray need Android's accessibility switch. Glass Launcher's service does not read your screen. Find it under Installed apps → Glass Launcher.
+213	Locking, corner radius and hold time
+214	Look
+215	Look & feel
+216	Make Glass Launcher my home app
+217	Makes a backup and opens the share sheet, so you can send it to Drive, email it to yourself or keep it anywhere without choosing a folder first.
+218	Match the accent colour to my wallpaper
+219	More rows on screen makes each row shorter, so the icons sit closer together. Apps run alphabetically left to right, row by row.
+220	Most used first
+221	Move from Nova Launcher
+222	Move left or right: %d dp
+223	Move up or down: %d dp
+224	Moving between pages
+225	Moving widgets
+226	Name colour
+227	Name size: %d sp
+228	Names
+229	Names under icons
+230	Nederlands (Dutch)
+231	Newest installs first
+232	Night Mode
+233	No background
+234	No icon packs were found. Install one from the Play Store (for example any pack that lists itself as Nova, ADW or Apex compatible) and it will appear here.
+235	No picture picker found.
+236	Normal
+237	Normally the ring shows on the home screen and in the app drawer. This also draws it over every app, using the Glass Launcher accessibility switch (see Gestures). It never reads your screen.
+238	Nothing here yet. Add the apps and shortcuts you want in the tray, the arc and the panel.
+239	Nothing to undo.
+240	Notification badges
+241	Nova import
+242	Now and then a thin bolt of lightning leaps out from the camera to a random distance. The ripples bend it as it crosses them, a little differently every time, and it fades as it reaches out. They only appear while the ripples are showing.
+243	Numbered
+244	OK
+245	Off
+246	Offer to search the web for what I typed
+247	Oldest installs first
+248	On
+249	On a schedule
+250	Once every row is full the tray stops growing. If yours is full and you want room for more shortcuts, raise this: the next row appears with a + in its first slot. Hold a shortcut in the tray to get a Remove button above it.
+251	One colour that follows the charge
+252	Only when the launcher opens the tray for you (a gesture on the home screen, such as Swipe down). Android does not tell a launcher when the tray is pulled down from the status bar.
+253	Opens your phone's file picker, where you can also make a new folder. Choose a folder in Google Drive, Dropbox or OneDrive (if their apps are installed) to back up to the cloud. The place you choose is remembered. Files are named Glass_Launcher_Backup_ followed by the date and time.
+254	Order of apps
+255	Orientation
+256	Orientation, pages, grid, tabs, search and hidden apps
+257	Original (as the app made it)
+258	Overlay colour
+259	Overlay strength: %d%%
+260	Page 
+261	Page tray (hold the home screen)
+262	Pages without a picture show your normal wallpaper. The pictures fade into one another as you swipe.
+263	Pages: %d
+264	Pages: swipe sideways
+265	Panel
+266	Panel opacity: %d%%
+267	Panels and folders
+268	Parallax
+269	Parallax picture: go back to my current wallpaper
+270	Parallax, and a different picture on each page
+271	Personal style
+272	Pick a glass style. A style sets the glass colours and opacity, dark mode, accent colour, button style, icon shape and glass finish, and the look of these settings. Your layout, icons, gestures and other settings stay as they are.
+273	Pill
+274	Pin the most used apps in the first row
+275	Plain rings
+276	Play
+277	Polski (Polish)
+278	Pop-up windows (search, pickers, colour chooser)
+279	Português (Portuguese)
+280	Position
+281	Position and size
+282	Profiles
+283	Pulse
+284	Pulse speed: %d%%
+285	Pulsing icon
+286	Record crashes and errors
+287	Red to green along the ring
+288	Replace your layout?
+289	Replace your setup?
+290	Reset
+291	Reset favourites, pop-ups and folders
+292	Reset this style's colours
+293	Reset to default setup
+294	Reverse the tilt direction
+295	Right side of the screen
+296	Ring thickness: %d dp
+297	Ripple speed: %d%%
+298	Rounded rectangle
+299	Rounded square
+300	Rows available: %d (the most the tray can grow to)
+301	Rows on screen at once: %d
+302	Rows: %d
+303	Save
+304	Saved 
+305	Saved to the backup location above. Choose a location first.
+306	Search
+307	Search & hidden apps
+308	Search settings
+309	See the wallpaper through the settings
+310	Settings screen
+311	Share a backup…
+312	Share the debug log
+313	Shortcut size: %d%%
+314	Show a badge on icons that have notifications
+315	Show a note on the desktop while a profile is on
+316	Show an A–Z strip down the right edge
+317	Show names under the icons
+318	Show or hide it, its background and pages
+319	Show page dots on the desktop
+320	Show page dots on the dock
+321	Show search results as icons with names (instead of a list)
+322	Show the battery ring round the camera
+323	Show the dock
+324	Show the handle above the dock
+325	Show the name under each icon
+326	Show the panel
+327	Show the work apps in other profiles too
+328	Shows an eye icon at the top right of the app drawer. It opens your hidden apps after your fingerprint, face or screen lock. Turn this off to remove the eye icon and the Hide from drawer option; apps that are already hidden stay hidden.
+329	Sideways tilt parallax: %d%%
+330	Slide (plain)
+331	Space above the icons: %d dp
+332	Spacing between icons: %d%%
+333	Speed is how fast it pulses, size change is how much bigger the icon gets at the top of each pulse, and glow spread is how much wider the glow grows. The sample above shows the result.
+334	Square
+335	Squircle
+336	Stacked fan
+337	Starting rows: %d
+338	Strength: %d%%
+339	Style
+340	Suggested apps before you type: %d
+341	Support
+342	Swipe left / right work on the last / first page, where there is no further page to swipe to. Double tap + swipe: tap once, then tap again and swipe without lifting. Home button: runs when you press Home while already on the default page.
+343	Swipe parallax: %d%%
+344	Swipe up on an icon for its menu
+345	Swipes, double tap and pinch on the desktop
+346	Swiping up from an app opens its menu (shortcuts, pin, rename, hide and more); from a folder it opens the folder. Swiping up from empty space still runs your Swipe up gesture.
+347	Switch on automatically
+348	Tab text size: %d sp
+349	Tabs (glass chips)
+350	Tap a panel to choose its colour with the wheel, make it lighter or darker, and set how see-through it is. With dark mode on, the dock, drawer and page tray are also deepened a little, as before.
+351	Text only
+352	That app would not open its shortcut list.
+353	That location did not allow permanent access.
+354	That picture could not be used.
+355	That shortcut did not give anything to open.
+356	The apps run down in one long list. Pull down from the top to close it. Swipe sideways to change tab, if that is switched on below.
+357	The dots above the dock that show which page you are on. Off by default; the favourites handle sits where they were.
+358	The glass icon options appear when the Glass icon style is chosen.
+359	The handle is the translucent half circle at the edge of the screen. Swipe it into the screen to open the panel, or tap it. Tap the handle again, or anywhere outside the panel, to close it.
+360	The language of the settings
+361	The launcher keeps a short log of its own crashes and errors on this phone. It is never sent anywhere unless you choose to copy or share it.
+362	The page the Home button returns to, and the "Default page" gesture action.
+363	The panel
+364	The panel that slides up when you hold the home screen. A lower opacity shows more of the wallpaper behind it.
+365	The ring is centred on the camera. Android often reports a box bigger than the hole itself, which pushes the ring too far out. Make this smaller to bring the ring in, or larger to move it out.
+366	The ring starts at the top and runs counter-clockwise as the battery fills: red, then orange, yellow and green, so a full battery is the whole ring. While the phone charges, ripples spread outward from it.
+367	The shape applies to Glass, Dark mode and Light mode icons alike. Original keeps each app's own shape.
+368	The shape of the glass buttons, such as the − and + that add and remove pages.
+369	The strip appears when apps are sorted A to Z or Z to A. Touch or slide along it to jump to a letter.
+370	The tray
+371	The wallpaper also slides a little as you swipe from page to page.
+372	The wallpaper moves as you tilt the phone, so it seems to sit behind the icons. It uses the phone's motion sensor only while the home screen is showing, and counts however you are holding the phone as straight. Sideways follows both rolling the phone from side to side and turning it left and right; up and down follows leaning it forwards and back. 0 leaves that direction still.
+373	Their own icon on a glass tile
+374	Themed glass icons for system icons
+375	Themed glass icons need Android 13 or later.
+376	Themes & look
+377	These settings screens
+378	This is only a picture to help you set things up; it does not change anything by itself. The real ring follows these settings when you go back to the home screen (or straight away if it is shown over other apps).
+379	This returns those panels to the look their style gives them. The dock, drawer, page tray and settings keep the colours above.
+380	Tile
+381	Tile colour
+382	Tilt
+383	Tint strength: %d%%
+384	Tint the glass
+385	Trapezoid
+386	Tray
+387	Tray opacity: %d%%
+388	Tray tint
+389	Tray, arc and panel
+390	Tray, arc or panel, and the apps in them
+391	Turn this off to show only the alphabetical list.
+392	Turns the start of the ring round the camera. Positive numbers move it clockwise (to the right), negative ones counter-clockwise (to the left). The ring always runs counter-clockwise from its start.
+393	Türkçe (Turkish)
+394	Until
+395	Up and down tilt parallax: %d%%
+396	Use a different picture on each page
+397	Use the arrows to change the order. The first one is at the left of the tray, the left end of the arc and the top of the panel.
+398	Use the icons from an icon pack app. The dock uses the desktop's choice.
+399	Use the wheel for the colour, Lightness to make it paler or darker, and Opacity to let the wallpaper show through.
+400	Used for headings, switches, sliders and highlights.
+401	Version and information
+402	Vertical position: %d%% down the screen
+403	Vertical: scroll up and down
+404	Vibrate
+405	Vibration when the favourites, drawer, notifications and menu open
+406	Wallpaper Settings
+407	Wallpaper blur: %d%%
+408	Water
+409	Water ripples
+410	Water ripples spread outward from the ring. Comets chase each other round it. Breathing glow swells and fades. Energy flow runs along the filled part into its tip. Embers drift off and fade. With the last choice, each time the phone starts charging it picks one at random. Turn on “Preview it charging” above to see each one. The speed, reach and glow settings apply to all of them; the ripple look, electric discharge and lightning belong to the water ripples.
+411	Weekend
+412	When on, holding a widget never drags it. It opens the menu (Resize, Edit, Remove) instead. Turn this off to move widgets to another spot or page.
+413	Where the ring starts: %d° (0 = straight above the camera)
+414	Which way the comets run round the ring. It only affects the Comets animation.
+415	White
+416	Widget corners
+417	Widgets
+418	Widgets are saved as markers (Android cannot restore a widget itself); tap a marker to choose the widget again.
+419	Windows and folders
+420	With either parallax on, the launcher draws the wallpaper picture itself so that it can move: it tries to read your current wallpaper, and if Android does not allow that you can choose the picture here (pick the same one you use as your wallpaper). A live wallpaper moves by itself and is left alone.
+421	With more than one page, swipe left and right on the dock to move between them.
+422	With this on, the background colour above lets your wallpaper show through (never the home screen). A lower strength shows more of the wallpaper; keep it high enough to read the text. The blur needs Android 12 or newer and is switched off by battery saver.
+423	Work
+424	Work apps
+425	Work, Weekend and Night Mode that switch on by themselves
+426	You can also pick "Glass icons (themed)" under Icon pack in Themes & look, separately for the desktop and the drawer.
+427	You can also switch between the two with the button inside the search box.
+428	Your choice is saved. The settings screens are translated; anything that has no translation yet shows in English.
+429	Your current home screen, dock and drawer tabs will be replaced by the ones in the backup.
+430	Your current layout and settings will be replaced by the ones in the backup.
+431	Your favourites
+432	Your layout, drawer tabs and settings will go back to how they were when Glass Launcher was new. Export a backup first if you might want them again.
+433	Your most used apps, shown when the search box is empty. 0 shows none.
+434	Z to A
+435	Zoom out
+436	Zoom: %d%%
+437	bg
+438	bga
+439	de
+440	en
+441	es
+442	fr
+443	it
+444	ja
+445	ko
+446	nl
+447	ov
+448	ova
+449	pl
+450	pt
+451	ru
+452	tr
+453	zh
+454	Русский (Russian)
+455	“Red to green along the ring” draws the whole spectrum round the ring, so the colour at the end of the glow shows the charge. “One colour” paints the whole glow in the colour of the current charge instead.
+456	“Water” draws each ripple with a lit crest and a shaded trough so it looks like a wave spreading over water. It is drawn on top, so it does not bend what is behind it.
+457	中文 (Chinese)
+458	日本語 (Japanese)
+459	한국어 (Korean)

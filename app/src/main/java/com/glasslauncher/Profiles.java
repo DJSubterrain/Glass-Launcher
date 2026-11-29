@@ -100,9 +100,32 @@ final class Profiles {
         return ((days & (1 << dow)) != 0 && min >= from) || ((days & (1 << prev)) != 0 && min < to);
     }
 
-    private static int activeAt(SharedPreferences p, int dow, int min) {
+    /** Whether this profile also switches on while one of the phone's own Modes (Bedtime, Driving, Do Not Disturb...) is on. */
+    static boolean follows(SharedPreferences p, int id) {
+        return p.getBoolean(LPrefs.kp("sys", id), false);
+    }
+
+    /**
+     * True while a system Mode (or Do Not Disturb) is silencing the phone. Android only tells an app that, not which Mode it is,
+     * and a Mode that does not silence anything cannot be seen.
+     */
+    static boolean systemModeOn(Context c) {
+        try {
+            android.app.NotificationManager nm = (android.app.NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) {
+                return false;
+            }
+            int f = nm.getCurrentInterruptionFilter();
+            return f != android.app.NotificationManager.INTERRUPTION_FILTER_ALL
+                    && f != android.app.NotificationManager.INTERRUPTION_FILTER_UNKNOWN;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    private static int activeAt(SharedPreferences p, int dow, int min, boolean systemOn) {
         for (int id : new int[]{NIGHT, WORK, WEEKEND}) {
-            if (matches(p, id, dow, min)) {
+            if (matches(p, id, dow, min) || (systemOn && follows(p, id))) {
                 return id;
             }
         }
@@ -110,7 +133,8 @@ final class Profiles {
     }
 
     private static boolean anySchedule(SharedPreferences p) {
-        return scheduled(p, WORK) || scheduled(p, WEEKEND) || scheduled(p, NIGHT);
+        return scheduled(p, WORK) || scheduled(p, WEEKEND) || scheduled(p, NIGHT)
+                || follows(p, WORK) || follows(p, WEEKEND) || follows(p, NIGHT);
     }
 
     /** The profile that is on now: the one chosen by hand, or else the first scheduled one that matches the time. */
@@ -124,7 +148,8 @@ final class Profiles {
             return NORMAL;
         }
         Calendar now = Calendar.getInstance();
-        return activeAt(p, (now.get(Calendar.DAY_OF_WEEK) + 5) % 7, now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE));
+        return activeAt(p, (now.get(Calendar.DAY_OF_WEEK) + 5) % 7, now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE),
+                systemModeOn(c));
     }
 
     /** Milliseconds until the schedules next change the profile, or 0 when they never will (or one is chosen by hand). */
@@ -136,11 +161,11 @@ final class Profiles {
         Calendar now = Calendar.getInstance();
         int dow = (now.get(Calendar.DAY_OF_WEEK) + 5) % 7;
         int min = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
-        int cur = activeAt(p, dow, min);
+        int cur = activeAt(p, dow, min, false);
         for (int k = 1; k <= 8 * 1440; k++) {
             int m = min + k;
             int d = (dow + m / 1440) % 7;
-            if (activeAt(p, d, m % 1440) != cur) {
+            if (activeAt(p, d, m % 1440, false) != cur) {
                 return k * 60000L - now.get(Calendar.SECOND) * 1000L + 1000L;
             }
         }

@@ -638,9 +638,26 @@ public class HomeActivity extends Activity {
         }
     }
 
+    /** A system Mode (Bedtime, Driving, Do Not Disturb) turned on or off while the launcher is showing. */
+    private final android.content.BroadcastReceiver modeReceiver = new android.content.BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) {
+            handler.post(darkTick);
+        }
+    };
+    private boolean modeReceiverOn;
+
     @Override
     protected void onPause() {
         capturePreview();
+        if (modeReceiverOn) {
+            try {
+                unregisterReceiver(modeReceiver);
+            } catch (RuntimeException ignored) {
+                // not registered
+            }
+            modeReceiverOn = false;
+        }
         super.onPause();
     }
 
@@ -695,6 +712,14 @@ public class HomeActivity extends Activity {
         }
         Profiles.scheduleAlarm(this);
         scheduleDarkTick();
+        if (!modeReceiverOn) {
+            try {
+                registerReceiver(modeReceiver, new android.content.IntentFilter(android.app.NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED));
+                modeReceiverOn = true;
+            } catch (RuntimeException ignored) {
+                // the Mode is still checked whenever the launcher is opened
+            }
+        }
         reconfigureWall();                 // a wallpaper chosen in Android's own chooser while we were away
         placeRing();                       // the accessibility switch may have been turned on or off while away
         LPrefs.Look now = LPrefs.Look.load(this);

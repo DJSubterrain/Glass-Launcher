@@ -215,7 +215,8 @@ public class SettingsActivity extends Activity {
     }
     }
 
-    private void pageTitle(String t) {
+    private void pageTitle(String tEn) {
+        final String t = tr(tEn);
         if (recording) {
             recTitle = t;
         } else {
@@ -253,7 +254,7 @@ public class SettingsActivity extends Activity {
                             + "\n" + target.toUri(0));
                     LPrefs.bump(this);
                 } else {
-                    Toast.makeText(this, "That shortcut did not give anything to open.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, tr("That shortcut did not give anything to open."), Toast.LENGTH_LONG).show();
                 }
             }
             pendingGesture = null;
@@ -265,7 +266,7 @@ public class SettingsActivity extends Activity {
                     changed();
                     recreate();
                 } else {
-                    Toast.makeText(this, "That picture could not be used.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, tr("That picture could not be used."), Toast.LENGTH_LONG).show();
                 }
             }
             return;
@@ -276,7 +277,7 @@ public class SettingsActivity extends Activity {
                     changed();
                     recreate();
                 } else {
-                    Toast.makeText(this, "That picture could not be used.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, tr("That picture could not be used."), Toast.LENGTH_LONG).show();
                 }
             }
             return;
@@ -290,7 +291,7 @@ public class SettingsActivity extends Activity {
                 getContentResolver().takePersistableUriPermission(tree,
                         Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
             } catch (RuntimeException e) {
-                Toast.makeText(this, "That location did not allow permanent access.", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, tr("That location did not allow permanent access."), Toast.LENGTH_LONG).show();
                 return;
             }
             Backup.setLocation(this, tree);
@@ -307,7 +308,7 @@ public class SettingsActivity extends Activity {
                 msg = "The import failed: " + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
             }
             new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                    .setTitle("Import").setMessage(msg).setPositiveButton("OK", null).show();
+                    .setTitle(tr("Import")).setMessage(msg).setPositiveButton(tr("OK"), null).show();
             return;
         }
         if (req != 77) {
@@ -321,9 +322,9 @@ public class SettingsActivity extends Activity {
                     + (e.getMessage() == null ? "" : " - " + e.getMessage());
         }
         new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle("Nova import")
+                .setTitle(tr("Nova import"))
                 .setMessage(msg)
-                .setPositiveButton("OK", null).show();
+                .setPositiveButton(tr("OK"), null).show();
     }
 
     /** What the look of every settings page depends on: when it changes, pages already open must be drawn again. */
@@ -513,7 +514,7 @@ public class SettingsActivity extends Activity {
         clearBtn.setContentDescription("Clear the search");
         clearBtn.setOnClickListener(v -> searchBox.setText(""));
         searchBox = new android.widget.EditText(this);
-        searchBox.setHint("Search settings");
+        searchBox.setHint(tr("Search settings"));
         searchBox.setHintTextColor(0x99FFFFFF);
         searchBox.setTextColor(0xFFFFFFFF);
         searchBox.setSingleLine(true);
@@ -682,13 +683,13 @@ public class SettingsActivity extends Activity {
     /** Rolls back the last change made on any settings page. */
     private void undoLast() {
         if (!UndoLog.undo(prefs)) {
-            Toast.makeText(this, "Nothing to undo.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, tr("Nothing to undo."), Toast.LENGTH_SHORT).show();
             return;
         }
         Icons.clear();
         IconPack.forget();
         LPrefs.bump(this);
-        Toast.makeText(this, "Last change undone.", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, tr("Last change undone."), Toast.LENGTH_SHORT).show();
         recreate();
     }
 
@@ -776,13 +777,13 @@ public class SettingsActivity extends Activity {
         button("Export now", v -> {
             try {
                 String name = Backup.exportNow(this);
-                Toast.makeText(this, "Saved " + name, Toast.LENGTH_LONG).show();
+                Toast.makeText(this, tr("Saved ") + name, Toast.LENGTH_LONG).show();
                 recreate();
             } catch (Exception e) {
                 new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                        .setTitle("Could not export")
+                        .setTitle(tr("Could not export"))
                         .setMessage(e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage())
-                        .setPositiveButton("OK", null).show();
+                        .setPositiveButton(tr("OK"), null).show();
             }
         });
         button("Share a backup\u2026", v -> {
@@ -790,18 +791,18 @@ public class SettingsActivity extends Activity {
                 ShareProvider.shareBackup(this);
             } catch (Exception e) {
                 new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                        .setTitle("Could not share")
+                        .setTitle(tr("Could not share"))
                         .setMessage(e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage())
-                        .setPositiveButton("OK", null).show();
+                        .setPositiveButton(tr("OK"), null).show();
             }
         });
         note("Makes a backup and opens the share sheet, so you can send it to Drive, email it to yourself or keep it anywhere "
                 + "without choosing a folder first.");
         button("Import a Glass Launcher backup", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle("Replace your setup?")
-                .setMessage("Your current layout and settings will be replaced by the ones in the backup.")
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Choose file", (d, w) -> {
+                .setTitle(tr("Replace your setup?"))
+                .setMessage(tr("Your current layout and settings will be replaced by the ones in the backup."))
+                .setNegativeButton(tr("Cancel"), null)
+                .setPositiveButton(tr("Choose file"), (d, w) -> {
                     Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
                     if (Backup.location(this) != null && Build.VERSION.SDK_INT >= 26) {
                         try {
@@ -825,23 +826,23 @@ public class SettingsActivity extends Activity {
         note("Choose a .novabackup file made in Nova (Nova Settings > Backup & import settings). This replaces your current "
                 + "home screen, dock, drawer tabs and grid settings.");
         button("Import from Nova Launcher backup", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle("Replace your layout?")
-                .setMessage("Your current home screen, dock and drawer tabs will be replaced by the ones in the backup.")
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Choose file", (d, w) -> {
+                .setTitle(tr("Replace your layout?"))
+                .setMessage(tr("Your current home screen, dock and drawer tabs will be replaced by the ones in the backup."))
+                .setNegativeButton(tr("Cancel"), null)
+                .setPositiveButton(tr("Choose file"), (d, w) -> {
                     Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
                     startActivityForResult(i, 77);
                 }).show());
 
         heading("Reset");
         button("Reset to default setup", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle("Are you sure?")
-                .setMessage("Your layout, drawer tabs and settings will go back to how they were when Glass Launcher was new. "
-                        + "Export a backup first if you might want them again.")
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Reset", (d, w) -> {
+                .setTitle(tr("Are you sure?"))
+                .setMessage(tr("Your layout, drawer tabs and settings will go back to how they were when Glass Launcher was new. "
+                        + "Export a backup first if you might want them again."))
+                .setNegativeButton(tr("Cancel"), null)
+                .setPositiveButton(tr("Reset"), (d, w) -> {
                     Backup.reset(this);
-                    Toast.makeText(this, "Back to the default setup.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, tr("Back to the default setup."), Toast.LENGTH_LONG).show();
                 }).show());
     }
 
@@ -963,7 +964,7 @@ public class SettingsActivity extends Activity {
                 try {
                     startActivity(Notifs.accessSettings());
                 } catch (RuntimeException e) {
-                    Toast.makeText(this, "Could not open that settings page.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, tr("Could not open that settings page."), Toast.LENGTH_LONG).show();
                 }
             });
         }
@@ -1179,14 +1180,14 @@ public class SettingsActivity extends Activity {
         });
         if (!list.isEmpty()) {
             button("Clear all favourites", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                    .setTitle("Clear all favourites?")
-                    .setMessage("Every shortcut will be removed from the tray, the arc and the panel.")
-                    .setPositiveButton("Clear", (dd, w) -> {
+                    .setTitle(tr("Clear all favourites?"))
+                    .setMessage(tr("Every shortcut will be removed from the tray, the arc and the panel."))
+                    .setPositiveButton(tr("Clear"), (dd, w) -> {
                         Favourites.save(this, new ArrayList<>());
                         changed();
                         refreshFavList();
                     })
-                    .setNegativeButton("Cancel", null).show());
+                    .setNegativeButton(tr("Cancel"), null).show());
         }
     }
 
@@ -1396,7 +1397,7 @@ public class SettingsActivity extends Activity {
                 startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                         .setType("image/*"), REQ_BASEWALL);
             } catch (RuntimeException e) {
-                Toast.makeText(this, "No picture picker found.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, tr("No picture picker found."), Toast.LENGTH_SHORT).show();
             }
         });
         if (hasBase) {
@@ -1419,7 +1420,7 @@ public class SettingsActivity extends Activity {
                     startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                             .setType("image/*"), REQ_PAGEWALL + page);
                 } catch (RuntimeException e) {
-                    Toast.makeText(this, "No picture picker found.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, tr("No picture picker found."), Toast.LENGTH_SHORT).show();
                 }
             });
             if (has) {
@@ -1444,8 +1445,7 @@ public class SettingsActivity extends Activity {
         }
         note("By default the launcher uses your phone's language when it is one of these, and English when it is not. Now using: "
                 + shown + ".");
-        note("Your choice is saved. The translations themselves are still being written, so the settings stay in English for now "
-                + "and will switch to this language in a later version. Anything that has no translation will always show in English.");
+        note("Your choice is saved. The settings screens are translated; anything that has no translation yet shows in English.");
     }
 
     private void buildDrawer() {
@@ -1520,9 +1520,9 @@ public class SettingsActivity extends Activity {
             on[i] = Tweaks.isHidden(hid, list.get(i).cn);
         }
         new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle("Hidden apps")
+                .setTitle(tr("Hidden apps"))
                 .setMultiChoiceItems(names, on, (d, i, checked) -> on[i] = checked)
-                .setPositiveButton("Save", (d, w) -> {
+                .setPositiveButton(tr("Save"), (d, w) -> {
                     java.util.Set<String> now = new java.util.HashSet<>();
                     for (int i = 0; i < on.length; i++) {
                         if (on[i]) {
@@ -1532,7 +1532,7 @@ public class SettingsActivity extends Activity {
                     Tweaks.setHiddenAll(this, now);
                     LPrefs.bump(this);
                 })
-                .setNegativeButton("Cancel", null).show();
+                .setNegativeButton(tr("Cancel"), null).show();
     }
 
     private void buildLook() {
@@ -1621,7 +1621,7 @@ public class SettingsActivity extends Activity {
 
     /** Counts the apps that offer a single-colour icon and shows what the launcher is set to do with them. */
     private void checkThemed() {
-        Toast.makeText(this, "Checking your apps\u2026", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, tr("Checking your apps\u2026"), Toast.LENGTH_SHORT).show();
         new Thread(() -> {
             List<AppInfo> apps = Catalog.load(this);
             int adaptive = 0;
@@ -1677,7 +1677,7 @@ public class SettingsActivity extends Activity {
                     new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
                             .setTitle(total == 0 ? "No apps can be themed" : "Themed icons")
                             .setMessage(msg)
-                            .setPositiveButton("OK", null).show();
+                            .setPositiveButton(tr("OK"), null).show();
                 }
             });
         }, "themed-check").start();
@@ -1693,7 +1693,8 @@ public class SettingsActivity extends Activity {
         return b;
     }
 
-    private void timeRow(final String title, final String key, final int def) {
+    private void timeRow(String titleEn, final String key, final int def) {
+        final String title = tr(titleEn);
         final Button b = glassButton("");
         final Runnable paint = () -> {
             int m = prefs.getInt(key, def);
@@ -1733,6 +1734,12 @@ public class SettingsActivity extends Activity {
     private void profileSection(final int id) {
         heading(Profiles.NAMES[id] + (id == Profiles.NIGHT ? "" : " mode"));
         check("Switch on automatically", LPrefs.kp("sched", id), false);
+        check("Follow system Modes / routines", LPrefs.kp("sys", id), false);
+        if (id == Profiles.NIGHT || prefs.getBoolean(LPrefs.kp("sys", id), false)) {
+            note("Also switches on while one of your phone's Modes (Bedtime, Driving, Do Not Disturb...) is on and silencing it. "
+                    + "Android tells the launcher that a Mode is on but not which one, and a Mode that silences nothing cannot be seen. "
+                    + "It is checked when you open the launcher and while it is showing.");
+        }
         if (prefs.getBoolean(LPrefs.kp("sched", id), false)) {
             timeRow("From", LPrefs.kp("from", id), Profiles.from(prefs, id));
             timeRow("Until", LPrefs.kp("to", id), Profiles.to(prefs, id));
@@ -1744,9 +1751,9 @@ public class SettingsActivity extends Activity {
                     on[i] = (mask[0] & (1 << i)) != 0;
                 }
                 new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                        .setTitle("Days for " + Profiles.NAMES[id])
+                        .setTitle(tr("Days for ") + Profiles.NAMES[id])
                         .setMultiChoiceItems(Profiles.DAYS, on, (d, i, checked) -> on[i] = checked)
-                        .setPositiveButton("Save", (d, w) -> {
+                        .setPositiveButton(tr("Save"), (d, w) -> {
                             int m = 0;
                             for (int i = 0; i < 7; i++) {
                                 if (on[i]) {
@@ -1757,7 +1764,7 @@ public class SettingsActivity extends Activity {
                             changed();
                             recreate();
                         })
-                        .setNegativeButton("Cancel", null).show();
+                        .setNegativeButton(tr("Cancel"), null).show();
             });
             LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(-1, dp(52));
             dlp.topMargin = dp(8);
@@ -1789,9 +1796,9 @@ public class SettingsActivity extends Activity {
             on[i] = cur.contains(list.get(i).cn.flattenToString());
         }
         new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle("Work apps")
+                .setTitle(tr("Work apps"))
                 .setMultiChoiceItems(names, on, (d, i, checked) -> on[i] = checked)
-                .setPositiveButton("Save", (d, w) -> {
+                .setPositiveButton(tr("Save"), (d, w) -> {
                     java.util.Set<String> now = new java.util.HashSet<>();
                     for (int i = 0; i < on.length; i++) {
                         if (on[i]) {
@@ -1802,7 +1809,7 @@ public class SettingsActivity extends Activity {
                     LPrefs.bump(this);
                     recreate();
                 })
-                .setNegativeButton("Cancel", null).show();
+                .setNegativeButton(tr("Cancel"), null).show();
     }
 
     private void buildThemes() {
@@ -1984,7 +1991,8 @@ public class SettingsActivity extends Activity {
     }
 
     /** A button that shows a colour and, when asked, its opacity, and opens the colour chooser. */
-    private void bgRow(final String title, final String colKey, final String alphaKey, final int defCol, final int defAlpha) {
+    private void bgRow(String titleEn, final String colKey, final String alphaKey, final int defCol, final int defAlpha) {
+        final String title = tr(titleEn);
         final Button b = new Button(this);
         reg(title, b);
         b.setAllCaps(false);
@@ -2092,12 +2100,12 @@ public class SettingsActivity extends Activity {
             row.addView(mark);
             row.setOnClickListener(v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
                     .setTitle(t.name)
-                    .setMessage("Apply this theme? It replaces your glass colours, opacity, buttons and icon style.")
-                    .setPositiveButton("Apply", (dl, w) -> {
+                    .setMessage(tr("Apply this theme? It replaces your glass colours, opacity, buttons and icon style."))
+                    .setPositiveButton(tr("Apply"), (dl, w) -> {
                         Themes.apply(this, t);
                         recreate();
                     })
-                    .setNegativeButton("Cancel", null).show());
+                    .setNegativeButton(tr("Cancel"), null).show());
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
             lp.bottomMargin = dp(10);
             rootPage.addView(row, lp);
@@ -2475,12 +2483,12 @@ public class SettingsActivity extends Activity {
             names[i] = "Page " + (i + 1);
         }
         new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle("Jump to which page?")
+                .setTitle(tr("Jump to which page?"))
                 .setItems(names, (dlg, which) -> {
                     d.dismiss();
                     chosen(id, "nova:jump:" + (which + 1));
                 })
-                .setNegativeButton("Cancel", null).show();
+                .setNegativeButton(tr("Cancel"), null).show();
     }
 
     private List<Opt> appOptions(final String id, final android.app.Dialog d) {
@@ -2512,7 +2520,7 @@ public class SettingsActivity extends Activity {
                             r.activityInfo.packageName, r.activityInfo.name), REQ_SHORTCUT);
                 } catch (RuntimeException e) {
                     pendingGesture = null;
-                    Toast.makeText(this, "That app would not open its shortcut list.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, tr("That app would not open its shortcut list."), Toast.LENGTH_LONG).show();
                 }
             }));
         }
@@ -2535,7 +2543,7 @@ public class SettingsActivity extends Activity {
             android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm != null) {
                 cm.setPrimaryClip(android.content.ClipData.newPlainText("Glass Launcher debug log", DebugLog.read(this)));
-                Toast.makeText(this, "Debug log copied", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, tr("Debug log copied"), Toast.LENGTH_SHORT).show();
             }
         });
         button("Share the debug log", v -> {
@@ -2549,7 +2557,7 @@ public class SettingsActivity extends Activity {
         });
         button("Clear the debug log", v -> {
             DebugLog.clear(this);
-            Toast.makeText(this, "Debug log cleared", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, tr("Debug log cleared"), Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -2659,6 +2667,14 @@ public class SettingsActivity extends Activity {
         }
     }
 
+    private String tr(String s) {
+        return Strings.tr(this, s);
+    }
+
+    private String[] trAll(String[] s) {
+        return Strings.trAll(this, s);
+    }
+
     private int dp(float v) {
         return Math.round(v * density);
     }
@@ -2675,7 +2691,9 @@ public class SettingsActivity extends Activity {
         LPrefs.bump(this);
     }
 
-    private void entry(final String title, String subtitle, final String target) {
+    private void entry(String titleEn, String subtitleEn, final String target) {
+        final String title = tr(titleEn);
+        final String subtitle = tr(subtitleEn);
         if (recording) {
             addHit(title, subtitle, target, 1);
         }
@@ -2717,7 +2735,8 @@ public class SettingsActivity extends Activity {
         rootPage.addView(row, lp);
     }
 
-    private void heading(String text) {
+    private void heading(String textEn) {
+        final String text = tr(textEn);
         TextView t = new TextView(this);
         t.setText(text);
         t.setTextSize(16);
@@ -2730,7 +2749,8 @@ public class SettingsActivity extends Activity {
         rootPage.addView(t);
     }
 
-    private void note(String text) {
+    private void note(String textEn) {
+        final String text = tr(textEn);
         recNote(text);
         TextView t = new TextView(this);
         t.setText(text);
@@ -2741,7 +2761,8 @@ public class SettingsActivity extends Activity {
         put(t);
     }
 
-    private void button(String text, View.OnClickListener l) {
+    private void button(String textEn, View.OnClickListener l) {
+        final String text = tr(textEn);
         Button b = new Button(this);
         b.setText(text);
         b.setAllCaps(false);
@@ -2756,7 +2777,8 @@ public class SettingsActivity extends Activity {
         put(b, lp);
     }
 
-    private void check(String text, String key, boolean def) {
+    private void check(String textEn, String key, boolean def) {
+        final String text = tr(textEn);
         CheckBox c = new CheckBox(this);
         c.setText(text);
         c.setTextColor(0xFFFFFFFF);
@@ -2771,7 +2793,8 @@ public class SettingsActivity extends Activity {
         put(c);
     }
 
-    private void slider(String format, String key, int min, int max, int def) {
+    private void slider(String formatEn, String key, int min, int max, int def) {
+        final String format = tr(formatEn);
         final TextView label = new TextView(this);
         label.setPadding(0, dp(12), 0, 0);
         put(label);
@@ -2860,7 +2883,8 @@ public class SettingsActivity extends Activity {
         put(line);
     }
 
-    private void spinner(String[] items, String key, int def) {
+    private void spinner(String[] itemsEn, String key, int def) {
+        final String[] items = trAll(itemsEn);
         recNote(String.join(", ", items));
         Spinner sp = new Spinner(this);
         sp.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, items));
@@ -2882,7 +2906,8 @@ public class SettingsActivity extends Activity {
         put(sp);
     }
 
-    private void packRow(final String title, final String key) {
+    private void packRow(String titleEn, final String key) {
+        final String title = tr(titleEn);
         final Button b = new Button(this);
         b.setAllCaps(false);
         b.setTextColor(0xFFFFFFFF);
@@ -2922,7 +2947,7 @@ public class SettingsActivity extends Activity {
                         changed();
                         d.dismiss();
                     })
-                    .setNegativeButton("Cancel", null).show();
+                    .setNegativeButton(tr("Cancel"), null).show();
         });
         put(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (packs.isEmpty() && "pack_home".equals(key)) {
@@ -2931,7 +2956,8 @@ public class SettingsActivity extends Activity {
         }
     }
 
-    private void colourRow(String title, String key, int def) {
+    private void colourRow(String titleEn, String key, int def) {
+        final String title = tr(titleEn);
         final Button b = new Button(this);
         b.setAllCaps(false);
         b.setTextColor(0xFFFFFFFF);

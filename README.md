@@ -614,3 +614,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - New icon style **"Dark at night, light by day"**: dark icons while dark mode is on (including Night Mode and schedules), light icons otherwise, with the colours of each set separately.
 - The wallpaper chooser from the desktop now offers only **Photo** and **Live wallpapers**.
 - Every slider in the wallpaper choosers (parallax amounts, Zoom) now has a number box to type the value into, like the ones in Settings.
+
+## 0.34.0
+- **Settings in 12 languages**: French, German, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Russian, Japanese, Korean and Chinese (Simplified), chosen on the Language page or following the phone's language. Only the Settings screens are translated so far; anything without a translation (and a few text fragments built while running) stays in English. Translations live in `assets/tr/<code>.txt`, keyed by the English text in `assets/tr/en.txt`.
+- **Follow system Modes / routines** in each profile (Work, Weekend, Night Mode): the profile also switches on while one of your phone's Modes (Bedtime, Driving, Do Not Disturb...) is on and silencing the phone. Android only tells the launcher that a Mode is on, not which one, and a Mode that silences nothing cannot be seen. It is checked when the launcher opens and while it is showing.
