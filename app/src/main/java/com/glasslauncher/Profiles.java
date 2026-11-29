@@ -123,8 +123,10 @@ final class Profiles {
         }
     }
 
+    private static final int[] ORDER = {NIGHT, WORK, WEEKEND};
+
     private static int activeAt(SharedPreferences p, int dow, int min, boolean systemOn) {
-        for (int id : new int[]{NIGHT, WORK, WEEKEND}) {
+        for (int id : ORDER) {
             if (matches(p, id, dow, min) || (systemOn && follows(p, id))) {
                 return id;
             }
@@ -132,9 +134,12 @@ final class Profiles {
         return NORMAL;
     }
 
+    private static boolean anyFollow(SharedPreferences p) {
+        return follows(p, WORK) || follows(p, WEEKEND) || follows(p, NIGHT);
+    }
+
     private static boolean anySchedule(SharedPreferences p) {
-        return scheduled(p, WORK) || scheduled(p, WEEKEND) || scheduled(p, NIGHT)
-                || follows(p, WORK) || follows(p, WEEKEND) || follows(p, NIGHT);
+        return scheduled(p, WORK) || scheduled(p, WEEKEND) || scheduled(p, NIGHT) || anyFollow(p);
     }
 
     /** The profile that is on now: the one chosen by hand, or else the first scheduled one that matches the time. */
@@ -148,25 +153,48 @@ final class Profiles {
             return NORMAL;
         }
         Calendar now = Calendar.getInstance();
-        return activeAt(p, (now.get(Calendar.DAY_OF_WEEK) + 5) % 7, now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE),
-                systemModeOn(c));
+        int dow = (now.get(Calendar.DAY_OF_WEEK) + 5) % 7;
+        int min = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
+        int byTime = activeAt(p, dow, min, false);
+        if (byTime == NIGHT || !anyFollow(p)) {
+            return byTime;
+        }
+        // only ask Android about the phone's Modes when a profile follows them and nothing of higher priority has already won
+        return systemModeOn(c) ? activeAt(p, dow, min, true) : byTime;
     }
 
-    /** Milliseconds until the schedules next change the profile, or 0 when they never will (or one is chosen by hand). */
+    /**
+     * Milliseconds until the schedules next change the profile, or 0 when they never will (or one is chosen by hand).
+     * A schedule can only change at a From or Until time or at midnight (the days chosen change then), so only those minutes are tried.
+     */
     static long millisToSwitch(Context c) {
         SharedPreferences p = LPrefs.get(c);
         if (p.getInt(LPrefs.K_PROF_MODE, 0) > 0 || !anySchedule(p)) {
             return 0;
         }
+        int[] marks = new int[7];
+        int n = 0;
+        marks[n++] = 0;
+        for (int id : ORDER) {
+            if (scheduled(p, id)) {
+                marks[n++] = from(p, id);
+                marks[n++] = to(p, id);
+            }
+        }
+        java.util.Arrays.sort(marks, 0, n);
         Calendar now = Calendar.getInstance();
         int dow = (now.get(Calendar.DAY_OF_WEEK) + 5) % 7;
         int min = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
         int cur = activeAt(p, dow, min, false);
-        for (int k = 1; k <= 8 * 1440; k++) {
-            int m = min + k;
-            int d = (dow + m / 1440) % 7;
-            if (activeAt(p, d, m % 1440, false) != cur) {
-                return k * 60000L - now.get(Calendar.SECOND) * 1000L + 1000L;
+        for (int day = 0; day <= 8; day++) {
+            for (int i = 0; i < n; i++) {
+                int t = day * 1440 + marks[i];
+                if (t <= min || (i > 0 && marks[i] == marks[i - 1])) {
+                    continue;
+                }
+                if (activeAt(p, (dow + t / 1440) % 7, t % 1440, false) != cur) {
+                    return (t - min) * 60000L - now.get(Calendar.SECOND) * 1000L + 1000L;
+                }
             }
         }
         return 0;

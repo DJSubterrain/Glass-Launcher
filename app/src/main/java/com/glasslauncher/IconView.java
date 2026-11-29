@@ -168,6 +168,11 @@ final class IconView extends TextView {
         }
     }
 
+    // reused on every frame of the pulse instead of being made again
+    private final float[] glowStops = {0.45f, 0.7f, 1f};
+    private final int[] glowColours = new int[3];
+    private final android.graphics.RectF pillRect = new android.graphics.RectF();
+
     @Override
     protected void onDraw(android.graphics.Canvas c) {
         int style = badgeStyle();
@@ -183,9 +188,11 @@ final class IconView extends TextView {
             int top = Math.round(0xA0 * (0.65f + 0.35f * pulse));
             int mid = Math.round(0x60 * (0.65f + 0.35f * pulse));
             dotPaint.setStyle(android.graphics.Paint.Style.FILL);
-            dotPaint.setShader(new android.graphics.RadialGradient(gx, gy, gr,
-                    new int[]{(accent & 0xFFFFFF) | (top << 24), (accent & 0xFFFFFF) | (mid << 24), (accent & 0xFFFFFF)},
-                    new float[]{0.45f, 0.7f, 1f}, android.graphics.Shader.TileMode.CLAMP));
+            glowColours[0] = (accent & 0xFFFFFF) | (top << 24);
+            glowColours[1] = (accent & 0xFFFFFF) | (mid << 24);
+            glowColours[2] = accent & 0xFFFFFF;
+            dotPaint.setShader(new android.graphics.RadialGradient(gx, gy, gr, glowColours, glowStops,
+                    android.graphics.Shader.TileMode.CLAMP));
             c.drawCircle(gx, gy, gr, dotPaint);
             dotPaint.setShader(null);
         }
@@ -206,7 +213,8 @@ final class IconView extends TextView {
                 float w = Math.max(h, dotPaint.measureText(t) + h * 0.55f);
                 float right = (getWidth() + iconPx) / 2f + h * 0.15f;
                 float top = Math.max(0f, getPaddingTop() - h * 0.25f);
-                android.graphics.RectF pill = new android.graphics.RectF(right - w, top, right, top + h);
+                android.graphics.RectF pill = pillRect;
+                pill.set(right - w, top, right, top + h);
                 dotPaint.setStyle(android.graphics.Paint.Style.FILL);
                 dotPaint.setColor(accent);
                 c.drawRoundRect(pill, h / 2f, h / 2f, dotPaint);

@@ -621,3 +621,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 
 ## 0.34.1
 - A gesture that was set to an action which no longer exists (for example the old experimental recents, which showed as "grecents") is now reset to **None** automatically, and stays reset. This applies to any removed action, now or in future.
+
+## 0.34.2 (optimisation)
+- Profile schedules are cheaper to work out: the "when does the profile next change" check used to step through every minute of the next week on every clock tick and every time the launcher was opened; it now looks only at the From/Until times and midnight. Android is only asked about the phone's Modes when a profile follows them and no higher-priority profile has already won.
+- Notification glow on icons no longer makes new arrays and shapes on every frame of its pulse.
+- The build now removes unused code and optimises the rest (names are kept so the debug log is still readable). The app is a little smaller and starts a little faster.

@@ -10,8 +10,8 @@ android {
         applicationId = "com.glasslauncher"
         minSdk = 26
         targetSdk = 34
-        versionCode = 114
-        versionName = "0.34.1"
+        versionCode = 115
+        versionName = "0.34.2"
     }
 
     // A fixed signing key kept in the repository, so every build installs over the last one.
@@ -29,6 +29,9 @@ android {
         debug {
             // a debuggable app runs noticeably slower, so the build GitHub makes is not marked debuggable
             isDebuggable = false
+            // drop unused code and optimise the rest (names are kept so crash logs stay readable)
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         release {
             isMinifyEnabled = false
