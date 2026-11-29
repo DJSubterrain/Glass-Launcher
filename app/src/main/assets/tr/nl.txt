@@ -473,3 +473,4 @@
 511	Het meldingenpaneel en de snelle instellingen openen werkt op de meeste telefoons. Recente apps, het uitschakelmenu en schermafbeeldingen zijn in deze uitvoering niet beschikbaar, omdat Android ze alleen via een toegankelijkheidsservice toestaat.
 512	De vergrendeling met dubbeltikken gebruikt de apparaatbeheerder. Die kan het scherm vergrendelen en niets anders, en Android vraagt daarna bij het eerste ontgrendelen om je pincode, patroon of wachtwoord.
 513	Vegen, dubbeltikken en knijpen werken meteen. Voor het vergrendelen met dubbeltikken heeft Android één toestemming nodig. Kies wat bij je past, of sla dit over.
+514	Dit is alleen een plaatje om u te helpen met instellen; het verandert zelf niets. De echte ring volgt deze instellingen als u teruggaat naar het startscherm.

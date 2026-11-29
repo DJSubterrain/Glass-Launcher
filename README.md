@@ -667,3 +667,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - **Two editions from one source**: the normal build, and a **Google Play edition** with no accessibility service. The Play edition installs beside the normal app (id ends in `.play`) for testing.
 - Play edition: the double-tap lock uses the device admin; Recent apps, Power menu and Screenshot are left out of the gesture and favourites lists, and Pinch out now starts as None; the accessibility section, "show the ring over other apps" and the matching welcome-guide step are hidden. Quick settings can now also be opened without the service on most phones.
 - Translations for the new text in all 12 languages.
+
+## 0.38.1
+
+- **New app icon**: an adaptive icon (round and rounded-square launchers both fit it) made from the new artwork, plus a 512 px version for the Play Store.
+- Play edition: the Battery ring page no longer mentions showing the ring over other apps (translated in all 12 languages).

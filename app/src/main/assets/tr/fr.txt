@@ -474,3 +474,4 @@
 511	L'ouverture du volet des notifications et des réglages rapides fonctionne sur la plupart des téléphones. Les applications récentes, le menu d'alimentation et les captures d'écran ne sont pas disponibles dans cette édition, car Android ne les autorise que via un service d'accessibilité.
 512	Le verrouillage par double appui utilise l'administrateur de l'appareil. Il peut verrouiller l'écran et rien d'autre, et Android demande ensuite votre code PIN, schéma ou mot de passe au premier déverrouillage.
 513	Les balayages, le double appui et le pincement fonctionnent tout de suite. Verrouiller l'écran par double appui nécessite une autorisation d'Android. Choisissez ce qui vous convient, ou passez cette étape.
+514	Ceci n'est qu'une image pour vous aider à régler les choses ; cela ne modifie rien par lui-même. L'anneau réel suit ces réglages quand vous revenez à l'écran d'accueil.

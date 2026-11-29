@@ -511,3 +511,4 @@
 511	Opening the notification tray and quick settings work on most phones. Recent apps, the power menu and screenshots are not available in this edition, because Android only allows them through an accessibility service.
 512	The double tap lock uses the device admin. It can lock the screen and nothing else, and Android then asks for your PIN, pattern or password the first time you unlock.
 513	Swipes, double tap and pinch work straight away. Locking the screen with a double tap needs one permission from Android. Choose what suits you, or skip this.
+514	This is only a picture to help you set things up; it does not change anything by itself. The real ring follows these settings when you go back to the home screen.

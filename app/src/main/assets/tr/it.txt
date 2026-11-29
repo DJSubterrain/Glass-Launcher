@@ -473,3 +473,4 @@
 511	L'apertura del pannello notifiche e delle impostazioni rapide funziona sulla maggior parte dei telefoni. App recenti, menu di spegnimento e screenshot non sono disponibili in questa edizione, perché Android li consente solo tramite un servizio di accessibilità.
 512	Il blocco con doppio tocco usa l'amministratore del dispositivo. Può bloccare lo schermo e nient'altro, e al primo sblocco Android chiede poi PIN, sequenza o password.
 513	Scorrimenti, doppio tocco e pizzico funzionano subito. Per bloccare lo schermo con il doppio tocco serve un'autorizzazione di Android. Scegli ciò che preferisci, oppure salta questo passaggio.
+514	Questa è solo un'immagine per aiutarti a configurare; non cambia nulla da sola. L'anello vero segue queste impostazioni quando torni alla schermata Home.

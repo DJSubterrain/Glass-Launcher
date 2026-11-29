@@ -473,3 +473,4 @@
 511	Bildirim panelini ve hızlı ayarları açmak çoğu telefonda çalışır. Son uygulamalar, güç menüsü ve ekran görüntüleri bu sürümde yoktur, çünkü Android bunlara yalnızca erişilebilirlik hizmetiyle izin verir.
 512	Çift dokunarak kilitleme cihaz yöneticisini kullanır. Yalnızca ekranı kilitleyebilir, başka bir şey yapamaz; Android ilk kilit açışta PIN, desen veya parolanızı ister.
 513	Kaydırma, çift dokunma ve sıkıştırma hemen çalışır. Çift dokunarak kilitlemek için Android'den tek bir izin gerekir. Size uyanı seçin ya da bu adımı atlayın.
+514	Bu yalnızca kurulumda size yardımcı olacak bir resimdir; kendiliğinden hiçbir şeyi değiştirmez. Gerçek halka, ana ekrana döndüğünüzde bu ayarları izler.

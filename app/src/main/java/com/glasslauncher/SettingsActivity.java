@@ -1327,7 +1327,10 @@ public class SettingsActivity extends Activity {
             demo.setDemo(lv[0], chg[0]);
         });
         pinned.addView(c);
-        note("This is only a picture to help you set things up; it does not change anything by itself. The real ring follows these "
+        note(BuildConfig.PLAY
+                ? "This is only a picture to help you set things up; it does not change anything by itself. The real ring follows "
+                + "these settings when you go back to the home screen."
+                : "This is only a picture to help you set things up; it does not change anything by itself. The real ring follows these "
                 + "settings when you go back to the home screen (or straight away if it is shown over other apps).");
     }
 

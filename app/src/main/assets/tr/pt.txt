@@ -473,3 +473,4 @@
 511	Abrir o painel de notificações e as definições rápidas funciona na maioria dos telemóveis. As aplicações recentes, o menu de energia e as capturas de ecrã não estão disponíveis nesta edição, porque o Android só as permite através de um serviço de acessibilidade.
 512	O bloqueio com toque duplo usa o administrador do dispositivo. Só pode bloquear o ecrã e mais nada, e o Android pede depois o PIN, o padrão ou a palavra-passe na primeira vez que desbloquear.
 513	Os deslizes, o toque duplo e o beliscar funcionam logo. Bloquear o ecrã com toque duplo precisa de uma permissão do Android. Escolha o que preferir ou salte este passo.
+514	Isto é só uma imagem para ajudar a configurar; não altera nada por si só. O anel real segue estas configurações quando você volta à tela inicial.

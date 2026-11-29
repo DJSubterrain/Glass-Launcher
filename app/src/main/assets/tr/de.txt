@@ -472,3 +472,4 @@
 511	Das Öffnen der Benachrichtigungen und der Schnelleinstellungen funktioniert auf den meisten Handys. Zuletzt verwendete Apps, das Ausschaltmenü und Screenshots sind in dieser Ausgabe nicht verfügbar, weil Android sie nur über einen Bedienungshilfendienst erlaubt.
 512	Die Sperre per Doppeltipp nutzt den Geräteadministrator. Er kann den Bildschirm sperren und sonst nichts, und Android fragt beim ersten Entsperren danach nach PIN, Muster oder Passwort.
 513	Wischen, Doppeltippen und Zusammenziehen funktionieren sofort. Für das Sperren per Doppeltipp braucht Android eine Berechtigung. Wählen Sie, was passt, oder überspringen Sie diesen Schritt.
+514	Dies ist nur ein Bild als Einrichtungshilfe; es ändert von selbst nichts. Der echte Ring folgt diesen Einstellungen, wenn Sie zum Startbildschirm zurückkehren.

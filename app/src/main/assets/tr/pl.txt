@@ -473,3 +473,4 @@
 511	Otwieranie panelu powiadomień i szybkich ustawień działa na większości telefonów. Ostatnie aplikacje, menu zasilania i zrzuty ekranu nie są dostępne w tej wersji, bo Android dopuszcza je tylko przez usługę ułatwień dostępu.
 512	Blokowanie podwójnym stuknięciem korzysta z administratora urządzenia. Może on tylko zablokować ekran i nic więcej, a przy pierwszym odblokowaniu Android poprosi o PIN, wzór lub hasło.
 513	Przesunięcia, podwójne stuknięcie i szczypnięcie działają od razu. Blokowanie ekranu podwójnym stuknięciem wymaga jednej zgody w Androidzie. Wybierz, co ci odpowiada, albo pomiń ten krok.
+514	To tylko obrazek pomagający w ustawieniach; sam niczego nie zmienia. Prawdziwy pierścień stosuje te ustawienia po powrocie na ekran główny.
