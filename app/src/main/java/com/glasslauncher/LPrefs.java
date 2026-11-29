@@ -64,6 +64,18 @@ final class LPrefs {
     static final String K_DRAWER_TINT = "drawer_tint";
     static final String K_RECENT_WIDGETS = "recent_widgets";
     static final String K_DARK = "dark_mode";
+    // profiles (Profiles.java): 0 follow the schedules, 1 Normal, 2 Work, 3 Weekend, 4 Night Mode
+    static final String K_PROF_MODE = "profile_mode";
+    static final String K_PROF_NOTE = "profile_note";
+    static final String K_WORK_APPS = "work_apps";
+    static final String K_WORK_EVERYWHERE = "work_apps_everywhere";
+    static final String K_NIGHT_LEVEL = "night_level";
+    static final String K_NIGHT_TINT = "night_tint";
+
+    /** A setting of one profile: "sched", "from", "to", "days" or "dark". */
+    static String kp(String what, int profile) {
+        return "prof" + profile + "_" + what;
+    }
     static final String K_ACCENT = "accent";
     static final String K_ICON_GLASS = "icon_glass";
     static final String K_THEME = "theme_id";

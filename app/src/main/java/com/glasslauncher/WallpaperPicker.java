@@ -51,10 +51,6 @@ final class WallpaperPicker {
     private static void show(final Context c, final boolean withPacks) {
         final PackageManager pm = c.getPackageManager();
         final List<ResolveInfo> found = new ArrayList<>(pm.queryIntentActivities(new Intent(Intent.ACTION_SET_WALLPAPER), 0));
-        if (found.isEmpty()) {
-            c.startActivity(Intent.createChooser(new Intent(Intent.ACTION_SET_WALLPAPER), "Wallpaper"));
-            return;
-        }
         Collections.sort(found, (a, b) -> String.valueOf(a.loadLabel(pm)).compareToIgnoreCase(String.valueOf(b.loadLabel(pm))));
         final float d = c.getResources().getDisplayMetrics().density;
 
@@ -87,9 +83,6 @@ final class WallpaperPicker {
         }
         photoCell.intent = new Intent(c, WallpaperPhotoActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         top.add(photoCell);
-        if (stock != null) {
-            top.add(cellFor(pm, stock));
-        }
         Intent live = new Intent(android.app.WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER);
         List<ResolveInfo> liveHandlers = pm.queryIntentActivities(live, 0);
         if (!liveHandlers.isEmpty()) {
@@ -104,37 +97,9 @@ final class WallpaperPicker {
             top.add(lc);
         }
 
-        // then the other apps that offer wallpapers. Icon pack apps are left out: they tend to list themselves here without
-        // having any wallpapers to give (a button below shows them as well)
-        final java.util.Set<String> packs = new java.util.HashSet<>(IconPack.list(c).keySet());
+        // only two choices are offered: the launcher's own photo chooser and the live wallpapers
         final List<Cell> others = new ArrayList<>();
-        // the live wallpaper chooser is already pinned above, so apps that only offer that (or that are named the same as
-        // something already listed) are not shown a second time
-        final java.util.Set<String> livePkgs = new java.util.HashSet<>();
-        for (ResolveInfo lr : liveHandlers) {
-            livePkgs.add(lr.activityInfo.packageName);
-        }
-        final java.util.Set<String> seen = new java.util.HashSet<>();
-        for (Cell t : top) {
-            seen.add(String.valueOf(t.label).trim().toLowerCase());
-        }
-        int hiddenPacks = 0;
-        for (ResolveInfo ri : found) {
-            String pkg = ri.activityInfo.packageName;
-            if (ri == stock || pkg.equals(c.getPackageName()) || (stock != null && pkg.equals(stock.activityInfo.packageName))) {
-                continue;
-            }
-            if (packs.contains(pkg) && !withPacks) {
-                hiddenPacks++;
-                continue;
-            }
-            Cell oc = cellFor(pm, ri);
-            String key = String.valueOf(oc.label).trim().toLowerCase();
-            if (livePkgs.contains(pkg) || key.contains("live wallpaper") || !seen.add(key)) {
-                continue;
-            }
-            others.add(oc);
-        }
+        final int hiddenPacks = 0;
 
         final Dialog dlg = new Dialog(c, android.R.style.Theme_Material_NoActionBar);
         Window win = dlg.getWindow();
@@ -219,55 +184,27 @@ final class WallpaperPicker {
         head.setTextSize(13);
         head.setPadding(Math.round(6 * d), Math.round(14 * d), 0, Math.round(2 * d));
         grid.addView(head);
-        final android.widget.SeekBar[] bars = new android.widget.SeekBar[2];
+        final SliderRow[] bars = new SliderRow[2];
         bars[0] = parSlider(c, d, grid, "Sideways tilt", LPrefs.K_TILT, 0, 100, pr.getInt(LPrefs.K_TILT, 0), bars, 0);
         bars[1] = parSlider(c, d, grid, "Up and down tilt", LPrefs.K_TILT_V, 0, 100, LPrefs.tiltV(pr), bars, 1);
         parSlider(c, d, grid, "Swipe", LPrefs.K_PARALLAX, 0, 100, pr.getInt(LPrefs.K_PARALLAX, 0), bars, -1);
         parSlider(c, d, grid, "Zoom", LPrefs.K_PAR_ZOOM, 100, 200, pr.getInt(LPrefs.K_PAR_ZOOM, 115), bars, -1);
     }
 
-    private static android.widget.SeekBar parSlider(final Context c, float d, LinearLayout grid, final String name, final String key,
-                                                    final int min, int max, int value, final android.widget.SeekBar[] bars, final int which) {
-        LinearLayout row = new LinearLayout(c);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(Math.round(6 * d), 0, Math.round(6 * d), 0);
-        final TextView label = new TextView(c);
-        label.setTextColor(0xFFFFFFFF);
-        label.setTextSize(13);
-        label.setText(name + " " + value + "%");
-        row.addView(label, new LinearLayout.LayoutParams(Math.round(132 * d), -2));
-        final android.widget.SeekBar bar = new android.widget.SeekBar(c);
-        bar.setMax(max - min);
-        bar.setProgress(value - min);
-        bar.setProgressTintList(ColorStateList.valueOf(0xFFFFFFFF));
-        bar.setThumbTintList(ColorStateList.valueOf(0xFFFFFFFF));
-        bar.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(android.widget.SeekBar b, int progress, boolean fromUser) {
-                label.setText(name + " " + (progress + min) + "%");
-                if (!fromUser) {
-                    return;
-                }
-                android.content.SharedPreferences p = LPrefs.get(c);
-                p.edit().putInt(key, progress + min).apply();
-                if (which == 0 && !p.contains(LPrefs.K_TILT_V) && bars[1] != null) {
-                    bars[1].setProgress(progress);      // the up and down amount follows until it is set on its own
-                }
-                if (c instanceof HomeActivity) {
-                    ((HomeActivity) c).reconfigureWall();
-                }
+    private static SliderRow parSlider(final Context c, float d, LinearLayout grid, final String name, final String key,
+                                       final int min, int max, int value, final SliderRow[] rows, final int which) {
+        SliderRow row = new SliderRow(c, name, min, max, value, v -> {
+            android.content.SharedPreferences p = LPrefs.get(c);
+            p.edit().putInt(key, v).apply();
+            if (which == 0 && !p.contains(LPrefs.K_TILT_V) && rows[1] != null) {
+                rows[1].set(v);                 // the up and down amount follows until it is set on its own
             }
-
-            @Override
-            public void onStartTrackingTouch(android.widget.SeekBar b) { }
-
-            @Override
-            public void onStopTrackingTouch(android.widget.SeekBar b) { }
+            if (c instanceof HomeActivity) {
+                ((HomeActivity) c).reconfigureWall();
+            }
         });
-        row.addView(bar, new LinearLayout.LayoutParams(0, -2, 1f));
-        grid.addView(row, new LinearLayout.LayoutParams(-1, -2));
-        return bar;
+        grid.addView(row.view, new LinearLayout.LayoutParams(-1, -2));
+        return row;
     }
 
     private static Cell cellFor(PackageManager pm, ResolveInfo ri) {

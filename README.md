@@ -605,3 +605,12 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - Smoother tilt parallax: the movement is now driven by one sensor (the phone's gyroscope-based rotation sensor) instead of two sensors that could disagree about where the phone is, which made the
   picture jump between positions. Sideways follows turning the phone about its upright axis (rolling it like a steering wheel is no longer mixed in, as the two fought each other); up and down follows leaning
   it forwards and back. Phones without that sensor fall back to the accelerometer alone. A little more smoothing too.
+
+## 0.33.0
+- New **Profiles** page in Settings: Work, Weekend and Night Mode. Each can switch on by itself (From/Until times, chosen days; overnight windows such as 22:00-06:00 work; Night Mode wins over Work, Work over Weekend) or you can pick one by hand under "Current profile". Each profile can force dark mode on or off while it is on. A small pill at the top of the desktop says which profile is on (tap it to open the page; can be turned off).
+- **Work mode**: choose "work apps" and they get their own row at the top of the app drawer (one row, as many apps as the drawer has columns); optionally show them in other profiles too.
+- **Night Mode**: dark by default, with a dimming layer over the launcher (0-80%) in black, warm amber, red or deep blue.
+- Profile changes are picked up by a wake-up timer so the launcher is ready when you next open it, and the clock is checked while it is open.
+- New icon style **"Dark at night, light by day"**: dark icons while dark mode is on (including Night Mode and schedules), light icons otherwise, with the colours of each set separately.
+- The wallpaper chooser from the desktop now offers only **Photo** and **Live wallpapers**.
+- Every slider in the wallpaper choosers (parallax amounts, Zoom) now has a number box to type the value into, like the ones in Settings.

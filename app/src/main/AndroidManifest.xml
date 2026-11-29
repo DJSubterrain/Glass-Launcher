@@ -82,6 +82,16 @@
                 android:value="com.glasslauncher.grid_control" />
         </activity>
 
+        <receiver
+            android:name=".ProfileReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="com.glasslauncher.PROFILE_TICK" />
+            </intent-filter>
+        </receiver>
+
         <provider
             android:name=".PreviewProvider"
             android:authorities="com.glasslauncher.grid_control"

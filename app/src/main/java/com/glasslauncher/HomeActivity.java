@@ -138,13 +138,16 @@ public class HomeActivity extends Activity {
     private int parallaxPct;
     private boolean offsetsTouched;
     private boolean lastDark;
+    private int lastProfile = -1;
+    private View nightView;                    // Night Mode: a dim layer over everything
+    private TextView profileNote;              // "Work mode is on"
     private android.app.WallpaperManager.OnColorsChangedListener wallListener;
 
     /** Switches between light and dark glass at the scheduled times. */
     private final Runnable darkTick = new Runnable() {
         @Override
         public void run() {
-            if (look != null && Skin.dark(HomeActivity.this) != lastDark) {
+            if (look != null && (Skin.dark(HomeActivity.this) != lastDark || Profiles.active(HomeActivity.this) != lastProfile)) {
                 LPrefs.bump(HomeActivity.this);
                 rebuild();
             }
@@ -155,6 +158,10 @@ public class HomeActivity extends Activity {
     private void scheduleDarkTick() {
         handler.removeCallbacks(darkTick);
         long ms = Skin.millisToSwitch(this);
+        long pm = Profiles.millisToSwitch(this);            // the profile schedules can switch things too
+        if (pm > 0 && (ms == 0 || pm < ms)) {
+            ms = pm;
+        }
         if (ms > 0 && !stopped) {
             handler.postDelayed(darkTick, ms);
         }
@@ -683,9 +690,10 @@ public class HomeActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (look != null && Skin.dark(this) != lastDark) {
-            LPrefs.bump(this);                      // the schedule or the system theme changed while we were away
+        if (look != null && (Skin.dark(this) != lastDark || Profiles.active(this) != lastProfile)) {
+            LPrefs.bump(this);                      // the schedule, a profile or the system theme changed while we were away
         }
+        Profiles.scheduleAlarm(this);
         scheduleDarkTick();
         reconfigureWall();                 // a wallpaper chosen in Android's own chooser while we were away
         placeRing();                       // the accessibility switch may have been turned on or off while away
@@ -1003,6 +1011,47 @@ public class HomeActivity extends Activity {
         }
     }
 
+    /** Shows the profile that is on: the note at the top and, for Night Mode, the dim layer. */
+    private void applyProfile() {
+        if (root == null) {
+            return;
+        }
+        lastProfile = Profiles.active(this);
+        float d = getResources().getDisplayMetrics().density;
+        if (profileNote == null) {
+            profileNote = new TextView(this);
+            profileNote.setTextColor(0xFFFFFFFF);
+            profileNote.setTextSize(12);
+            profileNote.setTypeface(null, android.graphics.Typeface.BOLD);
+            profileNote.setPadding(Math.round(14 * d), Math.round(6 * d), Math.round(14 * d), Math.round(6 * d));
+            profileNote.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)
+                    .putExtra(SettingsActivity.EXTRA_PAGE, "profiles")));
+            int sb = 0;
+            int rid = getResources().getIdentifier("status_bar_height", "dimen", "android");
+            if (rid > 0) {
+                sb = getResources().getDimensionPixelSize(rid);
+            }
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+            lp.topMargin = sb + Math.round(4 * d);
+            root.addView(profileNote, lp);
+        }
+        String note = LPrefs.get(this).getBoolean(LPrefs.K_PROF_NOTE, true) ? Profiles.note(this) : null;
+        profileNote.setVisibility(note == null ? View.GONE : View.VISIBLE);
+        if (note != null) {
+            profileNote.setText(note);
+            profileNote.setBackground(Skin.panel(this, d, 16 * d));
+        }
+        if (nightView == null) {
+            nightView = new View(this);          // not clickable, so touches go straight through to what is underneath
+            root.addView(nightView, new FrameLayout.LayoutParams(-1, -1));
+        }
+        int col = Profiles.nightOverlay(this);
+        nightView.setBackgroundColor(col);
+        nightView.setVisibility(col == 0 ? View.GONE : View.VISIBLE);
+        root.bringChildToFront(profileNote);
+        root.bringChildToFront(nightView);
+    }
+
     /** Hands the wallpaper settings (and any new wallpaper) to the layer that draws the pictures. */
     void reconfigureWall() {
         if (pageWall == null) {
@@ -1017,6 +1066,7 @@ public class HomeActivity extends Activity {
         look = LPrefs.Look.load(this);
         lastRev = look.rev;
         lastDark = Skin.dark(this);
+        applyProfile();
         int dim = LPrefs.clamp(LPrefs.get(this).getInt(LPrefs.K_DIM, 0), 0, 70);
         dimView.setBackgroundColor(android.graphics.Color.argb(Math.round(dim * 2.55f), 0, 0, 0));
         dimView.setVisibility(dim == 0 ? View.GONE : View.VISIBLE);

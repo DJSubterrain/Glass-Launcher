@@ -36,7 +36,7 @@ import java.util.Map;
  * Changes apply to the home screen straight away.
  */
 public class SettingsActivity extends Activity {
-    private static final String EXTRA_PAGE = "page";
+    static final String EXTRA_PAGE = "page";
     private static final String EXTRA_FOCUS = "focus";         // the title of the option to scroll to (from the search)
     private static final String EXTRA_TOKEN = "token";
     private static long lastFocusToken;
@@ -143,6 +143,10 @@ public class SettingsActivity extends Activity {
         case "themes":
             pageTitle("Themes & look");
             buildThemes();
+            break;
+        case "profiles":
+            pageTitle("Profiles");
+            buildProfiles();
             break;
         case "widgets":
             pageTitle("Widgets");
@@ -418,7 +422,7 @@ public class SettingsActivity extends Activity {
         Runnable realLive = live;
         hits = new java.util.ArrayList<>();
         recording = true;
-        String[] pages = {"main", "home", "dock", "ring", "favs", "drawer", "search", "widgets", "themes", "look", "glass", "wallpaper",
+        String[] pages = {"main", "home", "dock", "ring", "favs", "drawer", "search", "widgets", "themes", "profiles", "look", "glass", "wallpaper",
                 "bgcolours", "gestures", "haptics", "backup", "language", "about"};
         for (String pg : pages) {
             rootPage = new LinearLayout(this);
@@ -844,6 +848,7 @@ public class SettingsActivity extends Activity {
     @Override
     protected void onPause() {
         Backup.schedule(this);     // picks up a changed automatic backup setting
+        Profiles.scheduleAlarm(this);   // and a changed profile schedule
         super.onPause();
     }
 
@@ -852,6 +857,7 @@ public class SettingsActivity extends Activity {
         entry("App drawer", "Orientation, pages, grid, tabs, search and hidden apps", "drawer");
         entry("Widgets", "Locking, corner radius and hold time", "widgets");
         entry("Themes & look", "Glass styles, icon style, icon packs, shape and background colours", "themes");
+        entry("Profiles", "Work, Weekend and Night Mode that switch on by themselves", "profiles");
         entry("Gestures", "Swipes, double tap and pinch on the desktop", "gestures");
         entry("Haptic feedback", "Vibration when the favourites, drawer, notifications and menu open", "haptics");
         entry("Backup & restore", "Export, import, automatic backups, move from Nova, reset", "backup");
@@ -1708,6 +1714,97 @@ public class SettingsActivity extends Activity {
         put(b, lp);
     }
 
+    // ---- profiles
+
+    private void buildProfiles() {
+        note("A profile changes how the launcher looks and behaves for a while. It can switch itself on at set times, or you can pick one by hand. "
+                + "The launcher changes over when you next open it, and the clock is checked while it is open.");
+        heading("Current profile");
+        spinner(new String[]{"Automatic (follow the schedules)", "Normal", "Work", "Weekend", "Night Mode"}, LPrefs.K_PROF_MODE, 0);
+        String now = Profiles.note(this);
+        note(now == null ? "Right now: Normal." : "Right now: " + now.replace(" is on", "").replace(" mode", "") + ".");
+        check("Show a note on the desktop while a profile is on", LPrefs.K_PROF_NOTE, true);
+        note("A small pill at the top of the desktop. Tap it to come back to this page.");
+        for (int id = Profiles.WORK; id <= Profiles.NIGHT; id++) {
+            profileSection(id);
+        }
+    }
+
+    private void profileSection(final int id) {
+        heading(Profiles.NAMES[id] + (id == Profiles.NIGHT ? "" : " mode"));
+        check("Switch on automatically", LPrefs.kp("sched", id), false);
+        if (prefs.getBoolean(LPrefs.kp("sched", id), false)) {
+            timeRow("From", LPrefs.kp("from", id), Profiles.from(prefs, id));
+            timeRow("Until", LPrefs.kp("to", id), Profiles.to(prefs, id));
+            final Button db = glassButton("Days   " + Profiles.daysSummary(Profiles.days(prefs, id)));
+            db.setOnClickListener(v -> {
+                final int[] mask = {Profiles.days(prefs, id)};
+                final boolean[] on = new boolean[7];
+                for (int i = 0; i < 7; i++) {
+                    on[i] = (mask[0] & (1 << i)) != 0;
+                }
+                new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                        .setTitle("Days for " + Profiles.NAMES[id])
+                        .setMultiChoiceItems(Profiles.DAYS, on, (d, i, checked) -> on[i] = checked)
+                        .setPositiveButton("Save", (d, w) -> {
+                            int m = 0;
+                            for (int i = 0; i < 7; i++) {
+                                if (on[i]) {
+                                    m |= 1 << i;
+                                }
+                            }
+                            prefs.edit().putInt(LPrefs.kp("days", id), m).apply();
+                            changed();
+                            recreate();
+                        })
+                        .setNegativeButton("Cancel", null).show();
+            });
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(-1, dp(52));
+            dlp.topMargin = dp(8);
+            put(db, dlp);
+            note("If two schedules overlap, Night Mode wins over Work, and Work over Weekend. A window that ends before it starts, "
+                    + "such as 22:00 to 06:00, runs overnight.");
+        }
+        note("Dark mode while this profile is on:");
+        spinner(new String[]{"Leave it as it is", "Light", "Dark"}, LPrefs.kp("dark", id), Profiles.darkChoice(prefs, id));
+        if (id == Profiles.WORK) {
+            final int n = Profiles.workSet(this).size();
+            button(n == 0 ? "Choose work apps\u2026" : "Work apps: " + n + " chosen\u2026", v -> showWorkApps());
+            note("In Work mode these apps get their own row at the top of the app drawer.");
+            check("Show the work apps in other profiles too", LPrefs.K_WORK_EVERYWHERE, false);
+        } else if (id == Profiles.NIGHT) {
+            slider("Dim level: %d%%", LPrefs.K_NIGHT_LEVEL, 0, 80, 40);
+            spinner(Profiles.TINTS, LPrefs.K_NIGHT_TINT, 0);
+            note("A dimming layer over the launcher. Warm amber is easier on the eyes at bedtime; it does not change other apps.");
+        }
+    }
+
+    private void showWorkApps() {
+        final List<AppInfo> list = Catalog.load(this);
+        final java.util.Set<String> cur = Profiles.workSet(this);
+        String[] names = new String[list.size()];
+        final boolean[] on = new boolean[list.size()];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = list.get(i).label;
+            on[i] = cur.contains(list.get(i).cn.flattenToString());
+        }
+        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Work apps")
+                .setMultiChoiceItems(names, on, (d, i, checked) -> on[i] = checked)
+                .setPositiveButton("Save", (d, w) -> {
+                    java.util.Set<String> now = new java.util.HashSet<>();
+                    for (int i = 0; i < on.length; i++) {
+                        if (on[i]) {
+                            now.add(list.get(i).cn.flattenToString());
+                        }
+                    }
+                    prefs.edit().putStringSet(LPrefs.K_WORK_APPS, now).apply();
+                    LPrefs.bump(this);
+                    recreate();
+                })
+                .setNegativeButton("Cancel", null).show();
+    }
+
     private void buildThemes() {
         main = true;       // each theme is its own glass card
         entry("Look & feel", "Icon size, shape and glass tint", "look");
@@ -1718,14 +1815,22 @@ public class SettingsActivity extends Activity {
         card = null;
         iconStylePreview();
         heading("Icon style");
-        spinner(new String[]{"Glass", "Dark mode icons", "Light mode icons", "Icon pack"}, LPrefs.K_ICON_MODE, 0);
+        spinner(new String[]{"Glass", "Dark mode icons", "Light mode icons", "Icon pack", "Dark at night, light by day"}, LPrefs.K_ICON_MODE, 0);
         final int iconMode = Skin.iconMode(this);
+        final boolean byDay = Skin.iconStyleChoice(this) == 4;
         if (iconMode != 0) {
             if (iconMode == 3) {
                 note("Use the icons from an icon pack app. The dock uses the desktop's choice.");
                 heading("Icon pack");
                 packRow("Desktop and dock icons", LPrefs.K_PACK_HOME);
                 packRow("App drawer icons", LPrefs.K_PACK_DRAWER);
+            } else if (byDay) {
+                note("Dark icons are used while dark mode is on (including Night Mode and any schedule), and light icons the rest of the time. "
+                        + "Set when dark mode is on under Personal style below.");
+                heading("Dark icons (night)");
+                modeControls(1);
+                heading("Light icons (day)");
+                modeControls(2);
             } else {
                 modeControls(iconMode);
             }
@@ -2548,7 +2653,8 @@ public class SettingsActivity extends Activity {
                 || LPrefs.K_ACCENT_WALL.equals(key) || LPrefs.K_BUTTON_STYLE.equals(key)
                 || LPrefs.K_FAV_STYLE.equals(key) || LPrefs.K_DRAWER_DIR.equals(key) || LPrefs.K_ICON_MODE.equals(key)
                 || LPrefs.K_NOTIF_STYLE.equals(key) || LPrefs.K_NOTIF_PULSE_SPEED.equals(key)
-                || LPrefs.K_NOTIF_PULSE_SIZE.equals(key) || LPrefs.K_NOTIF_PULSE_GLOW.equals(key)) {
+                || LPrefs.K_NOTIF_PULSE_SIZE.equals(key) || LPrefs.K_NOTIF_PULSE_GLOW.equals(key)
+                || LPrefs.K_PROF_MODE.equals(key) || key.startsWith("prof")) {
             recreate();
         }
     }

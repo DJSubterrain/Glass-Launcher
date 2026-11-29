@@ -639,6 +639,7 @@ final class Drawer extends LinearLayout {
         List<AppInfo> apps = listForTab();
         sortApps(apps);
         List<AppInfo> pinned = tab == null && look.pinned ? Usage.top(getContext(), all, cols) : new ArrayList<>();
+        List<AppInfo> work = tab == null ? Profiles.workRow(getContext(), all, cols) : new ArrayList<AppInfo>();
         List<Object> list = new ArrayList<>();
         if (tab == null) {
             for (String f : cats.folderList()) {
@@ -661,7 +662,8 @@ final class Drawer extends LinearLayout {
         vLabelSp = sp;
         vBold = bold;
 
-        int startRow = pinned.isEmpty() ? 0 : 1;
+        int workRows = work.isEmpty() ? 0 : 1;          // the work apps sit in a row above the most used ones
+        int startRow = workRows + (pinned.isEmpty() ? 0 : 1);
         int bodyRows = (list.size() + cols - 1) / cols;
         int totalRows = Math.max(visRows, startRow + bodyRows);
         vgrid = new CellLayout(getContext(), cols, totalRows);
@@ -671,11 +673,14 @@ final class Drawer extends LinearLayout {
         }
         rowFilled = new boolean[totalRows];
         letterPage.clear();
-        for (int i = 0; i < pinned.size(); i++) {
-            rowSlots.get(0).add(new Object[]{pinned.get(i), i, 0});
+        for (int i = 0; i < work.size(); i++) {
+            rowSlots.get(0).add(new Object[]{work.get(i), i, 0});
         }
-        if (startRow == 1) {
-            vgrid.setDividerAfterRow(0);
+        for (int i = 0; i < pinned.size(); i++) {
+            rowSlots.get(workRows).add(new Object[]{pinned.get(i), i, workRows});
+        }
+        if (startRow > 0) {
+            vgrid.setDividerAfterRow(startRow - 1);
         }
         for (int i = 0; i < list.size(); i++) {
             Object o = list.get(i);
@@ -766,6 +771,7 @@ final class Drawer extends LinearLayout {
         List<AppInfo> apps = listForTab();
         sortApps(apps);
         List<AppInfo> pinned = tab == null && look.pinned ? Usage.top(getContext(), all, cols) : new ArrayList<>();
+        List<AppInfo> work = tab == null ? Profiles.workRow(getContext(), all, cols) : new ArrayList<AppInfo>();
         List<Object> list = new ArrayList<>();
         if (tab == null) {
             for (String f : cats.folderList()) {
@@ -793,12 +799,16 @@ final class Drawer extends LinearLayout {
             CellLayout cl = new CellLayout(getContext(), cols, rows);
             List<Object[]> slots = new ArrayList<>();
             int startRow = 0;
-            if (page == 0 && !pinned.isEmpty()) {
-                for (int i = 0; i < pinned.size(); i++) {
-                    slots.add(new Object[]{pinned.get(i), i, 0});
+            if (page == 0 && (!pinned.isEmpty() || !work.isEmpty())) {
+                for (int i = 0; i < work.size(); i++) {
+                    slots.add(new Object[]{work.get(i), i, 0});          // the work apps, then the most used ones, above the rest
                 }
-                cl.setDividerAfterRow(0);
-                startRow = 1;
+                startRow = work.isEmpty() ? 0 : 1;
+                for (int i = 0; i < pinned.size(); i++) {
+                    slots.add(new Object[]{pinned.get(i), i, startRow});
+                }
+                startRow += pinned.isEmpty() ? 0 : 1;
+                cl.setDividerAfterRow(startRow - 1);
             }
             int cap = (rows - startRow) * cols;
             for (int i = 0; i < cap && idx < list.size(); i++, idx++) {

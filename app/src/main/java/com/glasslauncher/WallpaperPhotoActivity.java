@@ -49,6 +49,7 @@ public class WallpaperPhotoActivity extends Activity {
     private CropView homeView;
     private TextView status;
     private SeekBar zoomBar;
+    private SliderRow zoomSlider;
     private CheckBox cbHome;
     private CheckBox cbLock;
     private CheckBox cbPar;
@@ -107,22 +108,13 @@ public class WallpaperPhotoActivity extends Activity {
         col.addView(labels);
 
         col.addView(text("Drag a preview to move the picture. The slider zooms.", 13, 0xFFB8C0D0));
-        zoomBar = new SeekBar(this);
-        zoomBar.setMax(200);                  // 100% to 300%
-        zoomBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar s, int p, boolean user) {
-                zoom = 1f + p / 100f;
-                redraw();
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar s) { }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar s) { }
+        SliderRow zoomRow = new SliderRow(this, "Zoom %", 100, 300, 100, v -> {
+            zoom = v / 100f;
+            redraw();
         });
-        col.addView(zoomBar, new LinearLayout.LayoutParams(-1, -2));
+        zoomBar = zoomRow.bar;
+        zoomSlider = zoomRow;
+        col.addView(zoomRow.view, new LinearLayout.LayoutParams(-1, -2));
 
         cbHome = check("Set as the home screen wallpaper", true);
         cbLock = check("Set as the lock screen wallpaper", true);
@@ -236,7 +228,7 @@ public class WallpaperPhotoActivity extends Activity {
                 photo = bmp;
                 fx = 0.5f;
                 fy = 0.5f;
-                zoomBar.setProgress(0);
+                zoomSlider.set(100);
                 zoom = 1f;
                 status.setText("Move and zoom the picture, then choose where it goes.");
                 redraw();

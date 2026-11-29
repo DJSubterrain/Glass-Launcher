@@ -30,6 +30,13 @@ final class Skin {
 
     static boolean dark(Context c) {
         SharedPreferences p = p(c);
+        int forced = Profiles.darkOverride(c);          // a profile (Night Mode, say) can force light or dark
+        if (forced == 1) {
+            return false;
+        }
+        if (forced == 2) {
+            return true;
+        }
         switch (darkMode(c)) {
             case 1:
                 return true;
@@ -195,7 +202,13 @@ final class Skin {
 
     /** Icon style: 0 Glass, 1 dark mode icons, 2 light mode icons, 3 icon pack. */
     static int iconMode(Context c) {
-        return LPrefs.clamp(p(c).getInt(LPrefs.K_ICON_MODE, 0), 0, 3);
+        int raw = LPrefs.clamp(p(c).getInt(LPrefs.K_ICON_MODE, 0), 0, 4);
+        return raw == 4 ? (dark(c) ? 1 : 2) : raw;       // 4: dark icons while the launcher is dark, light icons otherwise
+    }
+
+    /** The icon style as chosen (0 to 4), where 4 is "dark at night, light by day". */
+    static int iconStyleChoice(Context c) {
+        return LPrefs.clamp(p(c).getInt(LPrefs.K_ICON_MODE, 0), 0, 4);
     }
 
     /** 1 or 2 when the dark or light tile style is on, otherwise 0. */
