@@ -299,7 +299,7 @@
 314	Pop-up-Fenster (Suche, Auswahlen, Farbauswahl)
 316	Position
 317	Position und Größe
-318	Drücken Sie Home, um Ihren Launcher zu sehen. Zum Ändern öffnen Sie die Einstellungen: Standardmäßig geht das mit einem Zwei-Finger-Wischen nach oben auf dem Startbildschirm, oder tippen Sie in Ihrer App-Liste auf das Pinnacle-Launcher-Symbol.
+318	Tippen Sie auf Fertig und drücken Sie dann Home, um Ihren Launcher zu sehen. Zum Ändern öffnen Sie die Einstellungen: Standardmäßig geht das mit einem Zwei-Finger-Wischen nach oben auf dem Startbildschirm, oder tippen Sie in Ihrer App-Liste auf das Pinnacle-Launcher-Symbol.
 319	Profile
 320	Puls
 321	Pulsgeschwindigkeit: %d %%

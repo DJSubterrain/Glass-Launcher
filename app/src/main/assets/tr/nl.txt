@@ -300,7 +300,7 @@
 314	Pop-upvensters (zoeken, kiezers, kleurkiezer)
 316	Positie
 317	Positie en grootte
-318	Druk op Home om je launcher te zien. Om iets te wijzigen open je Instellingen: standaard met een veeg omhoog met twee vingers op het startscherm, of tik op het pictogram van Pinnacle Launcher in je app-lijst.
+318	Tik op Klaar om af te ronden en druk dan op Home om je launcher te zien. Om iets te wijzigen open je Instellingen: standaard met een veeg omhoog met twee vingers op het startscherm, of tik op het pictogram van Pinnacle Launcher in je app-lijst.
 319	Profielen
 320	Puls
 321	Pulssnelheid: %d%%

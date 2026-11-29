@@ -191,7 +191,7 @@ public class WelcomeActivity extends Activity {
                 break;
             default:
                 title("You're ready");
-                text("Press Home to see your launcher. To change anything, open Settings: two-finger swipe up on the home "
+                text("Tap Done to finish, then press Home to see your launcher. To change anything, open Settings: two-finger swipe up on the home "
                         + "screen does it by default, or tap the Pinnacle Launcher icon in your app list.");
                 text("You can run this guide again from Settings, under This app.");
                 break;

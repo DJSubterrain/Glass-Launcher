@@ -300,7 +300,7 @@
 314	Okna wyskakujące (wyszukiwanie, selektory, wybór koloru)
 316	Pozycja
 317	Pozycja i rozmiar
-318	Naciśnij Ekran główny, aby zobaczyć launcher. Aby coś zmienić, otwórz Ustawienia: domyślnie wystarczy przesunąć dwoma palcami w górę na ekranie głównym albo dotknąć ikony Pinnacle Launcher na liście aplikacji.
+318	Dotknij Gotowe, aby zakończyć, a potem naciśnij Ekran główny, aby zobaczyć launcher. Aby coś zmienić, otwórz Ustawienia: domyślnie wystarczy przesunąć dwoma palcami w górę na ekranie głównym albo dotknąć ikony Pinnacle Launcher na liście aplikacji.
 319	Profile
 320	Puls
 321	Szybkość pulsu: %d%%

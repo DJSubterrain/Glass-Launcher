@@ -300,7 +300,7 @@
 314	Janelas pop-up (busca, seletores, seletor de cor)
 316	Posição
 317	Posição e tamanho
-318	Pressione Início para ver seu launcher. Para mudar qualquer coisa, abra as Configurações: por padrão, deslize para cima com dois dedos na tela inicial, ou toque no ícone do Pinnacle Launcher na lista de apps.
+318	Toque em Concluir e depois pressione Início para ver seu launcher. Para mudar qualquer coisa, abra as Configurações: por padrão, deslize para cima com dois dedos na tela inicial, ou toque no ícone do Pinnacle Launcher na lista de apps.
 319	Perfis
 320	Pulso
 321	Velocidade do pulso: %d%%

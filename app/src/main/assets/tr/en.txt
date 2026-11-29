@@ -315,7 +315,7 @@
 315	Português (Portuguese)
 316	Position
 317	Position and size
-318	Press Home to see your launcher. To change anything, open Settings: two-finger swipe up on the home screen does it by default, or tap the Pinnacle Launcher icon in your app list.
+318	Tap Done to finish, then press Home to see your launcher. To change anything, open Settings: two-finger swipe up on the home screen does it by default, or tap the Pinnacle Launcher icon in your app list.
 319	Profiles
 320	Pulse
 321	Pulse speed: %d%%

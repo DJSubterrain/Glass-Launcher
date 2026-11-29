@@ -656,3 +656,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.37.1
 
 - Welcome guide: the first line no longer talks about glass. It now says "A home screen with everything you should need" (translated in all 12 languages).
+
+## 0.37.2
+
+- Welcome guide, last step: the text now tells you to tap Done first, then press Home (translated in all 12 languages).

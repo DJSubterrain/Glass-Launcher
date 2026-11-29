@@ -300,7 +300,7 @@
 314	Finestre a comparsa (ricerca, selettori, selettore di colore)
 316	Posizione
 317	Posizione e dimensione
-318	Premi Home per vedere il tuo launcher. Per cambiare qualcosa, apri Impostazioni: per impostazione predefinita basta scorrere verso l'alto con due dita nella schermata Home, oppure tocca l'icona di Pinnacle Launcher nell'elenco delle app.
+318	Tocca Fine per concludere, poi premi Home per vedere il tuo launcher. Per cambiare qualcosa, apri Impostazioni: per impostazione predefinita basta scorrere verso l'alto con due dita nella schermata Home, oppure tocca l'icona di Pinnacle Launcher nell'elenco delle app.
 319	Profili
 320	Impulso
 321	Velocità dell'impulso: %d%%

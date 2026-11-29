@@ -301,7 +301,7 @@
 314	Fenêtres contextuelles (recherche, sélecteurs, choix de couleur)
 316	Position
 317	Position et taille
-318	Appuyez sur Accueil pour voir votre lanceur. Pour tout modifier, ouvrez les Réglages : par défaut, un balayage vers le haut à deux doigts sur l'écran d'accueil les ouvre, ou appuyez sur l'icône Pinnacle Launcher dans votre liste d'applications.
+318	Appuyez sur Terminé pour finir, puis sur Accueil pour voir votre lanceur. Pour tout modifier, ouvrez les Réglages : par défaut, un balayage vers le haut à deux doigts sur l'écran d'accueil les ouvre, ou appuyez sur l'icône Pinnacle Launcher dans votre liste d'applications.
 319	Profils
 320	Pulsation
 321	Vitesse de pulsation : %d %%

@@ -300,7 +300,7 @@
 314	Açılır pencereler (arama, seçiciler, renk seçici)
 316	Konum
 317	Konum ve boyut
-318	Başlatıcınızı görmek için Ana ekran tuşuna basın. Bir şeyi değiştirmek için Ayarlar'ı açın: varsayılan olarak ana ekranda iki parmakla yukarı kaydırmak açar, ya da uygulama listenizde Pinnacle Launcher simgesine dokunun.
+318	Bitirmek için Bitti'ye dokunun, sonra başlatıcınızı görmek için Ana ekran tuşuna basın. Bir şeyi değiştirmek için Ayarlar'ı açın: varsayılan olarak ana ekranda iki parmakla yukarı kaydırmak açar, ya da uygulama listenizde Pinnacle Launcher simgesine dokunun.
 319	Profiller
 320	Nabız
 321	Nabız hızı: %%%d
