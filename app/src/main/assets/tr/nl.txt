@@ -1,6 +1,6 @@
 1	0 is de standaardpositie. Gebruik een negatief getal om het dock lager te zetten, of een positief getal om het hoger te zetten.
 2	Bij 0% blijft de afbeelding effen grijs. Hogere waarden kleuren de grijstinten met de overlaykleur. Handmatig aangepaste pictogrammen behouden hun eigen uiterlijk. Pictogrampakketten gelden onder de stijl 'Pictogrampakket'.
-3	1. Open de app-info van Glass Launcher
+3	1. Open de app-info van Pinnacle Launcher
 4	2. Open de instellingen voor toegankelijkheid
 5	3D-pictogrammen
 6	Een dieper, donkerder glas voor mappen, knoppen, panelen, het dock, de app-lade, het vak en deze instellingen. 'Systeem volgen' gebruikt het donkere thema van Android.
@@ -10,408 +10,462 @@
 10	Een stip, gloed of getal op pictogrammen met meldingen
 11	Een oplichtende batterijmeter rond de frontcamera
 12	Een grijswaardenversie van hun pictogram op een glazen tegel
-13	Een profiel verandert een tijdje hoe de launcher eruitziet en zich gedraagt. Het kan zichzelf op vaste tijden inschakelen, of u kiest er zelf een. De launcher schakelt over als u hem de volgende keer opent, en de tijd wordt gecontroleerd zolang hij open is.
-14	Een korte trilling als er iets opent. Elke trilling kan worden uitgezet en heeft een eigen patroon, sterkte en lengte. Tik op Afspelen om het te voelen. De telefooninstelling 'Aanraakfeedback' blijft gelden, en een telefoon zonder fijne sterkteregeling trilt met een vaste sterkte.
-15	Een silhouet van hun pictogram op een glazen tegel
-17	Een klein pilletje boven aan het bureaublad. Tik erop om terug te gaan naar deze pagina.
-18	Af en toe loopt een dunne, zwakke ontlading met een eigen gloed op een willekeurige plek over de middelste rimpel, hier en daar met een vertakking. Een hogere kans betekent vaker. Verlaag de zichtbaarheid om haar doorzichtiger te maken.
-19	A tot Z
-20	Een widget wordt pas opgepakt nadat de vinger zo lang stil erop is gebleven (nooit onder 1 seconde), zodat veegbewegingen tussen pagina's worden genegeerd.
-21	Over
-22	Accentkleur
-23	Schakelaar voor toegankelijkheid
-24	Een app of snelkoppeling toevoegen
-25	Voegt een lichte glans en een heldere rand toe aan pictogrammen. Hierboven moet een vorm gekozen zijn; 'Origineel' laat pictogrammen zoals de app ze tekende.
-26	Toegang tot meldingen toestaan
-27	Ook over andere apps tonen
-28	Schakelt ook in zolang een van de Modi van uw telefoon (Bedtijd, Rijden, Niet storen…) actief is en de telefoon dempt. Android meldt de launcher dat er een Modus actief is, maar niet welke, en een Modus die niets dempt is niet te zien. Het wordt gecontroleerd als u de launcher opent en terwijl hij zichtbaar is.
-29	Animeren tijdens het opladen
-30	App-lade
-31	Pictogrammen van de app-lade
-32	Toepassen
-33	Dit thema toepassen? Het vervangt uw glaskleuren, de dekking, de knoppen en de pictogramstijl.
-34	Apps staan alfabetisch van links naar rechts, rij voor rij, en gaan verder linksboven op de volgende pagina.
-35	Apps zonder eenkleurig pictogram:
-36	Boog
-37	Hoek van de boog: %d graden (hoeveel van een cirkel hij beslaat)
-38	Straal van de boog: %d dp (hoe groot de bocht is)
-39	Weet u het zeker?
-40	Tint van de afbeelding
-41	Automatisch (schema's volgen)
-42	Automatische back-up
-43	Terug naar de standaardinstelling.
-44	Achtergrond
-45	Achtergrondkleuren
-46	Sterkte van de achtergrond: %d%%
-47	Back-up en herstel
-48	Back-uplocatie
-49	Batterijring
-50	Gedrag
-51	Sterkte van de vervaging: %d dp
-52	Achtergrond achter de lade vervagen (Android 12 en nieuwer)
-53	Vetgedrukte namen
-54	Ademende gloed
-55	Knoppen
-57	Grootte van het cameragat: %d dp (0 = zoals Android het meldt)
-58	Annuleren
-59	Kaarten
-60	Categorietabbladen
-61	Controleren welke apps thematische pictogrammen hebben
-62	Uw apps worden gecontroleerd…
-63	Kies een .novabackup-bestand dat in Nova is gemaakt (Nova-instellingen > Back-up en import). Dit vervangt uw huidige startscherm, dock, ladetabbladen en rasterinstellingen.
-64	Apps kiezen om te verbergen…
-65	Bestand kiezen
-66	Kies hoe de launcher eruitziet. Een glasstijl bepaalt ook de paneelkleuren en dekking, de donkere modus, de accentkleur en de knopstijl. Je indeling, pictogrammen, gebaren en andere instellingen blijven zoals ze zijn.
-67	Cirkel
-68	Wissen
-69	Alle favorieten wissen
-70	Alle favorieten wissen?
-71	Het foutopsporingslogboek wissen
-72	Kleur en dekking voor het dock, de lade, mappen, favorieten en meer
-73	Kleuren
-74	Kolommen: %d
-75	Kometen
-76	Kometen draaien met de klok mee
-77	Kometen draaien tegen de klok in
-78	Het foutopsporingslogboek kopiëren
-79	Hoekstraal: %d dp
-80	Exporteren is niet gelukt
-81	Die instellingenpagina kon niet worden geopend.
-82	Delen is niet gelukt
-83	Kubus
-84	Huidig profiel
-85	Snijdt elke widget af op deze hoekstraal, waardoor widgets met vierkante hoeken worden afgerond (die van Nova is ongeveer 16). Bij 0 blijft elke widget zoals hij zichzelf tekent. Een widget die al grotere afgeronde hoeken tekent, kan alleen in zijn eigen instellingen worden gewijzigd.
-86	Donker
-87	's Nachts donker, overdag licht
-88	Donker vanaf
-89	Donkere pictogrammen (nacht)
-90	Donkere pictogrammen worden gebruikt zolang de donkere modus aan staat (ook Nachtmodus en elk schema), en lichte pictogrammen de rest van de tijd. De donkere modus stel je in onder 'Persoonlijke stijl' in Thema's en uiterlijk.
-91	Pictogrammen voor de donkere modus
-92	Donkere modus zolang dit profiel aan staat:
-93	Verduistert de achtergrond achter uw pictogrammen zodat namen goed leesbaar blijven. Bij 0 blijft hij zoals hij is.
-96	Foutopsporingslogboek gewist
-97	Foutopsporingslogboek gekopieerd
-98	Standaardpagina: %d
-99	Diepte: %d%%
-100	Pictogrammen van bureaublad en dock
-102	Verduisteringsniveau: %d%%
-103	De achtergrond verduisteren: %d%%
-104	Verduistering
-105	Afstand tot de onderkant: %d dp
-106	Dock
-107	Dockpagina's
-108	Stip
-109	'Stip' is een kleine stip in de accentkleur. 'Gemarkeerd' laat een zachte gloed rond het pictogram pulseren terwijl het pictogram opzwelt en krimpt. 'Genummerd' toont hoeveel meldingen de app heeft (een map telt zijn apps op). 'Pulserend pictogram' laat alleen het pictogram opzwellen en krimpen.
-110	Tint van de lade
-111	Tekent apps met een eenkleurig pictogram als een heldere glazen tegel met een lichte rand en het symbool erop. De symboolkleur kiest u hierboven. Apps zonder eenkleurig pictogram houden hun normale pictogram, en pictogrammen van een pictogrampakket blijven ongemoeid.
-112	Elektrische ontlading: kans op één %d%% (0 = nooit)
-113	Elektrische ontlading: zichtbaarheid %d%%
-114	Gloeiende sintels
-115	Verborgen apps inschakelen
-116	Energiestroom
-119	Elke dag
-120	Elke snelkoppeling wordt uit het vak, de boog en het paneel verwijderd.
-121	Elke week
-122	Nu exporteren
-123	Exporteren, importeren, automatische back-ups, overstappen van Nova, resetten
-124	Extra's
-125	Vervagen
-126	Vage baan voor het lege deel van de ring
-127	Favorieten
-128	Gevouwen (tabbladen rechts erachter geschoven)
-129	Mappen
-130	Mappen en pop-uppanelen worden licht, mat glas zoals de glazen pictogrammen, in plaats van bijna zwart glas.
-131	Systeem-Modi / routines volgen
-132	De taal van de telefoon volgen
-133	Het systeem volgen
-135	Van
-136	Ruimte tussen de camera en de ring: %d dp
-137	Gebaren
-138	Geeft de kleuren in elk pictogram diepte. Standaard zitten de donkerdere kleuren achteraan en de lichtere voorop, en ze worden lichter naarmate ze dichterbij zijn.
-139	Glas
-142	Installatie van Glass Launcher
-143	Glazen balk
-144	Glasafwerking op pictogrammen
-145	Glaspictogrammen
-146	Dekking van het glas: %d%%
-147	Glasplaat die van onderen omhoog komt
-148	Glasstijlen, donkere modus, accentkleur, knoppen en panelen
-149	Glastint
-150	Kleur van de glastint
-151	Verspreiding van de gloed: %d%%
-152	Sterkte van de gloed: %d%%
-153	'Grijswaarden' behoudt het hele ontwerp: elke kleur wordt een grijstint, zodat het pictogram op glas herkenbaar blijft. Een silhouet is één egale vorm en werkt het best voor eenvoudige logo's. Als een pictogram niet tot een schoon logo te herleiden is (een foto of een massief vierkant), wordt het hele pictogram op het glas verkleind, bij grijswaarden in grijs. De symboolkleur hierboven verandert grijswaardenpictogrammen niet.
-154	Raster (2 × 2 kleine pictogrammen)
-155	Raster en pagina's
-156	Raster, pagina's, mappen en namen onder pictogrammen
-157	Grootte van de greep: %d dp
-158	Haptische feedback
-159	Hoogte boven de paginastippen: %d dp
-160	Verborgen apps
-161	Verberg een app in de lade (houd hem ingedrukt, laat los en kies 'Verbergen in lade'). Verborgen apps blijven geïnstalleerd en werken op het bureaublad. Deze lijst vraagt ook om uw vingerafdruk of schermvergrendeling.
-162	Gemarkeerd (pulserende gloed en pictogram)
-163	Houd een app in de lade ingedrukt en laat los zonder hem te verplaatsen om zijn categorie te kiezen. Houd een tabblad ingedrukt om het te hernoemen of te verwijderen, en tik op + voor een nieuw tabblad.
-164	Vasthoudtijd om te openen: %d ms
-165	Vasthoudtijd om een widget op te pakken: %d ms
-166	Startscherm
-167	Hoe een map eruitziet op het bureaublad en in de lade. 'Raster' toont de eerste vier apps. 'Gestapelde waaier' laat er maximaal drie overlappen als een handvol kaarten. 'Groot voorbeeld' toont de eerste app groot en de volgende drie klein eronder.
-168	Hoe ver de rimpels reiken: %d dp
-169	Hoeveel groter dan het scherm de afbeelding wordt getekend. Een grotere zoom laat meer van de afbeelding buiten het scherm zodat de beweging het kan onthullen, dus het effect is groter. Een afbeelding die niet de vorm van het scherm heeft, heeft al wat ruimte.
-170	Hoe zoekresultaten eruitzien en welke apps verborgen zijn
-171	Hoe de pagina's eruitzien als u van de ene naar de volgende veegt.
-172	Pictogramacties
-173	Pictogrampakket
-174	Pictogramvorm
-175	Verandering van pictogramgrootte: %d%%
-176	Pictogramgrootte: %d dp
-177	Pictogramgrootte: %d%%
-178	Pictogramstijl
-179	Pictogramstijl, pictogrampakketten, vorm, glasafwerking en 3D
-180	Pictogrammen
-181	Pictogrammen vervagen naar de twee uiteinden van de boog. De boog loopt rond: veeg voorbij de laatste snelkoppeling en hij gaat verder bij de eerste. Een naam van meerdere woorden wordt gestapeld, één woord per regel.
-182	Pictogrammen in het dock: %d
-183	Pictogrammen die u in het dock zet, blijven bewaard zolang het verborgen is.
-184	Als Android 'App is toegang geweigerd' of 'Beperkte instelling' zegt, doe dan eerst dit: open hieronder de app-info van Glass Launcher, tik rechtsboven op het ⋮-menu, kies 'Beperkte instellingen toestaan' en schakel dan de service in. (Android blokkeert dit voor apps die buiten de Play Store zijn geïnstalleerd totdat u het toestaat.)
-185	Als twee schema's overlappen, wint Nachtmodus van Werk, en Werk van Weekend. Een periode die eindigt voordat ze begint, zoals 22:00 tot 06:00, loopt door de nacht.
-186	Importeren
-187	Een back-up van Glass Launcher importeren
-188	Importeren uit een back-up van Nova Launcher
-189	In de Werkmodus krijgen deze apps een eigen rij bovenaan de app-lade.
-190	Oneindig vegen (na de laatste pagina gaat doorvegen terug naar de eerste)
-191	Omgekeerd (lichtere kleuren achteraan)
-193	Naar welke pagina springen?
-194	Hun eigen pictogram behouden
-195	Taal
-196	Taal van de instellingen
-197	Groot voorbeeld
-198	Laatste wijziging ongedaan gemaakt.
-199	Indeling
-200	Indeling van elke pagina
-201	Laat Oneindig vegen uit voor vaste pagina's: op de laatste pagina doet doorvegen niets, en terugvegen keert terug.
-202	Laten zoals het is
-203	Linkerkant van het scherm
-204	Lengte van elke puls: %d ms
-205	Licht
-206	Weer licht om
-207	Lichte, matte panelen en mappen (iOS-stijl)
-208	Lichte pictogrammen (dag)
-209	Pictogrammen voor de lichte modus
-210	Bliksempunten: kans op één %d%% (0 = nooit)
-211	Bliksempunten: zichtbaarheid %d%%
-212	Widgets vergrendelen
-213	Het scherm vergrendelen, recente apps openen, de snelle instellingen, het aan/uit-menu, schermafbeeldingen en het omlaag trekken van het meldingenpaneel vereisen de toegankelijkheidsschakelaar van Android. De service van Glass Launcher leest uw scherm niet. U vindt hem onder Geïnstalleerde apps → Glass Launcher.
-214	Vergrendelen, hoekstraal en vasthoudtijd
-215	Uiterlijk
-216	Glass Launcher mijn thuis-app maken
-217	Maakt een back-up en opent het deelmenu, zodat u hem naar Drive kunt sturen, naar uzelf kunt mailen of overal kunt bewaren zonder eerst een map te kiezen.
-218	De accentkleur afstemmen op mijn achtergrond
-219	Meer rijen op het scherm maken elke rij korter, zodat de pictogrammen dichter bij elkaar staan. Apps staan alfabetisch van links naar rechts, rij voor rij.
-220	Meest gebruikt eerst
-221	Overstappen van Nova Launcher
-222	Naar links of rechts verplaatsen: %d dp
-223	Omhoog of omlaag verplaatsen: %d dp
-224	Tussen pagina's bewegen
-225	Widgets verplaatsen
-226	Kleur van de naam
-227	Grootte van de naam: %d sp
-228	Namen
-229	Namen onder pictogrammen
-231	Nieuwst geïnstalleerd eerst
-232	Nachtmodus
-233	Geen achtergrond
-234	Er zijn geen pictogrampakketten gevonden. Installeer er een uit de Play Store (bijvoorbeeld een pakket dat zich Nova-, ADW- of Apex-compatibel noemt) en het verschijnt hier.
-235	Geen afbeeldingskiezer gevonden.
-236	Normaal
-237	Normaal verschijnt de ring op het startscherm en in de app-lade. Dit tekent hem ook over elke app, via de toegankelijkheidsschakelaar van Glass Launcher (zie Gebaren). Hij leest nooit uw scherm.
-238	Hier staat nog niets. Voeg de apps en snelkoppelingen toe die u in het vak, de boog en het paneel wilt.
-239	Niets om ongedaan te maken.
-240	Meldingsbadges
-241	Nova-import
-242	Af en toe schiet een dunne bliksemflits vanaf de camera tot op een willekeurige afstand. De rimpels buigen hem als hij ze kruist, elke keer een beetje anders, en hij vervaagt naarmate hij verder reikt. Ze verschijnen alleen terwijl de rimpels te zien zijn.
-243	Genummerd
-244	OK
-245	Uit
-246	Aanbieden om op het web te zoeken naar wat ik typte
-247	Oudst geïnstalleerd eerst
-248	Aan
-249	Volgens een schema
-250	Zodra elke rij vol is, groeit het vak niet verder. Is het vol en wilt u ruimte voor meer snelkoppelingen, verhoog dit dan: de volgende rij verschijnt met een + op de eerste plek. Houd een snelkoppeling in het vak ingedrukt voor een knop Verwijderen erboven.
-251	Eén kleur die de lading volgt
-252	Alleen wanneer de launcher het paneel voor u opent (een gebaar op het startscherm, zoals Omlaag vegen). Android meldt een launcher niet wanneer het paneel vanaf de statusbalk wordt neergetrokken.
-253	Opent de bestandskiezer van uw telefoon, waar u ook een nieuwe map kunt maken. Kies een map in Google Drive, Dropbox of OneDrive (als hun apps zijn geïnstalleerd) om naar de cloud te back-uppen. De gekozen plek wordt onthouden. Bestanden heten Glass_Launcher_Backup_ gevolgd door datum en tijd.
-254	Volgorde van apps
-255	Oriëntatie
-256	Oriëntatie, pagina's, raster, tabbladen, zoeken en verborgen apps
-257	Origineel (zoals de app het maakte)
-258	Overlaykleur
-259	Sterkte van de overlay: %d%%
-261	Paginavak (houd het startscherm ingedrukt)
-262	Pagina's zonder afbeelding tonen uw gewone achtergrond. De afbeeldingen vloeien in elkaar over terwijl u veegt.
-263	Pagina's: %d
-264	Pagina's: zijwaarts vegen
-265	Paneel
-266	Dekking van het paneel: %d%%
-267	Panelen en mappen
-268	Parallax
-269	Parallaxafbeelding: terug naar mijn huidige achtergrond
-270	Parallax, verduistering en een andere afbeelding op elke pagina
-271	Persoonlijke stijl
-272	Kies een glasstijl. Een stijl bepaalt de glaskleuren en dekking, de donkere modus, de accentkleur, de knopstijl, de pictogramvorm en de glasafwerking, en het uiterlijk van deze instellingen. Uw indeling, pictogrammen, gebaren en andere instellingen blijven zoals ze zijn.
-273	Pil
-274	De meest gebruikte apps vastzetten op de eerste rij
-275	Gewone ringen
-276	Afspelen
-278	Pop-upvensters (zoeken, kiezers, kleurkiezer)
-280	Positie
-281	Positie en grootte
-282	Profielen
-283	Puls
-284	Pulssnelheid: %d%%
-285	Pulserend pictogram
-286	Crashes en fouten vastleggen
-287	Van rood naar groen langs de ring
-288	Uw indeling vervangen?
-289	Uw installatie vervangen?
-290	Resetten
-291	Favorieten, pop-ups en mappen resetten
-292	De kleuren van deze stijl resetten
-293	Resetten naar de standaardinstelling
-294	De kantelrichting omkeren
-295	Rechterkant van het scherm
-296	Dikte van de ring: %d dp
-297	Snelheid van de rimpels: %d%%
-298	Afgerond rechthoek
-299	Afgerond vierkant
-300	Beschikbare rijen: %d (het maximum waar het vak naartoe kan groeien)
-301	Rijen tegelijk op het scherm: %d
-302	Rijen: %d
-303	Opslaan
-305	Opgeslagen op de hierboven ingestelde back-uplocatie. Kies eerst een locatie.
-306	Zoeken
-307	Zoeken en verborgen apps
-308	Instellingen doorzoeken
-309	De achtergrond door de instellingen heen zien
-310	Een back-up delen…
-311	Het foutopsporingslogboek delen
-312	Grootte van snelkoppelingen: %d%%
-313	Een badge tonen op pictogrammen met meldingen
-314	Een melding op het bureaublad tonen zolang een profiel aan staat
-315	Een A–Z-balk langs de rechterrand tonen
-316	Namen onder de pictogrammen tonen
-317	Tonen of verbergen, de achtergrond en pagina's
-318	Paginastippen op het bureaublad tonen
-319	Paginastippen op het dock tonen
-320	Zoekresultaten tonen als pictogrammen met namen (in plaats van een lijst)
-321	De batterijring rond de camera tonen
-322	Het dock tonen
-323	De greep boven het dock tonen
-324	De naam onder elk pictogram tonen
-325	Het paneel tonen
-326	De werk-apps ook in andere profielen tonen
-327	Toont een oogpictogram rechtsboven in de app-lade. Het opent uw verborgen apps na uw vingerafdruk, gezicht of schermvergrendeling. Zet dit uit om het oogpictogram en de optie 'Verbergen in lade' te verwijderen; apps die al verborgen zijn, blijven verborgen.
-328	Parallax bij zijwaarts kantelen: %d%%
-329	Schuiven (gewoon)
-330	Ruimte boven de pictogrammen: %d dp
-331	Ruimte tussen pictogrammen: %d%%
-332	Snelheid is hoe snel het pulseert, groottewijziging is hoeveel groter het pictogram wordt op het hoogtepunt van elke puls, en verspreiding van de gloed is hoeveel breder de gloed wordt. Het voorbeeld hierboven toont het resultaat.
-333	Vierkant
-334	Squircle
-335	Gestapelde waaier
-336	Beginrijen: %d
-337	Sterkte: %d%%
-338	Stijl
-339	Voorgestelde apps voordat u typt: %d
-340	Ondersteuning
-341	Naar links / rechts vegen werkt op de laatste / eerste pagina, waar geen pagina meer is om naartoe te vegen. Dubbeltik + veeg: tik één keer, tik dan nogmaals en veeg zonder los te laten. Home-knop: werkt wanneer u op Home drukt terwijl u al op de standaardpagina bent.
-342	Parallax bij vegen: %d%%
-343	Veeg omhoog op een pictogram voor het menu
-344	Vegen, dubbeltikken en knijpen op het bureaublad
-345	Omhoog vegen vanaf een app opent het menu (snelkoppelingen, vastzetten, hernoemen, verbergen en meer); vanaf een map opent het de map. Omhoog vegen vanaf lege ruimte voert nog steeds uw gebaar 'Omhoog vegen' uit.
-346	Automatisch inschakelen
-347	Tekstgrootte van tabbladen: %d sp
-348	Tabbladen (glazen chips)
-349	Tik op een paneel om de kleur met het wiel te kiezen, het lichter of donkerder te maken en in te stellen hoe doorzichtig het is. Met de donkere modus aan worden het dock, de lade en het paginavak ook iets dieper, zoals voorheen.
-350	Alleen tekst
-351	Die app wilde zijn lijst met snelkoppelingen niet openen.
-352	Die locatie stond geen permanente toegang toe.
-353	Die afbeelding kon niet worden gebruikt.
-354	Die snelkoppeling gaf niets om te openen.
-355	De apps lopen in één lange lijst naar beneden. Trek vanaf de bovenkant omlaag om te sluiten. Veeg zijwaarts om van tabblad te wisselen, als dat hieronder aan staat.
-356	De stippen boven het dock die tonen op welke pagina u bent. Standaard uit; de favorietengreep zit waar zij zaten.
-357	De greep is de doorschijnende halve cirkel aan de rand van het scherm. Veeg hem het scherm in om het paneel te openen, of tik erop. Tik nogmaals op de greep, of ergens buiten het paneel, om te sluiten.
-358	De taal van de instellingen
-359	De launcher houdt op deze telefoon een kort logboek bij van zijn eigen crashes en fouten. Het wordt nergens heen gestuurd tenzij u kiest het te kopiëren of te delen.
-360	De pagina waarnaar de Home-knop terugkeert, en de gebaaractie 'Standaardpagina'.
-361	Het paneel
-362	De ring is gecentreerd op de camera. Android meldt vaak een groter kader dan het gat zelf, waardoor de ring te ver naar buiten komt. Maak dit kleiner om de ring naar binnen te halen, of groter om hem naar buiten te verplaatsen.
-363	De ring begint bovenaan en loopt tegen de klok in terwijl de batterij vol raakt: rood, dan oranje, geel en groen, zodat een volle batterij de hele ring is. Terwijl de telefoon oplaadt, verspreiden rimpels zich naar buiten.
-364	De vorm geldt voor Glas-, Donkere-modus- en Lichte-modus-pictogrammen. 'Origineel' behoudt de eigen vorm van elke app.
-365	De vorm van de glazen knoppen, zoals de − en + die pagina's toevoegen en verwijderen.
-366	De balk verschijnt als apps van A tot Z of Z tot A gesorteerd zijn. Raak hem aan of schuif eroverheen om naar een letter te springen.
-367	Het vak
-368	De achtergrond schuift ook een beetje mee als u van pagina naar pagina veegt.
-369	De achtergrond beweegt als u de telefoon kantelt, zodat hij achter de pictogrammen lijkt te zitten. Hij gebruikt de bewegingssensor alleen terwijl het startscherm zichtbaar is, en neemt aan dat hoe u de telefoon ook vasthoudt, dat recht is. Zijwaarts volgt zowel het rollen van de telefoon van links naar rechts als het draaien naar links en rechts; omhoog en omlaag volgt het voor- en achterover leunen. Bij 0 blijft die richting stil.
-370	Hun eigen pictogram op een glazen tegel
-371	Thematische glazen pictogrammen voor systeempictogrammen
-372	Thematische glazen pictogrammen vereisen Android 13 of nieuwer.
-373	Thema's en uiterlijk
-374	Deze instellingenschermen
-375	Deze app
-376	Dit is alleen een plaatje om u te helpen met instellen; het verandert zelf niets. De echte ring volgt deze instellingen als u teruggaat naar het startscherm (of meteen als hij over andere apps wordt getoond).
-377	Dit zet die panelen terug naar het uiterlijk dat hun stijl ze geeft. Het dock, de lade, het paginavak en de instellingen houden de kleuren hierboven.
-378	Tegel
-379	Tegelkleur
-380	Kantelen
-381	Sterkte van de tint: %d%%
-382	Het glas tinten
-383	Trapezium
-384	Vak
-385	Vak, boog en paneel
-386	Vak, boog of paneel, en de apps erin
-387	Zet dit uit om alleen de alfabetische lijst te tonen.
-388	Draait het begin van de ring rond de camera. Positieve getallen verplaatsen het met de klok mee (naar rechts), negatieve tegen de klok in (naar links). De ring loopt vanaf zijn begin altijd tegen de klok in.
-390	Tot
-391	Parallax bij omhoog en omlaag kantelen: %d%%
-392	Een andere afbeelding op elke pagina gebruiken
-393	Gebruik de pijlen om de volgorde te wijzigen. De eerste staat links in het vak, aan het linkeruiteinde van de boog en bovenaan het paneel.
-394	Gebruik de pictogrammen van een pictogrampakket-app. Het dock gebruikt de keuze van het bureaublad.
-395	Gebruik het wiel voor de kleur, Helderheid om hem lichter of donkerder te maken en Dekking om de achtergrond door te laten schijnen.
-396	Gebruikt voor koppen, schakelaars, schuifregelaars en accenten.
-397	Versie en informatie
-398	Verticale positie: %d%% van de bovenkant van het scherm
-399	Verticaal: omhoog en omlaag scrollen
-400	Trillen
-401	Trilling als de favorieten, de lade, de meldingen en het menu openen
-402	Achtergrondinstellingen
-403	Achtergrondvervaging: %d%%
-404	Water
-405	Waterrimpels
-406	Waterrimpels verspreiden zich naar buiten vanaf de ring. Kometen jagen elkaar eromheen na. Ademende gloed zwelt aan en vervaagt. Energiestroom loopt langs het gevulde deel naar de top. Sintels drijven weg en doven uit. Bij de laatste keuze kiest de telefoon elke keer als het opladen begint er willekeurig een. Zet hierboven 'Voorbeeld tijdens opladen' aan om ze te zien. De instellingen voor snelheid, bereik en gloed gelden voor alle; het rimpeluiterlijk, de elektrische ontlading en de bliksem horen bij de waterrimpels.
-407	Weekend
-408	Indien aan, sleept ingedrukt houden van een widget hem nooit. In plaats daarvan opent het menu (Formaat wijzigen, Bewerken, Verwijderen). Zet dit uit om widgets naar een andere plek of pagina te verplaatsen.
-409	Waar de ring begint: %d° (0 = recht boven de camera)
-410	In welke richting de kometen rond de ring draaien. Dit geldt alleen voor de animatie Kometen.
-411	Wit
-412	Hoeken van widgets
-413	Widgets
-414	Widgets worden opgeslagen als markeringen (Android kan een widget zelf niet herstellen); tik op een markering om de widget opnieuw te kiezen.
-415	Vensters en mappen
-416	Als een van beide parallaxen aan staat, tekent de launcher de achtergrondafbeelding zelf zodat hij kan bewegen: hij probeert uw huidige achtergrond te lezen, en als Android dat niet toestaat, kunt u de afbeelding hier kiezen (kies dezelfde als uw achtergrond). Een live-achtergrond beweegt zelf en blijft ongemoeid.
-417	Bij meer dan één pagina veegt u op het dock naar links en rechts om ertussen te wisselen.
-418	Als de achtergrond zichtbaar is, laat de achtergrondkleur hierboven die doorschemeren (nooit op het startscherm). Een lagere sterkte toont meer van de achtergrond; houd hem hoog genoeg om de tekst te lezen. De vervaging vereist Android 12 of nieuwer en wordt door de batterijbesparing uitgezet.
-419	Werk
-420	Werk-apps
-421	Werk, Weekend en Nachtmodus die zichzelf inschakelen
-422	Je kunt ook 'Glass icons (themed)' kiezen onder Pictogrampakket in Pictogrammen, apart voor het bureaublad en de lade.
-423	U kunt ook wisselen tussen de twee met de knop in het zoekvak.
-424	Uw keuze wordt bewaard. De instellingenschermen zijn vertaald; wat nog geen vertaling heeft, verschijnt in het Engels.
-425	Uw huidige startscherm, dock en ladetabbladen worden vervangen door die uit de back-up.
-426	Uw huidige indeling en instellingen worden vervangen door die uit de back-up.
-427	Uw favorieten
-428	Uw indeling, ladetabbladen en instellingen gaan terug naar hoe ze waren toen Glass Launcher nieuw was. Exporteer eerst een back-up als u ze misschien terug wilt.
-429	Uw meest gebruikte apps, getoond als het zoekvak leeg is. Bij 0 wordt er geen getoond.
-430	Z tot A
-431	Uitzoomen
-432	Zoom: %d%%
-451	'Van rood naar groen langs de ring' tekent het hele spectrum rond de ring, zodat de kleur aan het einde van de gloed de lading toont. 'Eén kleur' schildert in plaats daarvan de hele gloed in de kleur van de huidige lading.
-452	'Water' tekent elke rimpel met een verlichte top en een beschaduwd dal, zodat het lijkt op een golf die zich over water verspreidt. Hij wordt bovenop getekend en buigt dus niet wat erachter ligt.
+13	Een startscherm van glas: je achtergrond schemert erdoorheen en bijna alles is aan te passen. Met deze paar stappen maak je het klaar. Alleen de eerste telt; de rest is optioneel en kun je later in Instellingen doen.
+14	Een profiel verandert een tijdje hoe de launcher eruitziet en zich gedraagt. Het kan zichzelf op vaste tijden inschakelen, of u kiest er zelf een. De launcher schakelt over als u hem de volgende keer opent, en de tijd wordt gecontroleerd zolang hij open is.
+15	Een korte trilling als er iets opent. Elke trilling kan worden uitgezet en heeft een eigen patroon, sterkte en lengte. Tik op Afspelen om het te voelen. De telefooninstelling 'Aanraakfeedback' blijft gelden, en een telefoon zonder fijne sterkteregeling trilt met een vaste sterkte.
+16	Een silhouet van hun pictogram op een glazen tegel
+18	Een klein pilletje boven aan het bureaublad. Tik erop om terug te gaan naar deze pagina.
+19	Af en toe loopt een dunne, zwakke ontlading met een eigen gloed op een willekeurige plek over de middelste rimpel, hier en daar met een vertakking. Een hogere kans betekent vaker. Verlaag de zichtbaarheid om haar doorzichtiger te maken.
+20	A tot Z
+21	Een widget wordt pas opgepakt nadat de vinger zo lang stil erop is gebleven (nooit onder 1 seconde), zodat veegbewegingen tussen pagina's worden genegeerd.
+22	Over
+23	Accentkleur
+24	Schakelaar voor toegankelijkheid
+25	Een app of snelkoppeling toevoegen
+26	Voegt een lichte glans en een heldere rand toe aan pictogrammen. Hierboven moet een vorm gekozen zijn; 'Origineel' laat pictogrammen zoals de app ze tekende.
+27	Akkoord en toegankelijkheidsinstellingen openen
+28	Toegang tot meldingen toestaan
+29	Apparaatbeheerder toestaan
+30	Sta de apparaatbeheerder toe zodat de launcher het scherm kan vergrendelen. Hij kan alleen het scherm vergrendelen: hij kan de telefoon niet wissen en niets lezen. Na dit soort vergrendeling vraagt Android om je pincode, patroon of wachtwoord, niet om je vingerafdruk.
+31	Ook over andere apps tonen
+32	Schakelt ook in zolang een van de Modi van uw telefoon (Bedtijd, Rijden, Niet storen…) actief is en de telefoon dempt. Android meldt de launcher dat er een Modus actief is, maar niet welke, en een Modus die niets dempt is niet te zien. Het wordt gecontroleerd als u de launcher opent en terwijl hij zichtbaar is.
+33	Android wil dat je een start-app kiest. Tik op de knop en kies Pinnacle Launcher. Je kunt altijd via de Android-instellingen terug naar een andere launcher.
+34	Android laat niet toe dat je een app verwijdert zolang de apparaatbeheerder ervan aanstaat. Zet hem eerst hier uit.
+35	Animeren tijdens het opladen
+36	App-lade
+37	Pictogrammen van de app-lade
+38	Toepassen
+39	Dit thema toepassen? Het vervangt uw glaskleuren, de dekking, de knoppen en de pictogramstijl.
+40	Apps staan alfabetisch van links naar rechts, rij voor rij, en gaan verder linksboven op de volgende pagina.
+41	Apps zonder eenkleurig pictogram:
+42	Boog
+43	Hoek van de boog: %d graden (hoeveel van een cirkel hij beslaat)
+44	Straal van de boog: %d dp (hoe groot de bocht is)
+45	Weet u het zeker?
+46	Tint van de afbeelding
+47	Automatisch (schema's volgen)
+48	Automatische back-up
+49	Terug
+50	Terug naar de standaardinstelling.
+51	Achtergrond
+52	Achtergrondkleuren
+53	Sterkte van de achtergrond: %d%%
+54	Back-up en herstel
+55	Back-uplocatie
+56	Batterijring
+57	Gedrag
+58	Sterkte van de vervaging: %d dp
+59	Achtergrond achter de lade vervagen (Android 12 en nieuwer)
+60	Vetgedrukte namen
+61	Ademende gloed
+62	Knoppen
+64	Grootte van het cameragat: %d dp (0 = zoals Android het meldt)
+65	Annuleren
+66	Kaarten
+67	Categorietabbladen
+68	Controleren welke apps thematische pictogrammen hebben
+69	Uw apps worden gecontroleerd…
+70	Kies een .novabackup-bestand dat in Nova is gemaakt (Nova-instellingen > Back-up en import). Dit vervangt uw huidige startscherm, dock, ladetabbladen en rasterinstellingen.
+71	Apps kiezen om te verbergen…
+72	Bestand kiezen
+73	Kies hoe de launcher eruitziet. Een glasstijl bepaalt ook de paneelkleuren en dekking, de donkere modus, de accentkleur en de knopstijl. Je indeling, pictogrammen, gebaren en andere instellingen blijven zoals ze zijn.
+74	Cirkel
+75	Wissen
+76	Alle favorieten wissen
+77	Alle favorieten wissen?
+78	Het foutopsporingslogboek wissen
+79	Kleur en dekking voor het dock, de lade, mappen, favorieten en meer
+80	Kleuren
+81	Kolommen: %d
+82	Kometen
+83	Kometen draaien met de klok mee
+84	Kometen draaien tegen de klok in
+85	Doorgaan
+86	Het foutopsporingslogboek kopiëren
+87	Hoekstraal: %d dp
+88	Exporteren is niet gelukt
+89	Die instellingenpagina kon niet worden geopend.
+90	Delen is niet gelukt
+91	Kubus
+92	Huidig profiel
+93	Snijdt elke widget af op deze hoekstraal, waardoor widgets met vierkante hoeken worden afgerond (die van Nova is ongeveer 16). Bij 0 blijft elke widget zoals hij zichzelf tekent. Een widget die al grotere afgeronde hoeken tekent, kan alleen in zijn eigen instellingen worden gewijzigd.
+94	Donker
+95	's Nachts donker, overdag licht
+96	Donker vanaf
+97	Donkere pictogrammen (nacht)
+98	Donkere pictogrammen worden gebruikt zolang de donkere modus aan staat (ook Nachtmodus en elk schema), en lichte pictogrammen de rest van de tijd. De donkere modus stel je in onder 'Persoonlijke stijl' in Thema's en uiterlijk.
+99	Pictogrammen voor de donkere modus
+100	Donkere modus zolang dit profiel aan staat:
+101	Verduistert de achtergrond achter uw pictogrammen zodat namen goed leesbaar blijven. Bij 0 blijft hij zoals hij is.
+104	Foutopsporingslogboek gewist
+105	Foutopsporingslogboek gekopieerd
+106	Standaardpagina: %d
+107	Diepte: %d%%
+108	Pictogrammen van bureaublad en dock
+110	Apparaatbeheerder
+111	Apparaatbeheerder (nog niet aangezet)
+112	Apparaatbeheerder staat uit
+113	Apparaatbeheerder staat aan
+114	Verduisteringsniveau: %d%%
+115	De achtergrond verduisteren: %d%%
+116	Verduistering
+117	Afstand tot de onderkant: %d dp
+118	Dock
+119	Dockpagina's
+120	Klaar
+121	Stip
+122	'Stip' is een kleine stip in de accentkleur. 'Gemarkeerd' laat een zachte gloed rond het pictogram pulseren terwijl het pictogram opzwelt en krimpt. 'Genummerd' toont hoeveel meldingen de app heeft (een map telt zijn apps op). 'Pulserend pictogram' laat alleen het pictogram opzwellen en krimpen.
+123	Tint van de lade
+124	Tekent apps met een eenkleurig pictogram als een heldere glazen tegel met een lichte rand en het symbool erop. De symboolkleur kiest u hierboven. Apps zonder eenkleurig pictogram houden hun normale pictogram, en pictogrammen van een pictogrampakket blijven ongemoeid.
+125	Elektrische ontlading: kans op één %d%% (0 = nooit)
+126	Elektrische ontlading: zichtbaarheid %d%%
+127	Gloeiende sintels
+128	Verborgen apps inschakelen
+129	Energiestroom
+132	Elke dag
+133	Elke snelkoppeling wordt uit het vak, de boog en het paneel verwijderd.
+134	Elke week
+135	Al het andere: de toegankelijkheidsschakelaar
+136	Nu exporteren
+137	Exporteren, importeren, automatische back-ups, overstappen van Nova, resetten
+138	Extra's
+139	Vervagen
+140	Vage baan voor het lege deel van de ring
+141	Favorieten
+142	Gevouwen (tabbladen rechts erachter geschoven)
+143	Mappen
+144	Mappen en pop-uppanelen worden licht, mat glas zoals de glazen pictogrammen, in plaats van bijna zwart glas.
+145	Systeem-Modi / routines volgen
+146	De taal van de telefoon volgen
+147	Het systeem volgen
+149	Van
+150	Ruimte tussen de camera en de ring: %d dp
+151	Gebaren
+152	Gebaren en schermvergrendeling
+153	Beginnen
+154	Geeft de kleuren in elk pictogram diepte. Standaard zitten de donkerdere kleuren achteraan en de lichtere voorop, en ze worden lichter naarmate ze dichterbij zijn.
+155	Glas
+156	Glazen balk
+157	Glasafwerking op pictogrammen
+158	Glaspictogrammen
+159	Dekking van het glas: %d%%
+160	Glasplaat die van onderen omhoog komt
+161	Glasstijlen, donkere modus, accentkleur, knoppen en panelen
+162	Glastint
+163	Kleur van de glastint
+164	Verspreiding van de gloed: %d%%
+165	Sterkte van de gloed: %d%%
+166	'Grijswaarden' behoudt het hele ontwerp: elke kleur wordt een grijstint, zodat het pictogram op glas herkenbaar blijft. Een silhouet is één egale vorm en werkt het best voor eenvoudige logo's. Als een pictogram niet tot een schoon logo te herleiden is (een foto of een massief vierkant), wordt het hele pictogram op het glas verkleind, bij grijswaarden in grijs. De symboolkleur hierboven verandert grijswaardenpictogrammen niet.
+167	Raster (2 × 2 kleine pictogrammen)
+168	Raster en pagina's
+169	Raster, pagina's, mappen en namen onder pictogrammen
+170	Grootte van de greep: %d dp
+171	Haptische feedback
+172	Hoogte boven de paginastippen: %d dp
+173	Verborgen apps
+174	Verberg een app in de lade (houd hem ingedrukt, laat los en kies 'Verbergen in lade'). Verborgen apps blijven geïnstalleerd en werken op het bureaublad. Deze lijst vraagt ook om uw vingerafdruk of schermvergrendeling.
+175	Gemarkeerd (pulserende gloed en pictogram)
+176	Houd een app in de lade ingedrukt en laat los zonder hem te verplaatsen om zijn categorie te kiezen. Houd een tabblad ingedrukt om het te hernoemen of te verwijderen, en tik op + voor een nieuw tabblad.
+177	Vasthoudtijd om te openen: %d ms
+178	Vasthoudtijd om een widget op te pakken: %d ms
+179	Startscherm
+180	Hoe een map eruitziet op het bureaublad en in de lade. 'Raster' toont de eerste vier apps. 'Gestapelde waaier' laat er maximaal drie overlappen als een handvol kaarten. 'Groot voorbeeld' toont de eerste app groot en de volgende drie klein eronder.
+181	Hoe ver de rimpels reiken: %d dp
+182	Hoeveel groter dan het scherm de afbeelding wordt getekend. Een grotere zoom laat meer van de afbeelding buiten het scherm zodat de beweging het kan onthullen, dus het effect is groter. Een afbeelding die niet de vorm van het scherm heeft, heeft al wat ruimte.
+183	Hoe zoekresultaten eruitzien en welke apps verborgen zijn
+184	Hoe de pagina's eruitzien als u van de ene naar de volgende veegt.
+185	Pictogramacties
+186	Pictogrampakket
+187	Pictogramvorm
+188	Verandering van pictogramgrootte: %d%%
+189	Pictogramgrootte: %d dp
+190	Pictogramgrootte: %d%%
+191	Pictogramstijl
+192	Pictogramstijl, pictogrampakketten, vorm, glasafwerking en 3D
+193	Pictogrammen
+194	Pictogrammen vervagen naar de twee uiteinden van de boog. De boog loopt rond: veeg voorbij de laatste snelkoppeling en hij gaat verder bij de eerste. Een naam van meerdere woorden wordt gestapeld, één woord per regel.
+195	Pictogrammen in het dock: %d
+196	Pictogrammen die u in het dock zet, blijven bewaard zolang het verborgen is.
+197	Als Android 'App is toegang geweigerd' of 'Beperkte instelling' zegt, doe dan eerst dit: open hieronder de app-info van Pinnacle Launcher, tik rechtsboven op het ⋮-menu, kies 'Beperkte instellingen toestaan' en schakel dan de service in. (Android blokkeert dit voor apps die buiten de Play Store zijn geïnstalleerd totdat u het toestaat.)
+198	Als Android zegt dat de instelling beperkt is (dat kan bij apps die buiten de Play Store zijn geïnstalleerd), open dan de app-info, tik op het ⋮-menu en kies Beperkte instellingen toestaan. Kom daarna terug.
+199	Als Android zegt dat de instelling beperkt is, gebruik dan eerst App-info openen in de vorige stap.
+200	Als twee schema's overlappen, wint Nachtmodus van Werk, en Werk van Weekend. Een periode die eindigt voordat ze begint, zoals 22:00 tot 06:00, loopt door de nacht.
+201	Importeren
+202	Een back-up van Pinnacle Launcher importeren
+203	Importeren uit een back-up van Nova Launcher
+204	In de Werkmodus krijgen deze apps een eigen rij bovenaan de app-lade.
+205	Oneindig vegen (na de laatste pagina gaat doorvegen terug naar de eerste)
+206	Omgekeerd (lichtere kleuren achteraan)
+208	Naar welke pagina springen?
+209	Hun eigen pictogram behouden
+210	Taal
+211	Taal van de instellingen
+212	Groot voorbeeld
+213	Laatste wijziging ongedaan gemaakt.
+214	Indeling
+215	Indeling van elke pagina
+216	Laat Oneindig vegen uit voor vaste pagina's: op de laatste pagina doet doorvegen niets, en terugvegen keert terug.
+217	Laten zoals het is
+218	Linkerkant van het scherm
+219	Lengte van elke puls: %d ms
+220	Laat de launcher het scherm vergrendelen wanneer je dubbeltikt. Hij kan de telefoon niet wissen en niets lezen.
+221	Licht
+222	Weer licht om
+223	Lichte, matte panelen en mappen (iOS-stijl)
+224	Lichte pictogrammen (dag)
+225	Pictogrammen voor de lichte modus
+226	Bliksempunten: kans op één %d%% (0 = nooit)
+227	Bliksempunten: zichtbaarheid %d%%
+228	Het scherm vergrendelen met dubbeltikken
+229	Widgets vergrendelen
+230	Vergrendelen met de toegankelijkheidsschakelaar
+231	Vergrendelen met de apparaatbeheerder
+232	Het scherm vergrendelen, recente apps openen, de snelle instellingen, het aan/uit-menu, schermafbeeldingen en het omlaag trekken van het meldingenpaneel vereisen de toegankelijkheidsschakelaar van Android. De service van Pinnacle Launcher leest uw scherm niet. U vindt hem onder Geïnstalleerde apps → Pinnacle Launcher.
+233	Vergrendelen, hoekstraal en vasthoudtijd
+234	Uiterlijk
+235	Pinnacle Launcher mijn thuis-app maken
+236	Maak het je startscherm
+237	Maakt een back-up en opent het deelmenu, zodat u hem naar Drive kunt sturen, naar uzelf kunt mailen of overal kunt bewaren zonder eerst een map te kiezen.
+238	De accentkleur afstemmen op mijn achtergrond
+239	Meer rijen op het scherm maken elke rij korter, zodat de pictogrammen dichter bij elkaar staan. Apps staan alfabetisch van links naar rechts, rij voor rij.
+240	Meest gebruikt eerst
+241	Overstappen van Nova Launcher
+242	Naar links of rechts verplaatsen: %d dp
+243	Omhoog of omlaag verplaatsen: %d dp
+244	Tussen pagina's bewegen
+245	Widgets verplaatsen
+246	Kleur van de naam
+247	Grootte van de naam: %d sp
+248	Namen
+249	Namen onder pictogrammen
+251	Nieuwst geïnstalleerd eerst
+252	Volgende
+253	Nachtmodus
+254	Geen achtergrond
+255	Er zijn geen pictogrampakketten gevonden. Installeer er een uit de Play Store (bijvoorbeeld een pakket dat zich Nova-, ADW- of Apex-compatibel noemt) en het verschijnt hier.
+256	Geen afbeeldingskiezer gevonden.
+257	Normaal
+258	Normaal verschijnt de ring op het startscherm en in de app-lade. Dit tekent hem ook over elke app, via de toegankelijkheidsschakelaar van Pinnacle Launcher (zie Gebaren). Hij leest nooit uw scherm.
+259	Niet nu
+260	Nog niet ingesteld
+261	Nog niet je start-app
+262	Hier staat nog niets. Voeg de apps en snelkoppelingen toe die u in het vak, de boog en het paneel wilt.
+263	Er wordt niets ingeschakeld tenzij je erop tikt, en Pinnacle Launcher verzamelt of deelt geen enkel gegeven van jou.
+264	Niets om ongedaan te maken.
+265	Toegang tot meldingen staat uit
+266	Toegang tot meldingen staat aan
+267	Meldingsbadges
+268	Nova-import
+269	Af en toe schiet een dunne bliksemflits vanaf de camera tot op een willekeurige afstand. De rimpels buigen hem als hij ze kruist, elke keer een beetje anders, en hij vervaagt naarmate hij verder reikt. Ze verschijnen alleen terwijl de rimpels te zien zijn.
+270	Genummerd
+271	OK
+272	Uit
+273	Aanbieden om op het web te zoeken naar wat ik typte
+274	Oudst geïnstalleerd eerst
+275	Aan
+276	Volgens een schema
+277	Zodra elke rij vol is, groeit het vak niet verder. Is het vol en wilt u ruimte voor meer snelkoppelingen, verhoog dit dan: de volgende rij verschijnt met een + op de eerste plek. Houd een snelkoppeling in het vak ingedrukt voor een knop Verwijderen erboven.
+278	Eén kleur die de lading volgt
+279	Alleen wanneer de launcher het paneel voor u opent (een gebaar op het startscherm, zoals Omlaag vegen). Android meldt een launcher niet wanneer het paneel vanaf de statusbalk wordt neergetrokken.
+280	App-info openen
+281	Toegang tot meldingen openen
+282	Recente apps, het aan/uit-menu, schermafbeeldingen, snelle instellingen en de batterijring rond de camera kunnen alleen via de toegankelijkheidsservice van Android. Die vergrendelt ook zoals de aan/uit-knop, dus je vingerafdruk blijft werken.
+283	Opent de bestandskiezer van uw telefoon, waar u ook een nieuwe map kunt maken. Kies een map in Google Drive, Dropbox of OneDrive (als hun apps zijn geïnstalleerd) om naar de cloud te back-uppen. De gekozen plek wordt onthouden. Bestanden heten Pinnacle_Launcher_Backup_ gevolgd door datum en tijd.
+284	Optioneel. Om een stip, gloed of getal op een pictogram met meldingen te tonen, moet Android de launcher laten zien welke apps meldingen hebben. Alleen de app-naam en het aantal worden gebruikt, en er verlaat niets je telefoon.
+285	Volgorde van apps
+286	Oriëntatie
+287	Oriëntatie, pagina's, raster, tabbladen, zoeken en verborgen apps
+288	Origineel (zoals de app het maakte)
+289	Overlaykleur
+290	Sterkte van de overlay: %d%%
+292	Paginavak (houd het startscherm ingedrukt)
+293	Pagina's zonder afbeelding tonen uw gewone achtergrond. De afbeeldingen vloeien in elkaar over terwijl u veegt.
+294	Pagina's: %d
+295	Pagina's: zijwaarts vegen
+296	Paneel
+297	Dekking van het paneel: %d%%
+298	Panelen en mappen
+299	Parallax
+300	Parallaxafbeelding: terug naar mijn huidige achtergrond
+301	Parallax, verduistering en een andere afbeelding op elke pagina
+302	Persoonlijke stijl
+303	Kies een glasstijl. Een stijl bepaalt de glaskleuren en dekking, de donkere modus, de accentkleur, de knopstijl, de pictogramvorm en de glasafwerking, en het uiterlijk van deze instellingen. Uw indeling, pictogrammen, gebaren en andere instellingen blijven zoals ze zijn.
+304	Pil
+305	De meest gebruikte apps vastzetten op de eerste rij
+308	Pinnacle Launcher is je start-app
+309	Installatie van Pinnacle Launcher
+310	Pinnacle Launcher gebruikt de toegankelijkheidsservice van Android alleen om deze acties uit te voeren wanneer jij het gebaar maakt: het scherm vergrendelen, recente apps, het meldingenpaneel, snelle instellingen en het aan/uit-menu openen, een schermafbeelding maken en de batterijring tekenen. Hij leest niet wat er op je scherm staat en neemt niets op, verzamelt niets en deelt niets.
+311	Gewone ringen
+312	Afspelen
+314	Pop-upvensters (zoeken, kiezers, kleurkiezer)
+316	Positie
+317	Positie en grootte
+318	Druk op Home om je launcher te zien. Om iets te wijzigen open je Instellingen: standaard met een veeg omhoog met twee vingers op het startscherm, of tik op het pictogram van Pinnacle Launcher in je app-lijst.
+319	Profielen
+320	Puls
+321	Pulssnelheid: %d%%
+322	Pulserend pictogram
+323	Crashes en fouten vastleggen
+324	Van rood naar groen langs de ring
+325	Uw indeling vervangen?
+326	Uw installatie vervangen?
+327	Resetten
+328	Favorieten, pop-ups en mappen resetten
+329	De kleuren van deze stijl resetten
+330	Resetten naar de standaardinstelling
+331	De kantelrichting omkeren
+332	Rechterkant van het scherm
+333	Dikte van de ring: %d dp
+334	Snelheid van de rimpels: %d%%
+335	Afgerond rechthoek
+336	Afgerond vierkant
+337	Beschikbare rijen: %d (het maximum waar het vak naartoe kan groeien)
+338	Rijen tegelijk op het scherm: %d
+339	Rijen: %d
+340	Opslaan
+342	Opgeslagen op de hierboven ingestelde back-uplocatie. Kies eerst een locatie.
+343	Schermvergrendeling
+344	Zoeken
+345	Zoeken en verborgen apps
+346	Instellingen doorzoeken
+347	De achtergrond door de instellingen heen zien
+348	De apparaatbeheerder instellen
+349	Start-app, badges en gebaren opnieuw instellen
+350	Een back-up delen…
+351	Het foutopsporingslogboek delen
+352	Grootte van snelkoppelingen: %d%%
+353	Een badge tonen op pictogrammen met meldingen
+354	Een melding op het bureaublad tonen zolang een profiel aan staat
+355	Een A–Z-balk langs de rechterrand tonen
+356	Namen onder de pictogrammen tonen
+357	Tonen of verbergen, de achtergrond en pagina's
+358	Paginastippen op het bureaublad tonen
+359	Paginastippen op het dock tonen
+360	Zoekresultaten tonen als pictogrammen met namen (in plaats van een lijst)
+361	De batterijring rond de camera tonen
+362	Het dock tonen
+363	De greep boven het dock tonen
+364	De naam onder elk pictogram tonen
+365	Het paneel tonen
+366	De werk-apps ook in andere profielen tonen
+367	Toont een oogpictogram rechtsboven in de app-lade. Het opent uw verborgen apps na uw vingerafdruk, gezicht of schermvergrendeling. Zet dit uit om het oogpictogram en de optie 'Verbergen in lade' te verwijderen; apps die al verborgen zijn, blijven verborgen.
+368	Parallax bij zijwaarts kantelen: %d%%
+369	Schuiven (gewoon)
+370	Ruimte boven de pictogrammen: %d dp
+371	Ruimte tussen pictogrammen: %d%%
+372	Snelheid is hoe snel het pulseert, groottewijziging is hoeveel groter het pictogram wordt op het hoogtepunt van elke puls, en verspreiding van de gloed is hoeveel breder de gloed wordt. Het voorbeeld hierboven toont het resultaat.
+373	Vierkant
+374	Squircle
+375	Gestapelde waaier
+376	Beginrijen: %d
+377	Stap
+378	Sterkte: %d%%
+379	Stijl
+380	Voorgestelde apps voordat u typt: %d
+381	Ondersteuning
+382	Naar links / rechts vegen werkt op de laatste / eerste pagina, waar geen pagina meer is om naartoe te vegen. Dubbeltik + veeg: tik één keer, tik dan nogmaals en veeg zonder los te laten. Home-knop: werkt wanneer u op Home drukt terwijl u al op de standaardpagina bent.
+383	Parallax bij vegen: %d%%
+384	Veeg omhoog op een pictogram voor het menu
+385	Vegen, dubbeltikken en knijpen op het bureaublad
+386	Vegen, dubbeltikken en samenknijpen werken meteen. Het scherm vergrendelen en een paar andere acties hebben een extra toestemming van Android nodig. Kies wat je past, of sla dit over.
+387	Omhoog vegen vanaf een app opent het menu (snelkoppelingen, vastzetten, hernoemen, verbergen en meer); vanaf een map opent het de map. Omhoog vegen vanaf lege ruimte voert nog steeds uw gebaar 'Omhoog vegen' uit.
+388	Automatisch inschakelen
+389	Tekstgrootte van tabbladen: %d sp
+390	Tabbladen (glazen chips)
+391	Tik op een paneel om de kleur met het wiel te kiezen, het lichter of donkerder te maken en in te stellen hoe doorzichtig het is. Met de donkere modus aan worden het dock, de lade en het paginavak ook iets dieper, zoals voorheen.
+392	Alleen tekst
+393	Die app wilde zijn lijst met snelkoppelingen niet openen.
+394	Die locatie stond geen permanente toegang toe.
+395	Die afbeelding kon niet worden gebruikt.
+396	Die snelkoppeling gaf niets om te openen.
+397	De toegankelijkheidsschakelaar staat uit
+398	De toegankelijkheidsschakelaar staat aan
+399	De toegankelijkheidsschakelaar vergrendelt zoals de aan/uit-knop, dus je vingerafdruk of gezicht ontgrendelt de telefoon nog. De apparaatbeheerder werkt zonder toegankelijkheidstoegang, maar Android vraagt dan bij het eerste ontgrendelen om je pincode, patroon of wachtwoord.
+400	De apps lopen in één lange lijst naar beneden. Trek vanaf de bovenkant omlaag om te sluiten. Veeg zijwaarts om van tabblad te wisselen, als dat hieronder aan staat.
+401	De apparaatbeheerder kan het scherm vergrendelen en niets anders: hij kan de telefoon niet wissen, je wachtwoord niet wijzigen en niets lezen. Na dit soort vergrendeling vraagt Android om je pincode of patroon, niet om je vingerafdruk.
+402	De stippen boven het dock die tonen op welke pagina u bent. Standaard uit; de favorietengreep zit waar zij zaten.
+403	De greep is de doorschijnende halve cirkel aan de rand van het scherm. Veeg hem het scherm in om het paneel te openen, of tik erop. Tik nogmaals op de greep, of ergens buiten het paneel, om te sluiten.
+404	De taal van de instellingen
+405	De launcher houdt op deze telefoon een kort logboek bij van zijn eigen crashes en fouten. Het wordt nergens heen gestuurd tenzij u kiest het te kopiëren of te delen.
+406	De pagina waarnaar de Home-knop terugkeert, en de gebaaractie 'Standaardpagina'.
+407	Het paneel
+408	De ring is gecentreerd op de camera. Android meldt vaak een groter kader dan het gat zelf, waardoor de ring te ver naar buiten komt. Maak dit kleiner om de ring naar binnen te halen, of groter om hem naar buiten te verplaatsen.
+409	De ring begint bovenaan en loopt tegen de klok in terwijl de batterij vol raakt: rood, dan oranje, geel en groen, zodat een volle batterij de hele ring is. Terwijl de telefoon oplaadt, verspreiden rimpels zich naar buiten.
+410	Het scherm wordt vergrendeld met:
+411	De vorm geldt voor Glas-, Donkere-modus- en Lichte-modus-pictogrammen. 'Origineel' behoudt de eigen vorm van elke app.
+412	De vorm van de glazen knoppen, zoals de − en + die pagina's toevoegen en verwijderen.
+413	De balk verschijnt als apps van A tot Z of Z tot A gesorteerd zijn. Raak hem aan of schuif eroverheen om naar een letter te springen.
+414	Het vak
+415	De achtergrond schuift ook een beetje mee als u van pagina naar pagina veegt.
+416	De achtergrond beweegt als u de telefoon kantelt, zodat hij achter de pictogrammen lijkt te zitten. Hij gebruikt de bewegingssensor alleen terwijl het startscherm zichtbaar is, en neemt aan dat hoe u de telefoon ook vasthoudt, dat recht is. Zijwaarts volgt zowel het rollen van de telefoon van links naar rechts als het draaien naar links en rechts; omhoog en omlaag volgt het voor- en achterover leunen. Bij 0 blijft die richting stil.
+417	Hun eigen pictogram op een glazen tegel
+418	Thematische glazen pictogrammen voor systeempictogrammen
+419	Thematische glazen pictogrammen vereisen Android 13 of nieuwer.
+420	Thema's en uiterlijk
+421	Deze instellingenschermen
+422	Deze app
+423	Dit is alleen een plaatje om u te helpen met instellen; het verandert zelf niets. De echte ring volgt deze instellingen als u teruggaat naar het startscherm (of meteen als hij over andere apps wordt getoond).
+424	Dit zet die panelen terug naar het uiterlijk dat hun stijl ze geeft. Het dock, de lade, het paginavak en de instellingen houden de kleuren hierboven.
+425	Tegel
+426	Tegelkleur
+427	Kantelen
+428	Sterkte van de tint: %d%%
+429	Het glas tinten
+430	Trapezium
+431	Vak
+432	Vak, boog en paneel
+433	Vak, boog of paneel, en de apps erin
+434	Schermvergrendeling aanzetten
+435	Apparaatbeheerder uitzetten
+436	Zet dit uit om alleen de alfabetische lijst te tonen.
+437	Draait het begin van de ring rond de camera. Positieve getallen verplaatsen het met de klok mee (naar rechts), negatieve tegen de klok in (naar links). De ring loopt vanaf zijn begin altijd tegen de klok in.
+439	Tot
+440	Parallax bij omhoog en omlaag kantelen: %d%%
+441	Een andere afbeelding op elke pagina gebruiken
+442	Gebruik in plaats daarvan de apparaatbeheerder
+443	Gebruik de pijlen om de volgorde te wijzigen. De eerste staat links in het vak, aan het linkeruiteinde van de boog en bovenaan het paneel.
+444	Gebruik de pictogrammen van een pictogrampakket-app. Het dock gebruikt de keuze van het bureaublad.
+445	Gebruik het wiel voor de kleur, Helderheid om hem lichter of donkerder te maken en Dekking om de achtergrond door te laten schijnen.
+446	Gebruikt voor koppen, schakelaars, schuifregelaars en accenten.
+447	Versie en informatie
+448	Verticale positie: %d%% van de bovenkant van het scherm
+449	Verticaal: omhoog en omlaag scrollen
+450	Trillen
+451	Trilling als de favorieten, de lade, de meldingen en het menu openen
+452	Achtergrondinstellingen
+453	Achtergrondvervaging: %d%%
+454	Water
+455	Waterrimpels
+456	Waterrimpels verspreiden zich naar buiten vanaf de ring. Kometen jagen elkaar eromheen na. Ademende gloed zwelt aan en vervaagt. Energiestroom loopt langs het gevulde deel naar de top. Sintels drijven weg en doven uit. Bij de laatste keuze kiest de telefoon elke keer als het opladen begint er willekeurig een. Zet hierboven 'Voorbeeld tijdens opladen' aan om ze te zien. De instellingen voor snelheid, bereik en gloed gelden voor alle; het rimpeluiterlijk, de elektrische ontlading en de bliksem horen bij de waterrimpels.
+457	Weekend
+458	Welkomstgids
+459	Welkom bij Pinnacle Launcher
+460	Indien aan, sleept ingedrukt houden van een widget hem nooit. In plaats daarvan opent het menu (Formaat wijzigen, Bewerken, Verwijderen). Zet dit uit om widgets naar een andere plek of pagina te verplaatsen.
+461	Waar de ring begint: %d° (0 = recht boven de camera)
+462	In welke richting de kometen rond de ring draaien. Dit geldt alleen voor de animatie Kometen.
+463	Wit
+464	Hoeken van widgets
+465	Widgets
+466	Widgets worden opgeslagen als markeringen (Android kan een widget zelf niet herstellen); tik op een markering om de widget opnieuw te kiezen.
+467	Vensters en mappen
+468	Als een van beide parallaxen aan staat, tekent de launcher de achtergrondafbeelding zelf zodat hij kan bewegen: hij probeert uw huidige achtergrond te lezen, en als Android dat niet toestaat, kunt u de afbeelding hier kiezen (kies dezelfde als uw achtergrond). Een live-achtergrond beweegt zelf en blijft ongemoeid.
+469	Bij meer dan één pagina veegt u op het dock naar links en rechts om ertussen te wisselen.
+470	Als de achtergrond zichtbaar is, laat de achtergrondkleur hierboven die doorschemeren (nooit op het startscherm). Een lagere sterkte toont meer van de achtergrond; houd hem hoog genoeg om de tekst te lezen. De vervaging vereist Android 12 of nieuwer en wordt door de batterijbesparing uitgezet.
+471	Werk
+472	Werk-apps
+473	Werk, Weekend en Nachtmodus die zichzelf inschakelen
+474	Je kunt ook 'Glass icons (themed)' kiezen onder Pictogrampakket in Pictogrammen, apart voor het bureaublad en de lade.
+475	U kunt ook wisselen tussen de twee met de knop in het zoekvak.
+476	Je kunt deze gids opnieuw starten via Instellingen, onder Deze app.
+477	Alles klaar
+478	Uw keuze wordt bewaard. De instellingenschermen zijn vertaald; wat nog geen vertaling heeft, verschijnt in het Engels.
+479	Uw huidige startscherm, dock en ladetabbladen worden vervangen door die uit de back-up.
+480	Uw huidige indeling en instellingen worden vervangen door die uit de back-up.
+481	Uw favorieten
+482	Uw indeling, ladetabbladen en instellingen gaan terug naar hoe ze waren toen Pinnacle Launcher nieuw was. Exporteer eerst een back-up als u ze misschien terug wilt.
+483	Uw meest gebruikte apps, getoond als het zoekvak leeg is. Bij 0 wordt er geen getoond.
+484	Z tot A
+485	Uitzoomen
+486	Zoom: %d%%
+505	'Van rood naar groen langs de ring' tekent het hele spectrum rond de ring, zodat de kleur aan het einde van de gloed de lading toont. 'Eén kleur' schildert in plaats daarvan de hele gloed in de kleur van de huidige lading.
+506	'Water' tekent elke rimpel met een verlichte top en een beschaduwd dal, zodat het lijkt op een golf die zich over water verspreidt. Hij wordt bovenop getekend en buigt dus niet wat erachter ligt.

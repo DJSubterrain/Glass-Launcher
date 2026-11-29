@@ -61,7 +61,7 @@ final class DebugLog {
         } catch (Exception ignored) {
             // leave blank
         }
-        sb.append("Glass Launcher ").append(ver).append("\n").append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
+        sb.append("Pinnacle Launcher ").append(ver).append("\n").append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
                 .append(", Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n\n");
         if (!f.exists() || f.length() == 0) {
             sb.append("(nothing recorded)");

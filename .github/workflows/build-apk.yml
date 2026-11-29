@@ -32,8 +32,8 @@ jobs:
         run: |
           VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk "dist/Glass_Launcher_${VERSION}.apk"
-          echo "name=Glass_Launcher_${VERSION}" >> "$GITHUB_OUTPUT"
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/Pinnacle_Launcher_${VERSION}.apk"
+          echo "name=Pinnacle_Launcher_${VERSION}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:

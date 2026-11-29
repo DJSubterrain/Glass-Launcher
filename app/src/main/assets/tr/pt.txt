@@ -1,6 +1,6 @@
 1	0 é a posição padrão. Use um número negativo para baixar o dock ou um positivo para subi-lo.
 2	Com 0% a imagem fica em cinza liso. Valores maiores tingem os cinzas com a cor da sobreposição. Ícones alterados à mão mantêm o próprio visual. Os pacotes de ícones valem no estilo «Pacote de ícones».
-3	1. Abra as informações do app Glass Launcher
+3	1. Abra as informações do app Pinnacle Launcher
 4	2. Abra as configurações de acessibilidade
 5	Ícones 3D
 6	Um vidro mais profundo e escuro para pastas, botões, painéis, o dock, a gaveta de apps, a bandeja e estas configurações. «Seguir o sistema» usa o tema escuro do Android.
@@ -10,408 +10,462 @@
 10	Um ponto, um brilho ou um número nos ícones com notificações
 11	Um medidor de bateria luminoso em volta da câmera frontal
 12	Uma versão em tons de cinza do ícone sobre uma peça de vidro
-13	Um perfil muda a aparência e o comportamento do launcher por um tempo. Ele pode ligar sozinho em certos horários, ou você escolhe um à mão. O launcher muda na próxima vez que você o abrir, e a hora é conferida enquanto ele está aberto.
-14	Uma vibração curta quando algo abre. Cada uma pode ser desligada e tem padrão, intensidade e duração próprios. Toque em Reproduzir para senti-la. A configuração «Feedback ao toque» do telefone continua valendo, e um telefone sem controle fino de intensidade vibra com intensidade fixa.
-15	Uma silhueta do ícone sobre uma peça de vidro
-17	Uma pequena pílula no alto da área de trabalho. Toque nela para voltar a esta página.
-18	De vez em quando, uma descarga fina e fraca, com brilho próprio, percorre a onda do meio num ponto aleatório, com uma bifurcação aqui e ali. Uma chance maior significa mais vezes. Diminua a visibilidade para deixá-la mais transparente.
-19	De A a Z
-20	Um widget só é pego depois que o dedo ficar parado sobre ele por este tempo (nunca menos de 1 segundo), então deslizes entre páginas são ignorados.
-21	Sobre
-22	Cor de destaque
-23	Interruptor de acessibilidade
-24	Adicionar um app ou atalho
-25	Adiciona um leve brilho e uma borda luminosa aos ícones. É preciso escolher uma forma acima; «Original» deixa os ícones como o app os desenhou.
-26	Permitir acesso às notificações
-27	Mostrar também sobre outros apps
-28	Também liga enquanto um dos Modos do telefone (Hora de dormir, Dirigindo, Não perturbe…) está ativo e o silencia. O Android avisa o launcher de que há um Modo ativo, mas não qual, e um Modo que não silencia nada não pode ser visto. É conferido ao abrir o launcher e enquanto ele está à mostra.
-29	Animar durante o carregamento
-30	Gaveta de apps
-31	Ícones da gaveta de apps
-32	Aplicar
-33	Aplicar este tema? Ele substitui suas cores de vidro, a opacidade, os botões e o estilo de ícones.
-34	Os apps ficam em ordem alfabética da esquerda para a direita, linha por linha, e continuam no canto superior esquerdo da página seguinte.
-35	Apps sem ícone de cor única:
-36	Arco
-37	Ângulo do arco: %d graus (quanto de um círculo ele cobre)
-38	Raio do arco: %d dp (quão grande é a curva)
-39	Tem certeza?
-40	Tom da imagem
-41	Automático (seguir os horários)
-42	Backup automático
-43	De volta à configuração padrão.
-44	Plano de fundo
-45	Cores de fundo
-46	Intensidade do fundo: %d%%
-47	Backup e restauração
-48	Local do backup
-49	Anel da bateria
-50	Comportamento
-51	Intensidade do desfoque: %d dp
-52	Desfocar o papel de parede atrás da gaveta (Android 12 e posteriores)
-53	Nomes em negrito
-54	Brilho que respira
-55	Botões
-57	Tamanho do furo da câmera: %d dp (0 = como o Android informa)
-58	Cancelar
-59	Cartões
-60	Guias de categorias
-61	Verificar quais apps têm ícones temáticos
-62	Verificando seus apps…
-63	Escolha um arquivo .novabackup feito no Nova (Configurações do Nova > Backup e importação). Isso substitui sua tela inicial, o dock, as guias da gaveta e as configurações da grade atuais.
-64	Escolher apps para ocultar…
-65	Escolher arquivo
-66	Escolha a aparência do launcher. Um estilo de vidro também define as cores e a opacidade dos painéis, o modo escuro, a cor de destaque e o estilo dos botões. Seu layout, ícones, gestos e outras configurações permanecem como estão.
-67	Círculo
-68	Limpar
-69	Limpar todos os favoritos
-70	Limpar todos os favoritos?
-71	Limpar o registro de depuração
-72	Cor e opacidade do dock, da gaveta, das pastas, dos favoritos e mais
-73	Cores
-74	Colunas: %d
-75	Cometas
-76	Os cometas giram no sentido horário
-77	Os cometas giram no sentido anti-horário
-78	Copiar o registro de depuração
-79	Raio dos cantos: %d dp
-80	Não foi possível exportar
-81	Não foi possível abrir essa página de configurações.
-82	Não foi possível compartilhar
-83	Cubo
-84	Perfil atual
-85	Corta cada widget neste raio de canto, arredondando widgets que desenham cantos quadrados (o do Nova é cerca de 16). Com 0, cada widget fica como se desenha. Um widget que já desenha cantos arredondados maiores só pode ser alterado nas configurações dele.
-86	Escuro
-87	Escuro à noite, claro de dia
-88	Escuro a partir de
-89	Ícones escuros (noite)
-90	Os ícones escuros são usados enquanto o modo escuro está ativado (incluindo o modo Noite e qualquer agenda) e os claros no resto do tempo. O modo escuro é definido em "Estilo pessoal", em Temas e aparência.
-91	Ícones do modo escuro
-92	Modo escuro enquanto este perfil está ligado:
-93	Escurece o papel de parede atrás dos ícones para os nomes continuarem legíveis. Com 0 fica como está.
-96	Registro de depuração limpo
-97	Registro de depuração copiado
-98	Página padrão: %d
-99	Profundidade: %d%%
-100	Ícones da área de trabalho e do dock
-102	Nível de escurecimento: %d%%
-103	Escurecer o papel de parede: %d%%
-104	Escurecimento
-105	Distância da parte inferior: %d dp
-106	Dock
-107	Páginas do dock
-108	Ponto
-109	«Ponto» é um pontinho na cor de destaque. «Realçado» faz um brilho suave pulsar em volta do ícone enquanto ele incha e encolhe. «Numerado» mostra quantas notificações o app tem (uma pasta soma seus apps). «Ícone pulsante» só incha e encolhe o ícone.
-110	Tom da gaveta
-111	Desenha os apps com ícone de cor única como uma peça de vidro clara com borda luminosa e o símbolo em cima. A cor do símbolo é escolhida acima. Apps sem ícone de cor única mantêm o ícone normal, e ícones de um pacote de ícones não são alterados.
-112	Descarga elétrica: chance de uma %d%% (0 = nunca)
-113	Descarga elétrica: visibilidade %d%%
-114	Brasas
-115	Ativar apps ocultos
-116	Fluxo de energia
-119	Todos os dias
-120	Todos os atalhos serão removidos da bandeja, do arco e do painel.
-121	Toda semana
-122	Exportar agora
-123	Exportar, importar, backups automáticos, migrar do Nova, redefinir
-124	Extras
-125	Esmaecer
-126	Trilha fraca para a parte vazia do anel
-127	Favoritos
-128	Dobrado (guias à direita escondidas atrás)
-129	Pastas
-130	Pastas e painéis pop-up ficam de vidro fosco claro, como os ícones de vidro, em vez de vidro quase preto.
-131	Seguir os Modos / rotinas do sistema
-132	Seguir o idioma do telefone
-133	Seguir o sistema
-135	De
-136	Espaço entre a câmera e o anel: %d dp
-137	Gestos
-138	Dá profundidade às cores dentro de cada ícone. Por padrão, as cores mais escuras ficam ao fundo e as mais claras na frente, ficando mais claras quanto mais perto estão.
-139	Vidro
-142	Configuração do Glass Launcher
-143	Barra de vidro
-144	Acabamento de vidro nos ícones
-145	Ícones de vidro
-146	Opacidade do vidro: %d%%
-147	Lâmina de vidro subindo da parte inferior
-148	Estilos de vidro, modo escuro, cor de destaque, botões e painéis
-149	Tom do vidro
-150	Cor do tom do vidro
-151	Espalhamento do brilho: %d%%
-152	Intensidade do brilho: %d%%
-153	«Tons de cinza» mantém o desenho inteiro: cada cor vira um tom de cinza, e o ícone continua reconhecível sobre o vidro. Uma silhueta é uma única forma chapada e funciona melhor com logotipos simples. Quando um ícone não pode ser reduzido a um logotipo limpo (uma foto ou um quadrado sólido), o ícone inteiro é reduzido sobre o vidro, em cinza na opção de tons de cinza. A cor do símbolo acima não altera ícones em tons de cinza.
-154	Grade (2 × 2 ícones pequenos)
-155	Grade e páginas
-156	Grade, páginas, pastas e nomes sob os ícones
-157	Tamanho da alça: %d dp
-158	Feedback tátil
-159	Altura acima dos pontos de página: %d dp
-160	Apps ocultos
-161	Oculte um app da gaveta (mantenha-o pressionado, solte e escolha «Ocultar da gaveta»). Apps ocultos continuam instalados e funcionando na área de trabalho. Esta lista também pede sua digital ou o bloqueio de tela.
-162	Realçado (brilho e ícone pulsantes)
-163	Mantenha um app pressionado na gaveta e solte sem movê-lo para escolher a categoria. Mantenha uma guia pressionada para renomeá-la ou excluí-la e toque em + para criar uma nova.
-164	Tempo de pressão para abrir: %d ms
-165	Tempo de pressão para pegar um widget: %d ms
-166	Tela inicial
-167	Como uma pasta aparece na área de trabalho e na gaveta. «Grade» mostra os quatro primeiros apps. «Leque empilhado» sobrepõe até três como um baralho. «Prévia grande» mostra o primeiro app grande e os três seguintes pequenos abaixo.
-168	Alcance das ondas: %d dp
-169	Quanto maior que a tela a imagem é desenhada. Um zoom maior deixa mais imagem fora da tela para o movimento revelar, então o efeito é maior. Uma imagem que não tem o formato da tela já tem alguma folga.
-170	Como os resultados da busca aparecem e quais apps estão ocultos
-171	Como as páginas aparecem ao deslizar de uma para a outra.
-172	Ações dos ícones
-173	Pacote de ícones
-174	Forma dos ícones
-175	Mudança de tamanho do ícone: %d%%
-176	Tamanho dos ícones: %d dp
-177	Tamanho dos ícones: %d%%
-178	Estilo de ícones
-179	Estilo dos ícones, pacotes de ícones, forma, acabamento de vidro e 3D
-180	Ícones
-181	Os ícones esmaecem em direção às duas pontas do arco. O arco é circular: deslize além do último atalho e ele continua a partir do primeiro. Um nome com várias palavras é empilhado, uma palavra por linha.
-182	Ícones no dock: %d
-183	Os ícones que você coloca no dock são mantidos enquanto ele está oculto.
-184	Se o Android disser «O app teve o acesso negado» ou «Configuração restrita», faça isto primeiro: abra abaixo as informações do app Glass Launcher, toque no menu ⋮ no canto superior direito, escolha «Permitir configurações restritas» e então ligue o serviço. (O Android bloqueia isso para apps instalados fora da Play Store até você permitir.)
-185	Se dois horários se sobrepõem, o Modo noite vence o Trabalho, e o Trabalho vence o Fim de semana. Um intervalo que termina antes de começar, como 22:00 às 06:00, atravessa a noite.
-186	Importar
-187	Importar um backup do Glass Launcher
-188	Importar de um backup do Nova Launcher
-189	No modo Trabalho, estes apps ganham uma linha própria no alto da gaveta de apps.
-190	Deslize infinito (depois da última página, continuar deslizando volta à primeira)
-191	Inverso (cores mais claras ao fundo)
-193	Ir para qual página?
-194	Manter o ícone original
-195	Idioma
-196	Idioma das configurações
-197	Prévia grande
-198	Última alteração desfeita.
-199	Layout
-200	Layout de cada página
-201	Deixe o deslize infinito desligado para páginas fixas: na última página, continuar deslizando não faz nada, e deslizar de volta retorna.
-202	Deixar como está
-203	Lado esquerdo da tela
-204	Duração de cada pulso: %d ms
-205	Claro
-206	Claro de novo às
-207	Painéis e pastas de vidro fosco claro (estilo iOS)
-208	Ícones claros (dia)
-209	Ícones do modo claro
-210	Picos de raio: chance de um %d%% (0 = nunca)
-211	Picos de raio: visibilidade %d%%
-212	Bloquear widgets
-213	Bloquear a tela, abrir apps recentes, as configurações rápidas, o menu de energia, capturas de tela e puxar a bandeja de notificações exigem o interruptor de acessibilidade do Android. O serviço do Glass Launcher não lê sua tela. Você o encontra em Apps instalados → Glass Launcher.
-214	Bloqueio, raio dos cantos e tempo de pressão
-215	Aparência
-216	Tornar o Glass Launcher meu app de início
-217	Cria um backup e abre a folha de compartilhamento, para você enviá-lo ao Drive, mandá-lo por e-mail ou guardá-lo onde quiser sem escolher uma pasta antes.
-218	Combinar a cor de destaque com meu papel de parede
-219	Mais linhas na tela deixam cada linha mais curta, então os ícones ficam mais próximos. Os apps ficam em ordem alfabética da esquerda para a direita, linha por linha.
-220	Mais usados primeiro
-221	Migrar do Nova Launcher
-222	Mover para a esquerda ou direita: %d dp
-223	Mover para cima ou para baixo: %d dp
-224	Mudança entre páginas
-225	Mover widgets
-226	Cor do nome
-227	Tamanho do nome: %d sp
-228	Nomes
-229	Nomes sob os ícones
-231	Instalados mais recentemente primeiro
-232	Modo noite
-233	Sem fundo
-234	Nenhum pacote de ícones encontrado. Instale um pela Play Store (por exemplo, qualquer um que se apresente como compatível com Nova, ADW ou Apex) e ele aparecerá aqui.
-235	Nenhum seletor de imagens encontrado.
-236	Normal
-237	Normalmente o anel aparece na tela inicial e na gaveta de apps. Isto também o desenha sobre todos os apps, usando o interruptor de acessibilidade do Glass Launcher (veja Gestos). Ele nunca lê sua tela.
-238	Nada aqui ainda. Adicione os apps e atalhos que quiser na bandeja, no arco e no painel.
-239	Nada para desfazer.
-240	Indicadores de notificação
-241	Importação do Nova
-242	De vez em quando um raio fino sai da câmera até uma distância aleatória. As ondas o curvam ao cruzá-las, um pouco diferente a cada vez, e ele esmaece ao se afastar. Só aparecem enquanto as ondas estão à mostra.
-243	Numerado
-244	OK
-245	Desligado
-246	Oferecer pesquisar na web o que digitei
-247	Instalados há mais tempo primeiro
-248	Ligado
-249	Em um horário
-250	Quando todas as linhas estão cheias, a bandeja para de crescer. Se a sua está cheia e você quer espaço para mais atalhos, aumente isto: a próxima linha aparece com um + no primeiro espaço. Mantenha um atalho pressionado na bandeja para ver um botão Remover acima dele.
-251	Uma cor que acompanha a carga
-252	Somente quando o launcher abre a bandeja para você (um gesto na tela inicial, como Deslizar para baixo). O Android não avisa um launcher quando a bandeja é puxada pela barra de status.
-253	Abre o seletor de arquivos do telefone, onde você também pode criar uma pasta. Escolha uma pasta no Google Drive, Dropbox ou OneDrive (se os apps deles estiverem instalados) para fazer backup na nuvem. O local escolhido é lembrado. Os arquivos se chamam Glass_Launcher_Backup_ seguido da data e hora.
-254	Ordem dos apps
-255	Orientação
-256	Orientação, páginas, grade, guias, busca e apps ocultos
-257	Original (como o app a fez)
-258	Cor da sobreposição
-259	Intensidade da sobreposição: %d%%
-261	Bandeja de páginas (mantenha a tela inicial pressionada)
-262	Páginas sem imagem mostram seu papel de parede normal. As imagens se misturam ao deslizar.
-263	Páginas: %d
-264	Páginas: deslizar para os lados
-265	Painel
-266	Opacidade do painel: %d%%
-267	Painéis e pastas
-268	Paralaxe
-269	Imagem de paralaxe: voltar ao meu papel de parede atual
-270	Paralaxe, escurecimento e uma imagem diferente em cada página
-271	Estilo pessoal
-272	Escolha um estilo de vidro. Um estilo define as cores e a opacidade do vidro, o modo escuro, a cor de destaque, o estilo dos botões, a forma dos ícones e o acabamento de vidro, além da aparência destas configurações. Seu layout, ícones, gestos e outras configurações continuam como estão.
-273	Pílula
-274	Fixar os apps mais usados na primeira linha
-275	Anéis simples
-276	Reproduzir
-278	Janelas pop-up (busca, seletores, seletor de cor)
-280	Posição
-281	Posição e tamanho
-282	Perfis
-283	Pulso
-284	Velocidade do pulso: %d%%
-285	Ícone pulsante
-286	Registrar falhas e erros
-287	Do vermelho ao verde ao longo do anel
-288	Substituir seu layout?
-289	Substituir sua configuração?
-290	Redefinir
-291	Redefinir favoritos, pop-ups e pastas
-292	Redefinir as cores deste estilo
-293	Redefinir para a configuração padrão
-294	Inverter a direção da inclinação
-295	Lado direito da tela
-296	Espessura do anel: %d dp
-297	Velocidade das ondas: %d%%
-298	Retângulo arredondado
-299	Quadrado arredondado
-300	Linhas disponíveis: %d (o máximo a que a bandeja pode chegar)
-301	Linhas na tela ao mesmo tempo: %d
-302	Linhas: %d
-303	Salvar
-305	Salvo no local de backup acima. Escolha um local primeiro.
-306	Busca
-307	Busca e apps ocultos
-308	Pesquisar nas configurações
-309	Ver o papel de parede através das configurações
-310	Compartilhar um backup…
-311	Compartilhar o registro de depuração
-312	Tamanho dos atalhos: %d%%
-313	Mostrar um indicador nos ícones com notificações
-314	Mostrar uma nota na área de trabalho enquanto um perfil estiver ligado
-315	Mostrar uma faixa A–Z na borda direita
-316	Mostrar os nomes sob os ícones
-317	Mostrar ou ocultar, o fundo e as páginas
-318	Mostrar os pontos de página na área de trabalho
-319	Mostrar os pontos de página no dock
-320	Mostrar os resultados da busca como ícones com nomes (em vez de lista)
-321	Mostrar o anel da bateria em volta da câmera
-322	Mostrar o dock
-323	Mostrar a alça acima do dock
-324	Mostrar o nome sob cada ícone
-325	Mostrar o painel
-326	Mostrar os apps de trabalho também em outros perfis
-327	Mostra um ícone de olho no canto superior direito da gaveta de apps. Ele abre seus apps ocultos depois da digital, do rosto ou do bloqueio de tela. Desligue para remover o ícone de olho e a opção «Ocultar da gaveta»; apps já ocultos continuam ocultos.
-328	Paralaxe de inclinação lateral: %d%%
-329	Deslizar (simples)
-330	Espaço acima dos ícones: %d dp
-331	Espaçamento entre ícones: %d%%
-332	A velocidade é quão rápido ele pulsa, a mudança de tamanho é quanto o ícone cresce no topo de cada pulso, e o espalhamento do brilho é quanto o brilho se alarga. O exemplo acima mostra o resultado.
-333	Quadrado
-334	Squircle
-335	Leque empilhado
-336	Linhas iniciais: %d
-337	Intensidade: %d%%
-338	Estilo
-339	Apps sugeridos antes de digitar: %d
-340	Suporte
-341	Deslizar para a esquerda / direita funciona na última / primeira página, onde não há outra página para deslizar. Toque duplo + deslizar: toque uma vez, depois toque de novo e deslize sem levantar o dedo. Botão Início: age quando você pressiona Início já estando na página padrão.
-342	Paralaxe de deslize: %d%%
-343	Deslizar para cima em um ícone para ver o menu
-344	Deslizes, toque duplo e pinça na área de trabalho
-345	Deslizar para cima a partir de um app abre o menu dele (atalhos, fixar, renomear, ocultar e mais); a partir de uma pasta, abre a pasta. Deslizar para cima a partir de um espaço vazio continua executando seu gesto «Deslizar para cima».
-346	Ligar automaticamente
-347	Tamanho do texto das guias: %d sp
-348	Guias (chips de vidro)
-349	Toque em um painel para escolher a cor com a roda, deixá-lo mais claro ou escuro e definir o quanto é transparente. Com o modo escuro ligado, o dock, a gaveta e a bandeja de páginas também escurecem um pouco, como antes.
-350	Somente texto
-351	Esse app não abriu a lista de atalhos.
-352	Esse local não permitiu acesso permanente.
-353	Não foi possível usar essa imagem.
-354	Esse atalho não deu nada para abrir.
-355	Os apps correm em uma lista longa para baixo. Puxe de cima para fechá-la. Deslize para os lados para mudar de guia, se estiver ligado abaixo.
-356	Os pontos acima do dock que mostram em que página você está. Desligados por padrão; a alça dos favoritos fica onde eles estavam.
-357	A alça é o semicírculo translúcido na borda da tela. Deslize-a para dentro da tela para abrir o painel, ou toque nela. Toque na alça de novo, ou em qualquer lugar fora do painel, para fechá-lo.
-358	O idioma das configurações
-359	O launcher guarda neste telefone um registro curto das próprias falhas e erros. Ele nunca é enviado a lugar nenhum, a menos que você escolha copiá-lo ou compartilhá-lo.
-360	A página para a qual o botão Início volta, e a ação do gesto «Página padrão».
-361	O painel
-362	O anel é centralizado na câmera. O Android costuma informar uma caixa maior que o furo em si, o que empurra o anel para longe demais. Diminua isto para trazer o anel para dentro, ou aumente para afastá-lo.
-363	O anel começa no alto e gira no sentido anti-horário conforme a bateria enche: vermelho, depois laranja, amarelo e verde, de modo que a bateria cheia é o anel inteiro. Enquanto o telefone carrega, ondas se espalham para fora dele.
-364	A forma vale igualmente para ícones Vidro, do modo escuro e do modo claro. «Original» mantém a forma própria de cada app.
-365	A forma dos botões de vidro, como o − e o + que adicionam e removem páginas.
-366	A faixa aparece quando os apps são ordenados de A a Z ou de Z a A. Toque ou deslize ao longo dela para ir a uma letra.
-367	A bandeja
-368	O papel de parede também desliza um pouco ao passar de uma página para outra.
-369	O papel de parede se move quando você inclina o telefone, como se estivesse atrás dos ícones. Ele usa o sensor de movimento do telefone só enquanto a tela inicial está à mostra, e considera reta a forma como você segura o telefone. Lateral acompanha tanto girar o telefone de um lado para o outro quanto virá-lo para a esquerda e a direita; para cima e para baixo acompanha inclinar para a frente e para trás. 0 deixa essa direção parada.
-370	O próprio ícone sobre uma peça de vidro
-371	Ícones de vidro temáticos para os ícones do sistema
-372	Os ícones de vidro temáticos exigem o Android 13 ou posterior.
-373	Temas e aparência
-374	Estas telas de configurações
-375	Este app
-376	Isto é só uma imagem para ajudar a configurar; não altera nada por si só. O anel real segue estas configurações quando você volta à tela inicial (ou na hora, se for mostrado sobre outros apps).
-377	Isto devolve esses painéis ao visual que o estilo lhes dá. O dock, a gaveta, a bandeja de páginas e as configurações mantêm as cores acima.
-378	Peça
-379	Cor da peça
-380	Inclinação
-381	Intensidade do tom: %d%%
-382	Tingir o vidro
-383	Trapézio
-384	Bandeja
-385	Bandeja, arco e painel
-386	Bandeja, arco ou painel, e os apps neles
-387	Desligue para mostrar só a lista alfabética.
-388	Gira o início do anel em volta da câmera. Números positivos o movem no sentido horário (para a direita), negativos no sentido anti-horário (para a esquerda). O anel sempre gira no sentido anti-horário a partir do início.
-390	Até
-391	Paralaxe de inclinação para cima e para baixo: %d%%
-392	Usar uma imagem diferente em cada página
-393	Use as setas para mudar a ordem. O primeiro fica à esquerda da bandeja, na ponta esquerda do arco e no alto do painel.
-394	Use os ícones de um app de pacote de ícones. O dock usa a escolha da área de trabalho.
-395	Use a roda para a cor, Luminosidade para deixá-la mais clara ou escura e Opacidade para deixar o papel de parede aparecer.
-396	Usada em títulos, interruptores, controles deslizantes e destaques.
-397	Versão e informações
-398	Posição vertical: %d%% abaixo do topo da tela
-399	Vertical: rolar para cima e para baixo
-400	Vibrar
-401	Vibração quando os favoritos, a gaveta, as notificações e o menu abrem
-402	Configurações do papel de parede
-403	Desfoque do papel de parede: %d%%
-404	Água
-405	Ondas de água
-406	Ondas de água se espalham para fora a partir do anel. Cometas perseguem uns aos outros em volta dele. O brilho que respira incha e esmaece. O fluxo de energia corre pela parte preenchida até a ponta. As brasas se afastam e esmaecem. Com a última opção, cada vez que o telefone começa a carregar ele escolhe uma ao acaso. Ative «Prévia do carregamento» acima para ver cada uma. As configurações de velocidade, alcance e brilho valem para todas; o visual das ondas, a descarga elétrica e o raio pertencem às ondas de água.
-407	Fim de semana
-408	Quando ligado, manter um widget pressionado nunca o arrasta. Em vez disso abre o menu (Redimensionar, Editar, Remover). Desligue para mover widgets para outro lugar ou página.
-409	Onde o anel começa: %d° (0 = bem acima da câmera)
-410	Em que sentido os cometas giram em volta do anel. Afeta apenas a animação Cometas.
-411	Branco
-412	Cantos dos widgets
-413	Widgets
-414	Os widgets são salvos como marcadores (o Android não consegue restaurar um widget em si); toque em um marcador para escolher o widget de novo.
-415	Janelas e pastas
-416	Com qualquer uma das paralaxes ligada, o launcher desenha ele mesmo a imagem do papel de parede para poder movê-la: ele tenta ler seu papel de parede atual e, se o Android não permitir, você pode escolher a imagem aqui (escolha a mesma que usa como papel de parede). Um papel de parede animado se move sozinho e não é alterado.
-417	Com mais de uma página, deslize para a esquerda e a direita no dock para ir de uma a outra.
-418	Com o papel de parede visível, a cor de fundo acima o deixa aparecer (nunca na tela inicial). Uma intensidade menor mostra mais do papel de parede; mantenha-a alta o bastante para ler o texto. O desfoque exige Android 12 ou mais recente e é desativado pela economia de bateria.
-419	Trabalho
-420	Apps de trabalho
-421	Trabalho, Fim de semana e Modo noite que ligam sozinhos
-422	Você também pode escolher "Glass icons (themed)" em Pacote de ícones, em Ícones, separadamente para a área de trabalho e a gaveta.
-423	Você também pode alternar entre os dois com o botão dentro da caixa de busca.
-424	Sua escolha é salva. As telas de configurações estão traduzidas; o que ainda não tem tradução aparece em inglês.
-425	Sua tela inicial, dock e guias da gaveta atuais serão substituídos pelos do backup.
-426	Seu layout e suas configurações atuais serão substituídos pelos do backup.
-427	Seus favoritos
-428	Seu layout, guias da gaveta e configurações voltarão a como eram quando o Glass Launcher era novo. Exporte um backup antes se talvez queira tê-los de volta.
-429	Seus apps mais usados, mostrados quando a caixa de busca está vazia. Com 0 nenhum é mostrado.
-430	De Z a A
-431	Reduzir
-432	Zoom: %d%%
-451	«Do vermelho ao verde ao longo do anel» desenha todo o espectro em volta do anel, de modo que a cor no fim do brilho mostra a carga. «Uma cor» pinta todo o brilho com a cor da carga atual.
-452	«Água» desenha cada onda com uma crista iluminada e um vale sombreado, parecendo uma onda se espalhando sobre a água. Ela é desenhada por cima, então não curva o que está atrás.
+13	Uma tela inicial de vidro: seu papel de parede aparece por trás e quase tudo pode ser alterado. Estes poucos passos deixam tudo pronto. Só o primeiro importa; os outros são opcionais e você pode fazê-los depois em Configurações.
+14	Um perfil muda a aparência e o comportamento do launcher por um tempo. Ele pode ligar sozinho em certos horários, ou você escolhe um à mão. O launcher muda na próxima vez que você o abrir, e a hora é conferida enquanto ele está aberto.
+15	Uma vibração curta quando algo abre. Cada uma pode ser desligada e tem padrão, intensidade e duração próprios. Toque em Reproduzir para senti-la. A configuração «Feedback ao toque» do telefone continua valendo, e um telefone sem controle fino de intensidade vibra com intensidade fixa.
+16	Uma silhueta do ícone sobre uma peça de vidro
+18	Uma pequena pílula no alto da área de trabalho. Toque nela para voltar a esta página.
+19	De vez em quando, uma descarga fina e fraca, com brilho próprio, percorre a onda do meio num ponto aleatório, com uma bifurcação aqui e ali. Uma chance maior significa mais vezes. Diminua a visibilidade para deixá-la mais transparente.
+20	De A a Z
+21	Um widget só é pego depois que o dedo ficar parado sobre ele por este tempo (nunca menos de 1 segundo), então deslizes entre páginas são ignorados.
+22	Sobre
+23	Cor de destaque
+24	Interruptor de acessibilidade
+25	Adicionar um app ou atalho
+26	Adiciona um leve brilho e uma borda luminosa aos ícones. É preciso escolher uma forma acima; «Original» deixa os ícones como o app os desenhou.
+27	Concordar e abrir as configurações de acessibilidade
+28	Permitir acesso às notificações
+29	Permitir o administrador do dispositivo
+30	Permita o administrador do dispositivo para que o launcher possa bloquear a tela. Ele só pode bloquear a tela: não pode apagar o telefone nem ler nada. Após esse tipo de bloqueio, o Android pede seu PIN, padrão ou senha, não sua digital.
+31	Mostrar também sobre outros apps
+32	Também liga enquanto um dos Modos do telefone (Hora de dormir, Dirigindo, Não perturbe…) está ativo e o silencia. O Android avisa o launcher de que há um Modo ativo, mas não qual, e um Modo que não silencia nada não pode ser visto. É conferido ao abrir o launcher e enquanto ele está à mostra.
+33	O Android precisa que você escolha um app de tela inicial. Toque no botão e escolha Pinnacle Launcher. Você pode voltar a outro launcher a qualquer momento nas configurações do Android.
+34	O Android não permite desinstalar um app enquanto o administrador do dispositivo dele estiver ativado. Desative-o primeiro aqui.
+35	Animar durante o carregamento
+36	Gaveta de apps
+37	Ícones da gaveta de apps
+38	Aplicar
+39	Aplicar este tema? Ele substitui suas cores de vidro, a opacidade, os botões e o estilo de ícones.
+40	Os apps ficam em ordem alfabética da esquerda para a direita, linha por linha, e continuam no canto superior esquerdo da página seguinte.
+41	Apps sem ícone de cor única:
+42	Arco
+43	Ângulo do arco: %d graus (quanto de um círculo ele cobre)
+44	Raio do arco: %d dp (quão grande é a curva)
+45	Tem certeza?
+46	Tom da imagem
+47	Automático (seguir os horários)
+48	Backup automático
+49	Voltar
+50	De volta à configuração padrão.
+51	Plano de fundo
+52	Cores de fundo
+53	Intensidade do fundo: %d%%
+54	Backup e restauração
+55	Local do backup
+56	Anel da bateria
+57	Comportamento
+58	Intensidade do desfoque: %d dp
+59	Desfocar o papel de parede atrás da gaveta (Android 12 e posteriores)
+60	Nomes em negrito
+61	Brilho que respira
+62	Botões
+64	Tamanho do furo da câmera: %d dp (0 = como o Android informa)
+65	Cancelar
+66	Cartões
+67	Guias de categorias
+68	Verificar quais apps têm ícones temáticos
+69	Verificando seus apps…
+70	Escolha um arquivo .novabackup feito no Nova (Configurações do Nova > Backup e importação). Isso substitui sua tela inicial, o dock, as guias da gaveta e as configurações da grade atuais.
+71	Escolher apps para ocultar…
+72	Escolher arquivo
+73	Escolha a aparência do launcher. Um estilo de vidro também define as cores e a opacidade dos painéis, o modo escuro, a cor de destaque e o estilo dos botões. Seu layout, ícones, gestos e outras configurações permanecem como estão.
+74	Círculo
+75	Limpar
+76	Limpar todos os favoritos
+77	Limpar todos os favoritos?
+78	Limpar o registro de depuração
+79	Cor e opacidade do dock, da gaveta, das pastas, dos favoritos e mais
+80	Cores
+81	Colunas: %d
+82	Cometas
+83	Os cometas giram no sentido horário
+84	Os cometas giram no sentido anti-horário
+85	Continuar
+86	Copiar o registro de depuração
+87	Raio dos cantos: %d dp
+88	Não foi possível exportar
+89	Não foi possível abrir essa página de configurações.
+90	Não foi possível compartilhar
+91	Cubo
+92	Perfil atual
+93	Corta cada widget neste raio de canto, arredondando widgets que desenham cantos quadrados (o do Nova é cerca de 16). Com 0, cada widget fica como se desenha. Um widget que já desenha cantos arredondados maiores só pode ser alterado nas configurações dele.
+94	Escuro
+95	Escuro à noite, claro de dia
+96	Escuro a partir de
+97	Ícones escuros (noite)
+98	Os ícones escuros são usados enquanto o modo escuro está ativado (incluindo o modo Noite e qualquer agenda) e os claros no resto do tempo. O modo escuro é definido em "Estilo pessoal", em Temas e aparência.
+99	Ícones do modo escuro
+100	Modo escuro enquanto este perfil está ligado:
+101	Escurece o papel de parede atrás dos ícones para os nomes continuarem legíveis. Com 0 fica como está.
+104	Registro de depuração limpo
+105	Registro de depuração copiado
+106	Página padrão: %d
+107	Profundidade: %d%%
+108	Ícones da área de trabalho e do dock
+110	Administrador do dispositivo
+111	Administrador do dispositivo (ainda não ativado)
+112	O administrador do dispositivo está desativado
+113	O administrador do dispositivo está ativado
+114	Nível de escurecimento: %d%%
+115	Escurecer o papel de parede: %d%%
+116	Escurecimento
+117	Distância da parte inferior: %d dp
+118	Dock
+119	Páginas do dock
+120	Concluir
+121	Ponto
+122	«Ponto» é um pontinho na cor de destaque. «Realçado» faz um brilho suave pulsar em volta do ícone enquanto ele incha e encolhe. «Numerado» mostra quantas notificações o app tem (uma pasta soma seus apps). «Ícone pulsante» só incha e encolhe o ícone.
+123	Tom da gaveta
+124	Desenha os apps com ícone de cor única como uma peça de vidro clara com borda luminosa e o símbolo em cima. A cor do símbolo é escolhida acima. Apps sem ícone de cor única mantêm o ícone normal, e ícones de um pacote de ícones não são alterados.
+125	Descarga elétrica: chance de uma %d%% (0 = nunca)
+126	Descarga elétrica: visibilidade %d%%
+127	Brasas
+128	Ativar apps ocultos
+129	Fluxo de energia
+132	Todos os dias
+133	Todos os atalhos serão removidos da bandeja, do arco e do painel.
+134	Toda semana
+135	Todo o resto: a chave de acessibilidade
+136	Exportar agora
+137	Exportar, importar, backups automáticos, migrar do Nova, redefinir
+138	Extras
+139	Esmaecer
+140	Trilha fraca para a parte vazia do anel
+141	Favoritos
+142	Dobrado (guias à direita escondidas atrás)
+143	Pastas
+144	Pastas e painéis pop-up ficam de vidro fosco claro, como os ícones de vidro, em vez de vidro quase preto.
+145	Seguir os Modos / rotinas do sistema
+146	Seguir o idioma do telefone
+147	Seguir o sistema
+149	De
+150	Espaço entre a câmera e o anel: %d dp
+151	Gestos
+152	Gestos e bloqueio de tela
+153	Começar
+154	Dá profundidade às cores dentro de cada ícone. Por padrão, as cores mais escuras ficam ao fundo e as mais claras na frente, ficando mais claras quanto mais perto estão.
+155	Vidro
+156	Barra de vidro
+157	Acabamento de vidro nos ícones
+158	Ícones de vidro
+159	Opacidade do vidro: %d%%
+160	Lâmina de vidro subindo da parte inferior
+161	Estilos de vidro, modo escuro, cor de destaque, botões e painéis
+162	Tom do vidro
+163	Cor do tom do vidro
+164	Espalhamento do brilho: %d%%
+165	Intensidade do brilho: %d%%
+166	«Tons de cinza» mantém o desenho inteiro: cada cor vira um tom de cinza, e o ícone continua reconhecível sobre o vidro. Uma silhueta é uma única forma chapada e funciona melhor com logotipos simples. Quando um ícone não pode ser reduzido a um logotipo limpo (uma foto ou um quadrado sólido), o ícone inteiro é reduzido sobre o vidro, em cinza na opção de tons de cinza. A cor do símbolo acima não altera ícones em tons de cinza.
+167	Grade (2 × 2 ícones pequenos)
+168	Grade e páginas
+169	Grade, páginas, pastas e nomes sob os ícones
+170	Tamanho da alça: %d dp
+171	Feedback tátil
+172	Altura acima dos pontos de página: %d dp
+173	Apps ocultos
+174	Oculte um app da gaveta (mantenha-o pressionado, solte e escolha «Ocultar da gaveta»). Apps ocultos continuam instalados e funcionando na área de trabalho. Esta lista também pede sua digital ou o bloqueio de tela.
+175	Realçado (brilho e ícone pulsantes)
+176	Mantenha um app pressionado na gaveta e solte sem movê-lo para escolher a categoria. Mantenha uma guia pressionada para renomeá-la ou excluí-la e toque em + para criar uma nova.
+177	Tempo de pressão para abrir: %d ms
+178	Tempo de pressão para pegar um widget: %d ms
+179	Tela inicial
+180	Como uma pasta aparece na área de trabalho e na gaveta. «Grade» mostra os quatro primeiros apps. «Leque empilhado» sobrepõe até três como um baralho. «Prévia grande» mostra o primeiro app grande e os três seguintes pequenos abaixo.
+181	Alcance das ondas: %d dp
+182	Quanto maior que a tela a imagem é desenhada. Um zoom maior deixa mais imagem fora da tela para o movimento revelar, então o efeito é maior. Uma imagem que não tem o formato da tela já tem alguma folga.
+183	Como os resultados da busca aparecem e quais apps estão ocultos
+184	Como as páginas aparecem ao deslizar de uma para a outra.
+185	Ações dos ícones
+186	Pacote de ícones
+187	Forma dos ícones
+188	Mudança de tamanho do ícone: %d%%
+189	Tamanho dos ícones: %d dp
+190	Tamanho dos ícones: %d%%
+191	Estilo de ícones
+192	Estilo dos ícones, pacotes de ícones, forma, acabamento de vidro e 3D
+193	Ícones
+194	Os ícones esmaecem em direção às duas pontas do arco. O arco é circular: deslize além do último atalho e ele continua a partir do primeiro. Um nome com várias palavras é empilhado, uma palavra por linha.
+195	Ícones no dock: %d
+196	Os ícones que você coloca no dock são mantidos enquanto ele está oculto.
+197	Se o Android disser «O app teve o acesso negado» ou «Configuração restrita», faça isto primeiro: abra abaixo as informações do app Pinnacle Launcher, toque no menu ⋮ no canto superior direito, escolha «Permitir configurações restritas» e então ligue o serviço. (O Android bloqueia isso para apps instalados fora da Play Store até você permitir.)
+198	Se o Android disser que a configuração é restrita (isso pode acontecer com apps instalados fora da Play Store), abra as informações do app, toque no menu ⋮ e escolha Permitir configurações restritas; depois volte.
+199	Se o Android disser que a configuração é restrita, use primeiro «Abrir informações do app» na etapa anterior.
+200	Se dois horários se sobrepõem, o Modo noite vence o Trabalho, e o Trabalho vence o Fim de semana. Um intervalo que termina antes de começar, como 22:00 às 06:00, atravessa a noite.
+201	Importar
+202	Importar um backup do Pinnacle Launcher
+203	Importar de um backup do Nova Launcher
+204	No modo Trabalho, estes apps ganham uma linha própria no alto da gaveta de apps.
+205	Deslize infinito (depois da última página, continuar deslizando volta à primeira)
+206	Inverso (cores mais claras ao fundo)
+208	Ir para qual página?
+209	Manter o ícone original
+210	Idioma
+211	Idioma das configurações
+212	Prévia grande
+213	Última alteração desfeita.
+214	Layout
+215	Layout de cada página
+216	Deixe o deslize infinito desligado para páginas fixas: na última página, continuar deslizando não faz nada, e deslizar de volta retorna.
+217	Deixar como está
+218	Lado esquerdo da tela
+219	Duração de cada pulso: %d ms
+220	Permite que o launcher bloqueie a tela com um toque duplo. Ele não pode apagar o telefone nem ler nada.
+221	Claro
+222	Claro de novo às
+223	Painéis e pastas de vidro fosco claro (estilo iOS)
+224	Ícones claros (dia)
+225	Ícones do modo claro
+226	Picos de raio: chance de um %d%% (0 = nunca)
+227	Picos de raio: visibilidade %d%%
+228	Bloquear a tela com toque duplo
+229	Bloquear widgets
+230	Bloquear com a chave de acessibilidade
+231	Bloquear com o administrador do dispositivo
+232	Bloquear a tela, abrir apps recentes, as configurações rápidas, o menu de energia, capturas de tela e puxar a bandeja de notificações exigem o interruptor de acessibilidade do Android. O serviço do Pinnacle Launcher não lê sua tela. Você o encontra em Apps instalados → Pinnacle Launcher.
+233	Bloqueio, raio dos cantos e tempo de pressão
+234	Aparência
+235	Tornar o Pinnacle Launcher meu app de início
+236	Torne-o sua tela inicial
+237	Cria um backup e abre a folha de compartilhamento, para você enviá-lo ao Drive, mandá-lo por e-mail ou guardá-lo onde quiser sem escolher uma pasta antes.
+238	Combinar a cor de destaque com meu papel de parede
+239	Mais linhas na tela deixam cada linha mais curta, então os ícones ficam mais próximos. Os apps ficam em ordem alfabética da esquerda para a direita, linha por linha.
+240	Mais usados primeiro
+241	Migrar do Nova Launcher
+242	Mover para a esquerda ou direita: %d dp
+243	Mover para cima ou para baixo: %d dp
+244	Mudança entre páginas
+245	Mover widgets
+246	Cor do nome
+247	Tamanho do nome: %d sp
+248	Nomes
+249	Nomes sob os ícones
+251	Instalados mais recentemente primeiro
+252	Avançar
+253	Modo noite
+254	Sem fundo
+255	Nenhum pacote de ícones encontrado. Instale um pela Play Store (por exemplo, qualquer um que se apresente como compatível com Nova, ADW ou Apex) e ele aparecerá aqui.
+256	Nenhum seletor de imagens encontrado.
+257	Normal
+258	Normalmente o anel aparece na tela inicial e na gaveta de apps. Isto também o desenha sobre todos os apps, usando o interruptor de acessibilidade do Pinnacle Launcher (veja Gestos). Ele nunca lê sua tela.
+259	Agora não
+260	Ainda não configurado
+261	Ainda não é seu app de tela inicial
+262	Nada aqui ainda. Adicione os apps e atalhos que quiser na bandeja, no arco e no painel.
+263	Nada é ativado sem você tocar, e o Pinnacle Launcher não coleta nem compartilha nenhum dado seu.
+264	Nada para desfazer.
+265	O acesso às notificações está desativado
+266	O acesso às notificações está ativado
+267	Indicadores de notificação
+268	Importação do Nova
+269	De vez em quando um raio fino sai da câmera até uma distância aleatória. As ondas o curvam ao cruzá-las, um pouco diferente a cada vez, e ele esmaece ao se afastar. Só aparecem enquanto as ondas estão à mostra.
+270	Numerado
+271	OK
+272	Desligado
+273	Oferecer pesquisar na web o que digitei
+274	Instalados há mais tempo primeiro
+275	Ligado
+276	Em um horário
+277	Quando todas as linhas estão cheias, a bandeja para de crescer. Se a sua está cheia e você quer espaço para mais atalhos, aumente isto: a próxima linha aparece com um + no primeiro espaço. Mantenha um atalho pressionado na bandeja para ver um botão Remover acima dele.
+278	Uma cor que acompanha a carga
+279	Somente quando o launcher abre a bandeja para você (um gesto na tela inicial, como Deslizar para baixo). O Android não avisa um launcher quando a bandeja é puxada pela barra de status.
+280	Abrir informações do app
+281	Abrir o acesso às notificações
+282	Abrir apps recentes, o menu de energia, capturas de tela, configurações rápidas e o anel de bateria ao redor da câmera só é possível pelo serviço de acessibilidade do Android. Ele também bloqueia como o botão de ligar, então sua digital continua funcionando.
+283	Abre o seletor de arquivos do telefone, onde você também pode criar uma pasta. Escolha uma pasta no Google Drive, Dropbox ou OneDrive (se os apps deles estiverem instalados) para fazer backup na nuvem. O local escolhido é lembrado. Os arquivos se chamam Pinnacle_Launcher_Backup_ seguido da data e hora.
+284	Opcional. Para mostrar um ponto, um brilho ou um número em um ícone que tem notificações, o Android precisa permitir que o launcher veja quais apps têm notificações pendentes. Apenas o nome do app e a contagem são usados, e nada sai do seu telefone.
+285	Ordem dos apps
+286	Orientação
+287	Orientação, páginas, grade, guias, busca e apps ocultos
+288	Original (como o app a fez)
+289	Cor da sobreposição
+290	Intensidade da sobreposição: %d%%
+292	Bandeja de páginas (mantenha a tela inicial pressionada)
+293	Páginas sem imagem mostram seu papel de parede normal. As imagens se misturam ao deslizar.
+294	Páginas: %d
+295	Páginas: deslizar para os lados
+296	Painel
+297	Opacidade do painel: %d%%
+298	Painéis e pastas
+299	Paralaxe
+300	Imagem de paralaxe: voltar ao meu papel de parede atual
+301	Paralaxe, escurecimento e uma imagem diferente em cada página
+302	Estilo pessoal
+303	Escolha um estilo de vidro. Um estilo define as cores e a opacidade do vidro, o modo escuro, a cor de destaque, o estilo dos botões, a forma dos ícones e o acabamento de vidro, além da aparência destas configurações. Seu layout, ícones, gestos e outras configurações continuam como estão.
+304	Pílula
+305	Fixar os apps mais usados na primeira linha
+308	O Pinnacle Launcher é seu app de tela inicial
+309	Configuração do Pinnacle Launcher
+310	O Pinnacle Launcher usa o serviço de acessibilidade do Android apenas para realizar estas ações quando você faz o gesto: bloquear a tela, abrir apps recentes, a bandeja de notificações, as configurações rápidas e o menu de energia, tirar uma captura de tela e desenhar o anel de bateria. Ele não lê o que está na sua tela e não grava, coleta nem compartilha nada.
+311	Anéis simples
+312	Reproduzir
+314	Janelas pop-up (busca, seletores, seletor de cor)
+316	Posição
+317	Posição e tamanho
+318	Pressione Início para ver seu launcher. Para mudar qualquer coisa, abra as Configurações: por padrão, deslize para cima com dois dedos na tela inicial, ou toque no ícone do Pinnacle Launcher na lista de apps.
+319	Perfis
+320	Pulso
+321	Velocidade do pulso: %d%%
+322	Ícone pulsante
+323	Registrar falhas e erros
+324	Do vermelho ao verde ao longo do anel
+325	Substituir seu layout?
+326	Substituir sua configuração?
+327	Redefinir
+328	Redefinir favoritos, pop-ups e pastas
+329	Redefinir as cores deste estilo
+330	Redefinir para a configuração padrão
+331	Inverter a direção da inclinação
+332	Lado direito da tela
+333	Espessura do anel: %d dp
+334	Velocidade das ondas: %d%%
+335	Retângulo arredondado
+336	Quadrado arredondado
+337	Linhas disponíveis: %d (o máximo a que a bandeja pode chegar)
+338	Linhas na tela ao mesmo tempo: %d
+339	Linhas: %d
+340	Salvar
+342	Salvo no local de backup acima. Escolha um local primeiro.
+343	Bloqueio de tela
+344	Busca
+345	Busca e apps ocultos
+346	Pesquisar nas configurações
+347	Ver o papel de parede através das configurações
+348	Configurar o administrador do dispositivo
+349	Configurar novamente o app de início, os selos e os gestos
+350	Compartilhar um backup…
+351	Compartilhar o registro de depuração
+352	Tamanho dos atalhos: %d%%
+353	Mostrar um indicador nos ícones com notificações
+354	Mostrar uma nota na área de trabalho enquanto um perfil estiver ligado
+355	Mostrar uma faixa A–Z na borda direita
+356	Mostrar os nomes sob os ícones
+357	Mostrar ou ocultar, o fundo e as páginas
+358	Mostrar os pontos de página na área de trabalho
+359	Mostrar os pontos de página no dock
+360	Mostrar os resultados da busca como ícones com nomes (em vez de lista)
+361	Mostrar o anel da bateria em volta da câmera
+362	Mostrar o dock
+363	Mostrar a alça acima do dock
+364	Mostrar o nome sob cada ícone
+365	Mostrar o painel
+366	Mostrar os apps de trabalho também em outros perfis
+367	Mostra um ícone de olho no canto superior direito da gaveta de apps. Ele abre seus apps ocultos depois da digital, do rosto ou do bloqueio de tela. Desligue para remover o ícone de olho e a opção «Ocultar da gaveta»; apps já ocultos continuam ocultos.
+368	Paralaxe de inclinação lateral: %d%%
+369	Deslizar (simples)
+370	Espaço acima dos ícones: %d dp
+371	Espaçamento entre ícones: %d%%
+372	A velocidade é quão rápido ele pulsa, a mudança de tamanho é quanto o ícone cresce no topo de cada pulso, e o espalhamento do brilho é quanto o brilho se alarga. O exemplo acima mostra o resultado.
+373	Quadrado
+374	Squircle
+375	Leque empilhado
+376	Linhas iniciais: %d
+377	Passo
+378	Intensidade: %d%%
+379	Estilo
+380	Apps sugeridos antes de digitar: %d
+381	Suporte
+382	Deslizar para a esquerda / direita funciona na última / primeira página, onde não há outra página para deslizar. Toque duplo + deslizar: toque uma vez, depois toque de novo e deslize sem levantar o dedo. Botão Início: age quando você pressiona Início já estando na página padrão.
+383	Paralaxe de deslize: %d%%
+384	Deslizar para cima em um ícone para ver o menu
+385	Deslizes, toque duplo e pinça na área de trabalho
+386	Deslizar, tocar duas vezes e pinçar funcionam de imediato. Bloquear a tela e algumas outras ações precisam de uma permissão extra do Android. Escolha o que preferir ou pule esta etapa.
+387	Deslizar para cima a partir de um app abre o menu dele (atalhos, fixar, renomear, ocultar e mais); a partir de uma pasta, abre a pasta. Deslizar para cima a partir de um espaço vazio continua executando seu gesto «Deslizar para cima».
+388	Ligar automaticamente
+389	Tamanho do texto das guias: %d sp
+390	Guias (chips de vidro)
+391	Toque em um painel para escolher a cor com a roda, deixá-lo mais claro ou escuro e definir o quanto é transparente. Com o modo escuro ligado, o dock, a gaveta e a bandeja de páginas também escurecem um pouco, como antes.
+392	Somente texto
+393	Esse app não abriu a lista de atalhos.
+394	Esse local não permitiu acesso permanente.
+395	Não foi possível usar essa imagem.
+396	Esse atalho não deu nada para abrir.
+397	A chave de acessibilidade está desativada
+398	A chave de acessibilidade está ativada
+399	A chave de acessibilidade bloqueia como o botão de ligar, então sua digital ou seu rosto ainda desbloqueiam o telefone. O administrador do dispositivo funciona sem nenhum acesso de acessibilidade, mas o Android pede PIN, padrão ou senha no primeiro desbloqueio.
+400	Os apps correm em uma lista longa para baixo. Puxe de cima para fechá-la. Deslize para os lados para mudar de guia, se estiver ligado abaixo.
+401	O administrador do dispositivo pode bloquear a tela e nada mais: não pode apagar o telefone, alterar sua senha nem ler nada. Após esse tipo de bloqueio, o Android pede seu PIN ou padrão, não sua digital.
+402	Os pontos acima do dock que mostram em que página você está. Desligados por padrão; a alça dos favoritos fica onde eles estavam.
+403	A alça é o semicírculo translúcido na borda da tela. Deslize-a para dentro da tela para abrir o painel, ou toque nela. Toque na alça de novo, ou em qualquer lugar fora do painel, para fechá-lo.
+404	O idioma das configurações
+405	O launcher guarda neste telefone um registro curto das próprias falhas e erros. Ele nunca é enviado a lugar nenhum, a menos que você escolha copiá-lo ou compartilhá-lo.
+406	A página para a qual o botão Início volta, e a ação do gesto «Página padrão».
+407	O painel
+408	O anel é centralizado na câmera. O Android costuma informar uma caixa maior que o furo em si, o que empurra o anel para longe demais. Diminua isto para trazer o anel para dentro, ou aumente para afastá-lo.
+409	O anel começa no alto e gira no sentido anti-horário conforme a bateria enche: vermelho, depois laranja, amarelo e verde, de modo que a bateria cheia é o anel inteiro. Enquanto o telefone carrega, ondas se espalham para fora dele.
+410	A tela é bloqueada com:
+411	A forma vale igualmente para ícones Vidro, do modo escuro e do modo claro. «Original» mantém a forma própria de cada app.
+412	A forma dos botões de vidro, como o − e o + que adicionam e removem páginas.
+413	A faixa aparece quando os apps são ordenados de A a Z ou de Z a A. Toque ou deslize ao longo dela para ir a uma letra.
+414	A bandeja
+415	O papel de parede também desliza um pouco ao passar de uma página para outra.
+416	O papel de parede se move quando você inclina o telefone, como se estivesse atrás dos ícones. Ele usa o sensor de movimento do telefone só enquanto a tela inicial está à mostra, e considera reta a forma como você segura o telefone. Lateral acompanha tanto girar o telefone de um lado para o outro quanto virá-lo para a esquerda e a direita; para cima e para baixo acompanha inclinar para a frente e para trás. 0 deixa essa direção parada.
+417	O próprio ícone sobre uma peça de vidro
+418	Ícones de vidro temáticos para os ícones do sistema
+419	Os ícones de vidro temáticos exigem o Android 13 ou posterior.
+420	Temas e aparência
+421	Estas telas de configurações
+422	Este app
+423	Isto é só uma imagem para ajudar a configurar; não altera nada por si só. O anel real segue estas configurações quando você volta à tela inicial (ou na hora, se for mostrado sobre outros apps).
+424	Isto devolve esses painéis ao visual que o estilo lhes dá. O dock, a gaveta, a bandeja de páginas e as configurações mantêm as cores acima.
+425	Peça
+426	Cor da peça
+427	Inclinação
+428	Intensidade do tom: %d%%
+429	Tingir o vidro
+430	Trapézio
+431	Bandeja
+432	Bandeja, arco e painel
+433	Bandeja, arco ou painel, e os apps neles
+434	Ativar o bloqueio de tela
+435	Desativar o administrador do dispositivo
+436	Desligue para mostrar só a lista alfabética.
+437	Gira o início do anel em volta da câmera. Números positivos o movem no sentido horário (para a direita), negativos no sentido anti-horário (para a esquerda). O anel sempre gira no sentido anti-horário a partir do início.
+439	Até
+440	Paralaxe de inclinação para cima e para baixo: %d%%
+441	Usar uma imagem diferente em cada página
+442	Usar o administrador do dispositivo
+443	Use as setas para mudar a ordem. O primeiro fica à esquerda da bandeja, na ponta esquerda do arco e no alto do painel.
+444	Use os ícones de um app de pacote de ícones. O dock usa a escolha da área de trabalho.
+445	Use a roda para a cor, Luminosidade para deixá-la mais clara ou escura e Opacidade para deixar o papel de parede aparecer.
+446	Usada em títulos, interruptores, controles deslizantes e destaques.
+447	Versão e informações
+448	Posição vertical: %d%% abaixo do topo da tela
+449	Vertical: rolar para cima e para baixo
+450	Vibrar
+451	Vibração quando os favoritos, a gaveta, as notificações e o menu abrem
+452	Configurações do papel de parede
+453	Desfoque do papel de parede: %d%%
+454	Água
+455	Ondas de água
+456	Ondas de água se espalham para fora a partir do anel. Cometas perseguem uns aos outros em volta dele. O brilho que respira incha e esmaece. O fluxo de energia corre pela parte preenchida até a ponta. As brasas se afastam e esmaecem. Com a última opção, cada vez que o telefone começa a carregar ele escolhe uma ao acaso. Ative «Prévia do carregamento» acima para ver cada uma. As configurações de velocidade, alcance e brilho valem para todas; o visual das ondas, a descarga elétrica e o raio pertencem às ondas de água.
+457	Fim de semana
+458	Guia de boas-vindas
+459	Boas-vindas ao Pinnacle Launcher
+460	Quando ligado, manter um widget pressionado nunca o arrasta. Em vez disso abre o menu (Redimensionar, Editar, Remover). Desligue para mover widgets para outro lugar ou página.
+461	Onde o anel começa: %d° (0 = bem acima da câmera)
+462	Em que sentido os cometas giram em volta do anel. Afeta apenas a animação Cometas.
+463	Branco
+464	Cantos dos widgets
+465	Widgets
+466	Os widgets são salvos como marcadores (o Android não consegue restaurar um widget em si); toque em um marcador para escolher o widget de novo.
+467	Janelas e pastas
+468	Com qualquer uma das paralaxes ligada, o launcher desenha ele mesmo a imagem do papel de parede para poder movê-la: ele tenta ler seu papel de parede atual e, se o Android não permitir, você pode escolher a imagem aqui (escolha a mesma que usa como papel de parede). Um papel de parede animado se move sozinho e não é alterado.
+469	Com mais de uma página, deslize para a esquerda e a direita no dock para ir de uma a outra.
+470	Com o papel de parede visível, a cor de fundo acima o deixa aparecer (nunca na tela inicial). Uma intensidade menor mostra mais do papel de parede; mantenha-a alta o bastante para ler o texto. O desfoque exige Android 12 ou mais recente e é desativado pela economia de bateria.
+471	Trabalho
+472	Apps de trabalho
+473	Trabalho, Fim de semana e Modo noite que ligam sozinhos
+474	Você também pode escolher "Glass icons (themed)" em Pacote de ícones, em Ícones, separadamente para a área de trabalho e a gaveta.
+475	Você também pode alternar entre os dois com o botão dentro da caixa de busca.
+476	Você pode executar este guia novamente em Configurações, em Este app.
+477	Tudo pronto
+478	Sua escolha é salva. As telas de configurações estão traduzidas; o que ainda não tem tradução aparece em inglês.
+479	Sua tela inicial, dock e guias da gaveta atuais serão substituídos pelos do backup.
+480	Seu layout e suas configurações atuais serão substituídos pelos do backup.
+481	Seus favoritos
+482	Seu layout, guias da gaveta e configurações voltarão a como eram quando o Pinnacle Launcher era novo. Exporte um backup antes se talvez queira tê-los de volta.
+483	Seus apps mais usados, mostrados quando a caixa de busca está vazia. Com 0 nenhum é mostrado.
+484	De Z a A
+485	Reduzir
+486	Zoom: %d%%
+505	«Do vermelho ao verde ao longo do anel» desenha todo o espectro em volta do anel, de modo que a cor no fim do brilho mostra a carga. «Uma cor» pinta todo o brilho com a cor da carga atual.
+506	«Água» desenha cada onda com uma crista iluminada e um vale sombreado, parecendo uma onda se espalhando sobre a água. Ela é desenhada por cima, então não curva o que está atrás.

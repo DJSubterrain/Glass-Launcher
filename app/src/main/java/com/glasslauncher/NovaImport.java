@@ -136,7 +136,7 @@ final class NovaImport {
 
     // ---------------------------------------------------------------- gestures
 
-    /** Nova key, then the Glass Launcher gesture id. A gesture missing from the backup is left as it is. */
+    /** Nova key, then the Pinnacle Launcher gesture id. A gesture missing from the backup is left as it is. */
     private static final String[][] GESTURE_KEYS = {
             {"gesture_swipe_up", "swipe_up"},
             {"gesture_swipe_down", "swipe_down"},
@@ -179,7 +179,7 @@ final class NovaImport {
         }
     }
 
-    /** Turns one of Nova's gesture actions into a Glass Launcher action, or null if there is no match. */
+    /** Turns one of Nova's gesture actions into a Pinnacle Launcher action, or null if there is no match. */
     private static String gestureAction(Context c, String raw) {
         int i = raw.indexOf("$#");
         String label = i > 0 ? raw.substring(0, i) : "";

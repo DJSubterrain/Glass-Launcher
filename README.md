@@ -647,3 +647,8 @@ Every addition is optional and off (or unchanged) until you turn it on.
 - **Screen lock without accessibility**: an optional device admin that can only lock the screen. Choose it, or the accessibility switch, under Gestures > Screen lock. The double-tap lock uses whichever is on.
 - **Welcome guide**: shown once on a fresh install (never on an update), reopen it from Settings > This app. It covers making the launcher the home app, notification access for badges, and the screen lock / accessibility choice with a plain statement of what the accessibility service does.
 - New text in this version is English only until translated.
+
+## 0.37.0
+
+- **Renamed Pinnacle Launcher.** New app id `com.djsubterrain.pinnaclelauncher`, so it installs beside Glass Launcher instead of over it. Move your setup across with Backup & restore (old Glass Launcher backups still import).
+- The new text from 0.36.0 (welcome guide, screen lock) is now translated into all 12 languages.

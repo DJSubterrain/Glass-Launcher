@@ -120,7 +120,7 @@ public class SettingsActivity extends Activity {
         keepScrollY = -1;
 
         if (section == null) {
-            setTitle("Glass Launcher");
+            setTitle("Pinnacle Launcher");
             if (WelcomeActivity.due(this)) {
                 startActivity(new Intent(this, WelcomeActivity.class));
             }
@@ -778,13 +778,13 @@ public class SettingsActivity extends Activity {
         put(line);
         note("Opens your phone's file picker, where you can also make a new folder. Choose a folder in Google Drive, "
                 + "Dropbox or OneDrive (if their apps are installed) to back up to the cloud. The place you choose is "
-                + "remembered. Files are named Glass_Launcher_Backup_ followed by the date and time.");
+                + "remembered. Files are named Pinnacle_Launcher_Backup_ followed by the date and time.");
         String status = prefs.getString(LPrefs.K_BACKUP_STATUS, null);
         if (status != null) {
             note(status);
         }
 
-        heading("Glass Launcher setup");
+        heading("Pinnacle Launcher setup");
         button("Export now", v -> {
             try {
                 String name = Backup.exportNow(this);
@@ -809,7 +809,7 @@ public class SettingsActivity extends Activity {
         });
         note("Makes a backup and opens the share sheet, so you can send it to Drive, email it to yourself or keep it anywhere "
                 + "without choosing a folder first.");
-        button("Import a Glass Launcher backup", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        button("Import a Pinnacle Launcher backup", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
                 .setTitle(tr("Replace your setup?"))
                 .setMessage(tr("Your current layout and settings will be replaced by the ones in the backup."))
                 .setNegativeButton(tr("Cancel"), null)
@@ -848,7 +848,7 @@ public class SettingsActivity extends Activity {
         heading("Reset");
         button("Reset to default setup", v -> new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
                 .setTitle(tr("Are you sure?"))
-                .setMessage(tr("Your layout, drawer tabs and settings will go back to how they were when Glass Launcher was new. "
+                .setMessage(tr("Your layout, drawer tabs and settings will go back to how they were when Pinnacle Launcher was new. "
                         + "Export a backup first if you might want them again."))
                 .setNegativeButton(tr("Cancel"), null)
                 .setPositiveButton(tr("Reset"), (d, w) -> {
@@ -890,7 +890,7 @@ public class SettingsActivity extends Activity {
                 () -> startActivity(new Intent(this, WelcomeActivity.class)));
         entry("About", "Version and information", "about");
         if (!isDefaultHome()) {
-            button("Make Glass Launcher my home app", v -> requestHomeRole());
+            button("Make Pinnacle Launcher my home app", v -> requestHomeRole());
         }
     }
 
@@ -915,7 +915,7 @@ public class SettingsActivity extends Activity {
         }
     }
 
-    /** True when Glass Launcher is already the phone's home app. */
+    /** True when Pinnacle Launcher is already the phone's home app. */
     private boolean isDefaultHome() {
         try {
             if (Build.VERSION.SDK_INT >= 29) {
@@ -984,7 +984,7 @@ public class SettingsActivity extends Activity {
         boolean access = Notifs.hasAccess(this);
         note(access ? "Notification access is allowed. The launcher only counts notifications for each app; it never reads them."
                 : "This needs notification access, which you allow in Android's settings. The launcher only counts notifications "
-                + "for each app and never reads them. On Android 13 and later, if the switch there is greyed out, open Glass Launcher's "
+                + "for each app and never reads them. On Android 13 and later, if the switch there is greyed out, open Pinnacle Launcher's "
                 + "App info, tap the three dots at the top right and choose Allow restricted settings.");
         if (!access) {
             button("Allow notification access", v -> {
@@ -1337,7 +1337,7 @@ public class SettingsActivity extends Activity {
                 + "green, so a full battery is the whole ring. While the phone charges, ripples spread outward from it.");
         check("Also show it over other apps", LPrefs.K_RING_ALL, false);
         note("Normally the ring shows on the home screen and in the app drawer. This also draws it over every app, "
-                + "using the Glass Launcher accessibility switch (see Gestures). It never reads your screen.");
+                + "using the Pinnacle Launcher accessibility switch (see Gestures). It never reads your screen.");
         heading("Position and size");
         slider("Camera hole size: %d dp (0 = as Android reports it)", LPrefs.K_RING_LENS, 0, 60, 20);
         note("The ring is centred on the camera. Android often reports a box bigger than the hole itself, which pushes the ring "
@@ -2305,12 +2305,12 @@ public class SettingsActivity extends Activity {
         st.setPadding(0, dp(4), 0, dp(4));
         put(st);
         note("Locking the screen, opening recent apps, quick settings, the power menu, screenshots and pulling down the "
-                + "notification tray need Android's accessibility switch. Glass Launcher's service does not read your screen. "
-                + "Find it under Installed apps → Glass Launcher.");
-        note("If Android says \"App was denied access\" or \"Restricted setting\", do this first: open Glass Launcher's "
+                + "notification tray need Android's accessibility switch. Pinnacle Launcher's service does not read your screen. "
+                + "Find it under Installed apps → Pinnacle Launcher.");
+        note("If Android says \"App was denied access\" or \"Restricted setting\", do this first: open Pinnacle Launcher's "
                 + "app info below, tap the ⋮ menu at the top right, choose \"Allow restricted settings\", then switch "
                 + "the service on. (Android blocks this for apps installed outside the Play Store until you allow it.)");
-        button("1. Open Glass Launcher's app info", v -> startActivity(new Intent(
+        button("1. Open Pinnacle Launcher's app info", v -> startActivity(new Intent(
                 Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + getPackageName()))));
         button("2. Open accessibility settings", v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
     }
@@ -2577,7 +2577,7 @@ public class SettingsActivity extends Activity {
         } catch (Exception ignored) {
             // leave blank
         }
-        note("Glass Launcher " + ver + "\nNo ads, no accounts and no network access.");
+        note("Pinnacle Launcher " + ver + "\nNo ads, no accounts and no network access.");
         heading("Support");
         check("Record crashes and errors", LPrefs.K_LOG, true);
         note("The launcher keeps a short log of its own crashes and errors on this phone. It is never sent anywhere unless you "
@@ -2585,7 +2585,7 @@ public class SettingsActivity extends Activity {
         button("Copy the debug log", v -> {
             android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm != null) {
-                cm.setPrimaryClip(android.content.ClipData.newPlainText("Glass Launcher debug log", DebugLog.read(this)));
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("Pinnacle Launcher debug log", DebugLog.read(this)));
                 Toast.makeText(this, tr("Debug log copied"), Toast.LENGTH_SHORT).show();
             }
         });
@@ -2595,7 +2595,7 @@ public class SettingsActivity extends Activity {
                 log = log.substring(log.length() - 60000);
             }
             startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
-                    .putExtra(Intent.EXTRA_SUBJECT, "Glass Launcher debug log").putExtra(Intent.EXTRA_TEXT, log),
+                    .putExtra(Intent.EXTRA_SUBJECT, "Pinnacle Launcher debug log").putExtra(Intent.EXTRA_TEXT, log),
                     "Share the debug log"));
         });
         button("Clear the debug log", v -> {

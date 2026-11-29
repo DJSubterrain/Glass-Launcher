@@ -140,18 +140,18 @@ public class WelcomeActivity extends Activity {
         next.setText(tr(step == STEPS - 1 ? "Done" : (step == 0 ? "Get started" : "Next")));
         switch (step) {
             case 0:
-                title("Welcome to Glass Launcher");
+                title("Welcome to Pinnacle Launcher");
                 text("A home screen made of glass: your wallpaper shows through, and almost everything can be changed. "
                         + "These few steps get it ready. Only the first one matters; the rest are optional and you can "
                         + "do any of them later in Settings.");
-                text("Nothing is switched on unless you tap it, and Glass Launcher does not collect or share any of your data.");
+                text("Nothing is switched on unless you tap it, and Pinnacle Launcher does not collect or share any of your data.");
                 break;
             case 1:
                 title("Make it your home screen");
-                status(isHome(), "Glass Launcher is your home app", "Not your home app yet");
-                text("Android needs you to choose a home app. Tap the button and pick Glass Launcher. "
+                status(isHome(), "Pinnacle Launcher is your home app", "Not your home app yet");
+                text("Android needs you to choose a home app. Tap the button and pick Pinnacle Launcher. "
                         + "You can switch back to another launcher at any time from Android's Settings.");
-                action("Make Glass Launcher my home app", v -> requestHome());
+                action("Make Pinnacle Launcher my home app", v -> requestHome());
                 break;
             case 2:
                 title("Notification badges");
@@ -182,7 +182,7 @@ public class WelcomeActivity extends Activity {
                 text("Opening recent apps, the power menu, screenshots, quick settings and the battery ring round the camera "
                         + "can only be done through Android's accessibility service. It also locks like the power button, "
                         + "so your fingerprint still works.");
-                disclosure("Glass Launcher uses Android's accessibility service only to perform these actions when you "
+                disclosure("Pinnacle Launcher uses Android's accessibility service only to perform these actions when you "
                         + "make the gesture: lock the screen, open recent apps, the notification tray, quick settings, the "
                         + "power menu, take a screenshot, and draw the battery ring. It does not read what is on your "
                         + "screen, and it does not record, collect or share anything.");
@@ -192,7 +192,7 @@ public class WelcomeActivity extends Activity {
             default:
                 title("You're ready");
                 text("Press Home to see your launcher. To change anything, open Settings: two-finger swipe up on the home "
-                        + "screen does it by default, or tap the Glass Launcher icon in your app list.");
+                        + "screen does it by default, or tap the Pinnacle Launcher icon in your app list.");
                 text("You can run this guide again from Settings, under This app.");
                 break;
         }

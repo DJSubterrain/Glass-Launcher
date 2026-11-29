@@ -28,7 +28,7 @@ import java.util.Set;
 final class Backup {
     private Backup() { }
 
-    static final String PREFIX = "Glass_Launcher_Backup_";
+    static final String PREFIX = "Pinnacle_Launcher_Backup_";
     private static final int JOB_ID = 4711;
     private static final String FORMAT = "GlassLauncher";
 
@@ -196,7 +196,7 @@ final class Backup {
 
     // ---------------------------------------------------------------- putting one back
 
-    /** Replaces the whole setup with the one in the backup. Throws if the file is not a Glass Launcher backup. */
+    /** Replaces the whole setup with the one in the backup. Throws if the file is not a Pinnacle Launcher backup. */
     static void restore(Context c, InputStream in) throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
         byte[] chunk = new byte[16 * 1024];
@@ -206,7 +206,7 @@ final class Backup {
         }
         JSONObject root = new JSONObject(buf.toString("UTF-8"));
         if (!FORMAT.equals(root.optString("app"))) {
-            throw new IllegalStateException("That file is not a Glass Launcher backup.");
+            throw new IllegalStateException("That file is not a Pinnacle Launcher backup.");
         }
         JSONObject prefs = root.getJSONObject("prefs");
         SharedPreferences p = LPrefs.get(c);

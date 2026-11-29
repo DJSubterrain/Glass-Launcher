@@ -372,7 +372,7 @@ public class HomeActivity extends Activity {
             exitEditMode();
             WallpaperPicker.show(this);
         }));
-        editBar.addView(trayRow("\u2699", "Settings", "Glass Launcher settings", v -> {
+        editBar.addView(trayRow("\u2699", "Settings", "Pinnacle Launcher settings", v -> {
             exitEditMode();
             startActivity(new Intent(this, SettingsActivity.class));
         }));
@@ -1441,7 +1441,7 @@ public class HomeActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(pad, pad, pad, pad / 2);
         TextView title = new TextView(this);
-        title.setText("Welcome to Glass Launcher");
+        title.setText("Welcome to Pinnacle Launcher");
         title.setTextSize(20);
         title.setTextColor(0xFFFFFFFF);
         box.addView(title);

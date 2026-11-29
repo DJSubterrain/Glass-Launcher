@@ -16,7 +16,9 @@ import java.io.FileOutputStream;
 
 /** Lets the share sheet read the one backup file made for sharing (kept in the app's cache). */
 public class ShareProvider extends ContentProvider {
-    static final String AUTHORITY = "com.glasslauncher.share";
+    static String authority(Context c) {
+        return c.getPackageName() + ".share";
+    }
 
     private static File dir(Context c) {
         File d = new File(c.getCacheDir(), "share");
@@ -39,10 +41,10 @@ public class ShareProvider extends ContentProvider {
         try (FileOutputStream fo = new FileOutputStream(out)) {
             fo.write(Backup.snapshot(c));
         }
-        Uri uri = Uri.parse("content://" + AUTHORITY + "/" + Uri.encode(out.getName()));
+        Uri uri = Uri.parse("content://" + authority(c) + "/" + Uri.encode(out.getName()));
         Intent send = new Intent(Intent.ACTION_SEND).setType("application/json")
                 .putExtra(Intent.EXTRA_STREAM, uri)
-                .putExtra(Intent.EXTRA_SUBJECT, "Glass Launcher backup")
+                .putExtra(Intent.EXTRA_SUBJECT, "Pinnacle Launcher backup")
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         Intent chooser = Intent.createChooser(send, "Share the backup");
         chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);

@@ -40,7 +40,7 @@ final class Favourites {
             {"nova:lock", "Lock screen", "🔒"},
             {"nova:power", "Power menu", "⏻"},
             {"nova:search", "Search apps", "🔍"},
-            {"nova:settings", "Glass Launcher settings", "★"},
+            {"nova:settings", "Pinnacle Launcher settings", "★"},
     };
 
     static String[] shortcut(String key) {

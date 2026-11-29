@@ -42,7 +42,7 @@ final class GestureMap {
             {"defpage", "Default page", "\uD83C\uDFE0"},
             {"jump", "Jump to page", "\u2192"},
             {"previews", "Desktop previews", "\u25A6"},
-            {"settings", "Glass Launcher settings", "\u2699"},
+            {"settings", "Pinnacle Launcher settings", "\u2699"},
             {"power", "Power menu", "\u23FB"},
             {"screenshot", "Take screenshot", "\uD83D\uDCF7"},
             {"favs", "Favourites tray", "\u2605"},

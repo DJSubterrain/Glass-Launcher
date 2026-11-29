@@ -111,7 +111,7 @@ final class RingOverlay implements SharedPreferences.OnSharedPreferenceChangeLis
             } else if (Build.VERSION.SDK_INT >= 28) {
                 lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             }
-            lp.setTitle("Glass Launcher battery ring");
+            lp.setTitle("Pinnacle Launcher battery ring");
             if (ring.getParent() == null) {
                 wm.addView(ring, lp);
             } else if (lp.x != lastX || lp.y != lastY || size != lastSize) {

@@ -108,16 +108,16 @@ final class Gestures {
             b
                     .setTitle("Turn on gestures")
                     .setMessage("Android only lets a launcher " + what + " through an accessibility service. "
-                            + "Glass Launcher's service does not read your screen. If Android says the setting is "
-                            + "restricted, open Glass Launcher's app info, tap ⋮ and choose Allow restricted "
-                            + "settings. Then turn the service on under Installed apps → Glass Launcher.")
+                            + "Pinnacle Launcher's service does not read your screen. If Android says the setting is "
+                            + "restricted, open Pinnacle Launcher's app info, tap ⋮ and choose Allow restricted "
+                            + "settings. Then turn the service on under Installed apps → Pinnacle Launcher.")
                     .setPositiveButton("Open settings", (d, w) ->
                             c.startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
                                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)))
                     .setNegativeButton("Not now", null)
                     .show();
         } catch (RuntimeException e) {
-            Toast.makeText(c, "Turn on Glass Launcher in Accessibility settings.", Toast.LENGTH_LONG).show();
+            Toast.makeText(c, "Turn on Pinnacle Launcher in Accessibility settings.", Toast.LENGTH_LONG).show();
         }
     }
 }

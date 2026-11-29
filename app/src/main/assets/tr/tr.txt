@@ -1,6 +1,6 @@
 1	0 standart konumdur. Yuvayı aşağı almak için negatif, yukarı çıkarmak için pozitif bir sayı kullanın.
 2	%0'da görsel düz gri kalır. Yüksek değerler grileri bindirme rengiyle boyar. Elle değiştirdiğiniz simgeler kendi görünümünü korur. Simge paketleri "Simge paketi" stilinde geçerlidir.
-3	1. Glass Launcher'ın uygulama bilgilerini açın
+3	1. Pinnacle Launcher'ın uygulama bilgilerini açın
 4	2. Erişilebilirlik ayarlarını açın
 5	3B simgeler
 6	Klasörler, düğmeler, paneller, yuva, uygulama çekmecesi, tepsi ve bu ayarlar için daha derin, daha koyu bir cam. "Sistemi izle", Android'in koyu temasını kullanır.
@@ -10,408 +10,462 @@
 10	Bildirimi olan simgelerde nokta, parıltı veya sayı
 11	Ön kameranın çevresinde parlayan bir pil göstergesi
 12	Simgelerinin cam karo üzerinde gri tonlamalı sürümü
-13	Bir profil, başlatıcının görünümünü ve davranışını bir süre değiştirir. Belirli saatlerde kendiliğinden açılabilir ya da birini elle seçebilirsiniz. Başlatıcı bir sonraki açışınızda değişir ve açıkken saat denetlenir.
-14	Bir şey açıldığında kısa bir titreşim. Her biri kapatılabilir ve kendi deseni, şiddeti ve süresi vardır. Hissetmek için Oynat'a basın. Telefonun "Dokunma geri bildirimi" ayarı yine geçerlidir ve ince şiddet denetimi olmayan bir telefon sabit şiddette titrer.
-15	Simgelerinin cam karo üzerinde silueti
-17	Masaüstünün üstünde küçük bir hap. Bu sayfaya dönmek için dokunun.
-18	Arada bir, kendi parlamasıyla ince ve soluk bir deşarj, orta dalganın üzerinde rastgele bir noktada, ara sıra bir çatalla ilerler. Yüksek ihtimal daha sık demektir. Daha saydam yapmak için görünürlüğü azaltın.
-19	A'dan Z'ye
-20	Bir widget, parmak bu süre boyunca (hiçbir zaman 1 saniyenin altında olmamak üzere) üzerinde hareketsiz kaldıktan sonra tutulur; böylece sayfalar arası kaydırmalar yok sayılır.
-21	Hakkında
-22	Vurgu rengi
-23	Erişilebilirlik anahtarı
-24	Uygulama veya kısayol ekle
-25	Simgelere hafif bir parlaklık ve parlak bir kenar ekler. Yukarıda bir şekil seçilmesi gerekir; "Orijinal" simgeleri uygulamanın çizdiği gibi bırakır.
-26	Bildirim erişimine izin ver
-27	Diğer uygulamaların üzerinde de göster
-28	Telefonunuzun Modlarından biri (Uyku vakti, Sürüş, Rahatsız etmeyin…) açık ve telefonu sessize alıyorsa da açılır. Android başlatıcıya bir Modun açık olduğunu söyler ama hangisi olduğunu söylemez; hiçbir şeyi sessize almayan bir Mod görülemez. Başlatıcıyı açtığınızda ve gösterilirken denetlenir.
-29	Şarj olurken canlandır
-30	Uygulama çekmecesi
-31	Uygulama çekmecesi simgeleri
-32	Uygula
-33	Bu tema uygulansın mı? Cam renklerinizi, opaklığı, düğmeleri ve simge stilini değiştirir.
-34	Uygulamalar soldan sağa, satır satır alfabetik dizilir ve sonraki sayfanın sol üstünden devam eder.
-35	Tek renkli simgesi olmayan uygulamalar:
-36	Yay
-37	Yay açısı: %d derece (bir dairenin ne kadarını kapsar)
-38	Yay yarıçapı: %d dp (eğrinin büyüklüğü)
-39	Emin misiniz?
-40	Görsel tonu
-41	Otomatik (zamanlamaları izle)
-42	Otomatik yedekleme
-43	Varsayılan kuruluma dönüldü.
-44	Arka plan
-45	Arka plan renkleri
-46	Arka plan gücü: %%%d
-47	Yedekleme ve geri yükleme
-48	Yedekleme konumu
-49	Pil halkası
-50	Davranış
-51	Bulanıklık gücü: %d dp
-52	Çekmecenin arkasındaki duvar kâğıdını bulanıklaştır (Android 12 ve üzeri)
-53	Kalın adlar
-54	Nefes alan parlama
-55	Düğmeler
-57	Kamera deliği boyutu: %d dp (0 = Android'in bildirdiği gibi)
-58	İptal
-59	Kartlar
-60	Kategori sekmeleri
-61	Hangi uygulamaların temalı simgesi olduğunu denetle
-62	Uygulamalarınız denetleniyor…
-63	Nova'da oluşturulmuş bir .novabackup dosyası seçin (Nova Ayarları > Yedekleme ve içe aktarma). Bu, mevcut ana ekranınızı, yuvayı, çekmece sekmelerini ve ızgara ayarlarını değiştirir.
-64	Gizlenecek uygulamaları seç…
-65	Dosya seç
-66	Başlatıcının nasıl görüneceğini seçin. Bir cam stili ayrıca panel renklerini ve opaklığını, karanlık modu, vurgu rengini ve düğme stilini de belirler. Düzeniniz, simgeleriniz, hareketleriniz ve diğer ayarlarınız olduğu gibi kalır.
-67	Daire
-68	Temizle
-69	Tüm favorileri temizle
-70	Tüm favoriler temizlensin mi?
-71	Hata ayıklama günlüğünü temizle
-72	Yuva, çekmece, klasörler, favoriler ve daha fazlası için renk ve opaklık
-73	Renkler
-74	Sütunlar: %d
-75	Kuyruklu yıldızlar
-76	Kuyruklu yıldızlar saat yönünde döner
-77	Kuyruklu yıldızlar saat yönünün tersine döner
-78	Hata ayıklama günlüğünü kopyala
-79	Köşe yarıçapı: %d dp
-80	Dışa aktarılamadı
-81	Bu ayarlar sayfası açılamadı.
-82	Paylaşılamadı
-83	Küp
-84	Geçerli profil
-85	Her widget'ı bu köşe yarıçapına keser; böylece kare köşeli widget'lar yuvarlatılır (Nova'nınki yaklaşık 16'dır). 0, her widget'ı kendi çizdiği gibi bırakır. Zaten daha büyük yuvarlak köşeler çizen bir widget yalnızca kendi ayarlarından değiştirilebilir.
-86	Koyu
-87	Geceleri koyu, gündüz açık
-88	Koyu başlangıç
-89	Koyu simgeler (gece)
-90	Karanlık mod açıkken (Gece Modu ve tüm zamanlamalar dahil) koyu simgeler, diğer zamanlarda açık simgeler kullanılır. Karanlık mod, Temalar ve görünüm içindeki "Kişisel stil" bölümünden ayarlanır.
-91	Koyu mod simgeleri
-92	Bu profil açıkken koyu mod:
-93	Adların okunaklı kalması için simgelerinizin arkasındaki duvar kâğıdını karartır. 0 olduğu gibi bırakır.
-96	Hata ayıklama günlüğü temizlendi
-97	Hata ayıklama günlüğü kopyalandı
-98	Varsayılan sayfa: %d
-99	Derinlik: %%%d
-100	Masaüstü ve yuva simgeleri
-102	Karartma düzeyi: %%%d
-103	Duvar kâğıdını karart: %%%d
-104	Karartma
-105	Alttan uzaklık: %d dp
-106	Yuva
-107	Yuva sayfaları
-108	Nokta
-109	"Nokta", vurgu renginde küçük bir noktadır. "Vurgulu", simge büyüyüp küçülürken simgenin çevresinde yumuşak bir parlamayı atar gibi gösterir. "Numaralı", uygulamanın kaç bildirimi olduğunu gösterir (klasör uygulamalarını toplar). "Nabız gibi atan simge" yalnızca simgeyi büyütüp küçültür.
-110	Çekmece tonu
-111	Tek renkli simgeli uygulamaları, açık kenarlı ve üzerinde sembol olan saydam bir cam karo olarak çizer. Sembol rengi yukarıda seçilir. Tek renkli simgesi olmayan uygulamalar normal simgesini korur, simge paketi simgelerine dokunulmaz.
-112	Elektrik deşarjı: birinin ihtimali %%%d (0 = hiç)
-113	Elektrik deşarjı: görünürlük %%%d
-114	Köz
-115	Gizli uygulamaları etkinleştir
-116	Enerji akışı
-119	Her gün
-120	Tüm kısayollar tepsiden, yaydan ve panelden kaldırılacak.
-121	Her hafta
-122	Şimdi dışa aktar
-123	Dışa aktar, içe aktar, otomatik yedekler, Nova'dan geçiş, sıfırlama
-124	Ekstralar
-125	Solma
-126	Halkanın boş kısmı için soluk iz
-127	Favoriler
-128	Katlanmış (sağdaki sekmeler arkaya sıkıştırılmış)
-129	Klasörler
-130	Klasörler ve açılır paneller, neredeyse siyah cam yerine cam simgeler gibi açık, buzlu cam olur.
-131	Sistem Modlarını / rutinlerini izle
-132	Telefonun dilini izle
-133	Sistemi izle
-135	Başlangıç
-136	Kamera ile halka arasındaki boşluk: %d dp
-137	Hareketler
-138	Her simgenin içindeki renklere derinlik verir. Varsayılan olarak koyu renkler arkada, açık renkler önde durur ve yaklaştıkça daha açık olur.
-139	Cam
-142	Glass Launcher kurulumu
-143	Cam çubuk
-144	Simgelerde cam cila
-145	Cam simgeler
-146	Cam opaklığı: %%%d
-147	Alttan yükselen cam levha
-148	Cam stilleri, karanlık mod, vurgu rengi, düğmeler ve paneller
-149	Cam tonu
-150	Cam tonu rengi
-151	Parlama yayılımı: %%%d
-152	Parlama gücü: %%%d
-153	"Gri tonlama" tüm tasarımı korur: her renk bir gri tona dönüşür ve simge camın üzerinde tanınır kalır. Siluet tek bir düz şekildir ve en çok basit logolarda işe yarar. Bir simge temiz bir logoya indirgenemiyorsa (fotoğraf ya da dolu bir kare), simgenin tamamı cama küçültülür; gri tonlama seçeneğinde gri olarak. Yukarıdaki sembol rengi gri tonlamalı simgeleri değiştirmez.
-154	Izgara (2 × 2 küçük simge)
-155	Izgara ve sayfalar
-156	Izgara, sayfalar, klasörler ve simge altındaki adlar
-157	Tutamaç boyutu: %d dp
-158	Dokunsal geri bildirim
-159	Sayfa noktalarının üstündeki yükseklik: %d dp
-160	Gizli uygulamalar
-161	Bir uygulamayı çekmeceden gizleyin (basılı tutun, bırakın, sonra "Çekmeceden gizle"). Gizli uygulamalar yüklü kalır ve masaüstünde çalışmaya devam eder. Bu liste parmak izinizi veya ekran kilidinizi de ister.
-162	Vurgulu (atan parlama ve simge)
-163	Kategorisini seçmek için çekmecede bir uygulamayı basılı tutup taşımadan bırakın. Yeniden adlandırmak veya silmek için bir sekmeyi basılı tutun, yenisini yapmak için + öğesine dokunun.
-164	Açmak için basılı tutma süresi: %d ms
-165	Widget'ı almak için basılı tutma süresi: %d ms
-166	Ana ekran
-167	Bir klasörün masaüstünde ve çekmecede nasıl göründüğü. "Izgara" ilk dört uygulamayı gösterir. "Yığılmış yelpaze" üçe kadarını bir el kâğıt gibi üst üste bindirir. "Büyük önizleme" ilk uygulamayı büyük, sonraki üçünü altında küçük gösterir.
-168	Dalgaların ulaştığı mesafe: %d dp
-169	Görselin ekrandan ne kadar büyük çizildiği. Daha büyük yakınlaştırma, hareketin ortaya çıkaracağı daha fazla görseli ekranın dışında bırakır; bu yüzden etki büyür. Ekranın şeklinde olmayan bir görselin zaten biraz payı vardır.
-170	Arama sonuçlarının görünümü ve hangi uygulamaların gizli olduğu
-171	Bir sayfadan diğerine kaydırırken sayfaların nasıl göründüğü.
-172	Simge eylemleri
-173	Simge paketi
-174	Simge şekli
-175	Simge boyutu değişimi: %%%d
-176	Simge boyutu: %d dp
-177	Simge boyutu: %%%d
-178	Simge stili
-179	Simge stili, simge paketleri, şekil, cam görünümü ve 3D
-180	Simgeler
-181	Simgeler yayın iki ucuna doğru solar. Yay döner: son kısayolu geçerek kaydırın, ilkinden devam eder. Birkaç sözcüklü bir ad üst üste dizilir, satır başına bir sözcük.
-182	Yuvadaki simgeler: %d
-183	Yuvaya koyduğunuz simgeler, yuva gizliyken de saklanır.
-184	Android "Uygulamaya erişim reddedildi" veya "Kısıtlı ayar" derse önce şunu yapın: aşağıdan Glass Launcher'ın uygulama bilgilerini açın, sağ üstteki ⋮ menüsüne dokunun, "Kısıtlı ayarlara izin ver"i seçin, sonra hizmeti açın. (Android, siz izin verene kadar Play Store dışından yüklenen uygulamalar için bunu engeller.)
-185	İki zamanlama çakışırsa Gece Modu Çalışma'ya, Çalışma da Hafta sonu'na üstün gelir. Başlamadan önce biten bir aralık, örneğin 22:00 - 06:00, geceyi aşar.
-186	İçe aktar
-187	Glass Launcher yedeğini içe aktar
-188	Nova Launcher yedeğinden içe aktar
-189	Çalışma modunda bu uygulamalar, uygulama çekmecesinin en üstünde kendi satırını alır.
-190	Sonsuz kaydırma (son sayfadan sonra kaydırmaya devam etmek ilkine döner)
-191	Ters (daha açık renkler arkada)
-193	Hangi sayfaya atlansın?
-194	Kendi simgelerini koru
-195	Dil
-196	Ayarların dili
-197	Büyük önizleme
-198	Son değişiklik geri alındı.
-199	Düzen
-200	Her sayfanın düzeni
-201	Sabit sayfalar için Sonsuz kaydırmayı kapalı bırakın: son sayfada kaydırmaya devam etmek bir şey yapmaz, geri kaydırmak döndürür.
-202	Olduğu gibi bırak
-203	Ekranın sol tarafı
-204	Her nabzın süresi: %d ms
-205	Açık
-206	Tekrar açık
-207	Açık buzlu paneller ve klasörler (iOS stili)
-208	Açık simgeler (gündüz)
-209	Açık mod simgeleri
-210	Şimşek sivrileri: birinin ihtimali %%%d (0 = hiç)
-211	Şimşek sivrileri: görünürlük %%%d
-212	Widget'ları kilitle
-213	Ekranı kilitlemek, son uygulamaları, hızlı ayarları, güç menüsünü, ekran görüntülerini açmak ve bildirim tepsisini aşağı çekmek için Android'in erişilebilirlik anahtarı gerekir. Glass Launcher'ın hizmeti ekranınızı okumaz. Yüklü uygulamalar → Glass Launcher altında bulursunuz.
-214	Kilitleme, köşe yarıçapı ve basılı tutma süresi
-215	Görünüm
-216	Glass Launcher'ı ana uygulamam yap
-217	Bir yedek oluşturur ve paylaşım sayfasını açar; böylece önce klasör seçmeden Drive'a gönderebilir, kendinize e-postayla atabilir veya istediğiniz yerde saklayabilirsiniz.
-218	Vurgu rengini duvar kâğıdımla eşleştir
-219	Ekranda daha fazla satır, her satırı kısaltır; böylece simgeler birbirine yaklaşır. Uygulamalar soldan sağa, satır satır alfabetik dizilir.
-220	En çok kullanılanlar önce
-221	Nova Launcher'dan geç
-222	Sola veya sağa taşı: %d dp
-223	Yukarı veya aşağı taşı: %d dp
-224	Sayfalar arasında gezinme
-225	Widget'ları taşıma
-226	Ad rengi
-227	Ad boyutu: %d sp
-228	Adlar
-229	Simgelerin altındaki adlar
-231	En yeni yüklenenler önce
-232	Gece Modu
-233	Arka plan yok
-234	Simge paketi bulunamadı. Play Store'dan bir tane yükleyin (örneğin kendini Nova, ADW veya Apex uyumlu olarak belirten herhangi bir paket); burada görünür.
-235	Resim seçici bulunamadı.
-236	Normal
-237	Normalde halka ana ekranda ve uygulama çekmecesinde görünür. Bu, Glass Launcher erişilebilirlik anahtarını kullanarak onu her uygulamanın üzerinde de çizer (bkz. Hareketler). Ekranınızı asla okumaz.
-238	Burada henüz bir şey yok. Tepsiye, yaya ve panele koymak istediğiniz uygulamaları ve kısayolları ekleyin.
-239	Geri alınacak bir şey yok.
-240	Bildirim rozetleri
-241	Nova içe aktarma
-242	Arada bir, kameradan rastgele bir uzaklığa ince bir şimşek çıkar. Dalgalar onu geçerken bükerler, her seferinde biraz farklı, ve uzağa ulaştıkça solar. Yalnızca dalgalar gösterilirken görünür.
-243	Numaralı
-244	Tamam
-245	Kapalı
-246	Yazdığım şeyi web'de aramayı öner
-247	En eski yüklenenler önce
-248	Açık
-249	Zamanlamaya göre
-250	Her satır dolunca tepsi büyümeyi bırakır. Sizinki doluysa ve daha fazla kısayol için yer istiyorsanız bunu artırın: sonraki satır ilk yuvasında + ile görünür. Üstünde Kaldır düğmesi görmek için tepsideki bir kısayolu basılı tutun.
-251	Şarjı izleyen tek bir renk
-252	Yalnızca başlatıcı tepsiyi sizin için açtığında (ana ekranda Aşağı kaydır gibi bir hareket). Android, tepsi durum çubuğundan aşağı çekildiğinde başlatıcıya haber vermez.
-253	Telefonunuzun dosya seçicisini açar; orada yeni bir klasör de oluşturabilirsiniz. Buluta yedeklemek için Google Drive, Dropbox veya OneDrive'da (uygulamaları yüklüyse) bir klasör seçin. Seçtiğiniz yer hatırlanır. Dosyalar Glass_Launcher_Backup_ ve ardından tarih ve saatle adlandırılır.
-254	Uygulama sırası
-255	Yönlendirme
-256	Yönlendirme, sayfalar, ızgara, sekmeler, arama ve gizli uygulamalar
-257	Orijinal (uygulamanın yaptığı gibi)
-258	Bindirme rengi
-259	Bindirme gücü: %%%d
-261	Sayfa tepsisi (ana ekranı basılı tutun)
-262	Resmi olmayan sayfalar normal duvar kâğıdınızı gösterir. Kaydırırken resimler birbirine karışır.
-263	Sayfalar: %d
-264	Sayfalar: yana kaydır
-265	Panel
-266	Panel opaklığı: %%%d
-267	Paneller ve klasörler
-268	Paralaks
-269	Paralaks resmi: mevcut duvar kâğıdıma dön
-270	Paralaks, karartma ve her sayfada farklı bir resim
-271	Kişisel stil
-272	Bir cam stili seçin. Bir stil cam renklerini ve opaklığını, koyu modu, vurgu rengini, düğme stilini, simge şeklini ve cam cilayı, ayrıca bu ayarların görünümünü belirler. Düzeniniz, simgeleriniz, hareketleriniz ve diğer ayarlarınız olduğu gibi kalır.
-273	Hap
-274	En çok kullanılan uygulamaları ilk satıra sabitle
-275	Düz halkalar
-276	Oynat
-278	Açılır pencereler (arama, seçiciler, renk seçici)
-280	Konum
-281	Konum ve boyut
-282	Profiller
-283	Nabız
-284	Nabız hızı: %%%d
-285	Nabız gibi atan simge
-286	Çökmeleri ve hataları kaydet
-287	Halka boyunca kırmızıdan yeşile
-288	Düzeniniz değiştirilsin mi?
-289	Kurulumunuz değiştirilsin mi?
-290	Sıfırla
-291	Favorileri, açılır pencereleri ve klasörleri sıfırla
-292	Bu stilin renklerini sıfırla
-293	Varsayılan kuruluma sıfırla
-294	Eğim yönünü tersine çevir
-295	Ekranın sağ tarafı
-296	Halka kalınlığı: %d dp
-297	Dalga hızı: %%%d
-298	Yuvarlatılmış dikdörtgen
-299	Yuvarlatılmış kare
-300	Kullanılabilir satırlar: %d (tepsinin ulaşabileceği en fazla değer)
-301	Aynı anda ekranda satırlar: %d
-302	Satırlar: %d
-303	Kaydet
-305	Yukarıdaki yedekleme konumuna kaydedildi. Önce bir konum seçin.
-306	Arama
-307	Arama ve gizli uygulamalar
-308	Ayarlarda ara
-309	Duvar kâğıdını ayarların arkasında gör
-310	Yedek paylaş…
-311	Hata ayıklama günlüğünü paylaş
-312	Kısayol boyutu: %%%d
-313	Bildirimi olan simgelerde rozet göster
-314	Bir profil açıkken masaüstünde not göster
-315	Sağ kenarda bir A–Z şeridi göster
-316	Simgelerin altında adları göster
-317	Göster veya gizle, arka planı ve sayfaları
-318	Masaüstünde sayfa noktalarını göster
-319	Yuvada sayfa noktalarını göster
-320	Arama sonuçlarını adlı simgeler olarak göster (liste yerine)
-321	Kameranın çevresinde pil halkasını göster
-322	Yuvayı göster
-323	Yuvanın üstünde tutamacı göster
-324	Her simgenin altında adı göster
-325	Paneli göster
-326	İş uygulamalarını diğer profillerde de göster
-327	Uygulama çekmecesinin sağ üstünde bir göz simgesi gösterir. Parmak iziniz, yüzünüz veya ekran kilidinizden sonra gizli uygulamalarınızı açar. Göz simgesini ve "Çekmeceden gizle" seçeneğini kaldırmak için bunu kapatın; zaten gizli olan uygulamalar gizli kalır.
-328	Yana eğim paralaksı: %%%d
-329	Kaydırma (düz)
-330	Simgelerin üstündeki boşluk: %d dp
-331	Simgeler arası boşluk: %%%d
-332	Hız, ne kadar hızlı attığıdır; boyut değişimi, her atımın tepesinde simgenin ne kadar büyüdüğü; parlama yayılımı ise parlamanın ne kadar genişlediğidir. Yukarıdaki örnek sonucu gösterir.
-333	Kare
-334	Squircle
-335	Yığılmış yelpaze
-336	Başlangıç satırları: %d
-337	Güç: %%%d
-338	Stil
-339	Yazmadan önce önerilen uygulamalar: %d
-340	Destek
-341	Sola / sağa kaydırma, kaydırılacak başka sayfa olmayan son / ilk sayfada çalışır. Çift dokunma + kaydırma: bir kez dokunun, sonra tekrar dokunup parmağınızı kaldırmadan kaydırın. Ana ekran düğmesi: zaten varsayılan sayfadayken Ana ekrana bastığınızda çalışır.
-342	Kaydırma paralaksı: %%%d
-343	Menüsü için bir simgede yukarı kaydır
-344	Masaüstünde kaydırma, çift dokunma ve kıstırma
-345	Bir uygulamadan yukarı kaydırmak menüsünü açar (kısayollar, sabitle, yeniden adlandır, gizle ve daha fazlası); bir klasörden klasörü açar. Boş alandan yukarı kaydırmak yine "Yukarı kaydır" hareketinizi çalıştırır.
-346	Otomatik olarak aç
-347	Sekme metin boyutu: %d sp
-348	Sekmeler (cam çipler)
-349	Rengini çarkla seçmek, daha açık veya koyu yapmak ve ne kadar saydam olduğunu ayarlamak için bir panele dokunun. Koyu mod açıkken yuva, çekmece ve sayfa tepsisi de eskisi gibi biraz derinleştirilir.
-350	Yalnızca metin
-351	Bu uygulama kısayol listesini açmadı.
-352	Bu konum kalıcı erişime izin vermedi.
-353	Bu resim kullanılamadı.
-354	Bu kısayol açacak bir şey vermedi.
-355	Uygulamalar tek uzun bir liste halinde aşağı doğru dizilir. Kapatmak için üstten aşağı çekin. Aşağıda açıksa sekme değiştirmek için yana kaydırın.
-356	Yuvanın üstündeki, hangi sayfada olduğunuzu gösteren noktalar. Varsayılan olarak kapalı; favoriler tutamacı onların bulunduğu yerde durur.
-357	Tutamaç, ekranın kenarındaki yarı saydam yarım dairedir. Paneli açmak için onu ekrana doğru kaydırın ya da dokunun. Kapatmak için tutamaca tekrar veya panelin dışında herhangi bir yere dokunun.
-358	Ayarların dili
-359	Başlatıcı bu telefonda kendi çökmelerinin ve hatalarının kısa bir günlüğünü tutar. Kopyalamayı veya paylaşmayı seçmediğiniz sürece hiçbir yere gönderilmez.
-360	Ana ekran düğmesinin döndüğü sayfa ve "Varsayılan sayfa" hareket eylemi.
-361	Panel
-362	Halka kameraya ortalanır. Android çoğu zaman deliğin kendisinden büyük bir kutu bildirir; bu da halkayı fazla dışarı iter. Halkayı içeri almak için bunu küçültün, dışarı taşımak için büyütün.
-363	Halka tepede başlar ve pil doldukça saat yönünün tersine ilerler: kırmızı, sonra turuncu, sarı ve yeşil; böylece dolu bir pil halkanın tamamıdır. Telefon şarj olurken dalgalar ondan dışarı yayılır.
-364	Şekil, Cam, Koyu mod ve Açık mod simgelerine aynı şekilde uygulanır. "Orijinal" her uygulamanın kendi şeklini korur.
-365	Sayfa ekleyen ve kaldıran − ve + gibi cam düğmelerin şekli.
-366	Şerit, uygulamalar A'dan Z'ye veya Z'den A'ya sıralandığında görünür. Bir harfe atlamak için ona dokunun veya üzerinde kaydırın.
-367	Tepsi
-368	Duvar kâğıdı, sayfadan sayfaya kaydırırken de biraz kayar.
-369	Telefonu eğdikçe duvar kâğıdı hareket eder; böylece simgelerin arkasında duruyor gibi görünür. Hareket sensörünü yalnızca ana ekran gösterilirken kullanır ve telefonu nasıl tutarsanız tutun onu düz sayar. Yana, telefonu yandan yana yatırmayı ve sola sağa çevirmeyi izler; yukarı ve aşağı, öne ve arkaya yaslanmayı izler. 0 o yönü sabit bırakır.
-370	Kendi simgeleri cam karo üzerinde
-371	Sistem simgeleri için temalı cam simgeler
-372	Temalı cam simgeler Android 13 veya üstünü gerektirir.
-373	Temalar ve görünüm
-374	Bu ayar ekranları
-375	Bu uygulama
-376	Bu yalnızca kurulumda size yardımcı olacak bir resimdir; kendiliğinden hiçbir şeyi değiştirmez. Gerçek halka, ana ekrana döndüğünüzde bu ayarları izler (veya diğer uygulamaların üzerinde gösteriliyorsa hemen).
-377	Bu, o panelleri stillerinin verdiği görünüme döndürür. Yuva, çekmece, sayfa tepsisi ve ayarlar yukarıdaki renkleri korur.
-378	Karo
-379	Karo rengi
-380	Eğim
-381	Ton gücü: %%%d
-382	Camı renklendir
-383	Yamuk
-384	Tepsi
-385	Tepsi, yay ve panel
-386	Tepsi, yay veya panel ve içindeki uygulamalar
-387	Yalnızca alfabetik listeyi göstermek için bunu kapatın.
-388	Halkanın başlangıcını kameranın çevresinde döndürür. Pozitif sayılar onu saat yönünde (sağa), negatif olanlar saat yönünün tersine (sola) kaydırır. Halka başlangıcından itibaren her zaman saat yönünün tersine ilerler.
-390	Bitiş
-391	Yukarı ve aşağı eğim paralaksı: %%%d
-392	Her sayfada farklı bir resim kullan
-393	Sırayı değiştirmek için okları kullanın. İlki tepsinin solunda, yayın sol ucunda ve panelin en üstündedir.
-394	Bir simge paketi uygulamasındaki simgeleri kullanın. Yuva masaüstünün seçimini kullanır.
-395	Renk için çarkı, daha açık veya koyu yapmak için Parlaklığı, duvar kâğıdının görünmesi için Opaklığı kullanın.
-396	Başlıklar, anahtarlar, kaydırıcılar ve vurgular için kullanılır.
-397	Sürüm ve bilgiler
-398	Dikey konum: ekranın üstünden %%%d aşağıda
-399	Dikey: yukarı ve aşağı kaydır
-400	Titret
-401	Favoriler, çekmece, bildirimler ve menü açıldığında titreşim
-402	Duvar kâğıdı ayarları
-403	Duvar kâğıdı bulanıklığı: %%%d
-404	Su
-405	Su dalgaları
-406	Su dalgaları halkadan dışarı doğru yayılır. Kuyruklu yıldızlar onun çevresinde birbirini kovalar. Nefes alan parlama kabarır ve solar. Enerji akışı dolu kısım boyunca ucuna doğru akar. Közler savrulur ve söner. Son seçenekle, telefon her şarj olmaya başladığında rastgele birini seçer. Her birini görmek için yukarıdaki "Şarjı önizle"yi açın. Hız, menzil ve parlama ayarları hepsi için geçerlidir; dalga görünümü, elektrik deşarjı ve şimşek su dalgalarına aittir.
-407	Hafta sonu
-408	Açıkken bir widget'ı basılı tutmak onu asla sürüklemez. Bunun yerine menüyü açar (Yeniden boyutlandır, Düzenle, Kaldır). Widget'ları başka bir yere veya sayfaya taşımak için bunu kapatın.
-409	Halkanın başladığı yer: %d° (0 = kameranın tam üstü)
-410	Kuyruklu yıldızların halkanın çevresinde dönüş yönü. Yalnızca Kuyruklu yıldızlar animasyonunu etkiler.
-411	Beyaz
-412	Widget köşeleri
-413	Widget'lar
-414	Widget'lar işaretçi olarak kaydedilir (Android bir widget'ı kendisi geri yükleyemez); widget'ı yeniden seçmek için bir işaretçiye dokunun.
-415	Pencereler ve klasörler
-416	Paralakslardan biri açıkken başlatıcı, hareket edebilmesi için duvar kâğıdı resmini kendisi çizer: geçerli duvar kâğıdınızı okumayı dener, Android izin vermezse resmi buradan seçebilirsiniz (duvar kâğıdı olarak kullandığınızı seçin). Canlı duvar kâğıdı kendi kendine hareket eder ve ona dokunulmaz.
-417	Birden fazla sayfa varken aralarında geçmek için yuvada sola ve sağa kaydırın.
-418	Duvar kâğıdı görünürken yukarıdaki arka plan rengi onun görünmesine izin verir (ana ekranda asla). Daha düşük yoğunluk daha fazla duvar kâğıdı gösterir; metnin okunabilmesi için yeterince yüksek tutun. Bulanıklık Android 12 veya daha yenisini gerektirir ve pil tasarrufu tarafından kapatılır.
-419	Çalışma
-420	İş uygulamaları
-421	Kendiliğinden açılan Çalışma, Hafta sonu ve Gece Modu
-422	Ayrıca masaüstü ve çekmece için ayrı ayrı olmak üzere Simgeler içindeki Simge paketi altından "Glass icons (themed)" seçeneğini seçebilirsiniz.
-423	İkisi arasında arama kutusunun içindeki düğmeyle de geçiş yapabilirsiniz.
-424	Seçiminiz kaydedildi. Ayar ekranları çevrildi; henüz çevirisi olmayanlar İngilizce görünür.
-425	Geçerli ana ekranınız, yuvanız ve çekmece sekmeleriniz yedekteki ile değiştirilecek.
-426	Geçerli düzeniniz ve ayarlarınız yedekteki ile değiştirilecek.
-427	Favorileriniz
-428	Düzeniniz, çekmece sekmeleriniz ve ayarlarınız Glass Launcher yeniyken olduğu hale dönecek. Onlara yeniden ihtiyacınız olabilirse önce bir yedek dışa aktarın.
-429	Arama kutusu boşken gösterilen, en çok kullandığınız uygulamalar. 0 hiçbirini göstermez.
-430	Z'den A'ya
-431	Uzaklaştır
-432	Yakınlaştırma: %%%d
-451	"Halka boyunca kırmızıdan yeşile" halkanın çevresine tüm spektrumu çizer; böylece parlamanın ucundaki renk şarjı gösterir. "Tek renk" ise tüm parlamayı geçerli şarjın rengiyle boyar.
-452	"Su" her dalgayı aydınlık bir tepe ve gölgeli bir çukurla çizer; böylece suyun üzerinde yayılan bir dalga gibi görünür. Üstüne çizilir, bu yüzden arkasındakini bükmez.
+13	Camdan bir ana ekran: duvar kağıdınız arkadan görünür ve hemen her şey değiştirilebilir. Bu birkaç adım onu hazırlar. Yalnızca ilki önemlidir; diğerleri isteğe bağlıdır ve sonra Ayarlar'dan yapabilirsiniz.
+14	Bir profil, başlatıcının görünümünü ve davranışını bir süre değiştirir. Belirli saatlerde kendiliğinden açılabilir ya da birini elle seçebilirsiniz. Başlatıcı bir sonraki açışınızda değişir ve açıkken saat denetlenir.
+15	Bir şey açıldığında kısa bir titreşim. Her biri kapatılabilir ve kendi deseni, şiddeti ve süresi vardır. Hissetmek için Oynat'a basın. Telefonun "Dokunma geri bildirimi" ayarı yine geçerlidir ve ince şiddet denetimi olmayan bir telefon sabit şiddette titrer.
+16	Simgelerinin cam karo üzerinde silueti
+18	Masaüstünün üstünde küçük bir hap. Bu sayfaya dönmek için dokunun.
+19	Arada bir, kendi parlamasıyla ince ve soluk bir deşarj, orta dalganın üzerinde rastgele bir noktada, ara sıra bir çatalla ilerler. Yüksek ihtimal daha sık demektir. Daha saydam yapmak için görünürlüğü azaltın.
+20	A'dan Z'ye
+21	Bir widget, parmak bu süre boyunca (hiçbir zaman 1 saniyenin altında olmamak üzere) üzerinde hareketsiz kaldıktan sonra tutulur; böylece sayfalar arası kaydırmalar yok sayılır.
+22	Hakkında
+23	Vurgu rengi
+24	Erişilebilirlik anahtarı
+25	Uygulama veya kısayol ekle
+26	Simgelere hafif bir parlaklık ve parlak bir kenar ekler. Yukarıda bir şekil seçilmesi gerekir; "Orijinal" simgeleri uygulamanın çizdiği gibi bırakır.
+27	Kabul et ve erişilebilirlik ayarlarını aç
+28	Bildirim erişimine izin ver
+29	Cihaz yöneticisine izin ver
+30	Başlatıcının ekranı kilitleyebilmesi için cihaz yöneticisine izin verin. Yalnızca ekranı kilitleyebilir: telefonu silemez ve hiçbir şeyi okuyamaz. Bu tür kilitten sonra Android parmak izinizi değil PIN, desen veya parolanızı ister.
+31	Diğer uygulamaların üzerinde de göster
+32	Telefonunuzun Modlarından biri (Uyku vakti, Sürüş, Rahatsız etmeyin…) açık ve telefonu sessize alıyorsa da açılır. Android başlatıcıya bir Modun açık olduğunu söyler ama hangisi olduğunu söylemez; hiçbir şeyi sessize almayan bir Mod görülemez. Başlatıcıyı açtığınızda ve gösterilirken denetlenir.
+33	Android bir ana ekran uygulaması seçmenizi ister. Düğmeye dokunun ve Pinnacle Launcher'ı seçin. İstediğiniz zaman Android ayarlarından başka bir başlatıcıya dönebilirsiniz.
+34	Android, cihaz yöneticisi açıkken bir uygulamanın kaldırılmasına izin vermez. Önce buradan kapatın.
+35	Şarj olurken canlandır
+36	Uygulama çekmecesi
+37	Uygulama çekmecesi simgeleri
+38	Uygula
+39	Bu tema uygulansın mı? Cam renklerinizi, opaklığı, düğmeleri ve simge stilini değiştirir.
+40	Uygulamalar soldan sağa, satır satır alfabetik dizilir ve sonraki sayfanın sol üstünden devam eder.
+41	Tek renkli simgesi olmayan uygulamalar:
+42	Yay
+43	Yay açısı: %d derece (bir dairenin ne kadarını kapsar)
+44	Yay yarıçapı: %d dp (eğrinin büyüklüğü)
+45	Emin misiniz?
+46	Görsel tonu
+47	Otomatik (zamanlamaları izle)
+48	Otomatik yedekleme
+49	Geri
+50	Varsayılan kuruluma dönüldü.
+51	Arka plan
+52	Arka plan renkleri
+53	Arka plan gücü: %%%d
+54	Yedekleme ve geri yükleme
+55	Yedekleme konumu
+56	Pil halkası
+57	Davranış
+58	Bulanıklık gücü: %d dp
+59	Çekmecenin arkasındaki duvar kâğıdını bulanıklaştır (Android 12 ve üzeri)
+60	Kalın adlar
+61	Nefes alan parlama
+62	Düğmeler
+64	Kamera deliği boyutu: %d dp (0 = Android'in bildirdiği gibi)
+65	İptal
+66	Kartlar
+67	Kategori sekmeleri
+68	Hangi uygulamaların temalı simgesi olduğunu denetle
+69	Uygulamalarınız denetleniyor…
+70	Nova'da oluşturulmuş bir .novabackup dosyası seçin (Nova Ayarları > Yedekleme ve içe aktarma). Bu, mevcut ana ekranınızı, yuvayı, çekmece sekmelerini ve ızgara ayarlarını değiştirir.
+71	Gizlenecek uygulamaları seç…
+72	Dosya seç
+73	Başlatıcının nasıl görüneceğini seçin. Bir cam stili ayrıca panel renklerini ve opaklığını, karanlık modu, vurgu rengini ve düğme stilini de belirler. Düzeniniz, simgeleriniz, hareketleriniz ve diğer ayarlarınız olduğu gibi kalır.
+74	Daire
+75	Temizle
+76	Tüm favorileri temizle
+77	Tüm favoriler temizlensin mi?
+78	Hata ayıklama günlüğünü temizle
+79	Yuva, çekmece, klasörler, favoriler ve daha fazlası için renk ve opaklık
+80	Renkler
+81	Sütunlar: %d
+82	Kuyruklu yıldızlar
+83	Kuyruklu yıldızlar saat yönünde döner
+84	Kuyruklu yıldızlar saat yönünün tersine döner
+85	Devam
+86	Hata ayıklama günlüğünü kopyala
+87	Köşe yarıçapı: %d dp
+88	Dışa aktarılamadı
+89	Bu ayarlar sayfası açılamadı.
+90	Paylaşılamadı
+91	Küp
+92	Geçerli profil
+93	Her widget'ı bu köşe yarıçapına keser; böylece kare köşeli widget'lar yuvarlatılır (Nova'nınki yaklaşık 16'dır). 0, her widget'ı kendi çizdiği gibi bırakır. Zaten daha büyük yuvarlak köşeler çizen bir widget yalnızca kendi ayarlarından değiştirilebilir.
+94	Koyu
+95	Geceleri koyu, gündüz açık
+96	Koyu başlangıç
+97	Koyu simgeler (gece)
+98	Karanlık mod açıkken (Gece Modu ve tüm zamanlamalar dahil) koyu simgeler, diğer zamanlarda açık simgeler kullanılır. Karanlık mod, Temalar ve görünüm içindeki "Kişisel stil" bölümünden ayarlanır.
+99	Koyu mod simgeleri
+100	Bu profil açıkken koyu mod:
+101	Adların okunaklı kalması için simgelerinizin arkasındaki duvar kâğıdını karartır. 0 olduğu gibi bırakır.
+104	Hata ayıklama günlüğü temizlendi
+105	Hata ayıklama günlüğü kopyalandı
+106	Varsayılan sayfa: %d
+107	Derinlik: %%%d
+108	Masaüstü ve yuva simgeleri
+110	Cihaz yöneticisi
+111	Cihaz yöneticisi (henüz açılmadı)
+112	Cihaz yöneticisi kapalı
+113	Cihaz yöneticisi açık
+114	Karartma düzeyi: %%%d
+115	Duvar kâğıdını karart: %%%d
+116	Karartma
+117	Alttan uzaklık: %d dp
+118	Yuva
+119	Yuva sayfaları
+120	Bitti
+121	Nokta
+122	"Nokta", vurgu renginde küçük bir noktadır. "Vurgulu", simge büyüyüp küçülürken simgenin çevresinde yumuşak bir parlamayı atar gibi gösterir. "Numaralı", uygulamanın kaç bildirimi olduğunu gösterir (klasör uygulamalarını toplar). "Nabız gibi atan simge" yalnızca simgeyi büyütüp küçültür.
+123	Çekmece tonu
+124	Tek renkli simgeli uygulamaları, açık kenarlı ve üzerinde sembol olan saydam bir cam karo olarak çizer. Sembol rengi yukarıda seçilir. Tek renkli simgesi olmayan uygulamalar normal simgesini korur, simge paketi simgelerine dokunulmaz.
+125	Elektrik deşarjı: birinin ihtimali %%%d (0 = hiç)
+126	Elektrik deşarjı: görünürlük %%%d
+127	Köz
+128	Gizli uygulamaları etkinleştir
+129	Enerji akışı
+132	Her gün
+133	Tüm kısayollar tepsiden, yaydan ve panelden kaldırılacak.
+134	Her hafta
+135	Geri kalan her şey: erişilebilirlik anahtarı
+136	Şimdi dışa aktar
+137	Dışa aktar, içe aktar, otomatik yedekler, Nova'dan geçiş, sıfırlama
+138	Ekstralar
+139	Solma
+140	Halkanın boş kısmı için soluk iz
+141	Favoriler
+142	Katlanmış (sağdaki sekmeler arkaya sıkıştırılmış)
+143	Klasörler
+144	Klasörler ve açılır paneller, neredeyse siyah cam yerine cam simgeler gibi açık, buzlu cam olur.
+145	Sistem Modlarını / rutinlerini izle
+146	Telefonun dilini izle
+147	Sistemi izle
+149	Başlangıç
+150	Kamera ile halka arasındaki boşluk: %d dp
+151	Hareketler
+152	Hareketler ve ekran kilidi
+153	Başla
+154	Her simgenin içindeki renklere derinlik verir. Varsayılan olarak koyu renkler arkada, açık renkler önde durur ve yaklaştıkça daha açık olur.
+155	Cam
+156	Cam çubuk
+157	Simgelerde cam cila
+158	Cam simgeler
+159	Cam opaklığı: %%%d
+160	Alttan yükselen cam levha
+161	Cam stilleri, karanlık mod, vurgu rengi, düğmeler ve paneller
+162	Cam tonu
+163	Cam tonu rengi
+164	Parlama yayılımı: %%%d
+165	Parlama gücü: %%%d
+166	"Gri tonlama" tüm tasarımı korur: her renk bir gri tona dönüşür ve simge camın üzerinde tanınır kalır. Siluet tek bir düz şekildir ve en çok basit logolarda işe yarar. Bir simge temiz bir logoya indirgenemiyorsa (fotoğraf ya da dolu bir kare), simgenin tamamı cama küçültülür; gri tonlama seçeneğinde gri olarak. Yukarıdaki sembol rengi gri tonlamalı simgeleri değiştirmez.
+167	Izgara (2 × 2 küçük simge)
+168	Izgara ve sayfalar
+169	Izgara, sayfalar, klasörler ve simge altındaki adlar
+170	Tutamaç boyutu: %d dp
+171	Dokunsal geri bildirim
+172	Sayfa noktalarının üstündeki yükseklik: %d dp
+173	Gizli uygulamalar
+174	Bir uygulamayı çekmeceden gizleyin (basılı tutun, bırakın, sonra "Çekmeceden gizle"). Gizli uygulamalar yüklü kalır ve masaüstünde çalışmaya devam eder. Bu liste parmak izinizi veya ekran kilidinizi de ister.
+175	Vurgulu (atan parlama ve simge)
+176	Kategorisini seçmek için çekmecede bir uygulamayı basılı tutup taşımadan bırakın. Yeniden adlandırmak veya silmek için bir sekmeyi basılı tutun, yenisini yapmak için + öğesine dokunun.
+177	Açmak için basılı tutma süresi: %d ms
+178	Widget'ı almak için basılı tutma süresi: %d ms
+179	Ana ekran
+180	Bir klasörün masaüstünde ve çekmecede nasıl göründüğü. "Izgara" ilk dört uygulamayı gösterir. "Yığılmış yelpaze" üçe kadarını bir el kâğıt gibi üst üste bindirir. "Büyük önizleme" ilk uygulamayı büyük, sonraki üçünü altında küçük gösterir.
+181	Dalgaların ulaştığı mesafe: %d dp
+182	Görselin ekrandan ne kadar büyük çizildiği. Daha büyük yakınlaştırma, hareketin ortaya çıkaracağı daha fazla görseli ekranın dışında bırakır; bu yüzden etki büyür. Ekranın şeklinde olmayan bir görselin zaten biraz payı vardır.
+183	Arama sonuçlarının görünümü ve hangi uygulamaların gizli olduğu
+184	Bir sayfadan diğerine kaydırırken sayfaların nasıl göründüğü.
+185	Simge eylemleri
+186	Simge paketi
+187	Simge şekli
+188	Simge boyutu değişimi: %%%d
+189	Simge boyutu: %d dp
+190	Simge boyutu: %%%d
+191	Simge stili
+192	Simge stili, simge paketleri, şekil, cam görünümü ve 3D
+193	Simgeler
+194	Simgeler yayın iki ucuna doğru solar. Yay döner: son kısayolu geçerek kaydırın, ilkinden devam eder. Birkaç sözcüklü bir ad üst üste dizilir, satır başına bir sözcük.
+195	Yuvadaki simgeler: %d
+196	Yuvaya koyduğunuz simgeler, yuva gizliyken de saklanır.
+197	Android "Uygulamaya erişim reddedildi" veya "Kısıtlı ayar" derse önce şunu yapın: aşağıdan Pinnacle Launcher'ın uygulama bilgilerini açın, sağ üstteki ⋮ menüsüne dokunun, "Kısıtlı ayarlara izin ver"i seçin, sonra hizmeti açın. (Android, siz izin verene kadar Play Store dışından yüklenen uygulamalar için bunu engeller.)
+198	Android ayarın kısıtlı olduğunu söylerse (Play Store dışından kurulan uygulamalarda olabilir) uygulama bilgilerini açın, ⋮ menüsüne dokunun ve Kısıtlı ayarlara izin ver'i seçin, sonra geri dönün.
+199	Android ayarın kısıtlı olduğunu söylerse önce önceki adımdaki Uygulama bilgilerini aç'ı kullanın.
+200	İki zamanlama çakışırsa Gece Modu Çalışma'ya, Çalışma da Hafta sonu'na üstün gelir. Başlamadan önce biten bir aralık, örneğin 22:00 - 06:00, geceyi aşar.
+201	İçe aktar
+202	Pinnacle Launcher yedeğini içe aktar
+203	Nova Launcher yedeğinden içe aktar
+204	Çalışma modunda bu uygulamalar, uygulama çekmecesinin en üstünde kendi satırını alır.
+205	Sonsuz kaydırma (son sayfadan sonra kaydırmaya devam etmek ilkine döner)
+206	Ters (daha açık renkler arkada)
+208	Hangi sayfaya atlansın?
+209	Kendi simgelerini koru
+210	Dil
+211	Ayarların dili
+212	Büyük önizleme
+213	Son değişiklik geri alındı.
+214	Düzen
+215	Her sayfanın düzeni
+216	Sabit sayfalar için Sonsuz kaydırmayı kapalı bırakın: son sayfada kaydırmaya devam etmek bir şey yapmaz, geri kaydırmak döndürür.
+217	Olduğu gibi bırak
+218	Ekranın sol tarafı
+219	Her nabzın süresi: %d ms
+220	Çift dokunduğunuzda başlatıcının ekranı kilitlemesini sağlar. Telefonu silemez ve hiçbir şeyi okuyamaz.
+221	Açık
+222	Tekrar açık
+223	Açık buzlu paneller ve klasörler (iOS stili)
+224	Açık simgeler (gündüz)
+225	Açık mod simgeleri
+226	Şimşek sivrileri: birinin ihtimali %%%d (0 = hiç)
+227	Şimşek sivrileri: görünürlük %%%d
+228	Çift dokunuşla ekranı kilitle
+229	Widget'ları kilitle
+230	Erişilebilirlik anahtarıyla kilitle
+231	Cihaz yöneticisiyle kilitle
+232	Ekranı kilitlemek, son uygulamaları, hızlı ayarları, güç menüsünü, ekran görüntülerini açmak ve bildirim tepsisini aşağı çekmek için Android'in erişilebilirlik anahtarı gerekir. Pinnacle Launcher'ın hizmeti ekranınızı okumaz. Yüklü uygulamalar → Pinnacle Launcher altında bulursunuz.
+233	Kilitleme, köşe yarıçapı ve basılı tutma süresi
+234	Görünüm
+235	Pinnacle Launcher'ı ana uygulamam yap
+236	Ana ekranınız yapın
+237	Bir yedek oluşturur ve paylaşım sayfasını açar; böylece önce klasör seçmeden Drive'a gönderebilir, kendinize e-postayla atabilir veya istediğiniz yerde saklayabilirsiniz.
+238	Vurgu rengini duvar kâğıdımla eşleştir
+239	Ekranda daha fazla satır, her satırı kısaltır; böylece simgeler birbirine yaklaşır. Uygulamalar soldan sağa, satır satır alfabetik dizilir.
+240	En çok kullanılanlar önce
+241	Nova Launcher'dan geç
+242	Sola veya sağa taşı: %d dp
+243	Yukarı veya aşağı taşı: %d dp
+244	Sayfalar arasında gezinme
+245	Widget'ları taşıma
+246	Ad rengi
+247	Ad boyutu: %d sp
+248	Adlar
+249	Simgelerin altındaki adlar
+251	En yeni yüklenenler önce
+252	İleri
+253	Gece Modu
+254	Arka plan yok
+255	Simge paketi bulunamadı. Play Store'dan bir tane yükleyin (örneğin kendini Nova, ADW veya Apex uyumlu olarak belirten herhangi bir paket); burada görünür.
+256	Resim seçici bulunamadı.
+257	Normal
+258	Normalde halka ana ekranda ve uygulama çekmecesinde görünür. Bu, Pinnacle Launcher erişilebilirlik anahtarını kullanarak onu her uygulamanın üzerinde de çizer (bkz. Hareketler). Ekranınızı asla okumaz.
+259	Şimdi değil
+260	Henüz ayarlanmadı
+261	Henüz ana ekran uygulamanız değil
+262	Burada henüz bir şey yok. Tepsiye, yaya ve panele koymak istediğiniz uygulamaları ve kısayolları ekleyin.
+263	Siz dokunmadıkça hiçbir şey açılmaz ve Pinnacle Launcher verilerinizin hiçbirini toplamaz veya paylaşmaz.
+264	Geri alınacak bir şey yok.
+265	Bildirim erişimi kapalı
+266	Bildirim erişimi açık
+267	Bildirim rozetleri
+268	Nova içe aktarma
+269	Arada bir, kameradan rastgele bir uzaklığa ince bir şimşek çıkar. Dalgalar onu geçerken bükerler, her seferinde biraz farklı, ve uzağa ulaştıkça solar. Yalnızca dalgalar gösterilirken görünür.
+270	Numaralı
+271	Tamam
+272	Kapalı
+273	Yazdığım şeyi web'de aramayı öner
+274	En eski yüklenenler önce
+275	Açık
+276	Zamanlamaya göre
+277	Her satır dolunca tepsi büyümeyi bırakır. Sizinki doluysa ve daha fazla kısayol için yer istiyorsanız bunu artırın: sonraki satır ilk yuvasında + ile görünür. Üstünde Kaldır düğmesi görmek için tepsideki bir kısayolu basılı tutun.
+278	Şarjı izleyen tek bir renk
+279	Yalnızca başlatıcı tepsiyi sizin için açtığında (ana ekranda Aşağı kaydır gibi bir hareket). Android, tepsi durum çubuğundan aşağı çekildiğinde başlatıcıya haber vermez.
+280	Uygulama bilgilerini aç
+281	Bildirim erişimini aç
+282	Son uygulamaları, güç menüsünü, ekran görüntülerini, hızlı ayarları ve kameranın çevresindeki pil halkasını açmak yalnızca Android'in erişilebilirlik hizmetiyle mümkündür. Güç düğmesi gibi kilitler, bu yüzden parmak iziniz çalışmaya devam eder.
+283	Telefonunuzun dosya seçicisini açar; orada yeni bir klasör de oluşturabilirsiniz. Buluta yedeklemek için Google Drive, Dropbox veya OneDrive'da (uygulamaları yüklüyse) bir klasör seçin. Seçtiğiniz yer hatırlanır. Dosyalar Pinnacle_Launcher_Backup_ ve ardından tarih ve saatle adlandırılır.
+284	İsteğe bağlı. Bildirimi olan bir simgede nokta, parlama veya sayı göstermek için Android'in başlatıcının hangi uygulamaların bekleyen bildirimi olduğunu görmesine izin vermesi gerekir. Yalnızca uygulama adı ve sayı kullanılır, telefonunuzdan hiçbir şey çıkmaz.
+285	Uygulama sırası
+286	Yönlendirme
+287	Yönlendirme, sayfalar, ızgara, sekmeler, arama ve gizli uygulamalar
+288	Orijinal (uygulamanın yaptığı gibi)
+289	Bindirme rengi
+290	Bindirme gücü: %%%d
+292	Sayfa tepsisi (ana ekranı basılı tutun)
+293	Resmi olmayan sayfalar normal duvar kâğıdınızı gösterir. Kaydırırken resimler birbirine karışır.
+294	Sayfalar: %d
+295	Sayfalar: yana kaydır
+296	Panel
+297	Panel opaklığı: %%%d
+298	Paneller ve klasörler
+299	Paralaks
+300	Paralaks resmi: mevcut duvar kâğıdıma dön
+301	Paralaks, karartma ve her sayfada farklı bir resim
+302	Kişisel stil
+303	Bir cam stili seçin. Bir stil cam renklerini ve opaklığını, koyu modu, vurgu rengini, düğme stilini, simge şeklini ve cam cilayı, ayrıca bu ayarların görünümünü belirler. Düzeniniz, simgeleriniz, hareketleriniz ve diğer ayarlarınız olduğu gibi kalır.
+304	Hap
+305	En çok kullanılan uygulamaları ilk satıra sabitle
+308	Pinnacle Launcher ana ekran uygulamanız
+309	Pinnacle Launcher kurulumu
+310	Pinnacle Launcher, Android'in erişilebilirlik hizmetini yalnızca siz hareketi yaptığınızda şu eylemleri gerçekleştirmek için kullanır: ekranı kilitlemek, son uygulamaları, bildirim panelini, hızlı ayarları ve güç menüsünü açmak, ekran görüntüsü almak ve pil halkasını çizmek. Ekranınızda ne olduğunu okumaz; hiçbir şeyi kaydetmez, toplamaz veya paylaşmaz.
+311	Düz halkalar
+312	Oynat
+314	Açılır pencereler (arama, seçiciler, renk seçici)
+316	Konum
+317	Konum ve boyut
+318	Başlatıcınızı görmek için Ana ekran tuşuna basın. Bir şeyi değiştirmek için Ayarlar'ı açın: varsayılan olarak ana ekranda iki parmakla yukarı kaydırmak açar, ya da uygulama listenizde Pinnacle Launcher simgesine dokunun.
+319	Profiller
+320	Nabız
+321	Nabız hızı: %%%d
+322	Nabız gibi atan simge
+323	Çökmeleri ve hataları kaydet
+324	Halka boyunca kırmızıdan yeşile
+325	Düzeniniz değiştirilsin mi?
+326	Kurulumunuz değiştirilsin mi?
+327	Sıfırla
+328	Favorileri, açılır pencereleri ve klasörleri sıfırla
+329	Bu stilin renklerini sıfırla
+330	Varsayılan kuruluma sıfırla
+331	Eğim yönünü tersine çevir
+332	Ekranın sağ tarafı
+333	Halka kalınlığı: %d dp
+334	Dalga hızı: %%%d
+335	Yuvarlatılmış dikdörtgen
+336	Yuvarlatılmış kare
+337	Kullanılabilir satırlar: %d (tepsinin ulaşabileceği en fazla değer)
+338	Aynı anda ekranda satırlar: %d
+339	Satırlar: %d
+340	Kaydet
+342	Yukarıdaki yedekleme konumuna kaydedildi. Önce bir konum seçin.
+343	Ekran kilidi
+344	Arama
+345	Arama ve gizli uygulamalar
+346	Ayarlarda ara
+347	Duvar kâğıdını ayarların arkasında gör
+348	Cihaz yöneticisini ayarla
+349	Ana ekran uygulamasını, rozetleri ve hareketleri yeniden ayarla
+350	Yedek paylaş…
+351	Hata ayıklama günlüğünü paylaş
+352	Kısayol boyutu: %%%d
+353	Bildirimi olan simgelerde rozet göster
+354	Bir profil açıkken masaüstünde not göster
+355	Sağ kenarda bir A–Z şeridi göster
+356	Simgelerin altında adları göster
+357	Göster veya gizle, arka planı ve sayfaları
+358	Masaüstünde sayfa noktalarını göster
+359	Yuvada sayfa noktalarını göster
+360	Arama sonuçlarını adlı simgeler olarak göster (liste yerine)
+361	Kameranın çevresinde pil halkasını göster
+362	Yuvayı göster
+363	Yuvanın üstünde tutamacı göster
+364	Her simgenin altında adı göster
+365	Paneli göster
+366	İş uygulamalarını diğer profillerde de göster
+367	Uygulama çekmecesinin sağ üstünde bir göz simgesi gösterir. Parmak iziniz, yüzünüz veya ekran kilidinizden sonra gizli uygulamalarınızı açar. Göz simgesini ve "Çekmeceden gizle" seçeneğini kaldırmak için bunu kapatın; zaten gizli olan uygulamalar gizli kalır.
+368	Yana eğim paralaksı: %%%d
+369	Kaydırma (düz)
+370	Simgelerin üstündeki boşluk: %d dp
+371	Simgeler arası boşluk: %%%d
+372	Hız, ne kadar hızlı attığıdır; boyut değişimi, her atımın tepesinde simgenin ne kadar büyüdüğü; parlama yayılımı ise parlamanın ne kadar genişlediğidir. Yukarıdaki örnek sonucu gösterir.
+373	Kare
+374	Squircle
+375	Yığılmış yelpaze
+376	Başlangıç satırları: %d
+377	Adım
+378	Güç: %%%d
+379	Stil
+380	Yazmadan önce önerilen uygulamalar: %d
+381	Destek
+382	Sola / sağa kaydırma, kaydırılacak başka sayfa olmayan son / ilk sayfada çalışır. Çift dokunma + kaydırma: bir kez dokunun, sonra tekrar dokunup parmağınızı kaldırmadan kaydırın. Ana ekran düğmesi: zaten varsayılan sayfadayken Ana ekrana bastığınızda çalışır.
+383	Kaydırma paralaksı: %%%d
+384	Menüsü için bir simgede yukarı kaydır
+385	Masaüstünde kaydırma, çift dokunma ve kıstırma
+386	Kaydırma, çift dokunma ve yakınlaştırma hemen çalışır. Ekranı kilitlemek ve birkaç başka eylem Android'den ek izin ister. Size uyanı seçin ya da bu adımı atlayın.
+387	Bir uygulamadan yukarı kaydırmak menüsünü açar (kısayollar, sabitle, yeniden adlandır, gizle ve daha fazlası); bir klasörden klasörü açar. Boş alandan yukarı kaydırmak yine "Yukarı kaydır" hareketinizi çalıştırır.
+388	Otomatik olarak aç
+389	Sekme metin boyutu: %d sp
+390	Sekmeler (cam çipler)
+391	Rengini çarkla seçmek, daha açık veya koyu yapmak ve ne kadar saydam olduğunu ayarlamak için bir panele dokunun. Koyu mod açıkken yuva, çekmece ve sayfa tepsisi de eskisi gibi biraz derinleştirilir.
+392	Yalnızca metin
+393	Bu uygulama kısayol listesini açmadı.
+394	Bu konum kalıcı erişime izin vermedi.
+395	Bu resim kullanılamadı.
+396	Bu kısayol açacak bir şey vermedi.
+397	Erişilebilirlik anahtarı kapalı
+398	Erişilebilirlik anahtarı açık
+399	Erişilebilirlik anahtarı güç düğmesi gibi kilitler, bu yüzden parmak iziniz veya yüzünüz telefonun kilidini yine açar. Cihaz yöneticisi hiçbir erişilebilirlik erişimi olmadan çalışır, ancak Android ilk kilit açışta PIN, desen veya parolanızı ister.
+400	Uygulamalar tek uzun bir liste halinde aşağı doğru dizilir. Kapatmak için üstten aşağı çekin. Aşağıda açıksa sekme değiştirmek için yana kaydırın.
+401	Cihaz yöneticisi yalnızca ekranı kilitleyebilir: telefonu silemez, parolanızı değiştiremez, hiçbir şeyi okuyamaz. Bu tür kilitten sonra Android parmak izinizi değil PIN'inizi veya desenizi ister.
+402	Yuvanın üstündeki, hangi sayfada olduğunuzu gösteren noktalar. Varsayılan olarak kapalı; favoriler tutamacı onların bulunduğu yerde durur.
+403	Tutamaç, ekranın kenarındaki yarı saydam yarım dairedir. Paneli açmak için onu ekrana doğru kaydırın ya da dokunun. Kapatmak için tutamaca tekrar veya panelin dışında herhangi bir yere dokunun.
+404	Ayarların dili
+405	Başlatıcı bu telefonda kendi çökmelerinin ve hatalarının kısa bir günlüğünü tutar. Kopyalamayı veya paylaşmayı seçmediğiniz sürece hiçbir yere gönderilmez.
+406	Ana ekran düğmesinin döndüğü sayfa ve "Varsayılan sayfa" hareket eylemi.
+407	Panel
+408	Halka kameraya ortalanır. Android çoğu zaman deliğin kendisinden büyük bir kutu bildirir; bu da halkayı fazla dışarı iter. Halkayı içeri almak için bunu küçültün, dışarı taşımak için büyütün.
+409	Halka tepede başlar ve pil doldukça saat yönünün tersine ilerler: kırmızı, sonra turuncu, sarı ve yeşil; böylece dolu bir pil halkanın tamamıdır. Telefon şarj olurken dalgalar ondan dışarı yayılır.
+410	Ekran şununla kilitlenir:
+411	Şekil, Cam, Koyu mod ve Açık mod simgelerine aynı şekilde uygulanır. "Orijinal" her uygulamanın kendi şeklini korur.
+412	Sayfa ekleyen ve kaldıran − ve + gibi cam düğmelerin şekli.
+413	Şerit, uygulamalar A'dan Z'ye veya Z'den A'ya sıralandığında görünür. Bir harfe atlamak için ona dokunun veya üzerinde kaydırın.
+414	Tepsi
+415	Duvar kâğıdı, sayfadan sayfaya kaydırırken de biraz kayar.
+416	Telefonu eğdikçe duvar kâğıdı hareket eder; böylece simgelerin arkasında duruyor gibi görünür. Hareket sensörünü yalnızca ana ekran gösterilirken kullanır ve telefonu nasıl tutarsanız tutun onu düz sayar. Yana, telefonu yandan yana yatırmayı ve sola sağa çevirmeyi izler; yukarı ve aşağı, öne ve arkaya yaslanmayı izler. 0 o yönü sabit bırakır.
+417	Kendi simgeleri cam karo üzerinde
+418	Sistem simgeleri için temalı cam simgeler
+419	Temalı cam simgeler Android 13 veya üstünü gerektirir.
+420	Temalar ve görünüm
+421	Bu ayar ekranları
+422	Bu uygulama
+423	Bu yalnızca kurulumda size yardımcı olacak bir resimdir; kendiliğinden hiçbir şeyi değiştirmez. Gerçek halka, ana ekrana döndüğünüzde bu ayarları izler (veya diğer uygulamaların üzerinde gösteriliyorsa hemen).
+424	Bu, o panelleri stillerinin verdiği görünüme döndürür. Yuva, çekmece, sayfa tepsisi ve ayarlar yukarıdaki renkleri korur.
+425	Karo
+426	Karo rengi
+427	Eğim
+428	Ton gücü: %%%d
+429	Camı renklendir
+430	Yamuk
+431	Tepsi
+432	Tepsi, yay ve panel
+433	Tepsi, yay veya panel ve içindeki uygulamalar
+434	Ekran kilidini aç
+435	Cihaz yöneticisini kapat
+436	Yalnızca alfabetik listeyi göstermek için bunu kapatın.
+437	Halkanın başlangıcını kameranın çevresinde döndürür. Pozitif sayılar onu saat yönünde (sağa), negatif olanlar saat yönünün tersine (sola) kaydırır. Halka başlangıcından itibaren her zaman saat yönünün tersine ilerler.
+439	Bitiş
+440	Yukarı ve aşağı eğim paralaksı: %%%d
+441	Her sayfada farklı bir resim kullan
+442	Bunun yerine cihaz yöneticisini kullan
+443	Sırayı değiştirmek için okları kullanın. İlki tepsinin solunda, yayın sol ucunda ve panelin en üstündedir.
+444	Bir simge paketi uygulamasındaki simgeleri kullanın. Yuva masaüstünün seçimini kullanır.
+445	Renk için çarkı, daha açık veya koyu yapmak için Parlaklığı, duvar kâğıdının görünmesi için Opaklığı kullanın.
+446	Başlıklar, anahtarlar, kaydırıcılar ve vurgular için kullanılır.
+447	Sürüm ve bilgiler
+448	Dikey konum: ekranın üstünden %%%d aşağıda
+449	Dikey: yukarı ve aşağı kaydır
+450	Titret
+451	Favoriler, çekmece, bildirimler ve menü açıldığında titreşim
+452	Duvar kâğıdı ayarları
+453	Duvar kâğıdı bulanıklığı: %%%d
+454	Su
+455	Su dalgaları
+456	Su dalgaları halkadan dışarı doğru yayılır. Kuyruklu yıldızlar onun çevresinde birbirini kovalar. Nefes alan parlama kabarır ve solar. Enerji akışı dolu kısım boyunca ucuna doğru akar. Közler savrulur ve söner. Son seçenekle, telefon her şarj olmaya başladığında rastgele birini seçer. Her birini görmek için yukarıdaki "Şarjı önizle"yi açın. Hız, menzil ve parlama ayarları hepsi için geçerlidir; dalga görünümü, elektrik deşarjı ve şimşek su dalgalarına aittir.
+457	Hafta sonu
+458	Karşılama kılavuzu
+459	Pinnacle Launcher'a hoş geldiniz
+460	Açıkken bir widget'ı basılı tutmak onu asla sürüklemez. Bunun yerine menüyü açar (Yeniden boyutlandır, Düzenle, Kaldır). Widget'ları başka bir yere veya sayfaya taşımak için bunu kapatın.
+461	Halkanın başladığı yer: %d° (0 = kameranın tam üstü)
+462	Kuyruklu yıldızların halkanın çevresinde dönüş yönü. Yalnızca Kuyruklu yıldızlar animasyonunu etkiler.
+463	Beyaz
+464	Widget köşeleri
+465	Widget'lar
+466	Widget'lar işaretçi olarak kaydedilir (Android bir widget'ı kendisi geri yükleyemez); widget'ı yeniden seçmek için bir işaretçiye dokunun.
+467	Pencereler ve klasörler
+468	Paralakslardan biri açıkken başlatıcı, hareket edebilmesi için duvar kâğıdı resmini kendisi çizer: geçerli duvar kâğıdınızı okumayı dener, Android izin vermezse resmi buradan seçebilirsiniz (duvar kâğıdı olarak kullandığınızı seçin). Canlı duvar kâğıdı kendi kendine hareket eder ve ona dokunulmaz.
+469	Birden fazla sayfa varken aralarında geçmek için yuvada sola ve sağa kaydırın.
+470	Duvar kâğıdı görünürken yukarıdaki arka plan rengi onun görünmesine izin verir (ana ekranda asla). Daha düşük yoğunluk daha fazla duvar kâğıdı gösterir; metnin okunabilmesi için yeterince yüksek tutun. Bulanıklık Android 12 veya daha yenisini gerektirir ve pil tasarrufu tarafından kapatılır.
+471	Çalışma
+472	İş uygulamaları
+473	Kendiliğinden açılan Çalışma, Hafta sonu ve Gece Modu
+474	Ayrıca masaüstü ve çekmece için ayrı ayrı olmak üzere Simgeler içindeki Simge paketi altından "Glass icons (themed)" seçeneğini seçebilirsiniz.
+475	İkisi arasında arama kutusunun içindeki düğmeyle de geçiş yapabilirsiniz.
+476	Bu kılavuzu Ayarlar'da, Bu uygulama altında yeniden çalıştırabilirsiniz.
+477	Hazırsınız
+478	Seçiminiz kaydedildi. Ayar ekranları çevrildi; henüz çevirisi olmayanlar İngilizce görünür.
+479	Geçerli ana ekranınız, yuvanız ve çekmece sekmeleriniz yedekteki ile değiştirilecek.
+480	Geçerli düzeniniz ve ayarlarınız yedekteki ile değiştirilecek.
+481	Favorileriniz
+482	Düzeniniz, çekmece sekmeleriniz ve ayarlarınız Pinnacle Launcher yeniyken olduğu hale dönecek. Onlara yeniden ihtiyacınız olabilirse önce bir yedek dışa aktarın.
+483	Arama kutusu boşken gösterilen, en çok kullandığınız uygulamalar. 0 hiçbirini göstermez.
+484	Z'den A'ya
+485	Uzaklaştır
+486	Yakınlaştırma: %%%d
+505	"Halka boyunca kırmızıdan yeşile" halkanın çevresine tüm spektrumu çizer; böylece parlamanın ucundaki renk şarjı gösterir. "Tek renk" ise tüm parlamayı geçerli şarjın rengiyle boyar.
+506	"Su" her dalgayı aydınlık bir tepe ve gölgeli bir çukurla çizer; böylece suyun üzerinde yayılan bir dalga gibi görünür. Üstüne çizilir, bu yüzden arkasındakini bükmez.
