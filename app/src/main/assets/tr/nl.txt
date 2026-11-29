@@ -469,3 +469,7 @@
 486	Zoom: %d%%
 505	'Van rood naar groen langs de ring' tekent het hele spectrum rond de ring, zodat de kleur aan het einde van de gloed de lading toont. 'Eén kleur' schildert in plaats daarvan de hele gloed in de kleur van de huidige lading.
 506	'Water' tekent elke rimpel met een verlichte top en een beschaduwd dal, zodat het lijkt op een golf die zich over water verspreidt. Hij wordt bovenop getekend en buigt dus niet wat erachter ligt.
+510	Android staat dat in deze uitvoering niet toe.
+511	Het meldingenpaneel en de snelle instellingen openen werkt op de meeste telefoons. Recente apps, het uitschakelmenu en schermafbeeldingen zijn in deze uitvoering niet beschikbaar, omdat Android ze alleen via een toegankelijkheidsservice toestaat.
+512	De vergrendeling met dubbeltikken gebruikt de apparaatbeheerder. Die kan het scherm vergrendelen en niets anders, en Android vraagt daarna bij het eerste ontgrendelen om je pincode, patroon of wachtwoord.
+513	Vegen, dubbeltikken en knijpen werken meteen. Voor het vergrendelen met dubbeltikken heeft Android één toestemming nodig. Kies wat bij je past, of sla dit over.

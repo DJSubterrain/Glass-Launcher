@@ -469,3 +469,7 @@
 486	Zoom: %d%%
 505	«Do vermelho ao verde ao longo do anel» desenha todo o espectro em volta do anel, de modo que a cor no fim do brilho mostra a carga. «Uma cor» pinta todo o brilho com a cor da carga atual.
 506	«Água» desenha cada onda com uma crista iluminada e um vale sombreado, parecendo uma onda se espalhando sobre a água. Ela é desenhada por cima, então não curva o que está atrás.
+510	O Android não permite isso nesta edição.
+511	Abrir o painel de notificações e as definições rápidas funciona na maioria dos telemóveis. As aplicações recentes, o menu de energia e as capturas de ecrã não estão disponíveis nesta edição, porque o Android só as permite através de um serviço de acessibilidade.
+512	O bloqueio com toque duplo usa o administrador do dispositivo. Só pode bloquear o ecrã e mais nada, e o Android pede depois o PIN, o padrão ou a palavra-passe na primeira vez que desbloquear.
+513	Os deslizes, o toque duplo e o beliscar funcionam logo. Bloquear o ecrã com toque duplo precisa de uma permissão do Android. Escolha o que preferir ou salte este passo.

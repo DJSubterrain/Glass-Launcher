@@ -93,6 +93,7 @@ public class WelcomeActivity extends Activity {
         });
         bar.addView(next, bp(10));
         frame.addView(bar, new LinearLayout.LayoutParams(-1, -2));
+        Edge.pad(frame);
         setContentView(frame);
     }
 
@@ -167,7 +168,10 @@ public class WelcomeActivity extends Activity {
                 break;
             case 3:
                 title("Gestures and screen lock");
-                text("Swipes, double tap and pinch work straight away. Locking the screen and a few other actions need an "
+                text(BuildConfig.PLAY
+                        ? "Swipes, double tap and pinch work straight away. Locking the screen with a double tap needs one "
+                        + "permission from Android. Choose what suits you, or skip this."
+                        : "Swipes, double tap and pinch work straight away. Locking the screen and a few other actions need an "
                         + "extra permission from Android. Choose what suits you, or skip this.");
                 heading("Lock the screen with a double tap");
                 status(LockAdmin.active(this), "Device admin is on", "Device admin is off");
@@ -177,6 +181,9 @@ public class WelcomeActivity extends Activity {
                     prefs.edit().putString(LPrefs.K_LOCK_METHOD, "admin").apply();
                     startActivity(LockAdmin.enableIntent(this));
                 });
+                if (BuildConfig.PLAY) {
+                    break;
+                }
                 heading("Everything else: the accessibility switch");
                 status(Gestures.enabled(), "The accessibility switch is on", "The accessibility switch is off");
                 text("Opening recent apps, the power menu, screenshots, quick settings and the battery ring round the camera "

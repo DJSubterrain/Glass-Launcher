@@ -468,3 +468,7 @@
 486	Zoom: %d %%
 505	„Rot zu Grün entlang des Rings“ zeichnet das ganze Spektrum rund um den Ring, sodass die Farbe am Ende des Leuchtens die Ladung zeigt. „Eine Farbe“ malt stattdessen das ganze Leuchten in der Farbe der aktuellen Ladung.
 506	„Wasser“ zeichnet jede Welle mit einem beleuchteten Kamm und einem schattierten Tal, sodass sie wie eine Welle aussieht, die sich über Wasser ausbreitet. Sie wird obenauf gezeichnet und verbiegt daher nicht, was dahinter liegt.
+510	Android erlaubt das in dieser Ausgabe nicht.
+511	Das Öffnen der Benachrichtigungen und der Schnelleinstellungen funktioniert auf den meisten Handys. Zuletzt verwendete Apps, das Ausschaltmenü und Screenshots sind in dieser Ausgabe nicht verfügbar, weil Android sie nur über einen Bedienungshilfendienst erlaubt.
+512	Die Sperre per Doppeltipp nutzt den Geräteadministrator. Er kann den Bildschirm sperren und sonst nichts, und Android fragt beim ersten Entsperren danach nach PIN, Muster oder Passwort.
+513	Wischen, Doppeltippen und Zusammenziehen funktionieren sofort. Für das Sperren per Doppeltipp braucht Android eine Berechtigung. Wählen Sie, was passt, oder überspringen Sie diesen Schritt.

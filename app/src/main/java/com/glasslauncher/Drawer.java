@@ -1274,6 +1274,7 @@ final class Drawer extends LinearLayout {
         });
         refresh.run();
 
+        Edge.pad(root);
         dlg.setContentView(root);
         dlg.show();
         panel.setAlpha(0f);
@@ -1393,6 +1394,7 @@ final class Drawer extends LinearLayout {
         list.setOnItemLongClickListener(menu);
         grid.setOnItemLongClickListener(menu);
         refresh.run();
+        Edge.pad(root);
         dlg.setContentView(root);
         dlg.show();
         panel.setAlpha(0f);

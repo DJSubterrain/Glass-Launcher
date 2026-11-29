@@ -48,6 +48,11 @@ final class GestureMap {
             {"favs", "Favourites tray", "\u2605"},
     };
 
+    /** False for the actions only an accessibility service can do, in the Play edition (which has none). */
+    static boolean available(String id) {
+        return !(BuildConfig.PLAY && ("recents".equals(id) || "power".equals(id) || "screenshot".equals(id)));
+    }
+
     static String key(String id) {
         return "gesture_" + id;
     }
@@ -55,7 +60,7 @@ final class GestureMap {
     static String fallback(String id) {
         for (String[] g : GESTURES) {
             if (g[0].equals(id)) {
-                return g[2];
+                return valid(g[2]) ? g[2] : "none";
             }
         }
         return "none";
@@ -86,7 +91,7 @@ final class GestureMap {
             String id = a.substring(5);
             for (String[] x : ACTIONS) {
                 if (x[0].equals(id)) {
-                    return true;
+                    return available(id);
                 }
             }
         }

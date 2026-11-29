@@ -469,3 +469,7 @@
 486	Powiększenie: %d%%
 505	„Od czerwieni do zieleni wzdłuż pierścienia” rysuje całe widmo wokół pierścienia, więc kolor na końcu blasku pokazuje poziom naładowania. „Jeden kolor” maluje cały blask w kolorze aktualnego naładowania.
 506	„Woda” rysuje każdą falę z oświetlonym grzbietem i zacienioną doliną, tak że wygląda jak fala rozchodząca się po wodzie. Jest rysowana na wierzchu, więc nie zagina tego, co jest za nią.
+510	Android nie pozwala na to w tej wersji.
+511	Otwieranie panelu powiadomień i szybkich ustawień działa na większości telefonów. Ostatnie aplikacje, menu zasilania i zrzuty ekranu nie są dostępne w tej wersji, bo Android dopuszcza je tylko przez usługę ułatwień dostępu.
+512	Blokowanie podwójnym stuknięciem korzysta z administratora urządzenia. Może on tylko zablokować ekran i nic więcej, a przy pierwszym odblokowaniu Android poprosi o PIN, wzór lub hasło.
+513	Przesunięcia, podwójne stuknięcie i szczypnięcie działają od razu. Blokowanie ekranu podwójnym stuknięciem wymaga jednej zgody w Androidzie. Wybierz, co ci odpowiada, albo pomiń ten krok.

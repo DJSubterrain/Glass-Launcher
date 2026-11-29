@@ -507,3 +507,7 @@
 507	中文 (Chinese)
 508	日本語 (Japanese)
 509	한국어 (Korean)
+510	Android does not let this edition do that.
+511	Opening the notification tray and quick settings work on most phones. Recent apps, the power menu and screenshots are not available in this edition, because Android only allows them through an accessibility service.
+512	The double tap lock uses the device admin. It can lock the screen and nothing else, and Android then asks for your PIN, pattern or password the first time you unlock.
+513	Swipes, double tap and pinch work straight away. Locking the screen with a double tap needs one permission from Android. Choose what suits you, or skip this.

@@ -334,6 +334,7 @@ final class WidgetPicker {
         });
         refresh.run();
 
+        Edge.pad(root);
         dlg.setContentView(root);
         dlg.show();
         panel.setAlpha(0f);

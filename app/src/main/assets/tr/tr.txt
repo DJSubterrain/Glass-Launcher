@@ -469,3 +469,7 @@
 486	Yakınlaştırma: %%%d
 505	"Halka boyunca kırmızıdan yeşile" halkanın çevresine tüm spektrumu çizer; böylece parlamanın ucundaki renk şarjı gösterir. "Tek renk" ise tüm parlamayı geçerli şarjın rengiyle boyar.
 506	"Su" her dalgayı aydınlık bir tepe ve gölgeli bir çukurla çizer; böylece suyun üzerinde yayılan bir dalga gibi görünür. Üstüne çizilir, bu yüzden arkasındakini bükmez.
+510	Android bu sürümde buna izin vermiyor.
+511	Bildirim panelini ve hızlı ayarları açmak çoğu telefonda çalışır. Son uygulamalar, güç menüsü ve ekran görüntüleri bu sürümde yoktur, çünkü Android bunlara yalnızca erişilebilirlik hizmetiyle izin verir.
+512	Çift dokunarak kilitleme cihaz yöneticisini kullanır. Yalnızca ekranı kilitleyebilir, başka bir şey yapamaz; Android ilk kilit açışta PIN, desen veya parolanızı ister.
+513	Kaydırma, çift dokunma ve sıkıştırma hemen çalışır. Çift dokunarak kilitlemek için Android'den tek bir izin gerekir. Size uyanı seçin ya da bu adımı atlayın.

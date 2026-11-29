@@ -185,6 +185,9 @@ final class FavPicker {
                 }
                 rows.add(new Row(null, "Shortcuts"));
                 for (String[] s : Favourites.SHORTCUTS) {
+                    if (!Favourites.offered(s[0])) {
+                        continue;
+                    }
                     rows.add(new Row(s[0], s[1]));
                 }
                 rows.add(new Row(null, "All apps"));
@@ -203,7 +206,7 @@ final class FavPicker {
                 }
                 List<Row> sys = new ArrayList<>();
                 for (String[] s : Favourites.SHORTCUTS) {
-                    if (s[1].toLowerCase().contains(q)) {
+                    if (Favourites.offered(s[0]) && s[1].toLowerCase().contains(q)) {
                         sys.add(new Row(s[0], s[1]));
                     }
                 }
@@ -272,6 +275,7 @@ final class FavPicker {
                 cancelled.run();
             }
         });
+        Edge.pad(root);
         dlg.setContentView(root);
         dlg.show();
         panel.setAlpha(0f);

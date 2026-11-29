@@ -22,23 +22,24 @@ jobs:
       - name: Accept Android SDK licences
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
-      - name: Build debug APK
+      - name: Build both APKs (full, and the Google Play edition)
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon assembleFullDebug assemblePlayDebug
 
       - name: Name the APK after the version
         id: ver
         run: |
           VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk "dist/Pinnacle_Launcher_${VERSION}.apk"
+          cp app/build/outputs/apk/full/debug/app-full-debug.apk "dist/Pinnacle_Launcher_${VERSION}.apk"
+          cp app/build/outputs/apk/play/debug/app-play-debug.apk "dist/Pinnacle_Launcher_Play_${VERSION}.apk"
           echo "name=Pinnacle_Launcher_${VERSION}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.ver.outputs.name }}
-          path: dist/${{ steps.ver.outputs.name }}.apk
+          path: dist/*.apk
 
       # also keep the newest APK on a one-commit branch, so it can be fetched with git
       - name: Keep the APK on the builds branch

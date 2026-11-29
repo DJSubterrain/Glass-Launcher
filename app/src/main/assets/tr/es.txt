@@ -469,3 +469,7 @@
 486	Zoom: %d %%
 505	«Del rojo al verde a lo largo del anillo» dibuja todo el espectro alrededor del anillo, de modo que el color al final del brillo muestra la carga. «Un solo color» pinta en su lugar todo el brillo con el color de la carga actual.
 506	«Agua» dibuja cada onda con una cresta iluminada y un valle sombreado para que parezca una ola que se extiende sobre el agua. Se dibuja encima, así que no deforma lo que hay detrás.
+510	Android no permite eso en esta edición.
+511	Abrir el panel de notificaciones y los ajustes rápidos funciona en la mayoría de los teléfonos. Las aplicaciones recientes, el menú de apagado y las capturas de pantalla no están disponibles en esta edición, porque Android solo las permite mediante un servicio de accesibilidad.
+512	El bloqueo con doble toque usa el administrador del dispositivo. Solo puede bloquear la pantalla y nada más, y Android pedirá después tu PIN, patrón o contraseña la primera vez que desbloquees.
+513	Los deslizamientos, el doble toque y el pellizco funcionan desde el primer momento. Bloquear la pantalla con doble toque necesita un permiso de Android. Elige lo que prefieras, o sáltate este paso.

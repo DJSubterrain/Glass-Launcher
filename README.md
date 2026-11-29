@@ -660,3 +660,10 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.37.2
 
 - Welcome guide, last step: the text now tells you to tap Done first, then press Home (translated in all 12 languages).
+
+## 0.38.0
+
+- **Target Android 16 (API 36)**, which Google Play now requires. Screens keep clear of the status bar, navigation bar, camera cut-out and keyboard (Android 15+ draws apps edge to edge); the back gesture keeps the launcher's own handling.
+- **Two editions from one source**: the normal build, and a **Google Play edition** with no accessibility service. The Play edition installs beside the normal app (id ends in `.play`) for testing.
+- Play edition: the double-tap lock uses the device admin; Recent apps, Power menu and Screenshot are left out of the gesture and favourites lists, and Pinch out now starts as None; the accessibility section, "show the ring over other apps" and the matching welcome-guide step are hidden. Quick settings can now also be opened without the service on most phones.
+- Translations for the new text in all 12 languages.

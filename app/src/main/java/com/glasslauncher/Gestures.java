@@ -20,13 +20,17 @@ final class Gestures {
         if (s != null) {
             return s.performGlobalAction(action);
         }
+        if (BuildConfig.PLAY) {
+            Toast.makeText(c, Strings.tr(c, "Android does not let this edition do that."), Toast.LENGTH_SHORT).show();
+            return false;
+        }
         askToEnable(c, what);
         return false;
     }
 
     static void lockScreen(Context c) {
         String m = LPrefs.get(c).getString(LPrefs.K_LOCK_METHOD, "auto");
-        boolean admin = "admin".equals(m) || ("auto".equals(m) && !enabled() && LockAdmin.active(c));
+        boolean admin = BuildConfig.PLAY || "admin".equals(m) || ("auto".equals(m) && !enabled() && LockAdmin.active(c));
         if (admin) {
             if (!LockAdmin.lock(c)) {
                 askToEnableAdmin(c);
@@ -69,11 +73,25 @@ final class Gestures {
             Object bar = c.getSystemService("statusbar");
             Class.forName("android.app.StatusBarManager").getMethod("expandNotificationsPanel").invoke(bar);
         } catch (Exception e) {
-            askToEnable(c, "open the notification tray");
+            if (BuildConfig.PLAY) {
+                Toast.makeText(c, Strings.tr(c, "Android does not let this edition do that."), Toast.LENGTH_SHORT).show();
+            } else {
+                askToEnable(c, "open the notification tray");
+            }
         }
     }
 
     static void quickSettings(Context c) {
+        if (GestureService.instance == null) {
+            // without the service, try the direct way (the same permission as the notification tray)
+            try {
+                Object bar = c.getSystemService("statusbar");
+                Class.forName("android.app.StatusBarManager").getMethod("expandSettingsPanel").invoke(bar);
+                return;
+            } catch (Exception e) {
+                // fall through to the explanation below
+            }
+        }
         global(c, AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS, "open quick settings");
     }
 

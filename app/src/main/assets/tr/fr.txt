@@ -470,3 +470,7 @@
 486	Zoom : %d %%
 505	« Rouge à vert le long de l'anneau » dessine tout le spectre autour de l'anneau, si bien que la couleur au bout du halo indique la charge. « Une couleur » peint tout le halo de la couleur de la charge actuelle.
 506	« Eau » dessine chaque ondulation avec une crête éclairée et un creux ombré, comme une vague qui s'étend sur l'eau. Elle est dessinée par-dessus, donc ne déforme pas ce qui se trouve derrière.
+510	Android ne permet pas cela dans cette édition.
+511	L'ouverture du volet des notifications et des réglages rapides fonctionne sur la plupart des téléphones. Les applications récentes, le menu d'alimentation et les captures d'écran ne sont pas disponibles dans cette édition, car Android ne les autorise que via un service d'accessibilité.
+512	Le verrouillage par double appui utilise l'administrateur de l'appareil. Il peut verrouiller l'écran et rien d'autre, et Android demande ensuite votre code PIN, schéma ou mot de passe au premier déverrouillage.
+513	Les balayages, le double appui et le pincement fonctionnent tout de suite. Verrouiller l'écran par double appui nécessite une autorisation d'Android. Choisissez ce qui vous convient, ou passez cette étape.

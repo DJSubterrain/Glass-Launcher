@@ -106,6 +106,7 @@ public class SettingsActivity extends Activity {
             bar.addView(back, blp);
         }
         frame.addView(bar, new LinearLayout.LayoutParams(-1, -2));
+        Edge.pad(frame);
         setContentView(frame);
         UndoLog.sync(prefs);
         undoListener = (sp, key) -> {
@@ -1335,9 +1336,11 @@ public class SettingsActivity extends Activity {
         check("Show the battery ring round the camera", LPrefs.K_RING_ON, true);
         note("The ring starts at the top and runs counter-clockwise as the battery fills: red, then orange, yellow and "
                 + "green, so a full battery is the whole ring. While the phone charges, ripples spread outward from it.");
-        check("Also show it over other apps", LPrefs.K_RING_ALL, false);
-        note("Normally the ring shows on the home screen and in the app drawer. This also draws it over every app, "
-                + "using the Pinnacle Launcher accessibility switch (see Gestures). It never reads your screen.");
+        if (!BuildConfig.PLAY) {
+            check("Also show it over other apps", LPrefs.K_RING_ALL, false);
+            note("Normally the ring shows on the home screen and in the app drawer. This also draws it over every app, "
+                    + "using the Pinnacle Launcher accessibility switch (see Gestures). It never reads your screen.");
+        }
         heading("Position and size");
         slider("Camera hole size: %d dp (0 = as Android reports it)", LPrefs.K_RING_LENS, 0, 60, 20);
         note("The ring is centred on the camera. Android often reports a box bigger than the hole itself, which pushes the ring "
@@ -2296,6 +2299,11 @@ public class SettingsActivity extends Activity {
         note("Swiping up from an app opens its menu (shortcuts, pin, rename, hide and more); from a folder it opens the folder. "
                 + "Swiping up from empty space still runs your Swipe up gesture.");
         buildLockMethod();
+        if (BuildConfig.PLAY) {
+            note("Opening the notification tray and quick settings work on most phones. Recent apps, the power menu and "
+                    + "screenshots are not available in this edition, because Android only allows them through an accessibility service.");
+            return;
+        }
         heading("Accessibility switch");
         boolean on = Gestures.enabled();
         TextView st = new TextView(this);
@@ -2322,7 +2330,9 @@ public class SettingsActivity extends Activity {
         String m = prefs.getString(LPrefs.K_LOCK_METHOD, "auto");
         TextView st = new TextView(this);
         String how;
-        if ("admin".equals(m)) {
+        if (BuildConfig.PLAY) {
+            how = admin ? "Device admin" : "Not set up yet";
+        } else if ("admin".equals(m)) {
             how = admin ? "Device admin" : "Device admin (not turned on yet)";
         } else if ("accessibility".equals(m)) {
             how = "Accessibility switch";
@@ -2334,14 +2344,19 @@ public class SettingsActivity extends Activity {
         st.setTypeface(null, android.graphics.Typeface.BOLD);
         st.setPadding(0, dp(4), 0, dp(4));
         put(st);
-        note("The accessibility switch locks like the power button, so your fingerprint or face still unlocks the phone. "
-                + "The device admin works without any accessibility access, but Android then asks for your PIN, pattern "
-                + "or password the first time you unlock.");
-        button("Lock with the accessibility switch", v -> {
-            prefs.edit().putString(LPrefs.K_LOCK_METHOD, "accessibility").apply();
-            clearPage();
-            buildGestures();
-        });
+        if (BuildConfig.PLAY) {
+            note("The double tap lock uses the device admin. It can lock the screen and nothing else, and Android then asks for "
+                    + "your PIN, pattern or password the first time you unlock.");
+        } else {
+            note("The accessibility switch locks like the power button, so your fingerprint or face still unlocks the phone. "
+                    + "The device admin works without any accessibility access, but Android then asks for your PIN, pattern "
+                    + "or password the first time you unlock.");
+            button("Lock with the accessibility switch", v -> {
+                prefs.edit().putString(LPrefs.K_LOCK_METHOD, "accessibility").apply();
+                clearPage();
+                buildGestures();
+            });
+        }
         button(admin ? "Lock with the device admin" : "Set up the device admin", v -> {
             prefs.edit().putString(LPrefs.K_LOCK_METHOD, "admin").apply();
             if (admin) {
@@ -2496,6 +2511,7 @@ public class SettingsActivity extends Activity {
             list.setOnItemClickListener((p, v, pos, rid) -> opts.get(pos).pick.run());
         };
         show[0].run();
+        Edge.pad(root);
         d.setContentView(root);
         d.show();
     }
@@ -2507,6 +2523,9 @@ public class SettingsActivity extends Activity {
             chosen(id, "none");
         }));
         for (final String[] a : GestureMap.ACTIONS) {
+            if (!GestureMap.available(a[0])) {
+                continue;
+            }
             out.add(new Opt(a[1], a[2], null, () -> {
                 if ("jump".equals(a[0])) {
                     choosePage(id, d);

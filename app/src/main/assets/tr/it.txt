@@ -469,3 +469,7 @@
 486	Zoom: %d%%
 505	«Dal rosso al verde lungo l'anello» disegna l'intero spettro attorno all'anello, così il colore alla fine del bagliore mostra la carica. «Un solo colore» dipinge invece tutto il bagliore del colore della carica attuale.
 506	«Acqua» disegna ogni onda con una cresta illuminata e un cavo in ombra, così sembra un'onda che si espande sull'acqua. Viene disegnata sopra, quindi non deforma ciò che sta dietro.
+510	Android non lo consente in questa edizione.
+511	L'apertura del pannello notifiche e delle impostazioni rapide funziona sulla maggior parte dei telefoni. App recenti, menu di spegnimento e screenshot non sono disponibili in questa edizione, perché Android li consente solo tramite un servizio di accessibilità.
+512	Il blocco con doppio tocco usa l'amministratore del dispositivo. Può bloccare lo schermo e nient'altro, e al primo sblocco Android chiede poi PIN, sequenza o password.
+513	Scorrimenti, doppio tocco e pizzico funzionano subito. Per bloccare lo schermo con il doppio tocco serve un'autorizzazione di Android. Scegli ciò che preferisci, oppure salta questo passaggio.

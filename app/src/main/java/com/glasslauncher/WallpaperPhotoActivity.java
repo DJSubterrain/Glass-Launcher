@@ -142,6 +142,7 @@ public class WallpaperPhotoActivity extends Activity {
         col.addView(another, bp);
         col.addView(gallery, bp);
         col.addView(cancel, bp);
+        Edge.pad(sv);
         setContentView(sv);
         if (b == null) {
             pick(true);

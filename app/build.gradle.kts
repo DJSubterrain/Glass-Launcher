@@ -4,14 +4,37 @@ plugins {
 
 android {
     namespace = "com.glasslauncher"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.djsubterrain.pinnaclelauncher"
         minSdk = 26
-        targetSdk = 34
-        versionCode = 121
-        versionName = "0.37.2"
+        targetSdk = 36
+        versionCode = 122
+        versionName = "0.38.0"
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    // Two editions of the same app. "full" is the sideloaded build with the optional accessibility switch.
+    // "play" has no accessibility service at all (Google Play does not allow launchers to use one).
+    // The play edition gets its own id ending in .play so it can sit beside the full one for testing;
+    // pass -PstoreBuild to build it under the real id for the store.
+    flavorDimensions += "dist"
+    productFlavors {
+        create("full") {
+            dimension = "dist"
+            buildConfigField("boolean", "PLAY", "false")
+        }
+        create("play") {
+            dimension = "dist"
+            buildConfigField("boolean", "PLAY", "true")
+            if (!project.hasProperty("storeBuild")) {
+                applicationIdSuffix = ".play"
+            }
+        }
     }
 
     // A fixed signing key kept in the repository, so every build installs over the last one.

@@ -162,6 +162,7 @@ final class WallpaperPicker {
             });
             grid.addView(showPacks);
         }
+        Edge.pad(root);
         dlg.setContentView(root);
         dlg.show();
         // cap the list's height so a long list scrolls instead of filling the screen

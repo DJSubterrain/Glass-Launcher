@@ -43,6 +43,11 @@ final class Favourites {
             {"nova:settings", "Pinnacle Launcher settings", "★"},
     };
 
+    /** False for a launcher action this edition cannot run (see GestureMap.available). */
+    static boolean offered(String key) {
+        return !key.startsWith("nova:") || GestureMap.available(key.substring(5));
+    }
+
     static String[] shortcut(String key) {
         for (String[] s : SHORTCUTS) {
             if (s[0].equals(key)) {
