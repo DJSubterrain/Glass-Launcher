@@ -62,7 +62,35 @@ final class GestureMap {
     }
 
     static String get(Context c, String id) {
-        return LPrefs.get(c).getString(key(id), fallback(id));
+        String a = LPrefs.get(c).getString(key(id), null);
+        if (a == null) {
+            return fallback(id);
+        }
+        if (!valid(a)) {
+            // The action belongs to a feature that has since been removed: back to None, for good.
+            LPrefs.get(c).edit().putString(key(id), "none").apply();
+            return "none";
+        }
+        return a;
+    }
+
+    /** True when the stored action is one this version can still run. */
+    static boolean valid(String a) {
+        if (a.equals("none") || a.startsWith("app:") || a.startsWith("short:")) {
+            return true;
+        }
+        if (a.startsWith("nova:jump:")) {
+            return true;
+        }
+        if (a.startsWith("nova:")) {
+            String id = a.substring(5);
+            for (String[] x : ACTIONS) {
+                if (x[0].equals(id)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     static void set(Context c, String id, String action) {

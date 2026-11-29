@@ -618,3 +618,6 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.34.0
 - **Settings in 12 languages**: French, German, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Russian, Japanese, Korean and Chinese (Simplified), chosen on the Language page or following the phone's language. Only the Settings screens are translated so far; anything without a translation (and a few text fragments built while running) stays in English. Translations live in `assets/tr/<code>.txt`, keyed by the English text in `assets/tr/en.txt`.
 - **Follow system Modes / routines** in each profile (Work, Weekend, Night Mode): the profile also switches on while one of your phone's Modes (Bedtime, Driving, Do Not Disturb...) is on and silencing the phone. Android only tells the launcher that a Mode is on, not which one, and a Mode that silences nothing cannot be seen. It is checked when the launcher opens and while it is showing.
+
+## 0.34.1
+- A gesture that was set to an action which no longer exists (for example the old experimental recents, which showed as "grecents") is now reset to **None** automatically, and stays reset. This applies to any removed action, now or in future.
