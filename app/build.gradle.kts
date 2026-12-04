@@ -10,8 +10,8 @@ android {
         applicationId = "com.djsubterrain.pinnaclelauncher"
         minSdk = 26
         targetSdk = 36
-        versionCode = 124
-        versionName = "0.38.2"
+        versionCode = 125
+        versionName = "0.38.3"
     }
 
     buildFeatures {
@@ -37,14 +37,18 @@ android {
         }
     }
 
-    // A fixed signing key kept in the repository, so every build installs over the last one.
-    // Personal build key: keep the repo private.
+    // Every build is signed with one fixed key, so each version installs over the last one.
+    // The key is NOT in the repository: the build server supplies it through these environment variables
+    // (stored as GitHub secrets). Without them the build uses Android's own throwaway debug key.
     signingConfigs {
-        getByName("debug") {
-            storeFile = file("glasslauncher.keystore")
-            storePassword = "glassmail"
-            keyAlias = "glassmail"
-            keyPassword = "glassmail"
+        val keystorePath = System.getenv("PINNACLE_KEYSTORE")
+        if (keystorePath != null && file(keystorePath).exists()) {
+            getByName("debug") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("PINNACLE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PINNACLE_KEY_ALIAS")
+                keyPassword = System.getenv("PINNACLE_KEY_PASSWORD")
+            }
         }
     }
 

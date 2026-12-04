@@ -22,7 +22,23 @@ jobs:
       - name: Accept Android SDK licences
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
+      # The signing key lives in GitHub secrets, never in the repository.
+      - name: Load the signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.PINNACLE_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::The signing key secrets are missing (PINNACLE_KEYSTORE_B64 and friends), so this build would not install over earlier ones. Add them under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/pinnacle.keystore"
+          echo "PINNACLE_KEYSTORE=$RUNNER_TEMP/pinnacle.keystore" >> "$GITHUB_ENV"
+
       - name: Build both APKs (full, and the Google Play edition)
+        env:
+          PINNACLE_KEYSTORE_PASSWORD: ${{ secrets.PINNACLE_KEYSTORE_PASSWORD }}
+          PINNACLE_KEY_ALIAS: ${{ secrets.PINNACLE_KEY_ALIAS }}
+          PINNACLE_KEY_PASSWORD: ${{ secrets.PINNACLE_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleFullDebug assemblePlayDebug

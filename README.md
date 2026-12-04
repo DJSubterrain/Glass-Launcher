@@ -676,3 +676,7 @@ Every addition is optional and off (or unchanged) until you turn it on.
 ## 0.38.2
 
 - **Optimised build.** Smaller APK: the app icon is now a 43 KB WebP instead of a 249 KB PNG and unused resources are stripped (the settings icons are kept explicitly). A baseline profile is included so Google Play installs precompile the launcher's own code. An audit of the draw and start-up paths found nothing slow to fix: gradients are built once per size, the app list loads off the main thread, and the ring is cached.
+
+## 0.38.3
+
+- **New signing key.** Builds are now signed with a key that is kept in GitHub secrets, not in the repository, and the old key file was removed. Because the signature changed, this version cannot be installed over 0.38.2 or earlier: back up your settings, uninstall, install this one, then restore.
